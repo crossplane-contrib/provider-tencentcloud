@@ -1,0 +1,35 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: Logstash
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/logstash
+  labels:
+    testing.upbound.io/example-name: logstash
+  name: logstash
+spec:
+  forProvider:
+    chargeType: POSTPAID_BY_HOUR
+    diskSize: 20
+    diskType: CLOUD_SSD
+    instanceName: logstash-test
+    licenseType: xpack
+    logstashVersion: 7.14.2
+    nodeNum: 1
+    nodeType: LOGSTASH.SA2.MEDIUM4
+    operationDuration:
+    - periods:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 0
+      timeEnd: "06:00"
+      timeStart: "02:00"
+      timeZone: UTC+8
+    subnetId: subnet-4o0zd840
+    tags:
+      tagKey: tagValue
+    vpcId: vpc-4owdpnwr
+    zone: ap-guangzhou-6

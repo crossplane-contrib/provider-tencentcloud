@@ -42,7 +42,7 @@ metadata:
   name: example
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.default.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.default.zones.0.name}
     dataDisks:
     - dataDiskSize: 50
       dataDiskType: CLOUD_PREMIUM
@@ -76,7 +76,7 @@ metadata:
   name: subnet
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.default.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.default.zones.0.name}
     cidrBlock: 10.0.1.0/24
     name: subnet
     vpcIdSelector:

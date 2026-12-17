@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: TaskSetSuccessInstanceAsync
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/tasksetsuccessinstanceasync
+  labels:
+    testing.upbound.io/example-name: wedata_task_set_success_instance_async
+  name: wedata-task-set-success-instance-async
+spec:
+  forProvider:
+    instanceKeyList:
+    - 20250324192240178_2025-10-13 17:00:00
+    projectId: "1859317240494305280"

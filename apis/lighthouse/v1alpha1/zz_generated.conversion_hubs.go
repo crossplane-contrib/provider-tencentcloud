@@ -7,4 +7,55 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *ApplyDiskBackup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ApplyInstanceSnapshot) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Blueprint) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Disk) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DiskAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DiskBackup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *FirewallRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *FirewallTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Instance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *KeyPair) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *KeyPairAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RebootInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RenewDisk) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RenewInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ShareBlueprintAcrossAccountAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Snapshot) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StartInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StopInstance) Hub() {}

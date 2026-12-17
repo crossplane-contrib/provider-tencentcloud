@@ -1,0 +1,89 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L7AccSetting
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l7accsetting
+  labels:
+    testing.upbound.io/example-name: teo_l7_acc_setting
+  name: teo-l7-acc-setting
+spec:
+  forProvider:
+    zoneConfig:
+    - accelerateMainland:
+      - switch: "on"
+      cache:
+      - customTime:
+        - cacheTime: 2592000
+          switch: "off"
+        followOrigin:
+        - defaultCache: "off"
+          defaultCacheStrategy: "on"
+          defaultCacheTime: 0
+          switch: "on"
+        noCache:
+        - switch: "off"
+      cacheKey:
+      - fullUrlCache: "on"
+        ignoreCase: "off"
+        queryString:
+        - action: includeCustom
+          switch: "off"
+      cachePrefresh:
+      - cacheTimePercent: 90
+        switch: "off"
+      clientIpCountry:
+      - switch: "off"
+      clientIpHeader:
+      - switch: "off"
+      compression:
+      - algorithms:
+        - brotli
+        - gzip
+        switch: "on"
+      forceRedirectHttps:
+      - redirectStatusCode: 302
+        switch: "off"
+      grpc:
+      - switch: "off"
+      hsts:
+      - includeSubDomains: "off"
+        preload: "off"
+        switch: "off"
+        timeout: 0
+      http2:
+      - switch: "off"
+      ipv6:
+      - switch: "off"
+      maxAge:
+      - cacheTime: 600
+        followOrigin: "on"
+      networkErrorLogging:
+      - switch: "off"
+      ocspStapling:
+      - switch: "off"
+      offlineCache:
+      - switch: "on"
+      postMaxSize:
+      - maxSize: 838860800
+        switch: "on"
+      quic:
+      - switch: "off"
+      smartRouting:
+      - switch: "off"
+      standardDebug:
+      - allowClientIpList: []
+        expires: "1969-12-31T16:00:00Z"
+        switch: "off"
+      tlsConfig:
+      - cipherSuite: loose-v2023
+        version:
+        - TLSv1
+        - TLSv1.1
+        - TLSv1.2
+        - TLSv1.3
+      upstreamHttp2:
+      - switch: "off"
+      webSocket:
+      - switch: "off"
+        timeout: 30
+    zoneId: zone-36bjhygh1bxe

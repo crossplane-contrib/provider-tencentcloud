@@ -1,0 +1,11 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: CancelDcnJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/canceldcnjob
+  labels:
+    testing.upbound.io/example-name: cancel_dcn_job
+  name: cancel-dcn-job
+spec:
+  forProvider:
+    instanceId: tdsql-9vqvls95

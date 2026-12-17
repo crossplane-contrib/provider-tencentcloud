@@ -1,0 +1,12 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: DownloadSnapshotOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/downloadsnapshotoperation
+  labels:
+    testing.upbound.io/example-name: download_snapshot
+  name: download-snapshot
+spec:
+  forProvider:
+    domain: dnspod.cn
+    snapshotId: "456"

@@ -1,0 +1,18 @@
+apiVersion: dbbrain.tencentcloud.crossplane.io/v1alpha1
+kind: SQLFilter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbbrain/v1alpha1/sqlfilter
+  labels:
+    testing.upbound.io/example-name: sql_filter
+  name: sql-filter
+spec:
+  forProvider:
+    duration: 3600
+    filterKey: filter_key
+    instanceId: ${local.mysql_id}
+    maxConcurrency: 10
+    sessionToken:
+    - password: ===password===
+      user: test
+    sqlType: SELECT

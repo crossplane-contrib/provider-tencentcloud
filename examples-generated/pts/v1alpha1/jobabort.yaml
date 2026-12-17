@@ -1,0 +1,13 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: JobAbort
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/jobabort
+  labels:
+    testing.upbound.io/example-name: job_abort
+  name: job-abort
+spec:
+  forProvider:
+    jobId: job-my644ozi
+    projectId: project-45vw7v82
+    scenarioId: scenario-22q19f3k

@@ -1,0 +1,26 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Task
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/task
+  labels:
+    testing.upbound.io/example-name: task
+  name: task
+spec:
+  forProvider:
+    advanceSettings:
+    - subTaskConcurrency: 2
+    executeType: unicast
+    groupId: group-y8pnmoga
+    retryCount: 0
+    retryInterval: 0
+    successOperator: GTE
+    successRatio: "100"
+    taskArgument: a=c
+    taskContent: /test
+    taskName: terraform-test
+    taskRule:
+    - expression: '0 * 1 * * ? '
+      ruleType: Cron
+    taskType: java
+    timeOut: 60000

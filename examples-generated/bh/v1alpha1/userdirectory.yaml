@@ -1,0 +1,25 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: UserDirectory
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/userdirectory
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dirId: 895784
+    dirName: tf-example
+    source: 0
+    sourceName: sourceName
+    userOrgSet:
+    - orgId: 1576799
+      orgIdPath: "819729.895784"
+      orgName: orgName1
+      orgNamePath: Root.demo1
+      userTotal: 0
+    - orgId: 896536
+      orgIdPath: 819729.895784.896536
+      orgName: orgName2
+      orgNamePath: Root.demo2.demo3
+      userTotal: 1

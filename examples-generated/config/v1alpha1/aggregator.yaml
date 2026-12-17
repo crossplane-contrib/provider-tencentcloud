@@ -1,0 +1,19 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: Aggregator
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/aggregator
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    aggregatorAccounts:
+    - memberName: member-1
+      memberUin: 100012345679
+    - memberName: member-2
+      memberUin: 100012345680
+    description: tf example aggregator
+    name: tf-example-aggregator
+    ownerUin: "100012345678"
+    type: CUSTOM

@@ -1,0 +1,20 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: AccelerationDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/accelerationdomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domainName: www.demo.com
+    httpOriginPort: 80
+    httpsOriginPort: 443
+    ipv6Status: follow
+    originInfo:
+    - origin: 150.109.8.1
+      originType: IP_DOMAIN
+    originProtocol: FOLLOW
+    status: online
+    zoneId: zone-39quuimqg8r6

@@ -1,0 +1,23 @@
+apiVersion: vdb.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vdb/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cpu: 2
+    diskSize: 50
+    forceDelete: true
+    instanceName: tf-example
+    instanceType: single
+    memory: 16
+    nodeType: store
+    payMode: 0
+    securityGroupIds:
+    - sg-4rd5741x
+    subnetId: subnet-hhi88a58
+    vpcId: vpc-i5yyodl9
+    workerNodeNum: 1

@@ -1,0 +1,12 @@
+apiVersion: tencentcloud.tencentcloud.crossplane.io/v1alpha1
+kind: Tag
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tencentcloud/v1alpha1/tag
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    tagKey: tagKey
+    tagValue: tagValue

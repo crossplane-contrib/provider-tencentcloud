@@ -4,13 +4,13 @@ metadata:
   annotations:
     meta.upbound.io/example-id: mongodb/v1alpha1/instance
   labels:
-    testing.upbound.io/example-name: mongodb
-  name: mongodb
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
-    availableZone: ap-guangzhou-2
-    engineVersion: MONGO_36_WT
-    instanceName: mongodb
+    availableZone: ap-guangzhou-6
+    engineVersion: MONGO_40_WT
+    instanceName: tf-example
     machineType: HIO10G
     memory: 4
     passwordSecretRef:
@@ -18,6 +18,9 @@ spec:
       name: example-secret
       namespace: upbound-system
     projectId: 0
+    securityGroups:
+    - sg-8gbd3tj9
+    - sg-2g6p85pr
     subnetIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example

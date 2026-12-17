@@ -1,0 +1,12 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgShareUnitNode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgshareunitnode
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    nodeId: 123456
+    unitId: us-xxxxx

@@ -1,0 +1,15 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: Protection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/protection
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf-example-protection
+    protectionLevel: advanced
+    tags:
+    - tagKey: env
+      tagValue: test

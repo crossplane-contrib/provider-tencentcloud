@@ -1,0 +1,11 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobIsolateOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobisolateoperation
+  labels:
+    testing.upbound.io/example-name: sync_job_isolate_operation
+  name: sync-job-isolate-operation
+spec:
+  forProvider:
+    jobId: sync-werwfs23

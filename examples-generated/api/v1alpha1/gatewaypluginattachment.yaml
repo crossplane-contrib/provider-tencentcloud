@@ -1,0 +1,117 @@
+apiVersion: api.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayPluginAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewaypluginattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiId: ${tencentcloud_api_gateway_api.example.id}
+    environmentName: release
+    pluginId: ${tencentcloud_api_gateway_plugin.example.id}
+    serviceId: ${tencentcloud_api_gateway_service_release.example.service_id}
+
+---
+
+apiVersion: apigateway.tencentcloud.crossplane.io/v1alpha1
+kind: Api
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewaypluginattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiDesc: desc.
+    apiName: tf_example_api
+    authType: APP
+    enableCors: true
+    protocol: HTTP
+    requestConfigMethod: GET
+    requestConfigPath: /user/info
+    requestParameters:
+    - defaultValue: terraform
+      desc: desc.
+      name: name
+      position: QUERY
+      required: true
+      type: string
+    responseErrorCodes:
+    - code: 400
+      convertedCode: 407
+      desc: system error desc.
+      msg: system error msg.
+      needConvert: true
+    responseFailExample: fail
+    responseSuccessExample: success
+    responseType: HTML
+    serviceConfigMethod: GET
+    serviceConfigPath: /user
+    serviceConfigTimeout: 15
+    serviceConfigType: HTTP
+    serviceConfigUrl: https://www.qq.com
+    serviceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: api.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayPlugin
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewaypluginattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: desc.
+    pluginData: |-
+      ${jsonencode({
+          "type" : "white_list",
+          "blocks" : "1.1.1.1",
+        })}
+    pluginName: tf-example
+    pluginType: IPControl
+
+---
+
+apiVersion: apigateway.tencentcloud.crossplane.io/v1alpha1
+kind: Service
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewaypluginattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ipVersion: IPv4
+    netType:
+    - INNER
+    - OUTER
+    protocol: http&https
+    serviceDesc: your nice service
+    serviceName: tf_example_service
+
+---
+
+apiVersion: apigateway.tencentcloud.crossplane.io/v1alpha1
+kind: ServiceRelease
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewaypluginattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    environmentName: release
+    releaseDesc: desc.
+    serviceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

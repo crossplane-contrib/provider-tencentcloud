@@ -1,0 +1,12 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: OperateHourDBInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/operatehourdbinstance
+  labels:
+    testing.upbound.io/example-name: activate_hour_db_instance
+  name: activate-hour-db-instance
+spec:
+  forProvider:
+    instanceId: tdsql-9vqvls95
+    operate: activate

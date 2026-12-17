@@ -1,0 +1,25 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: SplunkDeliver
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/splunkdeliver
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    indexAck: 1
+    metadataInfo:
+    - format: json
+      metaFields:
+      - __HOSTNAME__
+      - __FILENAME__
+      - __TIMESTAMP__
+    name: tf-example
+    netInfo:
+    - host: 110.11.22.106
+      isSsl: true
+      netType: 2
+      port: 8088
+      token: e27274fb-****-****-****-****00206282
+    topicId: eb417b1d-fc00-46f2-85f7-47ca0848a6b3

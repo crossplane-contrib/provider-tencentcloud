@@ -1,0 +1,19 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: CronJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/cronjob
+  labels:
+    testing.upbound.io/example-name: cron_job
+  name: cron-job
+spec:
+  forProvider:
+    cronExpression: '* 1 * * *'
+    frequencyType: 2
+    jobOwner: userName
+    name: iac-cron_job-update
+    note: desc
+    noticeId: notice-vp6i38jt
+    projectId: project-7qkzxhea
+    scenarioId: scenario-c22lqb1w
+    scenarioName: pts-js(2022-11-10 21:53:53)

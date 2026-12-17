@@ -1,0 +1,12 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: RolePermissionBoundaryAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/rolepermissionboundaryattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    policyId: 1
+    roleName: tf-example

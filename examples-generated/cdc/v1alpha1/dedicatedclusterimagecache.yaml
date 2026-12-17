@@ -1,0 +1,12 @@
+apiVersion: cdc.tencentcloud.crossplane.io/v1alpha1
+kind: DedicatedClusterImageCache
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdc/v1alpha1/dedicatedclusterimagecache
+  labels:
+    testing.upbound.io/example-name: cdc_dedicated_cluster_image_cache
+  name: cdc-dedicated-cluster-image-cache
+spec:
+  forProvider:
+    dedicatedClusterId: cluster-262n63e8
+    imageId: img-eb30mz89

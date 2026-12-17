@@ -1,0 +1,13 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: ObjectCopyOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/objectcopyoperation
+  labels:
+    testing.upbound.io/example-name: object_copy
+  name: object-copy
+spec:
+  forProvider:
+    bucket: keep-copy-xxxxxxx
+    key: copy-acl.txt
+    sourceUrl: keep-test-xxxxxx.cos.ap-guangzhou.myqcloud.com/acl.txt

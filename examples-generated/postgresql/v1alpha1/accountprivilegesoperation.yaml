@@ -1,0 +1,23 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: AccountPrivilegesOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/accountprivilegesoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dbInstanceId: postgres-4wdeb0zv
+    modifyPrivilegeSet:
+    - databasePrivilege:
+      - object:
+        - databaseName: tf_db
+          objectName: tf_table
+          objectType: table
+          schemaName: public
+        privilegeSet:
+        - SELECT
+        - INSERT
+      modifyType: grantObject
+    userName: tf_example

@@ -1,0 +1,21 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: ParameterTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/parametertemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dbEngine: postgresql
+    dbMajorVersion: "18"
+    modifyParamEntrySet:
+    - expectedValue: PRC
+      name: timezone
+    - expectedValue: "60"
+      name: lock_timeout
+    - expectedValue: "on"
+      name: event_triggers
+    templateDescription: remark.
+    templateName: tf-example

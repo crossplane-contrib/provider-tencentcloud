@@ -1,0 +1,12 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: AccessWhiteListRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/accesswhitelistrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    remark: remark.
+    source: 1.1.1.1

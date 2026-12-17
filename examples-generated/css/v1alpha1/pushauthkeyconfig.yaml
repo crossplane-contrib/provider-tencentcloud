@@ -1,0 +1,15 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PushAuthKeyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/pushauthkeyconfig
+  labels:
+    testing.upbound.io/example-name: push_auth_key_config
+  name: push-auth-key-config
+spec:
+  forProvider:
+    authDelta: 1800
+    backupAuthKey: testbackkey
+    domainName: your_push_domain_name
+    enable: 1
+    masterAuthKey: testmasterkey

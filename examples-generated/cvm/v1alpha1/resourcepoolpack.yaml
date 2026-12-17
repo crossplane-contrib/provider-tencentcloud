@@ -1,0 +1,17 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ResourcePoolPack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/resourcepoolpack
+  labels:
+    testing.upbound.io/example-name: pool_pack
+  name: pool-pack
+spec:
+  forProvider:
+    autoPlacement: true
+    dedicatedResourcePoolPackName: my-resource-pool
+    instanceType: SA9.96XLARGE1152
+    period: 12
+    renewFlag: NOTIFY_AND_MANUAL_RENEW
+    resourcePoolPackType: EXCLUSIVE
+    zone: ap-guangzhou-7

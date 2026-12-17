@@ -1,0 +1,12 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: GrafanaSsoConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/grafanassoconfig
+  labels:
+    testing.upbound.io/example-name: grafana_sso_config
+  name: grafana-sso-config
+spec:
+  forProvider:
+    enableSso: false
+    instanceId: grafana-dp2hnnfa

@@ -1,0 +1,24 @@
+apiVersion: serverless.tencentcloud.crossplane.io/v1alpha1
+kind: HbaseInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serverless/v1alpha1/hbaseinstance
+  labels:
+    testing.upbound.io/example-name: serverless_hbase_instance
+  name: serverless-hbase-instance
+spec:
+  forProvider:
+    diskSize: 100
+    diskType: CLOUD_HSSD
+    instanceName: tf-test
+    nodeType: 8C32G
+    payMode: 0
+    tags:
+    - tagKey: test
+      tagValue: test
+    zoneSettings:
+    - nodeNum: 3
+      vpcSettings:
+      - subnetId: subnet-xxxxxx
+        vpcId: vpc-xxxxxx
+      zone: ap-shanghai-2

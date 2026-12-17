@@ -1,0 +1,13 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ProgramFpgaImage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/programfpgaimage
+  labels:
+    testing.upbound.io/example-name: program_fpga_image
+  name: program-fpga-image
+spec:
+  forProvider:
+    dbdFs: ""
+    fpgaUrl: ""
+    instanceId: ins-xxxxxx

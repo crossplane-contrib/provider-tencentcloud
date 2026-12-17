@@ -10,109 +10,297 @@ package apis
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	v1alpha1 "github.com/crossplane-contrib/provider-tencentcloud/apis/apigateway/v1alpha1"
+	v1alpha1 "github.com/crossplane-contrib/provider-tencentcloud/apis/accept/v1alpha1"
+	v1alpha1address "github.com/crossplane-contrib/provider-tencentcloud/apis/address/v1alpha1"
+	v1alpha1advisor "github.com/crossplane-contrib/provider-tencentcloud/apis/advisor/v1alpha1"
+	v1alpha1ags "github.com/crossplane-contrib/provider-tencentcloud/apis/ags/v1alpha1"
+	v1alpha1alb "github.com/crossplane-contrib/provider-tencentcloud/apis/alb/v1alpha1"
+	v1alpha1antiddos "github.com/crossplane-contrib/provider-tencentcloud/apis/antiddos/v1alpha1"
+	v1alpha1api "github.com/crossplane-contrib/provider-tencentcloud/apis/api/v1alpha1"
+	v1alpha1apigateway "github.com/crossplane-contrib/provider-tencentcloud/apis/apigateway/v1alpha1"
+	v1alpha1apm "github.com/crossplane-contrib/provider-tencentcloud/apis/apm/v1alpha1"
 	v1alpha1as "github.com/crossplane-contrib/provider-tencentcloud/apis/as/v1alpha1"
+	v1alpha1audit "github.com/crossplane-contrib/provider-tencentcloud/apis/audit/v1alpha1"
+	v1alpha1batch "github.com/crossplane-contrib/provider-tencentcloud/apis/batch/v1alpha1"
+	v1alpha1bdrc "github.com/crossplane-contrib/provider-tencentcloud/apis/bdrc/v1alpha1"
+	v1alpha1bh "github.com/crossplane-contrib/provider-tencentcloud/apis/bh/v1alpha1"
+	v1alpha1bi "github.com/crossplane-contrib/provider-tencentcloud/apis/bi/v1alpha1"
+	v1alpha1billing "github.com/crossplane-contrib/provider-tencentcloud/apis/billing/v1alpha1"
 	v1alpha1cam "github.com/crossplane-contrib/provider-tencentcloud/apis/cam/v1alpha1"
+	v1alpha1captcha "github.com/crossplane-contrib/provider-tencentcloud/apis/captcha/v1alpha1"
 	v1alpha1cat "github.com/crossplane-contrib/provider-tencentcloud/apis/cat/v1alpha1"
 	v1alpha1cbs "github.com/crossplane-contrib/provider-tencentcloud/apis/cbs/v1alpha1"
 	v1alpha1ccn "github.com/crossplane-contrib/provider-tencentcloud/apis/ccn/v1alpha1"
+	v1alpha1cdb "github.com/crossplane-contrib/provider-tencentcloud/apis/cdb/v1alpha1"
+	v1alpha1cdc "github.com/crossplane-contrib/provider-tencentcloud/apis/cdc/v1alpha1"
 	v1alpha1cdh "github.com/crossplane-contrib/provider-tencentcloud/apis/cdh/v1alpha1"
+	v1alpha1cdn "github.com/crossplane-contrib/provider-tencentcloud/apis/cdn/v1alpha1"
+	v1alpha1cdwdoris "github.com/crossplane-contrib/provider-tencentcloud/apis/cdwdoris/v1alpha1"
+	v1alpha1cdwpg "github.com/crossplane-contrib/provider-tencentcloud/apis/cdwpg/v1alpha1"
 	v1alpha1cfs "github.com/crossplane-contrib/provider-tencentcloud/apis/cfs/v1alpha1"
+	v1alpha1cfw "github.com/crossplane-contrib/provider-tencentcloud/apis/cfw/v1alpha1"
+	v1alpha1chdfs "github.com/crossplane-contrib/provider-tencentcloud/apis/chdfs/v1alpha1"
+	v1alpha1ci "github.com/crossplane-contrib/provider-tencentcloud/apis/ci/v1alpha1"
+	v1alpha1ciam "github.com/crossplane-contrib/provider-tencentcloud/apis/ciam/v1alpha1"
+	v1alpha1ckafka "github.com/crossplane-contrib/provider-tencentcloud/apis/ckafka/v1alpha1"
+	v1alpha1classic "github.com/crossplane-contrib/provider-tencentcloud/apis/classic/v1alpha1"
 	v1alpha1clb "github.com/crossplane-contrib/provider-tencentcloud/apis/clb/v1alpha1"
+	v1alpha1clickhouse "github.com/crossplane-contrib/provider-tencentcloud/apis/clickhouse/v1alpha1"
 	v1alpha1cls "github.com/crossplane-contrib/provider-tencentcloud/apis/cls/v1alpha1"
+	v1alpha1config "github.com/crossplane-contrib/provider-tencentcloud/apis/config/v1alpha1"
+	v1alpha1container "github.com/crossplane-contrib/provider-tencentcloud/apis/container/v1alpha1"
+	v1alpha1controlcenter "github.com/crossplane-contrib/provider-tencentcloud/apis/controlcenter/v1alpha1"
 	v1alpha1cos "github.com/crossplane-contrib/provider-tencentcloud/apis/cos/v1alpha1"
+	v1alpha1csip "github.com/crossplane-contrib/provider-tencentcloud/apis/csip/v1alpha1"
+	v1alpha1css "github.com/crossplane-contrib/provider-tencentcloud/apis/css/v1alpha1"
 	v1alpha1cvm "github.com/crossplane-contrib/provider-tencentcloud/apis/cvm/v1alpha1"
+	v1alpha1cwp "github.com/crossplane-contrib/provider-tencentcloud/apis/cwp/v1alpha1"
 	v1alpha1cynosdb "github.com/crossplane-contrib/provider-tencentcloud/apis/cynosdb/v1alpha1"
+	v1alpha1dasb "github.com/crossplane-contrib/provider-tencentcloud/apis/dasb/v1alpha1"
+	v1alpha1databuddy "github.com/crossplane-contrib/provider-tencentcloud/apis/databuddy/v1alpha1"
 	v1alpha1dayu "github.com/crossplane-contrib/provider-tencentcloud/apis/dayu/v1alpha1"
+	v1alpha1dbbrain "github.com/crossplane-contrib/provider-tencentcloud/apis/dbbrain/v1alpha1"
+	v1alpha1dbdc "github.com/crossplane-contrib/provider-tencentcloud/apis/dbdc/v1alpha1"
 	v1alpha1dc "github.com/crossplane-contrib/provider-tencentcloud/apis/dc/v1alpha1"
 	v1alpha1dcdb "github.com/crossplane-contrib/provider-tencentcloud/apis/dcdb/v1alpha1"
+	v1alpha1dcx "github.com/crossplane-contrib/provider-tencentcloud/apis/dcx/v1alpha1"
+	v1alpha1dlc "github.com/crossplane-contrib/provider-tencentcloud/apis/dlc/v1alpha1"
 	v1alpha1dnspod "github.com/crossplane-contrib/provider-tencentcloud/apis/dnspod/v1alpha1"
+	v1alpha1dts "github.com/crossplane-contrib/provider-tencentcloud/apis/dts/v1alpha1"
+	v1alpha1eb "github.com/crossplane-contrib/provider-tencentcloud/apis/eb/v1alpha1"
+	v1alpha1eip "github.com/crossplane-contrib/provider-tencentcloud/apis/eip/v1alpha1"
+	v1alpha1eks "github.com/crossplane-contrib/provider-tencentcloud/apis/eks/v1alpha1"
+	v1alpha1elastic "github.com/crossplane-contrib/provider-tencentcloud/apis/elastic/v1alpha1"
 	v1alpha1elasticsearch "github.com/crossplane-contrib/provider-tencentcloud/apis/elasticsearch/v1alpha1"
 	v1alpha1emr "github.com/crossplane-contrib/provider-tencentcloud/apis/emr/v1alpha1"
 	v1alpha1eni "github.com/crossplane-contrib/provider-tencentcloud/apis/eni/v1alpha1"
+	v1alpha1events "github.com/crossplane-contrib/provider-tencentcloud/apis/events/v1alpha1"
+	v1alpha1fwm "github.com/crossplane-contrib/provider-tencentcloud/apis/fwm/v1alpha1"
+	v1alpha1ga2 "github.com/crossplane-contrib/provider-tencentcloud/apis/ga2/v1alpha1"
 	v1alpha1gaap "github.com/crossplane-contrib/provider-tencentcloud/apis/gaap/v1alpha1"
+	v1alpha1gwlb "github.com/crossplane-contrib/provider-tencentcloud/apis/gwlb/v1alpha1"
+	v1alpha1ha "github.com/crossplane-contrib/provider-tencentcloud/apis/ha/v1alpha1"
+	v1alpha1identity "github.com/crossplane-contrib/provider-tencentcloud/apis/identity/v1alpha1"
+	v1alpha1igtm "github.com/crossplane-contrib/provider-tencentcloud/apis/igtm/v1alpha1"
+	v1alpha1invite "github.com/crossplane-contrib/provider-tencentcloud/apis/invite/v1alpha1"
+	v1alpha1ioa "github.com/crossplane-contrib/provider-tencentcloud/apis/ioa/v1alpha1"
+	v1alpha1ipv6 "github.com/crossplane-contrib/provider-tencentcloud/apis/ipv6/v1alpha1"
 	v1alpha1kafka "github.com/crossplane-contrib/provider-tencentcloud/apis/kafka/v1alpha1"
 	v1alpha1kms "github.com/crossplane-contrib/provider-tencentcloud/apis/kms/v1alpha1"
+	v1alpha1kubernetes "github.com/crossplane-contrib/provider-tencentcloud/apis/kubernetes/v1alpha1"
 	v1alpha1lighthouse "github.com/crossplane-contrib/provider-tencentcloud/apis/lighthouse/v1alpha1"
+	v1alpha1lite "github.com/crossplane-contrib/provider-tencentcloud/apis/lite/v1alpha1"
+	v1alpha1makers "github.com/crossplane-contrib/provider-tencentcloud/apis/makers/v1alpha1"
 	v1alpha1mariadb "github.com/crossplane-contrib/provider-tencentcloud/apis/mariadb/v1alpha1"
+	v1alpha1mdl "github.com/crossplane-contrib/provider-tencentcloud/apis/mdl/v1alpha1"
 	v1alpha1mongodb "github.com/crossplane-contrib/provider-tencentcloud/apis/mongodb/v1alpha1"
 	v1alpha1monitor "github.com/crossplane-contrib/provider-tencentcloud/apis/monitor/v1alpha1"
+	v1alpha1mps "github.com/crossplane-contrib/provider-tencentcloud/apis/mps/v1alpha1"
+	v1alpha1mqtt "github.com/crossplane-contrib/provider-tencentcloud/apis/mqtt/v1alpha1"
+	v1alpha1mysql "github.com/crossplane-contrib/provider-tencentcloud/apis/mysql/v1alpha1"
+	v1alpha1nat "github.com/crossplane-contrib/provider-tencentcloud/apis/nat/v1alpha1"
+	v1alpha1oceanus "github.com/crossplane-contrib/provider-tencentcloud/apis/oceanus/v1alpha1"
+	v1alpha1open "github.com/crossplane-contrib/provider-tencentcloud/apis/open/v1alpha1"
+	v1alpha1organization "github.com/crossplane-contrib/provider-tencentcloud/apis/organization/v1alpha1"
+	v1alpha1postgres "github.com/crossplane-contrib/provider-tencentcloud/apis/postgres/v1alpha1"
 	v1alpha1postgresql "github.com/crossplane-contrib/provider-tencentcloud/apis/postgresql/v1alpha1"
+	v1alpha1private "github.com/crossplane-contrib/provider-tencentcloud/apis/private/v1alpha1"
 	v1alpha1privatedns "github.com/crossplane-contrib/provider-tencentcloud/apis/privatedns/v1alpha1"
+	v1alpha1provision "github.com/crossplane-contrib/provider-tencentcloud/apis/provision/v1alpha1"
+	v1alpha1pts "github.com/crossplane-contrib/provider-tencentcloud/apis/pts/v1alpha1"
 	v1alpha1redis "github.com/crossplane-contrib/provider-tencentcloud/apis/redis/v1alpha1"
+	v1alpha1reject "github.com/crossplane-contrib/provider-tencentcloud/apis/reject/v1alpha1"
+	v1alpha1reserve "github.com/crossplane-contrib/provider-tencentcloud/apis/reserve/v1alpha1"
+	v1alpha1route "github.com/crossplane-contrib/provider-tencentcloud/apis/route/v1alpha1"
+	v1alpha1rum "github.com/crossplane-contrib/provider-tencentcloud/apis/rum/v1alpha1"
 	v1alpha1scf "github.com/crossplane-contrib/provider-tencentcloud/apis/scf/v1alpha1"
+	v1alpha1security "github.com/crossplane-contrib/provider-tencentcloud/apis/security/v1alpha1"
+	v1alpha1serverless "github.com/crossplane-contrib/provider-tencentcloud/apis/serverless/v1alpha1"
 	v1alpha1ses "github.com/crossplane-contrib/provider-tencentcloud/apis/ses/v1alpha1"
+	v1alpha1sg "github.com/crossplane-contrib/provider-tencentcloud/apis/sg/v1alpha1"
 	v1alpha1sms "github.com/crossplane-contrib/provider-tencentcloud/apis/sms/v1alpha1"
 	v1alpha1sqlserver "github.com/crossplane-contrib/provider-tencentcloud/apis/sqlserver/v1alpha1"
 	v1alpha1ssl "github.com/crossplane-contrib/provider-tencentcloud/apis/ssl/v1alpha1"
 	v1alpha1ssm "github.com/crossplane-contrib/provider-tencentcloud/apis/ssm/v1alpha1"
+	v1alpha1sts "github.com/crossplane-contrib/provider-tencentcloud/apis/sts/v1alpha1"
+	v1alpha1subdomain "github.com/crossplane-contrib/provider-tencentcloud/apis/subdomain/v1alpha1"
+	v1alpha1subscribe "github.com/crossplane-contrib/provider-tencentcloud/apis/subscribe/v1alpha1"
+	v1alpha1tag "github.com/crossplane-contrib/provider-tencentcloud/apis/tag/v1alpha1"
+	v1alpha1tat "github.com/crossplane-contrib/provider-tencentcloud/apis/tat/v1alpha1"
 	v1alpha1tcaplus "github.com/crossplane-contrib/provider-tencentcloud/apis/tcaplus/v1alpha1"
 	v1alpha1tcm "github.com/crossplane-contrib/provider-tencentcloud/apis/tcm/v1alpha1"
 	v1alpha1tcmq "github.com/crossplane-contrib/provider-tencentcloud/apis/tcmq/v1alpha1"
 	v1alpha1tcr "github.com/crossplane-contrib/provider-tencentcloud/apis/tcr/v1alpha1"
+	v1alpha1tcss "github.com/crossplane-contrib/provider-tencentcloud/apis/tcss/v1alpha1"
+	v1alpha1tdcpg "github.com/crossplane-contrib/provider-tencentcloud/apis/tdcpg/v1alpha1"
 	v1alpha1tdmq "github.com/crossplane-contrib/provider-tencentcloud/apis/tdmq/v1alpha1"
+	v1alpha1tdmysql "github.com/crossplane-contrib/provider-tencentcloud/apis/tdmysql/v1alpha1"
 	v1alpha1tem "github.com/crossplane-contrib/provider-tencentcloud/apis/tem/v1alpha1"
 	v1alpha1tencentcloud "github.com/crossplane-contrib/provider-tencentcloud/apis/tencentcloud/v1alpha1"
 	v1alpha1teo "github.com/crossplane-contrib/provider-tencentcloud/apis/teo/v1alpha1"
+	v1alpha1thpc "github.com/crossplane-contrib/provider-tencentcloud/apis/thpc/v1alpha1"
 	v1alpha1tke "github.com/crossplane-contrib/provider-tencentcloud/apis/tke/v1alpha1"
+	v1alpha1tokenhub "github.com/crossplane-contrib/provider-tencentcloud/apis/tokenhub/v1alpha1"
+	v1alpha1trocket "github.com/crossplane-contrib/provider-tencentcloud/apis/trocket/v1alpha1"
+	v1alpha1tse "github.com/crossplane-contrib/provider-tencentcloud/apis/tse/v1alpha1"
+	v1alpha1tsf "github.com/crossplane-contrib/provider-tencentcloud/apis/tsf/v1alpha1"
 	v1alpha1apis "github.com/crossplane-contrib/provider-tencentcloud/apis/v1alpha1"
 	v1beta1 "github.com/crossplane-contrib/provider-tencentcloud/apis/v1beta1"
+	v1alpha1vcube "github.com/crossplane-contrib/provider-tencentcloud/apis/vcube/v1alpha1"
+	v1alpha1vdb "github.com/crossplane-contrib/provider-tencentcloud/apis/vdb/v1alpha1"
 	v1alpha1vod "github.com/crossplane-contrib/provider-tencentcloud/apis/vod/v1alpha1"
 	v1alpha1vpc "github.com/crossplane-contrib/provider-tencentcloud/apis/vpc/v1alpha1"
+	v1alpha1vpn "github.com/crossplane-contrib/provider-tencentcloud/apis/vpn/v1alpha1"
+	v1alpha1waf "github.com/crossplane-contrib/provider-tencentcloud/apis/waf/v1alpha1"
+	v1alpha1wedata "github.com/crossplane-contrib/provider-tencentcloud/apis/wedata/v1alpha1"
 )
 
 func init() {
 	// Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
 	AddToSchemes = append(AddToSchemes,
 		v1alpha1.SchemeBuilder.AddToScheme,
+		v1alpha1address.SchemeBuilder.AddToScheme,
+		v1alpha1advisor.SchemeBuilder.AddToScheme,
+		v1alpha1ags.SchemeBuilder.AddToScheme,
+		v1alpha1alb.SchemeBuilder.AddToScheme,
+		v1alpha1antiddos.SchemeBuilder.AddToScheme,
+		v1alpha1api.SchemeBuilder.AddToScheme,
+		v1alpha1apigateway.SchemeBuilder.AddToScheme,
+		v1alpha1apm.SchemeBuilder.AddToScheme,
 		v1alpha1as.SchemeBuilder.AddToScheme,
+		v1alpha1audit.SchemeBuilder.AddToScheme,
+		v1alpha1batch.SchemeBuilder.AddToScheme,
+		v1alpha1bdrc.SchemeBuilder.AddToScheme,
+		v1alpha1bh.SchemeBuilder.AddToScheme,
+		v1alpha1bi.SchemeBuilder.AddToScheme,
+		v1alpha1billing.SchemeBuilder.AddToScheme,
 		v1alpha1cam.SchemeBuilder.AddToScheme,
+		v1alpha1captcha.SchemeBuilder.AddToScheme,
 		v1alpha1cat.SchemeBuilder.AddToScheme,
 		v1alpha1cbs.SchemeBuilder.AddToScheme,
 		v1alpha1ccn.SchemeBuilder.AddToScheme,
+		v1alpha1cdb.SchemeBuilder.AddToScheme,
+		v1alpha1cdc.SchemeBuilder.AddToScheme,
 		v1alpha1cdh.SchemeBuilder.AddToScheme,
+		v1alpha1cdn.SchemeBuilder.AddToScheme,
+		v1alpha1cdwdoris.SchemeBuilder.AddToScheme,
+		v1alpha1cdwpg.SchemeBuilder.AddToScheme,
 		v1alpha1cfs.SchemeBuilder.AddToScheme,
+		v1alpha1cfw.SchemeBuilder.AddToScheme,
+		v1alpha1chdfs.SchemeBuilder.AddToScheme,
+		v1alpha1ci.SchemeBuilder.AddToScheme,
+		v1alpha1ciam.SchemeBuilder.AddToScheme,
+		v1alpha1ckafka.SchemeBuilder.AddToScheme,
+		v1alpha1classic.SchemeBuilder.AddToScheme,
 		v1alpha1clb.SchemeBuilder.AddToScheme,
+		v1alpha1clickhouse.SchemeBuilder.AddToScheme,
 		v1alpha1cls.SchemeBuilder.AddToScheme,
+		v1alpha1config.SchemeBuilder.AddToScheme,
+		v1alpha1container.SchemeBuilder.AddToScheme,
+		v1alpha1controlcenter.SchemeBuilder.AddToScheme,
 		v1alpha1cos.SchemeBuilder.AddToScheme,
+		v1alpha1csip.SchemeBuilder.AddToScheme,
+		v1alpha1css.SchemeBuilder.AddToScheme,
 		v1alpha1cvm.SchemeBuilder.AddToScheme,
+		v1alpha1cwp.SchemeBuilder.AddToScheme,
 		v1alpha1cynosdb.SchemeBuilder.AddToScheme,
+		v1alpha1dasb.SchemeBuilder.AddToScheme,
+		v1alpha1databuddy.SchemeBuilder.AddToScheme,
 		v1alpha1dayu.SchemeBuilder.AddToScheme,
+		v1alpha1dbbrain.SchemeBuilder.AddToScheme,
+		v1alpha1dbdc.SchemeBuilder.AddToScheme,
 		v1alpha1dc.SchemeBuilder.AddToScheme,
 		v1alpha1dcdb.SchemeBuilder.AddToScheme,
+		v1alpha1dcx.SchemeBuilder.AddToScheme,
+		v1alpha1dlc.SchemeBuilder.AddToScheme,
 		v1alpha1dnspod.SchemeBuilder.AddToScheme,
+		v1alpha1dts.SchemeBuilder.AddToScheme,
+		v1alpha1eb.SchemeBuilder.AddToScheme,
+		v1alpha1eip.SchemeBuilder.AddToScheme,
+		v1alpha1eks.SchemeBuilder.AddToScheme,
+		v1alpha1elastic.SchemeBuilder.AddToScheme,
 		v1alpha1elasticsearch.SchemeBuilder.AddToScheme,
 		v1alpha1emr.SchemeBuilder.AddToScheme,
 		v1alpha1eni.SchemeBuilder.AddToScheme,
+		v1alpha1events.SchemeBuilder.AddToScheme,
+		v1alpha1fwm.SchemeBuilder.AddToScheme,
+		v1alpha1ga2.SchemeBuilder.AddToScheme,
 		v1alpha1gaap.SchemeBuilder.AddToScheme,
+		v1alpha1gwlb.SchemeBuilder.AddToScheme,
+		v1alpha1ha.SchemeBuilder.AddToScheme,
+		v1alpha1identity.SchemeBuilder.AddToScheme,
+		v1alpha1igtm.SchemeBuilder.AddToScheme,
+		v1alpha1invite.SchemeBuilder.AddToScheme,
+		v1alpha1ioa.SchemeBuilder.AddToScheme,
+		v1alpha1ipv6.SchemeBuilder.AddToScheme,
 		v1alpha1kafka.SchemeBuilder.AddToScheme,
 		v1alpha1kms.SchemeBuilder.AddToScheme,
+		v1alpha1kubernetes.SchemeBuilder.AddToScheme,
 		v1alpha1lighthouse.SchemeBuilder.AddToScheme,
+		v1alpha1lite.SchemeBuilder.AddToScheme,
+		v1alpha1makers.SchemeBuilder.AddToScheme,
 		v1alpha1mariadb.SchemeBuilder.AddToScheme,
+		v1alpha1mdl.SchemeBuilder.AddToScheme,
 		v1alpha1mongodb.SchemeBuilder.AddToScheme,
 		v1alpha1monitor.SchemeBuilder.AddToScheme,
+		v1alpha1mps.SchemeBuilder.AddToScheme,
+		v1alpha1mqtt.SchemeBuilder.AddToScheme,
+		v1alpha1mysql.SchemeBuilder.AddToScheme,
+		v1alpha1nat.SchemeBuilder.AddToScheme,
+		v1alpha1oceanus.SchemeBuilder.AddToScheme,
+		v1alpha1open.SchemeBuilder.AddToScheme,
+		v1alpha1organization.SchemeBuilder.AddToScheme,
+		v1alpha1postgres.SchemeBuilder.AddToScheme,
 		v1alpha1postgresql.SchemeBuilder.AddToScheme,
+		v1alpha1private.SchemeBuilder.AddToScheme,
 		v1alpha1privatedns.SchemeBuilder.AddToScheme,
+		v1alpha1provision.SchemeBuilder.AddToScheme,
+		v1alpha1pts.SchemeBuilder.AddToScheme,
 		v1alpha1redis.SchemeBuilder.AddToScheme,
+		v1alpha1reject.SchemeBuilder.AddToScheme,
+		v1alpha1reserve.SchemeBuilder.AddToScheme,
+		v1alpha1route.SchemeBuilder.AddToScheme,
+		v1alpha1rum.SchemeBuilder.AddToScheme,
 		v1alpha1scf.SchemeBuilder.AddToScheme,
+		v1alpha1security.SchemeBuilder.AddToScheme,
+		v1alpha1serverless.SchemeBuilder.AddToScheme,
 		v1alpha1ses.SchemeBuilder.AddToScheme,
+		v1alpha1sg.SchemeBuilder.AddToScheme,
 		v1alpha1sms.SchemeBuilder.AddToScheme,
 		v1alpha1sqlserver.SchemeBuilder.AddToScheme,
 		v1alpha1ssl.SchemeBuilder.AddToScheme,
 		v1alpha1ssm.SchemeBuilder.AddToScheme,
+		v1alpha1sts.SchemeBuilder.AddToScheme,
+		v1alpha1subdomain.SchemeBuilder.AddToScheme,
+		v1alpha1subscribe.SchemeBuilder.AddToScheme,
+		v1alpha1tag.SchemeBuilder.AddToScheme,
+		v1alpha1tat.SchemeBuilder.AddToScheme,
 		v1alpha1tcaplus.SchemeBuilder.AddToScheme,
 		v1alpha1tcm.SchemeBuilder.AddToScheme,
 		v1alpha1tcmq.SchemeBuilder.AddToScheme,
 		v1alpha1tcr.SchemeBuilder.AddToScheme,
+		v1alpha1tcss.SchemeBuilder.AddToScheme,
+		v1alpha1tdcpg.SchemeBuilder.AddToScheme,
 		v1alpha1tdmq.SchemeBuilder.AddToScheme,
+		v1alpha1tdmysql.SchemeBuilder.AddToScheme,
 		v1alpha1tem.SchemeBuilder.AddToScheme,
 		v1alpha1tencentcloud.SchemeBuilder.AddToScheme,
 		v1alpha1teo.SchemeBuilder.AddToScheme,
+		v1alpha1thpc.SchemeBuilder.AddToScheme,
 		v1alpha1tke.SchemeBuilder.AddToScheme,
+		v1alpha1tokenhub.SchemeBuilder.AddToScheme,
+		v1alpha1trocket.SchemeBuilder.AddToScheme,
+		v1alpha1tse.SchemeBuilder.AddToScheme,
+		v1alpha1tsf.SchemeBuilder.AddToScheme,
 		v1alpha1apis.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,
+		v1alpha1vcube.SchemeBuilder.AddToScheme,
+		v1alpha1vdb.SchemeBuilder.AddToScheme,
 		v1alpha1vod.SchemeBuilder.AddToScheme,
 		v1alpha1vpc.SchemeBuilder.AddToScheme,
+		v1alpha1vpn.SchemeBuilder.AddToScheme,
+		v1alpha1waf.SchemeBuilder.AddToScheme,
+		v1alpha1wedata.SchemeBuilder.AddToScheme,
 	)
 }
 

@@ -1,0 +1,17 @@
+apiVersion: cwp.tencentcloud.crossplane.io/v1alpha1
+kind: LicenseOrder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cwp/v1alpha1/licenseorder
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    alias: tf_example
+    licenseNum: 1
+    licenseType: 0
+    projectId: 0
+    regionId: 1
+    tags:
+      createdBy: terraform

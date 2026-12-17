@@ -1,0 +1,15 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: TargetGroupAttachments
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/targetgroupattachments
+  labels:
+    testing.upbound.io/example-name: target_group_attachments
+  name: target-group-attachments
+spec:
+  forProvider:
+    associations:
+    - listenerId: lbl-m2q6sp9m
+      locationId: loc-jjqr0ric
+      targetGroupId: lbtg-5xunivs0
+    loadBalancerId: lb-phbx2420

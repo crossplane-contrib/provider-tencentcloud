@@ -1,0 +1,27 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ChcConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/chcconfig
+  labels:
+    testing.upbound.io/example-name: chc_config
+  name: chc-config
+spec:
+  forProvider:
+    bmcSecurityGroupIds:
+    - sg-xxxxxx
+    bmcUser: admin
+    bmcVirtualPrivateCloud:
+    - subnetId: subnet-xxxxxx
+      vpcId: vpc-xxxxxx
+    chcId: chc-xxxxxx
+    deploySecurityGroupIds:
+    - sg-xxxxxx
+    deployVirtualPrivateCloud:
+    - subnetId: subnet-xxxxxx
+      vpcId: vpc-xxxxxx
+    instanceName: xxxxxx
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system

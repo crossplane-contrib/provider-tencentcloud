@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SharedCname
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/sharedcname
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: example shared cname
+    sharedCnamePrefix: test-api
+    zoneId: zone-39quuimqg8r6

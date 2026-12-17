@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: PrefetchTaskOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/prefetchtaskoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    targets:
+    - http://www.example.com/example.txt
+    zoneId: zone-12345678

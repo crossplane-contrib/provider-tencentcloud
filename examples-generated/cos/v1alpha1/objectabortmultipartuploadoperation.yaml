@@ -1,0 +1,13 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: ObjectAbortMultipartUploadOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/objectabortmultipartuploadoperation
+  labels:
+    testing.upbound.io/example-name: abort_multipart_upload
+  name: abort-multipart-upload
+spec:
+  forProvider:
+    bucket: keep-test-xxxxxx
+    key: object
+    uploadId: xxxxxx

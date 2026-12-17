@@ -1,0 +1,16 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: DeployConfigGroupVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/deployconfiggroupversion
+  labels:
+    testing.upbound.io/example-name: teo_deploy_config_group_version
+  name: teo-deploy-config-group-version
+spec:
+  forProvider:
+    configGroupVersionInfos:
+    - versionId: ver-3lchxizh2mqn
+    - versionId: ver-3lchxjdciuzx
+    description: Deploy config group version for production
+    envId: env-3lchxiq1h855
+    zoneId: zone-2xkazzl8yf6k

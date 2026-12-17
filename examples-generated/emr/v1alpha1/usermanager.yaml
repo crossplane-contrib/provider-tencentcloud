@@ -1,0 +1,14 @@
+apiVersion: emr.tencentcloud.crossplane.io/v1alpha1
+kind: UserManager
+metadata:
+  annotations:
+    meta.upbound.io/example-id: emr/v1alpha1/usermanager
+  labels:
+    testing.upbound.io/example-name: user_manager
+  name: user-manager
+spec:
+  forProvider:
+    instanceId: ${data.tencentcloud_emr.my_emr.clusters.0.cluster_id}
+    password: tf@123456
+    userGroup: group1
+    userName: tf-test

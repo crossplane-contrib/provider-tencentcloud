@@ -1,0 +1,35 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: DBInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/dbinstance
+  labels:
+    testing.upbound.io/example-name: db_instance
+  name: db-instance
+spec:
+  forProvider:
+    dbVersionId: "8.0"
+    initParams:
+    - param: character_set_server
+      value: utf8mb4
+    - param: lower_case_table_names
+      value: "1"
+    - param: sync_mode
+      value: "2"
+    - param: innodb_page_size
+      value: "16384"
+    instanceName: test_dcdb_db_instance
+    period: 1
+    resourceTags:
+    - tagKey: aaa
+      tagValue: bbb
+    securityGroupIds:
+    - ${local.sg_id}
+    shardCount: "2"
+    shardMemory: "2"
+    shardNodeCount: "2"
+    shardStorage: "10"
+    subnetId: ${local.subnet_id}
+    vpcId: ${local.vpc_id}
+    zones:
+    - ap-guangzhou-5

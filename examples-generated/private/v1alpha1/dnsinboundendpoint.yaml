@@ -1,0 +1,19 @@
+apiVersion: private.tencentcloud.crossplane.io/v1alpha1
+kind: DNSInboundEndpoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: private/v1alpha1/dnsinboundendpoint
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endpointName: tf-example
+    endpointRegion: ap-guangzhou
+    endpointVpc: vpc-i5yyodl9
+    subnetIp:
+    - subnetId: subnet-hhi88a58
+      subnetVip: 10.0.30.2
+    - subnetId: subnet-5rrirqyc
+      subnetVip: 10.0.0.11
+    - subnetId: subnet-60ut6n10

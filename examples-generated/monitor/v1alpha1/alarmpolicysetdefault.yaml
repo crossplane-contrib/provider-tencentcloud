@@ -1,0 +1,12 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: AlarmPolicySetDefault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/alarmpolicysetdefault
+  labels:
+    testing.upbound.io/example-name: policy_set_default
+  name: policy-set-default
+spec:
+  forProvider:
+    module: monitor
+    policyId: policy-u4iykjkt

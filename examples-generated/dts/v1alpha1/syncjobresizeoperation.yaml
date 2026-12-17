@@ -1,0 +1,12 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobResizeOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobresizeoperation
+  labels:
+    testing.upbound.io/example-name: sync_job_resize_operation
+  name: sync-job-resize-operation
+spec:
+  forProvider:
+    jobId: sync-werwfs23
+    newInstanceClass: large

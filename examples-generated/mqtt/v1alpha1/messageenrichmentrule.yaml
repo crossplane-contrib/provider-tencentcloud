@@ -1,0 +1,26 @@
+apiVersion: mqtt.tencentcloud.crossplane.io/v1alpha1
+kind: MessageEnrichmentRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/messageenrichmentrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actions:
+    - correlationData: correlationData
+      messageExpiryInterval: 3600
+      responseTopic: topicDemo
+      userProperty:
+      - key: key
+        value: value
+    condition:
+    - clientId: clientDemo
+      topic: topicDemo
+      username: user*
+    instanceId: mqtt-zxje8zdd
+    priority: 10
+    remark: remark.
+    ruleName: tf-example
+    status: 1

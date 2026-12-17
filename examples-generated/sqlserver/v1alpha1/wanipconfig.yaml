@@ -1,0 +1,12 @@
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: WanIPConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/wanipconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enableWanIp: true
+    instanceId: mssql-gy1lc54f

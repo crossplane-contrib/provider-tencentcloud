@@ -1,0 +1,16 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: BlockIgnore
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/blockignore
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    comment: remark.
+    direction: 0
+    endTime: "2023-10-01 00:00:00"
+    ip: 1.1.1.1
+    ruleType: 1
+    startTime: "2023-09-01 00:00:00"

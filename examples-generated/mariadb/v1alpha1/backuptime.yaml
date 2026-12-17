@@ -1,0 +1,13 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: BackupTime
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/backuptime
+  labels:
+    testing.upbound.io/example-name: backup_time
+  name: backup-time
+spec:
+  forProvider:
+    endBackupTime: "04:00"
+    instanceId: tdsql-9vqvls95
+    startBackupTime: "01:00"

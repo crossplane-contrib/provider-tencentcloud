@@ -1,0 +1,13 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterResourcePackagesAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/clusterresourcepackagesattachment
+  labels:
+    testing.upbound.io/example-name: cluster_resource_packages_attachment
+  name: cluster-resource-packages-attachment
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-q1d8151n
+    packageIds:
+    - package-hy4d2ppl

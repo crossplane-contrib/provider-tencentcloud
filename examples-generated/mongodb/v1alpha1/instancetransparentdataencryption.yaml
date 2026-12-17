@@ -1,0 +1,12 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceTransparentDataEncryption
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instancetransparentdataencryption
+  labels:
+    testing.upbound.io/example-name: encryption
+  name: encryption
+spec:
+  forProvider:
+    instanceId: cmgo-xxxxxx
+    kmsRegion: ap-guangzhou

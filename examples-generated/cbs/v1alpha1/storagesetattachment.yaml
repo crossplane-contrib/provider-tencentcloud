@@ -1,0 +1,12 @@
+apiVersion: cbs.tencentcloud.crossplane.io/v1alpha1
+kind: StorageSetAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cbs/v1alpha1/storagesetattachment
+  labels:
+    testing.upbound.io/example-name: attachment
+  name: attachment
+spec:
+  forProvider:
+    instanceId: ins-jqlegd42
+    storageId: disk-kdt0sq6m

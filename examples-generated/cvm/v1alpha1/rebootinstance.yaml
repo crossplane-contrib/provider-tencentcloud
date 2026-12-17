@@ -1,0 +1,12 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: RebootInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/rebootinstance
+  labels:
+    testing.upbound.io/example-name: reboot_instance
+  name: reboot-instance
+spec:
+  forProvider:
+    instanceId: ins-f9jr4bd2
+    stopType: SOFT_FIRST

@@ -1,0 +1,16 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: RenewDisk
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/renewdisk
+  labels:
+    testing.upbound.io/example-name: renew_disk
+  name: renew-disk
+spec:
+  forProvider:
+    autoVoucher: true
+    diskId: lhdisk-xxxxxx
+    renewDiskChargePrepaid:
+    - period: 1
+      renewFlag: NOTIFY_AND_AUTO_RENEW
+      timeUnit: m

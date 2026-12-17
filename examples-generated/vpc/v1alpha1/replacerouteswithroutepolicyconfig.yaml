@@ -1,0 +1,16 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: ReplaceRoutesWithRoutePolicyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/replacerouteswithroutepolicyconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    routeTableId: rtb-olsbhnyc
+    routes:
+    - forceMatchPolicy: true
+      routeItemId: rti-araogi5t
+    - forceMatchPolicy: true
+      routeItemId: rti-kiyt72op

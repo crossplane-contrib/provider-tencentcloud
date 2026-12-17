@@ -1,0 +1,12 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: RoutePolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/routepolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    routePolicyDescription: remark.
+    routePolicyName: tf-example

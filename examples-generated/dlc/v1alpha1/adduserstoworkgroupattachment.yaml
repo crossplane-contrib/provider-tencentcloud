@@ -1,0 +1,15 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: AddUsersToWorkGroupAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/adduserstoworkgroupattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addInfo:
+    - userIds:
+      - "100032717595"
+      - "100030773831"
+      workGroupId: 70220

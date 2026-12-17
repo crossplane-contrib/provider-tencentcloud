@@ -1,0 +1,16 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgIdentity
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgidentity
+  labels:
+    testing.upbound.io/example-name: org_identity
+  name: org-identity
+spec:
+  forProvider:
+    description: iac-test
+    identityAliasName: example-iac-test
+    identityPolicy:
+    - policyId: 1
+      policyName: AdministratorAccess
+      policyType: 2

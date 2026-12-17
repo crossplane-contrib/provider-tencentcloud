@@ -1,0 +1,42 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: BucketInventory
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/bucketinventory
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bucket: ${tencentcloud_cos_bucket.example.id}
+    destination:
+    - bucket: qcs::cos:ap-guangzhou::private-bucket-1309118522
+      format: CSV
+      prefix: frontends
+    filter:
+    - period:
+      - startTime: "1687276800"
+    includedObjectVersions: Current
+    isEnabled: "true"
+    name: tf-example
+    optionalFields:
+    - fields:
+      - Size
+      - ETag
+    schedule:
+    - frequency: Daily
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/bucketinventory
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    acl: private
+    bucket: private-bucket-${local.app_id}

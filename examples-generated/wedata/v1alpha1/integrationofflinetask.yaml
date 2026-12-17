@@ -1,0 +1,41 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: IntegrationOfflineTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/integrationofflinetask
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cycleStep: 1
+    delayTime: 0
+    endTime: "2099-12-31 00:00:00"
+    notes: terraform example demo.
+    projectId: "1612982498218618880"
+    startTime: "2023-12-31 00:00:00"
+    taskAction: "2"
+    taskInfo:
+    - config:
+      - name: Args
+        value: args
+      - name: dirtyDataThreshold
+        value: "0"
+      - name: concurrency
+        value: "1"
+      - name: syncRateLimitUnit
+        value: "0"
+      executorId: "20230313175748567418"
+      extConfig:
+      - name: TaskAlarmRegularList
+        value: "73"
+      incharge: demo
+      offlineTaskAddEntity:
+      - crontabExpression: 0 0 1 * * ?
+        cycleType: 3
+        retriable: 1
+        retryWait: 5
+        selfDepend: 1
+        tryLimit: 5
+    taskMode: "1"
+    taskName: tf_example

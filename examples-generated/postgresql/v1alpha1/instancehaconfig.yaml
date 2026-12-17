@@ -1,0 +1,16 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceHaConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/instancehaconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: postgres-gzg9jb2n
+    maxStandbyLag: 10
+    maxStandbyLatency: 10737418240
+    maxSyncStandbyLag: 5
+    maxSyncStandbyLatency: 52428800
+    syncMode: Semi-sync

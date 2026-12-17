@@ -1,0 +1,15 @@
+apiVersion: dbbrain.tencentcloud.crossplane.io/v1alpha1
+kind: DBDiagReportTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbbrain/v1alpha1/dbdiagreporttask
+  labels:
+    testing.upbound.io/example-name: db_diag_report_task
+  name: db-diag-report-task
+spec:
+  forProvider:
+    endTime: '%s'
+    instanceId: '%s'
+    product: mysql
+    sendMailFlag: 0
+    startTime: '%s'

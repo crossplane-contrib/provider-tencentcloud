@@ -10,6 +10,18 @@ package v1alpha1
 func (tr *Certificate) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *CustomHeader) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DomainErrorPage) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GlobalDomain) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GlobalDomainDNS) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *HttpDomain) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -23,6 +35,9 @@ func (tr *Layer7Listener) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Proxy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ProxyGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Realserver) Hub() {}

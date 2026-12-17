@@ -1,0 +1,35 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: ParameterTemplateConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/parametertemplateconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    modifyParamEntrySet:
+    - expectedValue: "64"
+      name: min_parallel_index_scan_size
+    - expectedValue: "on"
+      name: enable_async_append
+    - expectedValue: "on"
+      name: enable_group_by_reordering
+    templateId: ${tencentcloud_postgresql_parameter_template.example.id}
+
+---
+
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: ParameterTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/parametertemplateconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dbEngine: postgresql
+    dbMajorVersion: "18"
+    templateDescription: remark.
+    templateName: tf-example

@@ -1,0 +1,19 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: DNSRecord
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/dnsrecord
+  labels:
+    testing.upbound.io/example-name: teo_dns_record
+  name: teo-dns-record
+spec:
+  forProvider:
+    content: 1.2.3.5
+    location: Default
+    name: a.makn.cn
+    priority: 5
+    status: enable
+    ttl: 300
+    type: A
+    weight: -1
+    zoneId: zone-39quuimqg8r6

@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: OpsTaskOwner
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/opstaskowner
+  labels:
+    testing.upbound.io/example-name: wedata_ops_task_owner
+  name: wedata-ops-task-owner
+spec:
+  forProvider:
+    ownerUin: 100029411056;100042282926
+    projectId: "2430455587205529600"
+    taskId: "20251009144419600"

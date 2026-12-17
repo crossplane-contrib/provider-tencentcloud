@@ -1,0 +1,90 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: ProtectionPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/protectionpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    protectionId: prot-3ygvb71q88oe
+    protectionPolicy:
+      connectionProtection:
+        abnormalConnectionLimit:
+          abnormalConnectCondition:
+            connectTimeout: 50
+            emptyConnection: "on"
+            synCountThreshold: 200
+            synRatioThreshold: 100
+          abnormalConnectThreshold: 100
+        destinationIpConcurrentConnectionLimit: 100
+        destinationIpNewConnectionLimit: 100
+        sourceIpConcurrentConnectionLimit: 200
+        sourceIpNewConnectionLimit: 100
+      defaultProtection:
+        sensitivityLevel: medium
+      geoBlocking:
+        geoCode:
+        - Other
+      ipAclRules:
+        rules:
+        - action: allow
+          ips:
+          - 0.0.0.1
+        - action: drop
+          ips:
+          - 1.1.1.0
+      packetFilterRules:
+        rules:
+        - action: allow
+          destinationPortRange:
+            fromPort: 9092
+            toPort: 9092
+          packetFilterConditions: []
+          packetSizeRange:
+            max: 1000
+            min: 100
+          protocol: all
+          sourcePortRange:
+            fromPort: 9092
+            toPort: 9092
+      portAclRules:
+        rules:
+        - action: allow
+          destinationPortRange:
+            fromPort: 9090
+            toPort: 9091
+          protocol: all
+          sourcePortRange:
+            fromPort: 9090
+            toPort: 9091
+      protocolBlocking:
+        icmpProtocol: "on"
+        otherProtocol: "on"
+        tcpProtocol: "on"
+        udpProtocol: "on"
+      speedLimitRules:
+        rules:
+        - bandwidthLimit: 1000
+          destinationPortRanges:
+          - fromPort: 9091
+            toPort: 9091
+          ipProtocolNumbers:
+          - 0-255
+          mode: destination_ip
+          packetRateLimit: 1000
+      trafficSignature:
+        switch: "on"
+        tcpCheckPortRanges:
+        - fromPort: 1
+          toPort: 65535
+        tcpTrafficSignatureOffset: 1
+        trafficSignatureKeysSecretRef:
+        - key: example-key
+          name: example-secret
+          namespace: upbound-system
+        udpCheckPortRanges:
+        - fromPort: 1
+          toPort: 65535
+        udpTrafficSignatureOffset: 1

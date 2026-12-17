@@ -1,0 +1,16 @@
+apiVersion: gaap.tencentcloud.crossplane.io/v1alpha1
+kind: CustomHeader
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gaap/v1alpha1/customheader
+  labels:
+    testing.upbound.io/example-name: custom_header
+  name: custom-header
+spec:
+  forProvider:
+    headers:
+    - headerName: HeaderName1
+      headerValue: HeaderValue1
+    - headerName: HeaderName2
+      headerValue: HeaderValue2
+    ruleId: rule-xxxxxx

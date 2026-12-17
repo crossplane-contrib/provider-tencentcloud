@@ -1,0 +1,12 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: SSL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/ssl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: cdb-j5rprr8n
+    status: "OFF"

@@ -1,0 +1,14 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: RestoreDBInstanceObjectsOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/restoredbinstanceobjectsoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupSetId: your-backup-set-id
+    dbInstanceId: postgres-6bwgamo3
+    restoreObjects:
+    - user

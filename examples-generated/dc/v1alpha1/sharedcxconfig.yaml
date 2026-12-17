@@ -1,0 +1,12 @@
+apiVersion: dc.tencentcloud.crossplane.io/v1alpha1
+kind: ShareDcxConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dc/v1alpha1/sharedcxconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    directConnectTunnelId: dcx-4z49tnws
+    enable: true

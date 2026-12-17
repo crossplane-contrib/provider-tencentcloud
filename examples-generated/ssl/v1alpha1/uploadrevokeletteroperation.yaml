@@ -1,0 +1,12 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: UploadRevokeLetterOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/uploadrevokeletteroperation
+  labels:
+    testing.upbound.io/example-name: upload_revoke_letter
+  name: upload-revoke-letter
+spec:
+  forProvider:
+    certificateId: 8xRYdDlc
+    revokeLetter: ${filebase64("./c.pdf")}

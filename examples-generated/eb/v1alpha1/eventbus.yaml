@@ -1,0 +1,16 @@
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventBus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventbus
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: event bus desc
+    enableStore: false
+    eventBusName: tf-event_bus
+    saveDays: 1
+    tags:
+      createdBy: terraform

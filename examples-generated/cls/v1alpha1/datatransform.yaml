@@ -1,0 +1,100 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: DataTransform
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/datatransform
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dstResources:
+    - alias: iac-test-dst
+      topicId: ${tencentcloud_cls_topic.topic_dst.id}
+    enableFlag: 1
+    etlContent: ext_sep("content", "f1, f2, f3", sep=",", quote="", restrict=False,
+      mode="overwrite")fields_drop("content")
+    funcType: 1
+    name: tf-example
+    srcTopicId: ${tencentcloud_cls_topic.topic_src.id}
+    taskType: 3
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Logset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/datatransform
+  labels:
+    testing.upbound.io/example-name: logset_dst
+  name: logset-dst
+spec:
+  forProvider:
+    logsetName: tf-example-dst
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Logset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/datatransform
+  labels:
+    testing.upbound.io/example-name: logset_src
+  name: logset-src
+spec:
+  forProvider:
+    logsetName: tf-example-src
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Topic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/datatransform
+  labels:
+    testing.upbound.io/example-name: topic_dst
+  name: topic-dst
+spec:
+  forProvider:
+    autoSplit: false
+    logsetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: logset_dst
+    maxSplitPartitions: 20
+    partitionCount: 1
+    period: 10
+    storageType: hot
+    tags:
+      createdBy: terraform
+    topicName: tf-example-dst
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Topic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/datatransform
+  labels:
+    testing.upbound.io/example-name: topic_src
+  name: topic-src
+spec:
+  forProvider:
+    autoSplit: false
+    logsetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: logset_src
+    maxSplitPartitions: 20
+    partitionCount: 1
+    period: 10
+    storageType: hot
+    tags:
+      createdBy: terraform
+    topicName: tf-example_src

@@ -1,0 +1,11 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: ActivateHourInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/activatehourinstanceoperation
+  labels:
+    testing.upbound.io/example-name: activate_hour_instance_operation
+  name: activate-hour-instance-operation
+spec:
+  forProvider:
+    instanceId: ${local.dcdb_id}

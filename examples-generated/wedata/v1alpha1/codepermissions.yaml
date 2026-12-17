@@ -1,0 +1,21 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: CodePermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/codepermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authorizePermissionObjects:
+    - authorizeSubjects:
+      - privileges: []
+        subjectType: ""
+        subjectValues: []
+      resource:
+      - resourceCfsPath: ""
+        resourceId: ""
+        resourceIdForPath: ""
+        resourceType: ""
+    projectId: "3108707295180644352"

@@ -1,0 +1,15 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: DeployCertificateInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/deploycertificateinstanceoperation
+  labels:
+    testing.upbound.io/example-name: deploy_certificate_instance
+  name: deploy-certificate-instance
+spec:
+  forProvider:
+    certificateId: 8x1eUSSl
+    instanceIdList:
+    - cdndomain1.example.com|on
+    - cdndomain1.example.com|off
+    resourceType: cdn

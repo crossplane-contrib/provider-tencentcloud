@@ -1,0 +1,14 @@
+apiVersion: apm.tencentcloud.crossplane.io/v1alpha1
+kind: AssociationConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: apm/v1alpha1/associationconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: ${tencentcloud_apm_instance.example.id}
+    peerId: prom-kx3eqdby
+    productName: Prometheus
+    status: 1

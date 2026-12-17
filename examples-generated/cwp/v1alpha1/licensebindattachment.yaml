@@ -1,0 +1,34 @@
+apiVersion: cwp.tencentcloud.crossplane.io/v1alpha1
+kind: LicenseBindAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cwp/v1alpha1/licensebindattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    licenseId: ${tencentcloud_cwp_license_order.example.license_id}
+    licenseType: 0
+    quuid: ${data.tencentcloud_cwp_machines_simple.example.machines[0].quuid}
+    resourceId: ${tencentcloud_cwp_license_order.example.resource_id}
+
+---
+
+apiVersion: cwp.tencentcloud.crossplane.io/v1alpha1
+kind: LicenseOrder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cwp/v1alpha1/licensebindattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    alias: tf_example
+    licenseNum: 1
+    licenseType: 0
+    projectId: 0
+    regionId: 1
+    tags:
+      createdBy: terraform

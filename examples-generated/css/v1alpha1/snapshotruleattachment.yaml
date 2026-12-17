@@ -1,0 +1,14 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: SnapshotRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/snapshotruleattachment
+  labels:
+    testing.upbound.io/example-name: snapshot_rule
+  name: snapshot-rule
+spec:
+  forProvider:
+    appName: qqq
+    domainName: 177154.push.tlivecloud.com
+    streamName: ppp
+    templateId: 12838073

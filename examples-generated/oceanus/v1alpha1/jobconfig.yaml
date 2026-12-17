@@ -1,0 +1,32 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: JobConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/jobconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRecover: 1
+    clsLogsetId: cd9adbb5-6b7d-48d2-9870-77658959c7a4
+    clsTopicId: cec4c2f1-0bf3-470e-b1a5-b1c451e88838
+    defaultParallelism: 1
+    entrypointClass: tf_example
+    expertModeOn: false
+    jobId: cql-4xwincyn
+    jobManagerSpec: "1"
+    logCollect: true
+    logCollectType: 2
+    logLevel: INFO
+    programArgs: --conf Key=Value
+    properties:
+    - key: pipeline.max-parallelism
+      value: "2048"
+    remark: remark.
+    resourceRefs:
+    - resourceId: resource-q22ntswy
+      type: 1
+      version: 1
+    taskManagerSpec: "1"
+    workSpaceId: space-2idq8wbr

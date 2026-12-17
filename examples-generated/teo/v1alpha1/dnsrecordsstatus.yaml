@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: DNSRecordsStatus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/dnsrecordsstatus
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    recordsId: record-1234567890
+    status: enable
+    zoneId: zone-3edjdliiw3he

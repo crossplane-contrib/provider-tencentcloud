@@ -1,0 +1,32 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: CloneDBInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/clonedbinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: 0
+    dbInstanceId: postgres-ckwcgdf1
+    dbNodeSet:
+    - role: Primary
+      zone: ap-guangzhou-6
+    - role: Standby
+      zone: ap-guangzhou-7
+    deletionProtection: true
+    instanceChargeType: POSTPAID_BY_HOUR
+    name: tf-example
+    period: 1
+    projectId: 0
+    recoveryTargetTime: "2026-07-10 01:00:06"
+    securityGroupIds:
+    - sg-rs32zv1r
+    - sg-37tigqat
+    specCode: pg.it.medium4
+    storage: 100
+    subnetId: subnet-hhi88a58
+    tags:
+      tagKey: tagValue
+    vpcId: vpc-i5yyodl9

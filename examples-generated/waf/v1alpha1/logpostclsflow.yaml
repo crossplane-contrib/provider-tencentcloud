@@ -1,0 +1,14 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: LogPostClsFlow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/logpostclsflow
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clsRegion: ap-guangzhou
+    logTopicName: waf_post_logtopic
+    logType: 1
+    logsetName: waf_post_logset

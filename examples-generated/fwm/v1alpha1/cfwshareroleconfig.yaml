@@ -1,0 +1,13 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: CfwShareRoleConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/cfwshareroleconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cfwShareRole: user
+    sharerMemberId: mem-tencent-d55a312b431535c3
+    userMemberId: mem-tencent-e46e42e79411caf0

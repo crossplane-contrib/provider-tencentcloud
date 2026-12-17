@@ -1,0 +1,14 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: UpgradeCacheVersionOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/upgradecacheversionoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    currentRedisVersion: 5.0.0
+    instanceId: crs-c1nl9rpv
+    instanceTypeUpgradeNow: 1
+    upgradeRedisVersion: 5.0.1

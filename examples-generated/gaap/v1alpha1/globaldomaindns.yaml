@@ -1,0 +1,15 @@
+apiVersion: gaap.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalDomainDNS
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gaap/v1alpha1/globaldomaindns
+  labels:
+    testing.upbound.io/example-name: global_domain_dns
+  name: global-domain-dns
+spec:
+  forProvider:
+    domainId: dm-xxxxxx
+    nationCountryInnerCodes:
+    - "101001"
+    proxyIdList:
+    - link-xxxxxx

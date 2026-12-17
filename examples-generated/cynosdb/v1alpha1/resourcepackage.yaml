@@ -1,0 +1,18 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ResourcePackage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/resourcepackage
+  labels:
+    testing.upbound.io/example-name: resource_package
+  name: resource-package
+spec:
+  forProvider:
+    expireDay: 180
+    instanceType: cdb
+    packageCount: 1
+    packageName: PackageName
+    packageRegion: china
+    packageSpec: 1
+    packageType: CCU
+    packageVersion: base

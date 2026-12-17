@@ -1,0 +1,10 @@
+apiVersion: cfs.tencentcloud.crossplane.io/v1alpha1
+kind: SignUpCfsService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfs/v1alpha1/signupcfsservice
+  labels:
+    testing.upbound.io/example-name: sign_up_cfs_service
+  name: sign-up-cfs-service
+spec:
+  forProvider: {}

@@ -1,0 +1,13 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: Database
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/database
+  labels:
+    testing.upbound.io/example-name: database
+  name: database
+spec:
+  forProvider:
+    characterSetName: utf8
+    dbName: for_tf_test
+    instanceId: cdb-i9xfdf7z

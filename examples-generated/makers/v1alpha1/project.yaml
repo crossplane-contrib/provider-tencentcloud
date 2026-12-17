@@ -1,0 +1,16 @@
+apiVersion: makers.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: makers/v1alpha1/project
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: global
+    channel: Custom
+    codeProvider: Upload
+    name: tf-test5
+    nodeJsVersion: 22.11.0
+    zoneId: zone-3hzk0ndvnnyp

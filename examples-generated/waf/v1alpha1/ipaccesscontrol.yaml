@@ -1,0 +1,26 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: IPAccessControl
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/ipaccesscontrol
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: www.demo.com
+    edition: sparta-waf
+    instanceId: waf_2kxtlbky00b3b4qz
+    items:
+    - action: 40
+      ip: 1.1.1.1
+      note: desc info.
+      validTs: "2019571199"
+    - action: 42
+      ip: 2.2.2.2
+      note: desc info.
+      validTs: "2019571199"
+    - action: 40
+      ip: 3.3.3.3
+      note: desc info.
+      validTs: "1680570420"

@@ -1,0 +1,11 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: IsolateHourInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/isolatehourinstanceoperation
+  labels:
+    testing.upbound.io/example-name: isolate_hour_instance_operation
+  name: isolate-hour-instance-operation
+spec:
+  forProvider:
+    instance_ids: ${local.dcdb_id}

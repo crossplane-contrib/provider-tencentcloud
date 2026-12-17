@@ -10,10 +10,31 @@ package v1alpha1
 func (tr *Attachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *CompleteLifecycle) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExecuteScalingPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *LifecycleHook) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *LoadBalancer) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Notification) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ProtectInstances) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RemoveInstances) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ScaleInInstances) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ScaleOutInstances) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ScalingConfig) Hub() {}
@@ -22,7 +43,19 @@ func (tr *ScalingConfig) Hub() {}
 func (tr *ScalingGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ScalingGroupStatusConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ScalingPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Schedule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StartInstanceRefresh) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StartInstances) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StopInstances) Hub() {}

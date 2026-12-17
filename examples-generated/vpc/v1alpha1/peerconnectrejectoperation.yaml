@@ -1,0 +1,11 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: PeerConnectRejectOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/peerconnectrejectoperation
+  labels:
+    testing.upbound.io/example-name: peer_connect_reject_operation
+  name: peer-connect-reject-operation
+spec:
+  forProvider:
+    peeringConnectionId: pcx-abced

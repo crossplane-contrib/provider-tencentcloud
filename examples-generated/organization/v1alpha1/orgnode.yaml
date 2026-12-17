@@ -1,0 +1,13 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgNode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgnode
+  labels:
+    testing.upbound.io/example-name: org_node
+  name: org-node
+spec:
+  forProvider:
+    name: terraform_test
+    parentNodeId: 2003721
+    remark: for terraform test

@@ -1,0 +1,18 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterExtraArgsConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/clusterextraargsconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-man1vvi2
+    kubeApiserver:
+    - goaway-chance=0
+    - kubelet-preferred-address-types=Hostname
+    kubeControllerManager:
+    - concurrent-serviceaccount-token-syncs=5
+    kubeScheduler:
+    - kube-api-qps=50

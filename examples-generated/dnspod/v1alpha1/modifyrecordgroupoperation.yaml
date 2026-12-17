@@ -1,0 +1,14 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: ModifyRecordGroupOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/modifyrecordgroupoperation
+  labels:
+    testing.upbound.io/example-name: modify_record_group
+  name: modify-record-group
+spec:
+  forProvider:
+    domain: dnspod.cn
+    domainId: 123
+    groupId: 1
+    recordId: 234|345

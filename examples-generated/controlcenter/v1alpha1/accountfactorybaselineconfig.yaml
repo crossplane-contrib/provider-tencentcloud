@@ -1,0 +1,29 @@
+apiVersion: controlcenter.tencentcloud.crossplane.io/v1alpha1
+kind: AccountFactoryBaselineConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: controlcenter/v1alpha1/accountfactorybaselineconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    baselineConfigItems:
+    - configuration: |-
+        ${jsonencode({
+              "VpcName" : "tf-example",
+              "CidrBlock" : "10.0.0.0/16",
+              "Region" : "1",
+              "RegionName" : "ap-guangzhou",
+              "Subnets" : [
+                {
+                  "CidrBlock" : "10.0.0.0/24",
+                  "SubnetName" : "abc",
+                  "Zone" : "ap-guangzhou-6"
+                }
+              ]
+            })}
+      identifier: TCC-AF_VPC_SUBNET
+    - configuration: '{"TagValuePairs":[{"Key":"key","Values":["value"]}]}'
+      identifier: TCC-AF_PRESET_TAG
+    name: default

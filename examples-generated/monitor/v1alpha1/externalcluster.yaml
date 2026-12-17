@@ -1,0 +1,19 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: ExternalCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/externalcluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterName: tf-external-cluster
+    clusterRegion: ap-guangzhou
+    enableExternal: false
+    externalLabels:
+    - name: clusterName
+      value: example
+    - name: environment
+      value: prod
+    instanceId: prom-gzg3f1em

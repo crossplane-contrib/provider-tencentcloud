@@ -1,0 +1,122 @@
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: Strategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/strategy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    fallbackAddressPoolSet:
+    - addressPools:
+      - poolId: ${tencentcloud_igtm_address_pool.example3.pool_id}
+    instanceId: ${tencentcloud_igtm_instance.example.id}
+    keepDomainRecords: DISABLED
+    mainAddressPoolSet:
+    - addressPools:
+      - poolId: ${tencentcloud_igtm_address_pool.example1.pool_id}
+        weight: 90
+      - poolId: ${tencentcloud_igtm_address_pool.example2.pool_id}
+        weight: 80
+      minSurviveNum: 1
+      trafficStrategy: WEIGHT
+    source:
+    - dnsLineId: 1
+      name: 默认
+    - dnsLineId: 858
+      name: 电信
+    - dnsLineId: 859
+      name: 联通
+    - dnsLineId: 860
+      name: 移动
+    strategyName: tf-example
+    switchPoolType: AUTO
+
+---
+
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: AddressPool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/strategy
+  labels:
+    testing.upbound.io/example-name: example1
+  name: example1
+spec:
+  forProvider:
+    addressSet:
+    - addr: 1.1.1.1
+      isEnable: ENABLED
+      weight: 90
+    - addr: 2.2.2.2
+      isEnable: DISABLED
+      weight: 50
+    poolName: tf-example1
+    trafficStrategy: WEIGHT
+
+---
+
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: AddressPool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/strategy
+  labels:
+    testing.upbound.io/example-name: example2
+  name: example2
+spec:
+  forProvider:
+    addressSet:
+    - addr: 3.3.3.3
+      isEnable: ENABLED
+      weight: 90
+    - addr: 4.4.4.4
+      isEnable: DISABLED
+      weight: 50
+    poolName: tf-example2
+    trafficStrategy: WEIGHT
+
+---
+
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: AddressPool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/strategy
+  labels:
+    testing.upbound.io/example-name: example3
+  name: example3
+spec:
+  forProvider:
+    addressSet:
+    - addr: 5.5.5.5
+      isEnable: ENABLED
+      weight: 90
+    - addr: 6.6.6.6
+      isEnable: DISABLED
+      weight: 50
+    poolName: tf-example3
+    trafficStrategy: WEIGHT
+
+---
+
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/strategy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessDomain: domain.com
+    accessSubDomain: subDomain.com
+    accessType: CUSTOM
+    domain: domain.com
+    globalTtl: 60
+    instanceName: tf-example
+    packageType: STANDARD
+    remark: remark.
+    resourceId: ins-lnpnnwvwqmr

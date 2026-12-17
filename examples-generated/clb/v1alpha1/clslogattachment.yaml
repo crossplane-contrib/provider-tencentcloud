@@ -1,0 +1,31 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: ClsLogAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/clslogattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    loadBalancerId: lb-n26tx0bm
+    logSetId: 2ed70190-bf06-4777-980d-2d8a327a2554
+    logTopicId: ${tencentcloud_clb_log_topic.example.id}
+
+---
+
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: LogTopic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/clslogattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    logSetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    status: true
+    topicName: tf-example

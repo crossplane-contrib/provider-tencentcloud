@@ -1,0 +1,15 @@
+apiVersion: gaap.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gaap/v1alpha1/globaldomain
+  labels:
+    testing.upbound.io/example-name: global_domain
+  name: global-domain
+spec:
+  forProvider:
+    alias: demo
+    defaultValue: xxxxxx.com
+    projectId: 0
+    tags:
+      key: value

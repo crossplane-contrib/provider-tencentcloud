@@ -1,0 +1,26 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/project
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dlcInfo:
+    - accessAccount: OWNER
+      computeResources:
+      - svmgao_stability
+      defaultDatabase: db_name
+      region: ap-guangzhou
+      standardModeEnvTag: Dev
+    project:
+    - displayName: display_name
+      projectModel: SIMPLE
+      projectName: tf_example
+      scheduleMode: task
+    resourceIds:
+    - "20250909193110713075"
+    - "20250820215449817917"
+    status: 1

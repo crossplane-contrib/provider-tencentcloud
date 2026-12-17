@@ -1,0 +1,18 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: Function
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/function
+  labels:
+    testing.upbound.io/example-name: teo_function
+  name: teo-function
+spec:
+  forProvider:
+    content: |
+      addEventListener('fetch', e => {
+        const response = new Response('Hello World!!');
+        e.respondWith(response);
+      });
+    name: aaa
+    remark: test
+    zoneId: zone-2qtuhspy7cr6

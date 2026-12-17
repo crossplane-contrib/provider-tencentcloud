@@ -4,13 +4,13 @@ metadata:
   annotations:
     meta.upbound.io/example-id: postgresql/v1alpha1/readonlyattachment
   labels:
-    testing.upbound.io/example-name: attach
-  name: attach
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
     dbInstanceIdSelector:
       matchLabels:
-        testing.upbound.io/example-name: foo
+        testing.upbound.io/example-name: example
     readOnlyGroupIdSelector:
       matchLabels:
-        testing.upbound.io/example-name: group
+        testing.upbound.io/example-name: example

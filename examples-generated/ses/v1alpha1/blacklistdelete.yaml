@@ -1,0 +1,11 @@
+apiVersion: ses.tencentcloud.crossplane.io/v1alpha1
+kind: BlackListDelete
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ses/v1alpha1/blacklistdelete
+  labels:
+    testing.upbound.io/example-name: black_list
+  name: black-list
+spec:
+  forProvider:
+    emailAddress: terraform-tf@gmail.com

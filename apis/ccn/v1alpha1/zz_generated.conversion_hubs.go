@@ -13,4 +13,34 @@ func (tr *CCN) Hub() {}
 func (tr *Attachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AttachmentV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *BandwidthLimit) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstancesAcceptAttach) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstancesRejectAttach) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstancesResetAttach) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RouteTable) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RouteTableAssociateInstanceConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RouteTableBroadcastPolicies) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RouteTableInputPolicies) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RouteTableSelectionPolicies) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Routes) Hub() {}

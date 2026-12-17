@@ -1,0 +1,16 @@
+apiVersion: tdmysql.tencentcloud.crossplane.io/v1alpha1
+kind: DbsBackup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmysql/v1alpha1/dbsbackup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupMethod: physical
+    backupName: tf-example
+    backupType: full
+    instanceId: tdsql3-ibpyogg7tg
+    timeouts:
+    - create: 60m

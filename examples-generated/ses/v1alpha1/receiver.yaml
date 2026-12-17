@@ -1,0 +1,15 @@
+apiVersion: ses.tencentcloud.crossplane.io/v1alpha1
+kind: Receiver
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ses/v1alpha1/receiver
+  labels:
+    testing.upbound.io/example-name: receiver
+  name: receiver
+spec:
+  forProvider:
+    data:
+    - email: abc@abc.com
+    - email: abcd@abcd.com
+    desc: description
+    receiversName: terraform_test

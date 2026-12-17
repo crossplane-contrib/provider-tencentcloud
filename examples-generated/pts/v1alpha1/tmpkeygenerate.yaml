@@ -1,0 +1,12 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: TmpKeyGenerate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/tmpkeygenerate
+  labels:
+    testing.upbound.io/example-name: tmp_key
+  name: tmp-key
+spec:
+  forProvider:
+    projectId: project-1b0zqmhg
+    scenarioId: scenario-abc

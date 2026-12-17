@@ -1,0 +1,12 @@
+apiVersion: rum.tencentcloud.crossplane.io/v1alpha1
+kind: ProjectStatusConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: rum/v1alpha1/projectstatusconfig
+  labels:
+    testing.upbound.io/example-name: project_status_config
+  name: project-status-config
+spec:
+  forProvider:
+    operate: stop
+    projectId: 131407

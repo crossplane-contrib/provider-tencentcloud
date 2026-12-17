@@ -1,0 +1,14 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: UpdateCertificateInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/updatecertificateinstanceoperation
+  labels:
+    testing.upbound.io/example-name: update_certificate_instance
+  name: update-certificate-instance
+spec:
+  forProvider:
+    certificateId: 8x1eUSSl
+    oldCertificateId: 8xNdi2ig
+    resourceTypes:
+    - cdn

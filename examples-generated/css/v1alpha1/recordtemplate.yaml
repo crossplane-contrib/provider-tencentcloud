@@ -1,0 +1,63 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: RecordTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/recordtemplate
+  labels:
+    testing.upbound.io/example-name: record_template
+  name: record-template
+spec:
+  forProvider:
+    aacParam:
+    - classId: 123
+      enable: 1
+      procedure: ""
+      recordInterval: 5678
+      storageMode: Normal
+      storageTime: 1234
+      vodFileName: test
+      vodSubAppId: 123
+    description: this is demo
+    flvParam:
+    - classId: 123
+      enable: 0
+      procedure: ""
+      recordInterval: 30
+      storageMode: Normal
+      storageTime: 2
+      vodFileName: demo
+      vodSubAppId: 123
+    flvSpecialParam:
+    - uploadInRecording: true
+    hlsParam:
+    - classId: 123
+      enable: 1
+      procedure: ""
+      recordInterval: 40
+      storageMode: Cold
+      storageTime: 2
+      vodFileName: test
+      vodSubAppId: 123
+    hlsSpecialParam:
+    - flowContinueDuration: 1200
+    isDelayLive: 1
+    mp3Param:
+    - classId: 123
+      enable: 1
+      procedure: ""
+      recordInterval: 100
+      storageMode: Normal
+      storageTime: 100
+      vodFileName: test
+      vodSubAppId: 123
+    mp4Param:
+    - classId: 123
+      enable: 0
+      procedure: ""
+      recordInterval: 45
+      storageMode: Cold
+      storageTime: 56
+      vodFileName: test
+      vodSubAppId: 234
+    removeWatermark: true
+    templateName: demo

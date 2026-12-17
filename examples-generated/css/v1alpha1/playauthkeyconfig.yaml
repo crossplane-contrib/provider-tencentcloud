@@ -1,0 +1,15 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PlayAuthKeyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/playauthkeyconfig
+  labels:
+    testing.upbound.io/example-name: play_auth_key_config
+  name: play-auth-key-config
+spec:
+  forProvider:
+    authBackKey: testbackkey
+    authDelta: 3600
+    authKey: testauthkey
+    domainName: your_play_domain_name
+    enable: 1

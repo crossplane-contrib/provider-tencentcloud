@@ -1,0 +1,186 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: WebSecurityTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/websecuritytemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    securityPolicy:
+    - botManagement:
+      - basicBotSettings:
+        - botIntelligence:
+          - botRatings:
+            - highRiskBotRequestsAction:
+              - name: Monitor
+              humanRequestsAction:
+              - name: Allow
+              likelyBotRequestsAction:
+              - name: Monitor
+              verifiedBotRequestsAction:
+              - name: Monitor
+            enabled: "on"
+          ipReputation:
+          - enabled: "on"
+            ipReputationGroup:
+            - {}
+          knownBotCategories:
+          - botManagementActionOverrides:
+            - action:
+              - name: Allow
+              ids:
+              - "9395241960"
+          searchEngineBots:
+          - botManagementActionOverrides:
+            - action:
+              - name: Allow
+              ids:
+              - "9126905504"
+          sourceIdc:
+          - botManagementActionOverrides:
+            - action:
+              - name: Deny
+              ids:
+              - "8868370049"
+              - "8868370048"
+        browserImpersonationDetection:
+        - rules:
+          - action:
+            - botSessionValidation:
+              - issueNewBotSessionCookie: "on"
+                maxNewSessionTriggerConfig:
+                - maxNewSessionCountInterval: 10s
+                  maxNewSessionCountThreshold: 300
+                sessionExpiredAction:
+                - name: Deny
+                sessionInvalidAction:
+                - denyActionParameters:
+                  - stall: "on"
+                  name: Deny
+                sessionRateControl:
+                - enabled: "off"
+            condition: ${http.request.uri.path} like ['/*'] and ${http.request.method}
+              in ['get']
+            enabled: "on"
+            name: Block Non-Browser Crawler Access
+        clientAttestationRules:
+        - {}
+        customRules:
+        - rules:
+          - action:
+            - securityAction:
+              - denyActionParameters:
+                - stall: "on"
+                name: Deny
+              weight: 100
+            condition: ${http.request.ip} in ['222.22.22.0/24'] and ${http.request.headers['user-agent']}
+              contain ['cURL']
+            enabled: "on"
+            name: Login API Request Surge Protection
+            priority: 50
+        enabled: "on"
+      botManagementLite:
+      - aiCrawlerDetection:
+        - action:
+          - name: Deny
+          enabled: "on"
+        captchaPageChallenge:
+        - enabled: "on"
+      customRules:
+      - rules:
+        - action:
+          - name: JSChallenge
+          condition: ${http.request.headers['user-agent']} contain ['curl/','Wget/','ApacheBench/']
+          enabled: "on"
+          name: Malicious User-Agent Blacklist
+          priority: 50
+          ruleType: PreciseMatchRule
+        - action:
+          - name: Monitor
+          condition: ${http.request.ip} in ['36']
+          enabled: "on"
+          name: Custom Rule
+          priority: 0
+          ruleType: BasicAccessRule
+      defaultDenySecurityActionParameters:
+      - managedRules:
+        - errorPageId: default
+          responseCode: "567"
+          returnCustomPage: "on"
+        otherModules:
+        - errorPageId: default
+          responseCode: "567"
+          returnCustomPage: "on"
+      exceptionRules:
+      - rules:
+        - condition: ${http.request.method} in ['post'] and ${http.request.uri.path}
+            in ['/api/EventLogUpload']
+          enabled: "on"
+          managedRuleGroupsForException: []
+          managedRulesForException: []
+          name: High Frequency API Skip Rate Limit 1
+          skipOption: SkipOnAllRequestFields
+          skipScope: WebSecurityModules
+          webSecurityModulesForException:
+          - websec-mod-adaptive-control
+        - condition: ${http.request.ip} in ['123.123.123.0/24']
+          enabled: "on"
+          managedRuleGroupsForException: []
+          managedRulesForException: []
+          name: IP Whitelist 1
+          skipOption: SkipOnAllRequestFields
+          skipScope: WebSecurityModules
+          webSecurityModulesForException:
+          - websec-mod-adaptive-control
+          - websec-mod-bot
+          - websec-mod-custom-rules
+          - websec-mod-managed-rules
+          - websec-mod-rate-limiting
+      httpDdosProtection:
+      - adaptiveFrequencyControl:
+        - action:
+          - challengeActionParameters:
+            - challengeOption: JSChallenge
+            name: Challenge
+          enabled: "on"
+          sensitivity: Loose
+        bandwidthAbuseDefense:
+        - action:
+          - name: Deny
+          enabled: "on"
+        clientFiltering:
+        - action:
+          - challengeActionParameters:
+            - challengeOption: JSChallenge
+            name: Challenge
+          enabled: "on"
+        slowAttackDefense:
+        - action:
+          - name: Deny
+          enabled: "on"
+          minimalRequestBodyTransferRate:
+          - countingPeriod: 60s
+            enabled: "off"
+            minimalAvgTransferRateThreshold: 80bps
+          requestBodyTransferTimeout:
+          - enabled: "off"
+            idleTimeout: 5s
+      rateLimitingRules:
+      - rules:
+        - action:
+          - challengeActionParameters:
+            - challengeOption: JSChallenge
+            name: Challenge
+          actionDuration: 30m
+          condition: ${http.request.uri.path} contain ['/checkout/submit']
+          countBy:
+          - http.request.ip
+          countingPeriod: 60s
+          enabled: "on"
+          maxRequestThreshold: 300
+          name: Single IP Request Rate Limit 1
+          priority: 50
+    templateName: tf_example
+    zoneId: zone-3fkff38fyw8s

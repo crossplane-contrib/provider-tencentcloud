@@ -1,0 +1,32 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgShareUnitMemberV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgshareunitmemberv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: ap-guangzhou
+    members:
+    - shareMemberUin: 100042257812
+    - shareMemberUin: 100043990767
+    - shareMemberUin: 100042234123
+    unitId: ${tencentcloud_organization_org_share_unit.example.unit_id}
+
+---
+
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgShareUnit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgshareunitmemberv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: ap-guangzhou
+    description: description.
+    name: tf-example

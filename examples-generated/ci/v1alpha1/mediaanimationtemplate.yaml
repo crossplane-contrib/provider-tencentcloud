@@ -1,0 +1,26 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaAnimationTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediaanimationtemplate
+  labels:
+    testing.upbound.io/example-name: media_animation_template
+  name: media-animation-template
+spec:
+  forProvider:
+    bucket: terraform-ci-1308919341
+    container:
+    - format: gif
+    name: animation_template-002
+    timeInterval:
+    - duration: "60"
+      start: "0"
+    video:
+    - animateFramesPerSecond: ""
+      animateOnlyKeepKeyFrame: "true"
+      animateTimeIntervalOfFrame: ""
+      codec: gif
+      fps: "20"
+      height: ""
+      quality: ""
+      width: "1280"

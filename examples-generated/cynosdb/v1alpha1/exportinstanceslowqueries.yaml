@@ -1,0 +1,17 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ExportInstanceSlowQueries
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/exportinstanceslowqueries
+  labels:
+    testing.upbound.io/example-name: export_instance_slow_queries
+  name: export-instance-slow-queries
+spec:
+  forProvider:
+    database: db1
+    endTime: "2022-01-01 14:00:00"
+    fileType: csv
+    host: 10.10.10.10
+    instanceId: cynosdbmysql-ins-123
+    startTime: "2022-01-01 12:00:00"
+    username: root

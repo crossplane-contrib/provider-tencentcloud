@@ -1,0 +1,14 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: TmpExporterIntegrationV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/tmpexporterintegrationv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    content: '{"name":"tf-example","kind":"qcloud-exporter","spec":{"scrapeSpec":{"interval":"1m","timeout":"1m","relabelConfigs":"#metricRelabelings:\n#-
+      action: labeldrop\n#  regex: tmp_test_label\n"},"instanceSpec":{"region":"Guangzhou","role":"CM_QCSLinkedRoleInTMP","useRole":true,"authProvider":{"method":1,"presetRole":"CM_QCSLinkedRoleInTMP"},"rateLimit":1000,"delaySeconds":0,"rangeSeconds":0,"reload_interval_minutes":10,"uin":"100023201586","tag_key_operation":"ToUnderLineAndLower"},"exporterSpec":{"cvm":false,"cbs":true,"imageRegistry":"ccr.ccs.tencentyun.com","cpu":"0.25","memory":"0.5Gi"}},"status":{}}'
+    instanceId: prom-gzg3f1em
+    kind: qcloud-exporter

@@ -16,7 +16,52 @@ func (tr *TdmqNamespace) Hub() {}
 func (tr *NamespaceRoleAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ProfessionalCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RabbitmqUser) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RabbitmqUserPermission) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RabbitmqVipInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RabbitmqVirtualHost) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqEnvironmentRole) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqNamespace) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqRole) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqTopic) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RocketmqVipInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Role) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *SendRocketmqMessage) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Subscription) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Topic) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TopicWithFullID) Hub() {}

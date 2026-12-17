@@ -1,0 +1,14 @@
+apiVersion: chdfs.tencentcloud.crossplane.io/v1alpha1
+kind: MountPointAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: chdfs/v1alpha1/mountpointattachment
+  labels:
+    testing.upbound.io/example-name: mount_point_attachment
+  name: mount-point-attachment
+spec:
+  forProvider:
+    accessGroupIds:
+    - ag-bvmzrbsm
+    - ag-lairqrgr
+    mountPointId: f14mpfy5lh4e-KuiL

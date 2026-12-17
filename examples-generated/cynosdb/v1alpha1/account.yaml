@@ -1,0 +1,19 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: Account
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/account
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountName: tf_example
+    accountPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    clusterId: cynosdbmysql-ddciqx2l
+    description: remark.
+    host: '%'
+    maxUserConnections: 10

@@ -1,0 +1,11 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: RollbackStop
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/rollbackstop
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: cdb-fitq5t9h

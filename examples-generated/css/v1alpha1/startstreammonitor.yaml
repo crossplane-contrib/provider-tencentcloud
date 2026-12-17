@@ -1,0 +1,13 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: StartStreamMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/startstreammonitor
+  labels:
+    testing.upbound.io/example-name: start_stream_monitor
+  name: start-stream-monitor
+spec:
+  forProvider:
+    audibleInputIndexList:
+    - 1
+    monitorId: 3d5738dd-1ca2-4601-a6e9-004c5ec75c0b

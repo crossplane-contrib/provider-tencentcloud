@@ -1,0 +1,28 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: LineageAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/lineageattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    relations:
+    - processes:
+      - platform: WEDATA
+        processId: "20241107221758402"
+        processSubType: SQL_TASK
+        processType: SCHEDULE_TASK
+      source:
+      - description: DLC
+        platform: WEDATA
+        resourceName: db_demo.1
+        resourceType: TABLE
+        resourceUniqueId: 2s5veseIo2AXGOHJkKjBvQ
+      target:
+      - description: DLC
+        platform: WEDATA
+        resourceName: db_demo.2
+        resourceType: TABLE
+        resourceUniqueId: fM8OgzE-AM2h4aaJmdXoPg

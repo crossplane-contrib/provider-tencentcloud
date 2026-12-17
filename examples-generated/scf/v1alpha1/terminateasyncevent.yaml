@@ -1,0 +1,14 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: TerminateAsyncEvent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/terminateasyncevent
+  labels:
+    testing.upbound.io/example-name: terminate_async_event
+  name: terminate-async-event
+spec:
+  forProvider:
+    functionName: keep-1676351130
+    graceShutdown: true
+    invokeRequestId: 9de9405a-e33a-498d-bb59-e80b7bed1191
+    namespace: default

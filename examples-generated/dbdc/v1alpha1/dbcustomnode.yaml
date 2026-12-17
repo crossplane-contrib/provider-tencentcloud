@@ -1,0 +1,26 @@
+apiVersion: dbdc.tencentcloud.crossplane.io/v1alpha1
+kind: DBCustomNode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbdc/v1alpha1/dbcustomnode
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenew: 1
+    chargeType: PREPAID
+    imageId: img-rm13akp3
+    loginSettings:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    nodeName: tf-example
+    nodeType: DB.AT5.8XLARGE128
+    period: 1
+    subnetId: subnet-huka6qhj
+    tags:
+      createBy: Terraform
+    vpcId: vpc-cseo7req
+    zone: ap-shanghai-5

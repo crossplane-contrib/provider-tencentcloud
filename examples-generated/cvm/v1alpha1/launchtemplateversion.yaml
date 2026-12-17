@@ -1,0 +1,18 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: LaunchTemplateVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/launchtemplateversion
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    disableApiTermination: false
+    imageId: img-9qrfy1xt
+    instanceType: S5.MEDIUM4
+    launchTemplateId: lt-r9ajalbi
+    launchTemplateVersionDescription: version description
+    placement:
+    - projectId: 0
+      zone: ap-guangzhou-6

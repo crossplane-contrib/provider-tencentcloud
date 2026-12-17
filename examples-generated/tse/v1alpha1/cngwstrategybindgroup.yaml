@@ -1,0 +1,14 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwStrategyBindGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwstrategybindgroup
+  labels:
+    testing.upbound.io/example-name: cngw_strategy_bind_group
+  name: cngw-strategy-bind-group
+spec:
+  forProvider:
+    gatewayId: gateway-cf8c99c3
+    groupId: group-a160d123
+    option: bind
+    strategyId: strategy-806ea0dd

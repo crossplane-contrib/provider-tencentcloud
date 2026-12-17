@@ -1,0 +1,13 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: ProtectionResource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/protectionresource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    conflictStrategy: REJECT
+    protectionId: bgp-00000001
+    resource: qcs::cvm:ap-guangzhou:uin/100000000001:instance/ins-12345

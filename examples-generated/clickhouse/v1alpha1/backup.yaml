@@ -1,0 +1,12 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: Backup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/backup
+  labels:
+    testing.upbound.io/example-name: backup
+  name: backup
+spec:
+  forProvider:
+    cosBucketName: xxxxxx
+    instanceId: cdwch-xxxxxx

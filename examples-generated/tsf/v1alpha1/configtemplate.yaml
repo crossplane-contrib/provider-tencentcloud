@@ -1,0 +1,19 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: ConfigTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/configtemplate
+  labels:
+    testing.upbound.io/example-name: config_template
+  name: config-template
+spec:
+  forProvider:
+    configTemplateDesc: terraform-test
+    configTemplateName: terraform-template-name
+    configTemplateType: Ribbon
+    configTemplateValue: |
+      ribbon.ReadTimeout: 5000
+      ribbon.ConnectTimeout: 2000
+      ribbon.MaxAutoRetries: 0
+      ribbon.MaxAutoRetriesNextServer: 1
+      ribbon.OkToRetryOnAllOperations: true

@@ -1,0 +1,22 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Output
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/output
+  labels:
+    testing.upbound.io/example-name: output
+  name: output
+spec:
+  forProvider:
+    flowId: your_flow_id
+    output:
+    - description: tf mps output group
+      outputName: your_output_name
+      outputRegion: ap-guangzhou
+      protocol: RTP
+      rtpSettings:
+      - destinations:
+        - ip: 203.205.141.84
+          port: 65535
+        fec: none
+        idleTimeout: 1000

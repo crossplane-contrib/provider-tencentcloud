@@ -25,8 +25,44 @@ func (l *AttachmentList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ClsLogAttachmentList.
+func (l *ClsLogAttachmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this CustomizedConfigAttachmentList.
+func (l *CustomizedConfigAttachmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this CustomizedConfigList.
 func (l *CustomizedConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this CustomizedConfigV2List.
+func (l *CustomizedConfigV2List) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this FunctionTargetsAttachmentList.
+func (l *FunctionTargetsAttachmentList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -43,8 +79,35 @@ func (l *InstanceList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this InstanceMixIPTargetConfigList.
+func (l *InstanceMixIPTargetConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this InstanceSLAConfigList.
+func (l *InstanceSLAConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this LBList.
 func (l *LBList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ListenerDefaultDomainList.
+func (l *ListenerDefaultDomainList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -97,6 +160,24 @@ func (l *RedirectionList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ReplaceCertForLbsList.
+func (l *ReplaceCertForLbsList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SecurityGroupAttachmentList.
+func (l *SecurityGroupAttachmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this SnatIpList.
 func (l *SnatIpList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -108,6 +189,15 @@ func (l *SnatIpList) GetItems() []resource.Managed {
 
 // GetItems of this TargetGroupAttachmentList.
 func (l *TargetGroupAttachmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TargetGroupAttachmentsList.
+func (l *TargetGroupAttachmentsList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

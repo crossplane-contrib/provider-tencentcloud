@@ -1,0 +1,14 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceNetworkAccess
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/instancenetworkaccess
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dbInstanceId: postgres-ai46555b
+    subnetId: subnet-d4umunpy
+    vip: 10.0.10.11
+    vpcId: vpc-i5yyodl9

@@ -1,0 +1,13 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: BotStatusConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/botstatusconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: example.com
+    instanceId: waf_2kxtlbky11bbcr4b
+    status: "0"

@@ -1,0 +1,57 @@
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: ImmutableTagRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/immutabletagrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    namespaceName: example
+    registryId: ${tencentcloud_tcr_instance.example.id}
+    rule:
+    - disabled: false
+      repositoryDecoration: repoExcludes
+      repositoryPattern: deprecated_repo
+      tagDecoration: matches
+      tagPattern: '**'
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/immutabletagrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deleteBucket: true
+    instanceType: premium
+    name: tf-example-tcr
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: TcrNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/immutabletagrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cveWhitelistItems:
+    - cveId: cve-xxxxx
+    instanceId: ${tencentcloud_tcr_instance.example.id}
+    isAutoScan: true
+    isPreventVul: true
+    isPublic: true
+    name: tf_example_ns
+    severity: medium

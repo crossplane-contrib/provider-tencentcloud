@@ -1,0 +1,13 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: ListenerDefaultDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/listenerdefaultdomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clbId: lb-g1miv1ok
+    domain: 3.com
+    listenerId: lbl-duilx5qm

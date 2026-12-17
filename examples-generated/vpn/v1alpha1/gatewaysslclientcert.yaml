@@ -1,0 +1,12 @@
+apiVersion: vpn.tencentcloud.crossplane.io/v1alpha1
+kind: GatewaySSLClientCert
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpn/v1alpha1/gatewaysslclientcert
+  labels:
+    testing.upbound.io/example-name: vpn_gateway_ssl_client_cert
+  name: vpn-gateway-ssl-client-cert
+spec:
+  forProvider:
+    sslVpnClientId: vpnc-123456
+    switch: "off"

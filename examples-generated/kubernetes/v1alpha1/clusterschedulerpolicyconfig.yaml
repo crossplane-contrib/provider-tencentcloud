@@ -1,0 +1,64 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterSchedulerPolicyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/clusterschedulerpolicyconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clientConnection:
+    - burst: 100
+      qps: 50
+    clusterId: cls-man1vvi2
+    highPerformance: true
+    schedulerPolicyConfig:
+    - pluginConfigs:
+      - args: |-
+          ${jsonencode({
+                  apiVersion = "kubescheduler.config.k8s.io/v1"
+                  kind       = "NodeResourcesFitArgs"
+                  scoringStrategy = {
+                    resources = [
+                      {
+                        name   = "cpu"
+                        weight = 1
+                      },
+                      {
+                        name   = "memory"
+                        weight = 1
+                      },
+                    ]
+                    type = "LeastAllocated"
+                  }
+                })}
+        name: NodeResourcesFit
+      pluginSet:
+      - disabled:
+        - name: Coscheduling
+          weight: 0
+        - name: PlacementPolicy
+          weight: 0
+        - name: SafeBalance
+          weight: 0
+        - name: qGPU
+          weight: 0
+        enabled:
+        - name: DefaultPreemption
+          weight: 0
+        - name: ImageLocality
+          weight: 1
+        - name: InterPodAffinity
+          weight: 2
+        - name: NodeAffinity
+          weight: 2
+        - name: NodeResourcesBalancedAllocation
+          weight: 1
+        - name: NodeResourcesFit
+          weight: 1
+        - name: PodTopologySpread
+          weight: 2
+        - name: TaintToleration
+          weight: 3
+      schedulerName: default-scheduler

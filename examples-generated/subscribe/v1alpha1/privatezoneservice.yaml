@@ -1,0 +1,10 @@
+apiVersion: subscribe.tencentcloud.crossplane.io/v1alpha1
+kind: PrivateZoneService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: subscribe/v1alpha1/privatezoneservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider: {}

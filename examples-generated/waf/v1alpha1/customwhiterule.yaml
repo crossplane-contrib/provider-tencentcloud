@@ -1,0 +1,34 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: CustomWhiteRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/customwhiterule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bypass: geoip,cc,owasp
+    domain: www.demo.com
+    expireTime: "0"
+    logicalOp: and
+    name: tf-example
+    sortId: "30"
+    status: "1"
+    strategies:
+    - arg: ""
+      compareFunc: ipmatch
+      content: 1.1.1.1
+      field: IP
+    - arg: ""
+      compareFunc: geo_in
+      content: |-
+        ${jsonencode(
+              {
+                "Lang" : "cn",
+                "Areas" : [
+                  { "Country" : "国外" }
+                ]
+              }
+            )}
+      field: IP_GEO

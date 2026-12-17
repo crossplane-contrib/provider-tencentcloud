@@ -1,0 +1,13 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: LogDelivery
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/logdelivery
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: crs-dmjj8en7
+    logsetId: cc31d9d6-74c0-4888-8b2f-b8148c3bcc5c
+    topicId: 5c2333e9-0bab-41fd-9f75-c602b3f9545f

@@ -1,0 +1,25 @@
+apiVersion: tdcpg.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdcpg/v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: cluster
+  name: cluster
+spec:
+  forProvider:
+    clusterName: cluster_name
+    cpu: 1
+    dbVersion: "10.17"
+    instanceCount: 1
+    masterUserPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    memory: 1
+    payMode: POSTPAID_BY_HOUR
+    period: 1
+    projectId: 0
+    subnetId: subnet_id
+    vpcId: vpc_id
+    zone: ap-guangzhou-3

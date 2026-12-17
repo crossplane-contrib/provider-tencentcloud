@@ -1,0 +1,12 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: ModifyDataEngineDescriptionOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/modifydataenginedescriptionoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataEngineName: tf-example
+    message: message info.

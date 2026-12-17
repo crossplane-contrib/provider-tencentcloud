@@ -1,0 +1,12 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: GrafanaVersionUpgrade
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/grafanaversionupgrade
+  labels:
+    testing.upbound.io/example-name: grafana_version_upgrade
+  name: grafana-version-upgrade
+spec:
+  forProvider:
+    alias: v8.2.7
+    instanceId: grafana-dp2hnnfa

@@ -1,0 +1,20 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: KafkaConsumer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/kafkaconsumer
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    compression: 0
+    consumerContent:
+    - enableTag: false
+      format: 1
+      jsonType: 1
+      metaFields:
+      - __SOURCE__
+      - __FILENAME__
+      tagTransaction: 2
+    fromTopicId: c9b68233-948a-4eaf-a363-d0c2ced393ae

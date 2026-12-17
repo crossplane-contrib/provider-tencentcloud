@@ -1,0 +1,21 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: StandardEngineResourceGroupConfigInfo
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/standardengineresourcegroupconfiginfo
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dynamicConfContext:
+    - params:
+      - configItem: item3
+        configValue: value3
+    engineResourceGroupName: tf-example
+    staticConfContext:
+    - params:
+      - configItem: item1
+        configValue: value1
+      - configItem: item2
+        configValue: value2

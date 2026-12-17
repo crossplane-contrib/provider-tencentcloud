@@ -1,0 +1,12 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: ModifySwitchTimePeriodOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/modifyswitchtimeperiodoperation
+  labels:
+    testing.upbound.io/example-name: modify_switch_time_period_operation
+  name: modify-switch-time-period-operation
+spec:
+  forProvider:
+    dbInstanceId: ${local.pgsql_id}
+    switchTag: 0

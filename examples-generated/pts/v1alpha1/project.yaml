@@ -1,0 +1,15 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/project
+  labels:
+    testing.upbound.io/example-name: project
+  name: project
+spec:
+  forProvider:
+    description: desc
+    name: ptsObjectName-1
+    tags:
+    - tagKey: createdBy
+      tagValue: terraform

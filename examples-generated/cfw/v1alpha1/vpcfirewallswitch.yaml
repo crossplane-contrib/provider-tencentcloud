@@ -1,0 +1,13 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: VPCFirewallSwitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/vpcfirewallswitch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: 0
+    switchId: ${data.tencentcloud_cfw_vpc_fw_switches.example.switch_list[0].switch_id}
+    vpcInsId: ${data.tencentcloud_cfw_vpc_fw_switches.example.id}

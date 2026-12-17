@@ -1,0 +1,32 @@
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: CustomizedDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/customizeddomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    certificateId: your_cert_id
+    domainName: www.demo.com
+    registryId: ${tencentcloud_tcr_instance.example.id}
+    tags:
+      createdBy: Terraform
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/customizeddomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceType: premium
+    name: tf-example
+    tags:
+      createdBy: Terraform

@@ -1,0 +1,42 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: ScaleUpDBInstanceCPU
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/scaleupdbinstancecpu
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    extraCpu: 2
+    instanceId: ${tencentcloud_mongodb_instance.example.id}
+
+---
+
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/scaleupdbinstancecpu
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availableZone: ap-guangzhou-6
+    engineVersion: MONGO_80_WT
+    instanceName: tf-example
+    machineType: HIO10G
+    memory: 4
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    projectId: 0
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    volume: 100
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

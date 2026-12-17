@@ -1,0 +1,13 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ImageSharePermission
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/imagesharepermission
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountIds:
+    - "103849387508"
+    imageId: img-0elsru2u

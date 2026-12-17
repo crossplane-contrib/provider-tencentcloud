@@ -1,0 +1,21 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: ConnectResource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/connectresource
+  labels:
+    testing.upbound.io/example-name: connect_resource
+  name: connect-resource
+spec:
+  forProvider:
+    description: for terraform test
+    mysqlConnectParam:
+    - password: xxxxxxxxx
+      port: 3306
+      resource: cdb-fitq5t9h
+      selfBuilt: false
+      serviceVip: 172.16.80.59
+      uniqVpcId: vpc-4owdpnwr
+      userName: root
+    resourceName: terraform-test
+    type: MYSQL

@@ -1,0 +1,14 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroupConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/securitygroupconfig
+  labels:
+    testing.upbound.io/example-name: security_group_config
+  name: security-group-config
+spec:
+  forProvider:
+    dbInstanceId: ${local.pgsql_id}
+    securityGroupIdSet:
+    - ${local.sg_id}
+    - ${local.sg_id2}

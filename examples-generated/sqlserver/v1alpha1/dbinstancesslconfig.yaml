@@ -1,0 +1,12 @@
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: DBInstanceSSLConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/dbinstancesslconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    encryption: enable
+    instanceId: mssql-gy1lc54f

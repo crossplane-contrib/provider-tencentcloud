@@ -1,0 +1,12 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: DomainLock
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/domainlock
+  labels:
+    testing.upbound.io/example-name: domain_lock
+  name: domain-lock
+spec:
+  forProvider:
+    domain: dnspod.cn
+    lockDays: 30

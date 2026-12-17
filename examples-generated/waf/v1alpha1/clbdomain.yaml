@@ -1,0 +1,27 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: ClbDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/clbdomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    albType: clb
+    domain: demo.com
+    instanceId: waf_2kxtlbky00b2v1fn
+    loadBalancerSet:
+    - listenerId: lbl-nonkgvc2
+      listenerName: example-listener
+      loadBalancerId: lb-5dnrkgry
+      loadBalancerName: example-clb
+      loadBalancerType: OPEN
+      numericalVpcId: -1
+      protocol: HTTP
+      region: gz
+      vip: 106.55.220.8
+      vport: 80
+      zone: ap-guangzhou-6
+    note: notes.
+    region: gz

@@ -1,0 +1,16 @@
+apiVersion: bi.tencentcloud.crossplane.io/v1alpha1
+kind: EmbedTokenApply
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bi/v1alpha1/embedtokenapply
+  labels:
+    testing.upbound.io/example-name: embed_token
+  name: embed-token
+spec:
+  forProvider:
+    expireTime: "240"
+    pageId: 10520483
+    projectId: 11015030
+    scope: page
+    userCorpId: "100022975249"
+    userId: "100024664626"

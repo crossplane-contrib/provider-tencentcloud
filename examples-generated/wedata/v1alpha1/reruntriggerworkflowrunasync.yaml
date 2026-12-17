@@ -1,0 +1,14 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: RerunTriggerWorkflowRunAsync
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/reruntriggerworkflowrunasync
+  labels:
+    testing.upbound.io/example-name: rerun_basic
+  name: rerun-basic
+spec:
+  forProvider:
+    executeType: "1"
+    projectId: "3108707295180644352"
+    workflowExecutionId: ${data.tencentcloud_wedata_trigger_workflow_runs.trigger_workflow_runs.data[0].items[0].execution_id}
+    workflowId: 333368d7-bc8e-4b95-9a66-7a5151063eb2

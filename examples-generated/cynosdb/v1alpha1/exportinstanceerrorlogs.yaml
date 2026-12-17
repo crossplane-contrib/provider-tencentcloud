@@ -1,0 +1,20 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ExportInstanceErrorLogs
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/exportinstanceerrorlogs
+  labels:
+    testing.upbound.io/example-name: export_instance_error_logs
+  name: export-instance-error-logs
+spec:
+  forProvider:
+    endTime: "2022-01-01 14:00:00"
+    fileType: csv
+    instanceId: cynosdbmysql-ins-afqx1hy0
+    keyWords:
+    - content
+    logLevels:
+    - note
+    orderBy: Timestamp
+    orderByType: ASC
+    startTime: "2022-01-01 12:00:00"

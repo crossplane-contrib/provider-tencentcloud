@@ -1,0 +1,11 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: CompleteCertificateOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/completecertificateoperation
+  labels:
+    testing.upbound.io/example-name: complete_certificate
+  name: complete-certificate
+spec:
+  forProvider:
+    certificateId: 9Bfe1IBR

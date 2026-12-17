@@ -1,0 +1,20 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwNetwork
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwnetwork
+  labels:
+    testing.upbound.io/example-name: cngw_network
+  name: cngw-network
+spec:
+  forProvider:
+    description: des-test1
+    gatewayId: gateway-cf8c99c3
+    groupId: group-a160d123
+    internetAddressVersion: IPV4
+    internetMaxBandwidthOut: 1
+    internetPayMode: BANDWIDTH
+    masterZoneId: ap-guangzhou-3
+    multiZoneFlag: true
+    slaType: clb.c2.medium
+    slaveZoneId: ap-guangzhou-4

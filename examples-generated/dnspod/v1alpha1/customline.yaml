@@ -1,0 +1,13 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: CustomLine
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/customline
+  labels:
+    testing.upbound.io/example-name: custom_line
+  name: custom-line
+spec:
+  forProvider:
+    area: 6.6.6.1-6.6.6.2
+    domain: dnspod.com
+    name: testline8

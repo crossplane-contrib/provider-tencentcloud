@@ -1,0 +1,12 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: BinlogSaveDays
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/binlogsavedays
+  labels:
+    testing.upbound.io/example-name: binlog_save_days
+  name: binlog-save-days
+spec:
+  forProvider:
+    binlogSaveDays: 7
+    clusterId: cynosdbmysql-123

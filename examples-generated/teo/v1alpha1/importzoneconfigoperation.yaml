@@ -1,0 +1,12 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: ImportZoneConfigOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/importzoneconfigoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    content: ${data.tencentcloud_teo_export_zone_config.example.content}
+    zoneId: zone-id2

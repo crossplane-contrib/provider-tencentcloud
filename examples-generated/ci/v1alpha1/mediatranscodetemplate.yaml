@@ -1,0 +1,56 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaTranscodeTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediatranscodetemplate
+  labels:
+    testing.upbound.io/example-name: media_transcode_template
+  name: media-transcode-template
+spec:
+  forProvider:
+    audio:
+    - bitrate: "128"
+      channels: "4"
+      codec: aac
+      keepTwoTracks: "false"
+      remove: "false"
+      sampleFormat: ""
+      samplerate: "44100"
+      switchTrack: "false"
+    audioMix:
+    - audioSource: https://terraform-ci-1308919341.cos.ap-guangzhou.myqcloud.com/mp3%2Fnizhan-test.mp3
+      effectConfig:
+      - bgmFadeTime: "1.7"
+        enableBgmFade: "true"
+        enableEndFadeout: "false"
+        enableStartFadein: "true"
+        endFadeoutTime: "0"
+        startFadeinTime: "3"
+      mixMode: Once
+      replace: "true"
+    bucket: terraform-ci-1308919341
+    container:
+    - format: mp4
+    name: transcode_template
+    timeInterval:
+    - duration: "60"
+      start: "0"
+    transConfig:
+    - adjDarMethod: scale
+      audioBitrateAdjMethod: "0"
+      deleteMetadata: "false"
+      isCheckAudioBitrate: "false"
+      isCheckReso: "false"
+      isCheckVideoBitrate: "false"
+      isHdr2Sdr: "false"
+      resoAdjMethod: "1"
+      videoBitrateAdjMethod: "0"
+    video:
+    - bitrate: "1000"
+      codec: H.264
+      fps: "30"
+      longShortMode: "false"
+      preset: medium
+      profile: high
+      remove: "false"
+      width: "1280"

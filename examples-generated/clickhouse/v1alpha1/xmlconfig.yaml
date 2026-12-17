@@ -1,0 +1,15 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: XMLConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/xmlconfig
+  labels:
+    testing.upbound.io/example-name: xml_config
+  name: xml-config
+spec:
+  forProvider:
+    instanceId: cdwch-datuhk3z
+    modifyConfContext:
+    - fileName: metrika.xml
+      filePath: /etc/clickhouse-server
+      newConfValue: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHlhbmRleD4KICAgIDx6b29rZWVwZXItc2VydmVycz4KICAgIDwvem9va2VlcGVyLXNlcnZlcnM+CjwveWFuZGV4Pgo=

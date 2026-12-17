@@ -1,0 +1,14 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: RecordRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/recordruleattachment
+  labels:
+    testing.upbound.io/example-name: record_rule
+  name: record-rule
+spec:
+  forProvider:
+    appName: qqq
+    domainName: 177154.push.tlivecloud.com
+    streamName: ppp
+    templateId: 1262818

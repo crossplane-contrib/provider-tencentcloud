@@ -1,0 +1,11 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: StartupInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/startupinstanceoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: crs-c1nl9rpv

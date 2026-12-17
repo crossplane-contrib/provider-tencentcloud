@@ -1,0 +1,15 @@
+apiVersion: vcube.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationAndWebPlayerLicense
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vcube/v1alpha1/applicationandwebplayerlicense
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    appName: tf-example
+    domainList:
+    - www.example1.com
+    - www.example2.com
+    - www.example3.com

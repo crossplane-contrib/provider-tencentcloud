@@ -1,0 +1,12 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Event
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/event
+  labels:
+    testing.upbound.io/example-name: event
+  name: event
+spec:
+  forProvider:
+    description: event description
+    eventName: you-event-name

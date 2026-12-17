@@ -1,0 +1,26 @@
+apiVersion: mqtt.tencentcloud.crossplane.io/v1alpha1
+kind: AuthorizationPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/authorizationpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actions: connect,pub,sub
+    clientId: client
+    effect: allow
+    instanceId: mqtt-g4qgr3gx
+    ip: 192.168.1.1
+    policyName: tf-example
+    policyVersion: 1
+    priority: 10
+    qos: 0,1,2
+    remark: policy remark.
+    resourceItems:
+    - home/#
+    - path/#
+    resources: topic-demo
+    retain: 3
+    username: '*root*'

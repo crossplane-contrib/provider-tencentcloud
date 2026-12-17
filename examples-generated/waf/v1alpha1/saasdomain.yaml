@@ -1,0 +1,19 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: SaasDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/saasdomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: tf.example.com
+    instanceId: waf_2kxtlbky01b3wceb
+    ports:
+    - port: "80"
+      protocol: http
+      upstreamPort: "80"
+      upstreamProtocol: http
+    srcList:
+    - 1.1.1.1

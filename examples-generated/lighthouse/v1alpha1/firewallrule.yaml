@@ -1,0 +1,22 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: FirewallRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/firewallrule
+  labels:
+    testing.upbound.io/example-name: firewall_rule
+  name: firewall-rule
+spec:
+  forProvider:
+    firewallRules:
+    - action: ACCEPT
+      cidrBlock: 10.0.0.1
+      firewallRuleDescription: description 1
+      port: "80"
+      protocol: TCP
+    - action: ACCEPT
+      cidrBlock: 10.0.0.2
+      firewallRuleDescription: description 2
+      port: "80"
+      protocol: TCP
+    instanceId: lhins-xxxxxxx

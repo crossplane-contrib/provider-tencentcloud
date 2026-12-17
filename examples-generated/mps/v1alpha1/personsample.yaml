@@ -1,0 +1,16 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: PersonSample
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/personsample
+  labels:
+    testing.upbound.io/example-name: person_sample
+  name: person-sample
+spec:
+  forProvider:
+    description: test
+    faceContents:
+    - ${filebase64("./person.png")}
+    name: test
+    usages:
+    - Review.Face

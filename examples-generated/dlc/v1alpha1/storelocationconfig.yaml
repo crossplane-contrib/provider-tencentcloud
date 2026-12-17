@@ -1,0 +1,12 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: StoreLocationConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/storelocationconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: 1
+    storeLocation: cosn://tf-example-1308135196/demo

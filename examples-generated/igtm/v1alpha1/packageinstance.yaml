@@ -1,0 +1,14 @@
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: PackageInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/packageinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenew: 1
+    autoVoucher: 1
+    goodsType: STANDARD
+    timeSpan: 1

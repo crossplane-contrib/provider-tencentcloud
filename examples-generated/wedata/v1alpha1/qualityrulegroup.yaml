@@ -1,0 +1,39 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: QualityRuleGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/qualityrulegroup
+  labels:
+    testing.upbound.io/example-name: group
+  name: group
+spec:
+  forProvider:
+    projectId: 3016337760439783424
+    ruleGroupExecStrategyBoList:
+    - cycleStep: 0
+      databaseName: default
+      datasourceId: 65253
+      delayTime: 0
+      description: tf测试
+      execEngineType: HIVE
+      execPlan: null
+      execQueue: default
+      executorGroupId: 2.0250807142245847e+19
+      executorGroupName: 重庆调度资源组-2a8lsema
+      monitorType: 2
+      ruleGroupName: tf_test_2
+      ruleId: 0
+      tableName: big_table_500
+      tasks:
+      - cycleType: 0
+        inChargeIdList: []
+        inChargeNameList:
+        - hannahlliao
+        scheduleTimeZone: null
+        taskId: 20251118145318149
+        taskName: hannah_test111
+        taskType: 2
+        workflowId: DATA_INTEGRATION_2025-11-01_1
+      triggerTypes:
+      - CYCLE
+      - MAKE_UP

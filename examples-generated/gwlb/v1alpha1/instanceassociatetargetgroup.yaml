@@ -1,0 +1,91 @@
+apiVersion: gwlb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceAssociateTargetGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/instanceassociatetargetgroup
+  labels:
+    testing.upbound.io/example-name: gwlb_instance_associate_target_group
+  name: gwlb-instance-associate-target-group
+spec:
+  forProvider:
+    loadBalancerId: ${tencentcloud_gwlb_instance.gwlb_instance.id}
+    targetGroupId: ${tencentcloud_gwlb_target_group.gwlb_target_group.id}
+
+---
+
+apiVersion: gwlb.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/instanceassociatetargetgroup
+  labels:
+    testing.upbound.io/example-name: gwlb_instance
+  name: gwlb-instance
+spec:
+  forProvider:
+    lbChargeType: POSTPAID_BY_HOUR
+    loadBalancerName: tf-test
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    tags:
+    - tagKey: test_key
+      tagValue: tag_value
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: gwlb.tencentcloud.crossplane.io/v1alpha1
+kind: TargetGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/instanceassociatetargetgroup
+  labels:
+    testing.upbound.io/example-name: gwlb_target_group
+  name: gwlb-target-group
+spec:
+  forProvider:
+    healthCheck:
+    - healthNum: 3
+      healthSwitch: true
+      intervalTime: 5
+      port: 6081
+      protocol: tcp
+      timeout: 2
+      unHealthNum: 3
+    port: 6081
+    targetGroupName: tf-test
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/instanceassociatetargetgroup
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 10.0.20.0/28
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/instanceassociatetargetgroup
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

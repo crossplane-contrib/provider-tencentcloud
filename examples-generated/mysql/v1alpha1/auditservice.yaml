@@ -1,0 +1,14 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: AuditService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/auditservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    auditAll: true
+    highLogExpireDay: 7
+    instanceId: cdb-3kwa3gfj
+    logExpireDay: 30

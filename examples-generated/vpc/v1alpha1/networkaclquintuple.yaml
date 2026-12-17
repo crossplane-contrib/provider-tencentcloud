@@ -1,0 +1,91 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: NetworkACLQuintuple
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/networkaclquintuple
+  labels:
+    testing.upbound.io/example-name: network_acl_quintuple
+  name: network-acl-quintuple
+spec:
+  forProvider:
+    networkAclId: ${tencentcloud_vpc_acl.example.id}
+    networkAclQuintupleSet:
+    - egress:
+      - action: DROP
+        description: egress desc.
+        destinationCidr: 192.168.0.0/24
+        destinationPort: "8080"
+        networkAclDirection: EGRESS
+        networkAclQuintupleEntryId: acli45-q1phngkz
+        priority: 1
+        protocol: TCP
+        sourceCidr: 192.168.0.0/24
+        sourcePort: "80"
+      ingress:
+      - action: DROP
+        description: ingress desc.
+        destinationCidr: 192.168.0.0/24
+        destinationPort: "8080"
+        networkAclDirection: INGRESS
+        networkAclQuintupleEntryId: acli45-q1phngkz
+        priority: 1
+        protocol: TCP
+        sourceCidr: 192.168.0.0/24
+        sourcePort: "80"
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/networkaclquintuple
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
+    cidrBlock: 10.0.0.0/16
+    name: subnet-example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/networkaclquintuple
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc-example
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPCAcl
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/networkaclquintuple
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    egress:
+    - ACCEPT#192.168.1.0/24#800#TCP
+    - ACCEPT#192.168.1.0/24#800-900#TCP
+    ingress:
+    - ACCEPT#192.168.1.0/24#800#TCP
+    - ACCEPT#192.168.1.0/24#800-900#TCP
+    name: tf-example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc

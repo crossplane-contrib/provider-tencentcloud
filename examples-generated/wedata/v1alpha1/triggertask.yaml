@@ -1,0 +1,45 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: TriggerTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/triggertask
+  labels:
+    testing.upbound.io/example-name: trigger_task
+  name: trigger-task
+spec:
+  forProvider:
+    projectId: ${jsonencode(3108707295180644352)}
+    triggerTaskBaseAttribute:
+    - ownerUin: ${jsonencode(100044349576)}
+      taskFolderPath: /
+      taskName: tf-test-task
+      taskTypeId: ${jsonencode(35)}
+      workflowId: ${tencentcloud_wedata_trigger_workflow.workflow.id}
+    triggerTaskConfiguration:
+    - brokerIp: any
+      codeContent: ${base64encode("echo Hello, World")}
+      resourceGroup: ${jsonencode(20241107171437783498)}
+      taskExtConfigurationList:
+      - paramKey: enableKerberosLogin
+        paramValue: true
+      - paramKey: executionTTLStrategy
+        paramValue: fail
+      - paramKey: python_sub_version
+        paramValue: python3
+      - paramKey: python_type
+        paramValue: python3
+      - paramKey: specLabelConfItems
+        paramValue: eyJzcGVjTGxxxxxxxfQ==
+      - paramKey: waitExecutionTotalTTL
+        paramValue: ${jsonencode(-1)}
+      - paramKey: waitExecutionTotalTTLStrategy
+        paramValue: fail
+      - paramKey: waitExecutionTotalTTLStrategy
+        paramValue: fail
+    triggerTaskSchedulerConfiguration:
+    - allowRedoType: ALL
+      executionTtlMinute: -1
+      maxRetryNumber: 4
+      retryWaitMinute: 5
+      runPriorityType: 6
+      waitExecutionTotalTtlMinute: -1

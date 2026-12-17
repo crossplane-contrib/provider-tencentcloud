@@ -1,0 +1,12 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateJobResumeOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejobresumeoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    jobId: dts-puwyj5uy
+    resumeOption: normal

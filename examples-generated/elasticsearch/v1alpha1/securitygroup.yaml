@@ -1,0 +1,14 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/securitygroup
+  labels:
+    testing.upbound.io/example-name: security_group
+  name: security-group
+spec:
+  forProvider:
+    instanceId: es-5wn36he6
+    securityGroupIds:
+    - sg-mayqdlt1
+    - sg-po2q8cg7

@@ -1,0 +1,14 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: Index
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/index
+  labels:
+    testing.upbound.io/example-name: index
+  name: index
+spec:
+  forProvider:
+    indexMetaJson: '{"mappings":{},"settings":{"index.number_of_replicas":1,"index.number_of_shards":1,"index.refresh_interval":"30s"}}'
+    indexName: test-es-index
+    indexType: normal
+    instanceId: es-xxxxxx

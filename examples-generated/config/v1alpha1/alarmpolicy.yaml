@@ -1,0 +1,27 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: AlarmPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/alarmpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: tf example alarm policy
+    eventScope:
+    - 1
+    name: tf-example
+    noticePeriod:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    noticeTime: 09:30:00~23:30:00
+    notificationMechanism: Send in real time
+    riskLevel:
+    - 1
+    - 2
+    status: 1
+    type: 1

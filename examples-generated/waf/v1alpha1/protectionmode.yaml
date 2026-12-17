@@ -1,0 +1,14 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: ProtectionMode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/protectionmode
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: keep.qcloudwaf.com
+    edition: sparta-waf
+    mode: 10
+    type: 0

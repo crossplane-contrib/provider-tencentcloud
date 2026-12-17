@@ -1,0 +1,34 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: CustomizedConfigAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/customizedconfigattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bindList:
+    - domain: demo1.com
+      listenerId: lbl-9bsa90io
+      loadBalancerId: lb-g1miv1ok
+    - domain: demo2.com
+      listenerId: lbl-qfljudr4
+      loadBalancerId: lb-g1miv1ok
+    configId: ${tencentcloud_clb_customized_config_v2.example.config_id}
+
+---
+
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: CustomizedConfigV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/customizedconfigattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    configContent: "client_max_body_size 224M;\r\nclient_body_timeout 60s;"
+    configName: tf-example
+    configType: SERVER

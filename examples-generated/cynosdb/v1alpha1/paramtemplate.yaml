@@ -1,0 +1,17 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ParamTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/paramtemplate
+  labels:
+    testing.upbound.io/example-name: param_template
+  name: param-template
+spec:
+  forProvider:
+    dbMode: SERVERLESS
+    engineVersion: "5.7"
+    paramList:
+    - currentValue: "-1"
+      paramName: optimizer_trace_offset
+    templateDescription: terraform-template
+    templateName: terraform-template

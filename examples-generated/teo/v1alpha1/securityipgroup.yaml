@@ -1,0 +1,17 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityIPGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securityipgroup
+  labels:
+    testing.upbound.io/example-name: teo_security_ip_group
+  name: teo-security-ip-group
+spec:
+  forProvider:
+    ipGroup:
+    - content:
+      - 10.1.1.1
+      - 10.1.1.2
+      - 10.1.1.3
+      name: bbbbb
+    zoneId: zone-2qtuhspy7cr6

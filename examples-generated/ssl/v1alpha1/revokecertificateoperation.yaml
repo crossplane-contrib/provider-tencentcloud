@@ -1,0 +1,11 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: RevokeCertificateOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/revokecertificateoperation
+  labels:
+    testing.upbound.io/example-name: revoke_certificate
+  name: revoke-certificate
+spec:
+  forProvider:
+    certificateId: 7zUGkVab

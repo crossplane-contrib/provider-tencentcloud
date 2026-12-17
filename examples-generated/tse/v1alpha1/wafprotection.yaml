@@ -1,0 +1,15 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: WafProtection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/wafprotection
+  labels:
+    testing.upbound.io/example-name: waf_protection
+  name: waf-protection
+spec:
+  forProvider:
+    gatewayId: gateway-ed63e957
+    list:
+    - 7324a769-9d87-48ce-a904-48c3defc4abd
+    operate: open
+    type: Route

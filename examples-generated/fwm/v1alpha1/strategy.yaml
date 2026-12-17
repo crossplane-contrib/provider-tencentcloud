@@ -1,0 +1,18 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: Strategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/strategy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    preStrategy:
+    - groupId: fwmrg-qww1luux7z
+    product: cfw_edge_acl
+    receiveAccount:
+    - "100011949846"
+    receiveGroup:
+    - acg-y5tocz3d
+    - acg-e6cvbls1

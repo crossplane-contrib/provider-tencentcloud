@@ -1,0 +1,12 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: UpgradeMultiZoneOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/upgrademultizoneoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: crs-c1nl9rpv
+    upgradeProxyAndRedisServer: true

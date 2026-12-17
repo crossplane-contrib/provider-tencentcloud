@@ -1,0 +1,53 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: Parameters
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/parameters
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dbInstanceId: ${tencentcloud_postgresql_instance.example.id}
+    paramList:
+    - expectedValue: "off"
+      name: check_function_bodies
+    - expectedValue: "35000"
+      name: max_standby_archive_delay
+
+---
+
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/parameters
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ap-guangzhou-6
+    chargeType: POSTPAID_BY_HOUR
+    charset: UTF8
+    cpu: 2
+    dbKernelVersion: v17.4_r1.4
+    dbMajorVersion: "17"
+    engineVersion: "17.4"
+    memory: 4
+    name: tf-example
+    projectId: 0
+    rootPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    rootUser: root123
+    storage: 50
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      CreateBy: Terraform
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

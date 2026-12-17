@@ -1,0 +1,22 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: zookeeper_standard
+  name: zookeeper-standard
+spec:
+  forProvider:
+    engineName: zookeeper-test
+    engineNodeNum: 3
+    engineProductVersion: STANDARD
+    engineRegion: ap-guangzhou
+    engineResourceSpec: spec-qvj6k7t4q
+    engineType: zookeeper
+    engineVersion: 3.5.9.4
+    subnetId: subnet-dwj7ipnc
+    tags:
+      createdBy: terraform
+    tradeType: 0
+    vpcId: vpc-4owdpnwr

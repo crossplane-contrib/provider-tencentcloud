@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: AliasDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/aliasdomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    aliasName: alias.demo.com
+    certType: none
+    targetName: target.demo.com
+    zoneId: zone-3fkff38fyw8s

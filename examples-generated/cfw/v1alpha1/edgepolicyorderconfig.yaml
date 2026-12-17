@@ -1,0 +1,137 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgePolicyOrderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgepolicyorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    inboundRuleUuidList:
+    - ${tencentcloud_cfw_edge_policy.in_example3.uuid}
+    - ${tencentcloud_cfw_edge_policy.in_example1.uuid}
+    - ${tencentcloud_cfw_edge_policy.in_example2.uuid}
+    outboundRuleUuidList:
+    - ${tencentcloud_cfw_edge_policy.out_example2.uuid}
+    - ${tencentcloud_cfw_edge_policy.out_example1.uuid}
+
+---
+
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgePolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgepolicyorderconfig
+  labels:
+    testing.upbound.io/example-name: in_example1
+  name: in-example1
+spec:
+  forProvider:
+    description: policy description.
+    direction: 1
+    enable: "true"
+    port: -1/-1
+    protocol: TCP
+    ruleAction: drop
+    scope: all
+    sourceContent: 1.1.1.1/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net
+
+---
+
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgePolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgepolicyorderconfig
+  labels:
+    testing.upbound.io/example-name: in_example2
+  name: in-example2
+spec:
+  forProvider:
+    description: policy description.
+    direction: 1
+    enable: "true"
+    port: -1/-1
+    protocol: TCP
+    ruleAction: drop
+    scope: all
+    sourceContent: 2.2.2.2/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net
+
+---
+
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgePolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgepolicyorderconfig
+  labels:
+    testing.upbound.io/example-name: in_example3
+  name: in-example3
+spec:
+  forProvider:
+    description: policy description.
+    direction: 1
+    enable: "true"
+    port: -1/-1
+    protocol: TCP
+    ruleAction: drop
+    scope: all
+    sourceContent: 3.3.3.3/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net
+
+---
+
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgePolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgepolicyorderconfig
+  labels:
+    testing.upbound.io/example-name: out_example1
+  name: out-example1
+spec:
+  forProvider:
+    description: policy description.
+    direction: 0
+    enable: "true"
+    port: -1/-1
+    protocol: TCP
+    ruleAction: drop
+    scope: all
+    sourceContent: 1.1.1.1/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net
+
+---
+
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgePolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgepolicyorderconfig
+  labels:
+    testing.upbound.io/example-name: out_example2
+  name: out-example2
+spec:
+  forProvider:
+    description: policy description.
+    direction: 0
+    enable: "true"
+    port: -1/-1
+    protocol: TCP
+    ruleAction: drop
+    scope: all
+    sourceContent: 2.2.2.2/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net

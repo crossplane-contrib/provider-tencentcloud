@@ -1,0 +1,63 @@
+apiVersion: nat.tencentcloud.crossplane.io/v1alpha1
+kind: RefreshNATDcRoute
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nat/v1alpha1/refreshnatdcroute
+  labels:
+    testing.upbound.io/example-name: refresh_nat_dc_route
+  name: refresh-nat-dc-route
+spec:
+  forProvider:
+    dryRun: true
+    natGatewayId: ${tencentcloud_nat_gateway.nat.id}
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Eip
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nat/v1alpha1/refreshnatdcroute
+  labels:
+    testing.upbound.io/example-name: eip_example
+  name: eip-example
+spec:
+  forProvider:
+    name: eip_example
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: NatGateway
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nat/v1alpha1/refreshnatdcroute
+  labels:
+    testing.upbound.io/example-name: nat
+  name: nat
+spec:
+  forProvider:
+    assignedEipSet:
+    - ${tencentcloud_eip.eip_example.public_ip}
+    bandwidth: 500
+    maxConcurrent: 3000000
+    name: tf_example_nat_gateway
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nat/v1alpha1/refreshnatdcroute
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc-example

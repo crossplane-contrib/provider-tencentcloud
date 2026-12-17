@@ -1,0 +1,11 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: OwnershipVerify
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/ownershipverify
+  labels:
+    testing.upbound.io/example-name: ownership_verify
+  name: ownership-verify
+spec:
+  forProvider:
+    domain: qq.com

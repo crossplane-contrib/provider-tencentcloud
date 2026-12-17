@@ -1,0 +1,29 @@
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: ManageReplicationOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/managereplicationoperation
+  labels:
+    testing.upbound.io/example-name: example_sync
+  name: example-sync
+spec:
+  forProvider:
+    description: example for tcr sync operation
+    destinationRegionId: ${var.tcr_region_map["ap-shanghai"]}
+    destinationRegistryId: ${local.dest_id}
+    peerReplicationOption:
+    - enablePeerReplication: false
+      peerRegistryToken: ""
+      peerRegistryUin: ""
+    rule:
+    - destNamespace: ${local.dest_ns}
+      filters:
+      - type: name
+        value: ${join("/", [local.src_ns, "**"])}
+      - type: tag
+        value: ""
+      - type: resource
+        value: ""
+      name: tf_example_sync_gz_to_sh
+      override: true
+    sourceRegistryId: ${local.src_id}

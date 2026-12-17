@@ -1,0 +1,31 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: LogstashPipeline
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/logstashpipeline
+  labels:
+    testing.upbound.io/example-name: logstash_pipeline
+  name: logstash-pipeline
+spec:
+  forProvider:
+    instanceId: ls-xxxxxx
+    opType: 2
+    pipeline:
+    - batchDelay: 50
+      batchSize: 125
+      config: |
+        input{
+
+        }
+        filter{
+
+        }
+        output{
+
+        }
+      pipelineDesc: ""
+      pipelineId: logstash-pipeline-test
+      queueCheckPointWrites: 0
+      queueMaxBytes: ""
+      queueType: memory
+      workers: 1

@@ -1,0 +1,18 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ProxyEndPoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/proxyendpoint
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-phxwek8d
+    instanceWeights:
+    - instanceId: cynosdbmysql-ins-239owfiu
+      weight: 2
+    openConnectionPool: "no"
+    rwType: READONLY
+    uniqueSubnetId: subnet-5rrirqyc
+    uniqueVpcId: vpc-i5yyodl9

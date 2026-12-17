@@ -1,0 +1,13 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: WebCallback
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/webcallback
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf-example
+    type: WeCom
+    webhook: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=7ac695f9-8af1-443f-b2c9-9a112f0647b5

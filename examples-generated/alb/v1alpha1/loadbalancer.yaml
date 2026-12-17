@@ -1,0 +1,67 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: LoadBalancer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/loadbalancer
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addressIpVersion: IPv4
+    addressType: Internet
+    deletionProtection:
+      deletionProtectionEnabled: false
+    internetAddressType: EIP
+    loadBalancerBillingConfig:
+      chargeType: POSTPAID_BY_HOUR
+    loadBalancerName: tf-example-alb
+    modificationProtection:
+      modificationProtectionEnabled: false
+    securityGroupIds:
+    - sg-12345678
+    tags:
+    - tagKey: createdBy
+      tagValue: terraform
+    timeouts:
+    - create: 15m
+      delete: 15m
+      update: 15m
+    vpcId: ${tencentcloud_vpc.example.id}
+    zoneMappings:
+    - subnetId: ${tencentcloud_subnet.example.id}
+      zoneId: ap-guangzhou-3
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/loadbalancer
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ap-guangzhou-3
+    cidrBlock: 10.0.1.0/24
+    name: tf-example-subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/loadbalancer
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: tf-example-vpc

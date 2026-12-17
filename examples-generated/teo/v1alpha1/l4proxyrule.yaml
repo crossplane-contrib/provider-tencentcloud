@@ -1,0 +1,24 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L4ProxyRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l4proxyrule
+  labels:
+    testing.upbound.io/example-name: teo_l4_proxy_rule
+  name: teo-l4-proxy-rule
+spec:
+  forProvider:
+    l4ProxyRules:
+    - clientIpPassThroughMode: "OFF"
+      originPortRange: "1212"
+      originType: IP_DOMAIN
+      originValue:
+      - www.aaa.com
+      portRange:
+      - "1212"
+      protocol: TCP
+      ruleTag: aaa
+      sessionPersist: "off"
+      sessionPersistTime: 3600
+    proxyId: sid-38hbn26osico
+    zoneId: zone-36bjhygh1bxe

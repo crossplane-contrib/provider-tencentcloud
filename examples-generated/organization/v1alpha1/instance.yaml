@@ -1,0 +1,10 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: organization
+  name: organization
+spec:
+  forProvider: {}

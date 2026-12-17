@@ -1,0 +1,37 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: IntegrationRealtimeTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/integrationrealtimetask
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: description.
+    projectId: "1612982498218618880"
+    syncType: 1
+    taskInfo:
+    - config:
+      - name: concurrency
+        value: "1"
+      - name: TaskManager
+        value: "1"
+      - name: JobManager
+        value: "1"
+      - name: TolerateDirtyData
+        value: "0"
+      - name: CheckpointingInterval
+        value: "1"
+      - name: CheckpointingIntervalUnit
+        value: min
+      - name: RestartStrategyFixedDelayAttempts
+        value: "-1"
+      - name: ResourceAllocationType
+        value: "0"
+      - name: TaskAlarmRegularList
+        value: "35"
+      executorId: "20230313175748567418"
+      incharge: "100028439226"
+    taskMode: "1"
+    taskName: tf_example

@@ -1,0 +1,13 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: CallbackRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/callbackruleattachment
+  labels:
+    testing.upbound.io/example-name: callback_rule
+  name: callback-rule
+spec:
+  forProvider:
+    appName: live
+    domainName: 177154.push.tlivecloud.com
+    templateId: 434039

@@ -1,0 +1,20 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenew: 0
+    dstDatabaseType: cynosdbmysql
+    dstRegion: ap-guangzhou
+    instanceClass: micro
+    payMode: PostPay
+    srcDatabaseType: mysql
+    srcRegion: ap-guangzhou
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform

@@ -1,0 +1,222 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityPolicyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securitypolicyconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    entity: ZoneDefaultPolicy
+    securityPolicy:
+    - botManagement:
+      - basicBotSettings:
+        - searchEngineBots:
+          - actionOverrides:
+            - action:
+              - name: Monitor
+              ruleIds:
+              - rule-c
+            baseAction:
+            - name: Monitor
+          sourceIdc:
+          - actionOverrides:
+            - action:
+              - name: Deny
+              ruleIds:
+              - rule-a
+              - rule-b
+            baseAction:
+            - name: Monitor
+        clientAttestationRules:
+        - attesterId: attester-xxxx
+          condition: ${http.request.host} contain ['abc']
+          deviceProfiles:
+          - clientType: iOS
+            highRiskMinScore: 60
+            highRiskRequestAction:
+            - denyActionParameters:
+              - blockIp: "on"
+                blockIpDuration: 120s
+              name: Deny
+            mediumRiskMinScore: 20
+            mediumRiskRequestAction:
+            - name: Monitor
+          - clientType: Android
+            highRiskMinScore: 50
+            highRiskRequestAction:
+            - challengeActionParameters:
+              - challengeOption: JSChallenge
+              name: Challenge
+            mediumRiskMinScore: 15
+            mediumRiskRequestAction:
+            - name: Monitor
+          enabled: "on"
+          invalidAttestationAction:
+          - name: Monitor
+          name: client-attestation-rule
+          priority: 10
+      botManagementLite:
+      - aiCrawlerDetection:
+        - action:
+          - denyActionParameters:
+            - blockIp: "on"
+              blockIpDuration: 120s
+            name: Deny
+          enabled: "on"
+        captchaPageChallenge:
+        - enabled: "on"
+      customRules:
+      - basicAccessRules:
+        - action:
+          - name: Deny
+          condition: ${http.request.ip} in ['119.28.103.58']
+          enabled: "off"
+          name: rule2
+        preciseMatchRules:
+        - action:
+          - blockIpActionParameters:
+            - duration: 120s
+            name: BlockIP
+          condition: ${http.request.host} contain ['test']
+          enabled: "on"
+          name: rule1
+          priority: 50
+      exceptionRules:
+      - rules:
+        - condition: ${http.request.method} in ['POST'] and ${http.request.uri.path}
+            in ['/api/EventLogUpload']
+          enabled: "off"
+          name: High-frequency API bypasses rate limits
+          skipOption: SkipOnAllRequestFields
+          skipScope: WebSecurityModules
+          webSecurityModulesForException:
+          - websec-mod-adaptive-control
+        - condition: ${http.request.uri.path} in ['/legacy/api']
+          enabled: "off"
+          name: Skip managed rule set submodule
+          skipScope: WebSecuritySubmodules
+          webSecuritySubmodulesForException:
+          - websec-mod-managed-rules/managed-rule-groups
+          - websec-mod-rate-limiting-rules
+      httpDdosProtection:
+      - adaptiveFrequencyControl:
+        - action:
+          - challengeActionParameters:
+            - challengeOption: JSChallenge
+            name: Challenge
+          enabled: "on"
+          sensitivity: Loose
+        bandwidthAbuseDefense:
+        - action:
+          - name: Deny
+          enabled: "on"
+        clientFiltering:
+        - action:
+          - challengeActionParameters:
+            - challengeOption: JSChallenge
+            name: Challenge
+          enabled: "on"
+        slowAttackDefense:
+        - action:
+          - name: Deny
+          enabled: "on"
+          minimalRequestBodyTransferRate:
+          - countingPeriod: 60s
+            enabled: "on"
+            minimalAvgTransferRateThreshold: 80bps
+          requestBodyTransferTimeout:
+          - enabled: "on"
+            idleTimeout: 5s
+      managedRules:
+      - autoUpdate:
+        - autoUpdateToLatestVersion: "off"
+        detectionOnly: "off"
+        enabled: "on"
+        managedRuleGroups:
+        - action:
+          - name: Deny
+          groupId: wafgroup-webshell-attacks
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-xxe-attacks
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-non-compliant-protocol-usages
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-file-upload-attacks
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-command-and-code-injections
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-ldap-injections
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-ssrf-attacks
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-unauthorized-accesses
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-xss-attacks
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-vulnerability-scanners
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-cms-vulnerabilities
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-other-vulnerabilities
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-sql-injections
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-unauthorized-file-accesses
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-oa-vulnerabilities
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-ssti-attacks
+          sensitivityLevel: strict
+        - action:
+          - name: Deny
+          groupId: wafgroup-shiro-vulnerabilities
+          sensitivityLevel: strict
+        semanticAnalysis: "off"
+      rateLimitingRules:
+      - rules:
+        - action:
+          - challengeActionParameters:
+            - challengeOption: JSChallenge
+            name: Challenge
+          actionDuration: 30m
+          condition: ${http.request.uri.path} contain ['/checkout/submit']
+          countBy:
+          - http.request.ip
+          countingPeriod: 60s
+          enabled: "on"
+          maxRequestThreshold: 300
+          name: Single IP request rate limit
+          priority: 50
+    zoneId: zone-37u62pwxfo8s

@@ -1,0 +1,29 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: AIRecognitionTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/airecognitiontemplate
+  labels:
+    testing.upbound.io/example-name: ai_recognition_template
+  name: ai-recognition-template
+spec:
+  forProvider:
+    asrFullTextConfigure:
+    - switch: "OFF"
+    asrWordsConfigure:
+    - labelSet: []
+      switch: "OFF"
+    faceConfigure:
+    - defaultLibraryLabelSet:
+      - entertainment
+      - sport
+      faceLibrary: All
+      score: 85
+      switch: "ON"
+      userDefineLibraryLabelSet: []
+    name: terraform-test
+    ocrFullTextConfigure:
+    - switch: "OFF"
+    ocrWordsConfigure:
+    - labelSet: []
+      switch: "OFF"

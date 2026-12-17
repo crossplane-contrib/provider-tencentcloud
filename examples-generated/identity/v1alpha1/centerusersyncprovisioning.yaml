@@ -1,0 +1,18 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterUserSyncProvisioning
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerusersyncprovisioning
+  labels:
+    testing.upbound.io/example-name: identity_center_user_sync_provisioning
+  name: identity-center-user-sync-provisioning
+spec:
+  forProvider:
+    deletionStrategy: Keep
+    description: tf-test
+    duplicationStrategy: TakeOver
+    principalId: u-xxxxxx
+    principalType: User
+    targetType: MemberUin
+    targetUin: xxxxxx
+    zoneId: z-xxxxxx

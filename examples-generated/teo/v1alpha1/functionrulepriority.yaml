@@ -1,0 +1,15 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionRulePriority
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/functionrulepriority
+  labels:
+    testing.upbound.io/example-name: teo_function_rule_priority
+  name: teo-function-rule-priority
+spec:
+  forProvider:
+    functionId: ef-txx7fnua
+    ruleIds:
+    - rule-equpbht3
+    - rule-ax28n3g6
+    zoneId: zone-2qtuhspy7cr6

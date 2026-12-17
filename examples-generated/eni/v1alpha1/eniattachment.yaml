@@ -49,7 +49,7 @@ metadata:
   name: example
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.zones.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
     disableMonitorService: true
     disableSecurityService: true
     imageId: ${data.tencentcloud_images.images.images.0.image_id}

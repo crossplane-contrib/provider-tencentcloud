@@ -1,0 +1,14 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: DiagnoseInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/diagnoseinstance
+  labels:
+    testing.upbound.io/example-name: diagnose_instance
+  name: diagnose-instance
+spec:
+  forProvider:
+    diagnoseIndices: '*'
+    diagnoseJobs:
+    - cluster_health
+    instanceId: es-xxxxxx

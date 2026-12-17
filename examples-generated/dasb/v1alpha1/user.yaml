@@ -1,0 +1,18 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authType: 0
+    departmentId: "1.2"
+    email: demo@tencent.com
+    phone: +86|18345678782
+    realName: terraform
+    userName: tf_example
+    validateFrom: "2023-09-22T02:00:00+08:00"
+    validateTo: "2023-09-23T03:00:00+08:00"

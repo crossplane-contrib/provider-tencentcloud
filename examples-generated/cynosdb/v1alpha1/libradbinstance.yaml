@@ -1,0 +1,30 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: LibraDBInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/libradbinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-5oo78wv9
+    cpu: 8
+    forceDelete: true
+    instanceName: tf-example
+    instanceType: Common
+    libraDbVersion: 2.2410.18.0
+    mem: 32
+    objects:
+    - databaseTables:
+      - migrateDbMode: all
+    payMode: 0
+    port: 2000
+    securityGroupIds:
+    - sg-4rd5741x
+    srcInstanceId: cynosdbmysql-ins-84ja0ye0
+    storageSize: 100
+    storageType: CLOUD_TCS
+    subnetId: subnet-5rrirqyc
+    vpcId: vpc-i5yyodl9
+    zone: ap-guangzhou-7

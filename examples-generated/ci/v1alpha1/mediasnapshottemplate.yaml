@@ -1,0 +1,21 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaSnapshotTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediasnapshottemplate
+  labels:
+    testing.upbound.io/example-name: media_snapshot_template
+  name: media-snapshot-template
+spec:
+  forProvider:
+    bucket: terraform-ci-xxxxxx
+    name: snapshot_template_test
+    snapshot:
+    - count: "10"
+      snapshotOutMode: SnapshotAndSprite
+      spriteSnapshotConfig:
+      - color: White
+        columns: "10"
+        lines: "10"
+        margin: "10"
+        padding: "10"

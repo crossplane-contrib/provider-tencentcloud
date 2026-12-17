@@ -1,0 +1,12 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: CronJobRestart
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/cronjobrestart
+  labels:
+    testing.upbound.io/example-name: cron_job_restart
+  name: cron-job-restart
+spec:
+  forProvider:
+    cronJobId: job-dtm93vx0
+    projectId: project-abc

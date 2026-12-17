@@ -1,0 +1,38 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: APISecSensitiveCustomEventRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/apisecsensitivecustomeventrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiNameOp:
+    - apiNameMethod:
+      - apiName: /api/login
+        method: POST
+      op: belong
+      value:
+      - /api/login
+    description: tf example custom event rule
+    domain: www.example.com
+    matchRuleList:
+    - key: get_key
+      operate: exist
+      value:
+      - admin
+      - root
+    reqFrequency:
+    - 10
+    - 1
+    riskLevel: "100"
+    ruleName: tf-example
+    source: custom
+    statRuleList:
+    - key: status
+      name: "200"
+      operate: num_gt
+      value:
+      - "50"
+    status: 1

@@ -1,0 +1,31 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: DataEngine
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/dataengine
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoResume: false
+    cidrBlock: 10.255.0.0/16
+    clusterType: spark_cu
+    dataEngineName: tf-example
+    engineExecType: BATCH
+    engineGeneration: Native
+    engineType: spark
+    imageVersionName: Standard-S 1.1
+    maxClusters: 1
+    message: DLC data engine demo.
+    minClusters: 1
+    mode: 1
+    sessionResourceTemplate:
+    - driverSize: medium
+      executorMaxNumbers: 7
+      executorNums: 1
+      executorSize: medium
+    size: 16
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform

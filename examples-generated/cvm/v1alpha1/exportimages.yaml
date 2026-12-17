@@ -1,0 +1,13 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ExportImages
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/exportimages
+  labels:
+    testing.upbound.io/example-name: export_images
+  name: export-images
+spec:
+  forProvider:
+    bucketName: xxxxxx
+    fileNamePrefix: test-
+    imageId: img-xxxxxx

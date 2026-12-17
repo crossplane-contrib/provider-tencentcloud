@@ -1,0 +1,14 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Workflow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/workflow
+  labels:
+    testing.upbound.io/example-name: wedata_workflow
+  name: wedata-workflow
+spec:
+  forProvider:
+    parentFolderPath: /tfmika
+    projectId: 2905622749543821312
+    workflowName: test
+    workflowType: cycle

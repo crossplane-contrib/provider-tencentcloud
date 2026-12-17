@@ -1,0 +1,12 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: SwitchDBInstanceHaOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/switchdbinstancehaoperation
+  labels:
+    testing.upbound.io/example-name: switch_operation
+  name: switch-operation
+spec:
+  forProvider:
+    instanceId: ${local.dcdb_id}
+    zone: ap-guangzhou-4

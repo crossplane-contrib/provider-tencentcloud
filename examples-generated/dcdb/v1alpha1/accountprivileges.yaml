@@ -1,0 +1,34 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: AccountPrivileges
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/accountprivileges
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    account:
+    - host: 127.0.0.1
+      user: tf_test
+    databasePrivileges:
+    - database: tf_test_db
+      privileges:
+      - SELECT
+      - INSERT
+      - UPDATE
+      - DELETE
+      - CREATE
+    globalPrivileges:
+    - SHOW DATABASES
+    - SHOW VIEW
+    instanceId: tdsqlshard-xxxxxxxx
+    tablePrivileges:
+    - database: tf_test_db
+      privileges:
+      - SELECT
+      - INSERT
+      - UPDATE
+      - DELETE
+      - CREATE
+      table: tf_test_table

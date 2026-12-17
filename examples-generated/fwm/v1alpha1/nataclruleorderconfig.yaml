@@ -1,0 +1,19 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: NATACLRuleOrderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/nataclruleorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    groupId: fwmrg-in3q0qkq0n
+    inRuleIdList:
+    - f05ea537-aec7-4459-aaf8-df60bb9921c1
+    - 36fbdfce-cb0c-447d-a0c5-6dfb294995be
+    - c4f2c256-9e1e-48ec-b58f-c3be0f6debae
+    outRuleIdList:
+    - dee63c77-825b-4489-bae1-05a6feebd64a
+    - a5d69415-3e50-4849-8b43-9c36156e9780
+    - bddf297b-5374-4a23-9abe-cd6193b818ac

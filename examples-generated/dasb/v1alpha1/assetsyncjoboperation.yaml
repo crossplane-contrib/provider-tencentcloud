@@ -1,0 +1,11 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: AssetSyncJobOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/assetsyncjoboperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    category: 1

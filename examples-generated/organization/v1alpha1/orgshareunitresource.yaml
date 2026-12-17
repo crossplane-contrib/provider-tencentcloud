@@ -1,0 +1,14 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgShareUnitResource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgshareunitresource
+  labels:
+    testing.upbound.io/example-name: organization_org_share_unit_resource
+  name: organization-org-share-unit-resource
+spec:
+  forProvider:
+    area: ap-guangzhou
+    productResourceId: xxxxxx
+    type: secret
+    unitId: xxxxxx

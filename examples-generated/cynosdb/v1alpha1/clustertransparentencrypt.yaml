@@ -1,0 +1,15 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterTransparentEncrypt
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/clustertransparentencrypt
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: ${cynosdbmysql-bu6hlulf}
+    isOpenGlobalEncryption: false
+    keyId: f063c18b-xxxx-xxxx-xxxx-525400d3a886
+    keyRegion: ap-guangzhou
+    keyType: custom

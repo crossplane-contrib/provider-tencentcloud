@@ -1,0 +1,14 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: DdosBlackWhiteIP
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/ddosblackwhiteip
+  labels:
+    testing.upbound.io/example-name: ddos_black_white_ip
+  name: ddos-black-white-ip
+spec:
+  forProvider:
+    instanceId: bgp-xxxxxx
+    ip: 1.2.3.5
+    mask: 0
+    type: black

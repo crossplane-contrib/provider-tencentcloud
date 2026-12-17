@@ -1,0 +1,22 @@
+apiVersion: bi.tencentcloud.crossplane.io/v1alpha1
+kind: Datasource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bi/v1alpha1/datasource
+  labels:
+    testing.upbound.io/example-name: datasource
+  name: datasource
+spec:
+  forProvider:
+    charset: utf8
+    dbHost: bj-cdb-1lxqg5r6.sql.tencentcdb.com
+    dbName: tf-test
+    dbPort: 63694
+    dbPwdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    dbType: MYSQL
+    dbUser: root
+    projectId: 11015030
+    sourceName: tf-source-name

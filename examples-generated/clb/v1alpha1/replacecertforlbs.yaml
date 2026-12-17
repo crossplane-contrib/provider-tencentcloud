@@ -1,0 +1,13 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: ReplaceCertForLbs
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/replacecertforlbs
+  labels:
+    testing.upbound.io/example-name: replace_cert_for_lbs
+  name: replace-cert-for-lbs
+spec:
+  forProvider:
+    certificate:
+    - certId: 6vcK02GC
+    oldCertificateId: zjUMifFK

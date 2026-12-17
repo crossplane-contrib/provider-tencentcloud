@@ -1,0 +1,18 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: CustomizeErrorPage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/customizeerrorpage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    content: |-
+      ${jsonencode({
+          "key" : "value",
+        })}
+    contentType: application/json
+    description: description.
+    name: tf-example
+    zoneId: zone-3edjdliiw3he

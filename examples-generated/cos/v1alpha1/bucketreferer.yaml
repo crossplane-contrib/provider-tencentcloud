@@ -1,0 +1,17 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: BucketReferer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/bucketreferer
+  labels:
+    testing.upbound.io/example-name: bucket_referer
+  name: bucket-referer
+spec:
+  forProvider:
+    bucket: mycos-1258798060
+    domainList:
+    - 127.0.0.1
+    - terraform.com
+    emptyReferConfiguration: Allow
+    refererType: Black-List
+    status: Enabled

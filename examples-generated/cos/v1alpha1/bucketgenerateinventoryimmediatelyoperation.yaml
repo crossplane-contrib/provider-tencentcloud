@@ -1,0 +1,12 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: BucketGenerateInventoryImmediatelyOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/bucketgenerateinventoryimmediatelyoperation
+  labels:
+    testing.upbound.io/example-name: generate_inventory_immediately
+  name: generate-inventory-immediately
+spec:
+  forProvider:
+    bucket: keep-test-xxxxxx
+    inventoryId: test

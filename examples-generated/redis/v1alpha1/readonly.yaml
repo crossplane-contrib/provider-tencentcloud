@@ -1,0 +1,128 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: ReadOnly
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/readonly
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    inputMode: "0"
+    instanceId: ${tencentcloud_redis_instance.example.id}
+
+---
+
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/readonly
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_redis_zone_config.zone.list[0].zone}
+    memSize: 8192
+    name: tf_example
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    port: 6379
+    redisReplicasNum: ${data.tencentcloud_redis_zone_config.zone.list[0].redis_replicas_nums[0]}
+    redisShardNum: ${data.tencentcloud_redis_zone_config.zone.list[0].redis_shard_nums[0]}
+    securityGroups:
+    - ${tencentcloud_security_group_rule_set.example.id}
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    typeId: ${data.tencentcloud_redis_zone_config.zone.list[0].type_id}
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/readonly
+  labels:
+    testing.upbound.io/example-name: security_group
+  name: security-group
+spec:
+  forProvider:
+    name: tf-redis-sg
+
+---
+
+apiVersion: security.tencentcloud.crossplane.io/v1alpha1
+kind: GroupRuleSet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/readonly
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    egress:
+    - action: ACCEPT
+      cidrBlock: 192.168.0.0/16
+      port: ALL
+      protocol: TCP
+    - action: ACCEPT
+      cidrBlock: 10.0.0.0/8
+      port: ALL
+      protocol: ICMP
+    - action: DROP
+      cidrBlock: 0.0.0.0/0
+      port: ALL
+      protocol: ALL
+    ingress:
+    - action: ACCEPT
+      cidrBlock: 192.168.1.0/24
+      port: "80"
+      protocol: TCP
+    - action: DROP
+      cidrBlock: 8.8.8.8
+      port: 80,90
+      protocol: UDP
+    - action: DROP
+      cidrBlock: 0.0.0.0/0
+      port: 80-90
+      protocol: TCP
+    securityGroupId: ${tencentcloud_security_group.security_group.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/readonly
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_redis_zone_config.zone.list[1].zone}
+    cidrBlock: 10.0.1.0/24
+    name: tf_redis_subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/readonly
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: tf_redis_vpc

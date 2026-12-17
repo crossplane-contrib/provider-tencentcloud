@@ -1,0 +1,19 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionRuntimeEnvironment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/functionruntimeenvironment
+  labels:
+    testing.upbound.io/example-name: teo_function_runtime_environment
+  name: teo-function-runtime-environment
+spec:
+  forProvider:
+    environmentVariables:
+    - key: test-a
+      type: string
+      value: AAA
+    - key: test-b
+      type: string
+      value: BBB
+    functionId: ef-txx7fnua
+    zoneId: zone-2qtuhspy7cr6

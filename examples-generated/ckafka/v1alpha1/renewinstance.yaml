@@ -1,0 +1,12 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: RenewInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/renewinstance
+  labels:
+    testing.upbound.io/example-name: renew_ckafka_instance
+  name: renew-ckafka-instance
+spec:
+  forProvider:
+    instanceId: InstanceId
+    timeSpan: 1

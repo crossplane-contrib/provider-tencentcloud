@@ -1,0 +1,22 @@
+apiVersion: dbbrain.tencentcloud.crossplane.io/v1alpha1
+kind: TdsqlAuditLog
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbbrain/v1alpha1/tdsqlauditlog
+  labels:
+    testing.upbound.io/example-name: my_log
+  name: my-log
+spec:
+  forProvider:
+    endTime: '%s'
+    filter:
+    - host:
+      - '%%'
+      - 127.0.0.1
+      user:
+      - tf_test
+      - mysql
+    instanceId: '%s'
+    nodeRequestType: dcdb
+    product: dcdb
+    startTime: '%s'

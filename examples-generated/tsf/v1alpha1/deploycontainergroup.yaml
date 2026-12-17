@@ -1,0 +1,61 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: DeployContainerGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/deploycontainergroup
+  labels:
+    testing.upbound.io/example-name: deploy_container_group
+  name: deploy-container-group
+spec:
+  forProvider:
+    agentCpuLimit: "0.2"
+    agentCpuRequest: "0.1"
+    agentMemLimit: "400"
+    agentMemRequest: "125"
+    cpuLimit: "0.5"
+    cpuRequest: "0.25"
+    deployAgent: true
+    doNotStart: false
+    groupId: group-yqml6w3a
+    healthCheckSettings:
+    - readinessProbe:
+      - actionType: TCP
+        failureThreshold: 3
+        initialDelaySeconds: 0
+        path: /
+        periodSeconds: 30
+        port: 80
+        scheme: HTTP
+        successThreshold: 1
+        timeoutSeconds: 3
+        type: TSF_DEFAULT
+    instanceNum: 1
+    jvmOpts: -Xms128m -Xmx512m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=512m
+    maxSurge: 25%
+    maxUnavailable: "0"
+    memLimit: "1280"
+    memRequest: "640"
+    repoType: personal
+    reponame: tsf_100011913960/terraform
+    schedulingStrategy:
+    - type: NONE
+    server: ccr.ccs.tencentyun.com
+    serviceSetting:
+    - accessType: 1
+      allowDeleteService: true
+      disableService: false
+      headlessService: false
+      openSessionAffinity: false
+      protocolPorts:
+      - nodePort: 30001
+        port: 18081
+        protocol: TCP
+        targetPort: 18081
+      sessionAffinityTimeoutSeconds: 10800
+      subnetId: ""
+    tagName: terraform-only-1
+    updateIvl: 10
+    updateType: 1
+    volumeClean: false
+    warmupSetting:
+    - enabled: false

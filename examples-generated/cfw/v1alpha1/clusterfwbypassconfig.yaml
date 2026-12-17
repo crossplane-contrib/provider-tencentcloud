@@ -1,0 +1,13 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterFwBypassConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/clusterfwbypassconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ccnId: ccn-p3mlp0tj
+    enable: false
+    fwType: VPC_FW

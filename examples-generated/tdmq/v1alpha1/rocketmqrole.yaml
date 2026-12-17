@@ -1,0 +1,28 @@
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rocketmqrole
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: ${tencentcloud_tdmq_rocketmq_cluster.example.cluster_id}
+    remark: remark.
+    roleName: tf_example
+
+---
+
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rocketmqrole
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterName: tf_example
+    remark: remark.

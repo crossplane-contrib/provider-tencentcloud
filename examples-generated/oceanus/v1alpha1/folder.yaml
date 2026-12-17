@@ -1,0 +1,14 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: Folder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/folder
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    folderName: tf_example
+    folderType: 0
+    parentId: folder-lfqkt11s
+    workSpaceId: space-125703345ap-shenzhen-fsi

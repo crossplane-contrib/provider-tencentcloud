@@ -1,0 +1,13 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: APIRateLimitRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/apiratelimitrule
+  labels:
+    testing.upbound.io/example-name: api_rate_limit_rule
+  name: api-rate-limit-rule
+spec:
+  forProvider:
+    apiId: api-xxxxxx
+    maxQps: 10
+    usableStatus: enable

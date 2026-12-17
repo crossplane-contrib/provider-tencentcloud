@@ -1,0 +1,41 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Flow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/flow
+  labels:
+    testing.upbound.io/example-name: flow
+  name: flow
+spec:
+  forProvider:
+    eventId: ${tencentcloud_mps_event.event.id}
+    flowName: tf_test_mps_flow_srt_%d
+    inputGroup:
+    - allowIpList:
+      - 0.0.0.0/0
+      description: input name Description
+      inputName: test_inputname
+      protocol: SRT
+      srtSettings:
+      - latency: 1000
+        mode: LISTENER
+        peerIdleTimeout: 1000
+        peerLatency: 1000
+        recvLatency: 1000
+        streamId: '#!::u=johnny,r=resource,h=xxx.com,t=stream,m=play'
+    maxBandwidth: 10000000
+
+---
+
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Event
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/flow
+  labels:
+    testing.upbound.io/example-name: event
+  name: event
+spec:
+  forProvider:
+    description: tf test mps event description
+    eventName: tf_test_event_srt_%d

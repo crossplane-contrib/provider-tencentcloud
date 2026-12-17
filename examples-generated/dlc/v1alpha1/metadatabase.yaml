@@ -1,0 +1,14 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: MetaDatabase
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/metadatabase
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    datasourceConnectionName: DataLakeCatalog
+    metaDatabaseInfo:
+    - comment: tf example meta database
+      databaseName: tf_example_db

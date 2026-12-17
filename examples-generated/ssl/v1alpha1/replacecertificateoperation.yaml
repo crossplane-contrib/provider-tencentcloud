@@ -1,0 +1,13 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: ReplaceCertificateOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/replacecertificateoperation
+  labels:
+    testing.upbound.io/example-name: replace_certificate
+  name: replace-certificate
+spec:
+  forProvider:
+    certificateId: 8L6JsWq2
+    csrType: online
+    validType: DNS_AUTO

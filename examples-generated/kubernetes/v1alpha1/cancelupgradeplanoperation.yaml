@@ -1,0 +1,12 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: CancelUpgradePlanOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/cancelupgradeplanoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-d2cit6no
+    planId: 39

@@ -1,0 +1,19 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: EdgeACLRuleOrderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/edgeaclruleorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    groupId: fwmrg-vr5fcoshcl
+    inRuleIdList:
+    - b5014236-56b6-460e-a244-8df318c8d411
+    - f3425445-1d12-4165-9670-67757f1649b6
+    - 567fb38c-c7f8-47a6-ad8d-2baeb0bf3fce
+    outRuleIdList:
+    - 717fe3c4-ac4a-4941-a49a-1113f8bd345e
+    - c4cdcd62-6f4f-4394-903c-0e772aa55b7f
+    - 1138b81b-4bd5-4149-9c3d-89d87e395305

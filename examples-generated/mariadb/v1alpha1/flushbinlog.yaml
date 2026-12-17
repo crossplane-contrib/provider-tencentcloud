@@ -1,0 +1,11 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: FlushBinlog
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/flushbinlog
+  labels:
+    testing.upbound.io/example-name: flush_binlog
+  name: flush-binlog
+spec:
+  forProvider:
+    instanceId: tdsql-9vqvls95

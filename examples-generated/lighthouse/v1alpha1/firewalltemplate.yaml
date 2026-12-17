@@ -1,0 +1,22 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: FirewallTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/firewalltemplate
+  labels:
+    testing.upbound.io/example-name: firewall_template
+  name: firewall-template
+spec:
+  forProvider:
+    templateName: firewall-template-test
+    templateRules:
+    - action: ACCEPT
+      cidrBlock: 127.0.0.1
+      firewallRuleDescription: test description
+      port: "8080"
+      protocol: TCP
+    - action: DROP
+      cidrBlock: 127.0.0.0/24
+      firewallRuleDescription: test description
+      port: "8090"
+      protocol: TCP

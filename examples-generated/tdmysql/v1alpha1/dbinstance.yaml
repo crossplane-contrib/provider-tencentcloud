@@ -1,0 +1,52 @@
+apiVersion: tdmysql.tencentcloud.crossplane.io/v1alpha1
+kind: DBInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmysql/v1alpha1/dbinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: 0
+    createVersion: 21.6.4.3
+    disk: 400
+    enableSsl: true
+    initParams:
+    - param: character_set_server
+      value: utf8mb4
+    - param: lower_case_table_names
+      value: "0"
+    - param: collation_server
+      value: utf8mb4_0900_ai_ci
+    - param: tdstore_enter_readonly_threshold_percent
+      value: "99.00"
+    instanceMode: enhanced
+    instanceName: tf-example
+    instanceType: hybrid
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    payMode: "0"
+    replications: 3
+    reservedSpaceGb: 5
+    resourceTags:
+    - tagKey: CreatedBy
+      tagValue: Terraform
+    securityGroupIds:
+    - sg-8gbd3tj9
+    - sg-2g6p85pr
+    - sg-hvnj11z7
+    specCode: 8c16g
+    sqlMode: MySQL
+    storageNodeCpu: 8
+    storageNodeMem: 16
+    storageNodeNum: 3
+    storageType: CLOUD_HSSD
+    subnetId: subnet-hhi88a58
+    vpcId: vpc-i5yyodl9
+    vport: 3306
+    zone: ap-guangzhou-6
+    zones:
+    - ap-guangzhou-6

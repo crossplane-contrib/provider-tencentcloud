@@ -1,0 +1,13 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: UnitNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/unitnamespace
+  labels:
+    testing.upbound.io/example-name: unit_namespace
+  name: unit-namespace
+spec:
+  forProvider:
+    gatewayInstanceId: gw-ins-lvdypq5k
+    namespaceId: namespace-vwgo38wy
+    namespaceName: keep-terraform-cls

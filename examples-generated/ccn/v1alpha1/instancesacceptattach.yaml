@@ -1,0 +1,16 @@
+apiVersion: ccn.tencentcloud.crossplane.io/v1alpha1
+kind: InstancesAcceptAttach
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ccn/v1alpha1/instancesacceptattach
+  labels:
+    testing.upbound.io/example-name: ccn_instances_accept_attach
+  name: ccn-instances-accept-attach
+spec:
+  forProvider:
+    ccnId: ccn-39lqkygf
+    instances:
+    - instanceId: vpc-j9yhbzpn
+      instanceRegion: ap-guangzhou
+      instanceType: VPC
+      orderType: PayByCcnOwner

@@ -1,0 +1,19 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: MfaFlag
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/mfaflag
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actionFlag:
+    - phone: 0
+      stoken: 1
+      wechat: 0
+    loginFlag:
+    - phone: 0
+      stoken: 1
+      wechat: 0
+    opUin: ${data.tencentcloud_user_info.info.uin}

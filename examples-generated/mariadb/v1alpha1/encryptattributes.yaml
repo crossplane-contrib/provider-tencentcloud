@@ -1,0 +1,12 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: EncryptAttributes
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/encryptattributes
+  labels:
+    testing.upbound.io/example-name: encrypt_attributes
+  name: encrypt-attributes
+spec:
+  forProvider:
+    encryptEnabled: 1
+    instanceId: tdsql-ow728lmc

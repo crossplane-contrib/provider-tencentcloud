@@ -1,0 +1,16 @@
+apiVersion: apm.tencentcloud.crossplane.io/v1alpha1
+kind: PrometheusRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: apm/v1alpha1/prometheusrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: apm-lhqHyRBuA
+    metricMatchType: 0
+    metricNameRule: task.duration
+    name: tf-example
+    serviceName: java-market-service
+    status: 1

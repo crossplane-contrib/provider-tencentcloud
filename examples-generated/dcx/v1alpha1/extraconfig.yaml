@@ -1,0 +1,31 @@
+apiVersion: dcx.tencentcloud.crossplane.io/v1alpha1
+kind: ExtraConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcx/v1alpha1/extraconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bandwidth: 100
+    bfdEnable: 1
+    bfdInfo:
+    - interval: 2000
+      probeFailedTimes: 3
+    bgpPeer:
+    - asn: 65101
+      authKey: test123
+    customerAddress: 10.3.191.74/29
+    directConnectTunnelId: dcx-4z49tnws
+    enableBgpCommunity: false
+    ipv6Enable: 0
+    jumboEnable: 0
+    nqaEnable: 0
+    nqaInfo:
+    - destinationIp: 0.0.0.0
+      interval: -1
+      probeFailedTimes: -1
+    tencentAddress: 10.3.191.73/29
+    tencentBackupAddress: 10.3.191.72/29
+    vlan: 123

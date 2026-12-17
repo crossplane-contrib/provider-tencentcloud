@@ -1,0 +1,21 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: NATPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/natpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: policy description.
+    direction: 1
+    enable: "true"
+    port: -1/-1
+    protocol: TCP
+    ruleAction: drop
+    scope: ALL
+    sourceContent: 1.1.1.1/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net

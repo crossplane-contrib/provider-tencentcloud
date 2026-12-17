@@ -7,6 +7,33 @@ package v1alpha1
 
 import resource "github.com/crossplane/crossplane-runtime/pkg/resource"
 
+// GetItems of this CopySnapshotCrossRegionList.
+func (l *CopySnapshotCrossRegionList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this DiskBackupList.
+func (l *DiskBackupList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this DiskBackupRollbackOperationList.
+func (l *DiskBackupRollbackOperationList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this SnapshotList.
 func (l *SnapshotList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -34,6 +61,15 @@ func (l *SnapshotPolicyList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this SnapshotSharePermissionList.
+func (l *SnapshotSharePermissionList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this StorageAttachmentList.
 func (l *StorageAttachmentList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -45,6 +81,15 @@ func (l *StorageAttachmentList) GetItems() []resource.Managed {
 
 // GetItems of this StorageList.
 func (l *StorageList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this StorageSetAttachmentList.
+func (l *StorageSetAttachmentList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

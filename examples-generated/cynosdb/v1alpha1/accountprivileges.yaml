@@ -1,0 +1,35 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: AccountPrivileges
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/accountprivileges
+  labels:
+    testing.upbound.io/example-name: account_privileges
+  name: account-privileges
+spec:
+  forProvider:
+    accountName: test
+    clusterId: cynosdbmysql-bws8h88b
+    databasePrivileges:
+    - db: users
+      privileges:
+      - DROP
+      - REFERENCES
+      - INDEX
+      - CREATE VIEW
+      - INSERT
+      - EVENT
+    globalPrivileges:
+    - CREATE
+    - DROP
+    - ALTER
+    - CREATE TEMPORARY TABLES
+    - CREATE VIEW
+    host: '%'
+    tablePrivileges:
+    - db: users
+      privileges:
+      - ALTER
+      - REFERENCES
+      - SHOW VIEW
+      tableName: tb_user_name

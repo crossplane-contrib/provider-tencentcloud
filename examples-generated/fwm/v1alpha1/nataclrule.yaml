@@ -1,0 +1,21 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: NATACLRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/nataclrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: remark.
+    direction: 0
+    groupId: fwmrg-in3q0qkq0n
+    port: -1/-1
+    protocol: ANY
+    ruleAction: accept
+    scope: ALL
+    sourceContent: 0.0.0.0/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net

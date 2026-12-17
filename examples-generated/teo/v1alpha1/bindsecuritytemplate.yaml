@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: BindSecurityTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/bindsecuritytemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    entity: tf.example.com
+    operate: unbind-use-default
+    templateId: temp-3s1pzyam2nxp
+    zoneId: zone-3skoch6ingbw

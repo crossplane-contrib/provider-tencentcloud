@@ -1,0 +1,26 @@
+apiVersion: tat.tencentcloud.crossplane.io/v1alpha1
+kind: Command
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tat/v1alpha1/command
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    commandName: tf-example
+    commandType: SHELL
+    content: |
+      #!/bin/bash
+      if [ "$(id -u)" != "0" ]; then
+          echo "Please run this script as the root user." >&2
+          exit 1
+      fi
+      ps aux
+    description: Terraform demo.
+    tags:
+    - key: createBy
+      value: Terraform
+    timeout: 50
+    username: root
+    workingDirectory: /root

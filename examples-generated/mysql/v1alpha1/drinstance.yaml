@@ -1,0 +1,31 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: DrInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/drinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: 0
+    availabilityZone: ap-guangzhou-6
+    chargeType: POSTPAID
+    cpu: 4
+    deviceType: UNIVERSAL
+    firstSlaveZone: ap-guangzhou-7
+    instanceName: tf-example
+    intranetPort: 3360
+    masterInstanceId: cdb-3kwa3gfj
+    masterRegion: ap-guangzhou
+    memSize: 8000
+    projectId: 0
+    securityGroups:
+    - sg-e6a8xxib
+    slaveDeployMode: 1
+    slaveSyncMode: 0
+    subnetId: subnet-hhi88a58
+    tags:
+      createBy: Terraform
+    volumeSize: 100
+    vpcId: vpc-i5yyodl9

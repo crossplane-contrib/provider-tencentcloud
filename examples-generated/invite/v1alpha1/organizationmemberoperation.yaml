@@ -1,0 +1,23 @@
+apiVersion: invite.tencentcloud.crossplane.io/v1alpha1
+kind: OrganizationMemberOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: invite/v1alpha1/organizationmemberoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    isAllowQuit: Allow
+    memberUin: "100040906211"
+    name: tf-example
+    nodeId: 2014419
+    permissionIds:
+    - 1
+    - 2
+    - 4
+    policyType: Financial
+    remark: Remarks.
+    tags:
+    - tagKey: CreateBy
+      tagValue: Terraform

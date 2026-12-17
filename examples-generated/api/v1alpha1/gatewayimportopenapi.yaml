@@ -1,0 +1,45 @@
+apiVersion: api.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayImportOpenAPI
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewayimportopenapi
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    content: |
+      info:
+        title: keep-service
+        version: 1.0.1
+      openapi: 3.0.0
+      paths:
+        /api/test:
+          get:
+            description: desc
+            operationId: test
+            responses:
+              '200':
+                content:
+                  text/html:
+                    example: '200'
+                description: '200'
+              default:
+                content:
+                  text/html:
+                    example: '400'
+                description: '400'
+            x-apigw-api-business-type: NORMAL
+            x-apigw-api-type: NORMAL
+            x-apigw-backend:
+              ServiceConfig:
+                Method: GET
+                Path: /test
+                Url: http://domain.com
+              ServiceType: HTTP
+            x-apigw-cors: false
+            x-apigw-protocol: HTTP
+            x-apigw-service-timeout: 15
+    contentVersion: openAPI
+    encodeType: YAML
+    serviceId: service-nxz6yync

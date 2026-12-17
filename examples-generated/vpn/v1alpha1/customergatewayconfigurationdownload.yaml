@@ -1,0 +1,17 @@
+apiVersion: vpn.tencentcloud.crossplane.io/v1alpha1
+kind: CustomerGatewayConfigurationDownload
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpn/v1alpha1/customergatewayconfigurationdownload
+  labels:
+    testing.upbound.io/example-name: vpn_customer_gateway_configuration_download
+  name: vpn-customer-gateway-configuration-download
+spec:
+  forProvider:
+    customerGatewayVendor:
+    - platform: comware
+      softwareVersion: V1.0
+      vendorName: h3c
+    interfaceName: test
+    vpnConnectionId: vpnx-kme2tx8m
+    vpnGatewayId: vpngw-gt8bianl

@@ -1,0 +1,25 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: CompliancePack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/compliancepack
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    compliancePackName: tf-example
+    configRules:
+    - identifier: cos-default-encryption-kms
+      riskLevel: 1
+      ruleName: my-rule1
+    - description: rule description
+      identifier: cam-user-group-bound
+      inputParameter:
+      - parameterKey: maxMemorySize
+        type: Require
+        value: "512"
+      riskLevel: 3
+      ruleName: my-rule2
+    description: tf example compliance pack
+    riskLevel: 2

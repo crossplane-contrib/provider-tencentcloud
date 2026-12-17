@@ -1,0 +1,16 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: SyncImage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/syncimage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    destinationRegions:
+    - ap-guangzhou
+    - ap-shanghai
+    encrypt: true
+    imageId: ${data.tencentcloud_images.example.images.0.image_id}
+    kmsKeyId: f063c18b-654b-11ef-9d9f-525400d3a886

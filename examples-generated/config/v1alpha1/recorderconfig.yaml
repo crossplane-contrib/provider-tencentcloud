@@ -1,0 +1,18 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: RecorderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/recorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    resourceTypes:
+    - QCS::CAM::Group
+    - QCS::CAM::Role
+    - QCS::CAM::Policy
+    - QCS::CAM::User
+    - QCS::CVM::Instance
+    - QCS::COS::Bucket
+    status: true

@@ -1,0 +1,14 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: BotIDRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/botidrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: demo.com
+    globalSwitch: 5
+    protectLevel: normal
+    sceneId: "3000000001"

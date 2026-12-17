@@ -1,0 +1,41 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: NoticeContentTmpl
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/noticecontenttmpl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    monitorType: MT_QCE
+    tmplContents:
+    - dingDingRobot:
+      - matchingStatus:
+        - Trigger
+        template:
+        - contentTmpl: '${base64encode("AlarmContent: {{.AlarmContent}}")}'
+          titleTmpl: '${base64encode("AlarmTitle: {{.AlarmName}}")}'
+      feiShuRobot:
+      - matchingStatus:
+        - Trigger
+        template:
+        - contentTmpl: '${base64encode("AlarmContent: {{.AlarmContent}}")}'
+          titleTmpl: '${base64encode("AlarmTitle: {{.AlarmName}}")}'
+      qcloudYehe:
+      - matchingStatus:
+        - Trigger
+        - Recovery
+        template:
+        - email:
+          - contentTmpl: ${base64encode("AlarmContent{{.AlarmContent}}")}
+            titleTmpl: ${base64encode("AlarmTitle{{.AlarmName}}")}
+          sms:
+          - contentTmpl: '${base64encode("Alarm: {{.AlarmName}}")}'
+      weWorkRobot:
+      - matchingStatus:
+        - Trigger
+        template:
+        - contentTmpl: '${base64encode("AlarmContent: {{.AlarmName}}")}'
+    tmplLanguage: en
+    tmplName: tf-example

@@ -1,0 +1,19 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: AIAnalysisTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/aianalysistemplate
+  labels:
+    testing.upbound.io/example-name: ai_analysis_template
+  name: ai-analysis-template
+spec:
+  forProvider:
+    classificationConfigure:
+    - switch: "OFF"
+    coverConfigure:
+    - switch: "ON"
+    frameTagConfigure:
+    - switch: "ON"
+    name: terraform-test
+    tagConfigure:
+    - switch: "ON"

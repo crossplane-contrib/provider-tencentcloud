@@ -1,0 +1,12 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: SwitchHa
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/switchha
+  labels:
+    testing.upbound.io/example-name: switch_ha
+  name: switch-ha
+spec:
+  forProvider:
+    instanceId: tdsql-9vqvls95
+    zone: ap-guangzhou-2

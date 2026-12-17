@@ -1,0 +1,34 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: RollOutSequence
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/rolloutsequence
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enabled: true
+    name: tf-example
+    sequenceFlows:
+    - soakTime: 300
+      tags:
+      - key: Env
+        value:
+        - Test
+    - soakTime: 600
+      tags:
+      - key: Env
+        value:
+        - Pre-Production
+      - key: Protection-Level
+        value:
+        - Medium
+    - soakTime: 600
+      tags:
+      - key: Env
+        value:
+        - Production
+      - key: Protection-Level
+        value:
+        - High

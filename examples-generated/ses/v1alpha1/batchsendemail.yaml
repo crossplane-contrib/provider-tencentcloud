@@ -1,0 +1,25 @@
+apiVersion: ses.tencentcloud.crossplane.io/v1alpha1
+kind: BatchSendEmail
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ses/v1alpha1/batchsendemail
+  labels:
+    testing.upbound.io/example-name: batch_send_email
+  name: batch-send-email
+spec:
+  forProvider:
+    adLocation: 0
+    cycleParam:
+    - beginTime: "2023-09-07 15:10:00"
+      intervalTime: 1
+    fromEmailAddress: aaa@iac-tf.cloud
+    receiverId: 1063742
+    replyToAddresses: reply@mail.qcloud.com
+    subject: terraform test
+    taskType: 1
+    template:
+    - templateData: '{"name":"xxx","age":"xx"}'
+      templateId: 99629
+    timedParam:
+    - beginTime: "2023-09-07 15:20:00"
+    unsubscribe: "0"

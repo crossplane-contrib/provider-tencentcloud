@@ -1,0 +1,22 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: Resource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/resource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    folderId: folder-7ctl246z
+    name: tf_example
+    remark: remark.
+    resourceConfigRemark: config remark.
+    resourceLoc:
+    - param:
+      - bucket: keep-terraform-1257058945
+        path: OceanusResource/junit-4.13.2.jar
+        region: ap-guangzhou
+      storageType: 1
+    resourceType: 1
+    workSpaceId: space-2idq8wbr

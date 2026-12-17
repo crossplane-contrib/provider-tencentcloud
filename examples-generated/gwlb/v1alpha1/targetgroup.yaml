@@ -1,0 +1,36 @@
+apiVersion: gwlb.tencentcloud.crossplane.io/v1alpha1
+kind: TargetGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/targetgroup
+  labels:
+    testing.upbound.io/example-name: gwlb_target_group
+  name: gwlb-target-group
+spec:
+  forProvider:
+    healthCheck:
+    - healthNum: 3
+      healthSwitch: true
+      intervalTime: 5
+      port: 6081
+      protocol: tcp
+      timeout: 2
+      unHealthNum: 3
+    port: 6081
+    targetGroupName: tf-test
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gwlb/v1alpha1/targetgroup
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

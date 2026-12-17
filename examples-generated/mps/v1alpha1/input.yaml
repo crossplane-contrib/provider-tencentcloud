@@ -1,0 +1,24 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Input
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/input
+  labels:
+    testing.upbound.io/example-name: input
+  name: input
+spec:
+  forProvider:
+    flowId: ${tencentcloud_mps_flow.flow.id}
+    inputGroup:
+    - allowIpList:
+      - 0.0.0.0/0
+      description: input name Description
+      inputName: your_input_name
+      protocol: SRT
+      srtSettings:
+      - latency: 1000
+        mode: LISTENER
+        peerIdleTimeout: 1000
+        peerLatency: 1000
+        recvLatency: 1000
+        streamId: '#!::u=johnny,r=resource,h=xxx.com,t=stream,m=play'

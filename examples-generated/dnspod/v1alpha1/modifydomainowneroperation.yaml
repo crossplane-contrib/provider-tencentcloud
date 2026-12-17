@@ -1,0 +1,13 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: ModifyDomainOwnerOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/modifydomainowneroperation
+  labels:
+    testing.upbound.io/example-name: modify_domain_owner
+  name: modify-domain-owner
+spec:
+  forProvider:
+    account: xxxxxxxxx
+    domain: dnspod.cn
+    domainId: 123

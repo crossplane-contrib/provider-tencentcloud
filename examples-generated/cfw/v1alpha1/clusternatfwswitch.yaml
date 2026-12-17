@@ -1,0 +1,28 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterNATFwSwitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/clusternatfwswitch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    natCcnSwitch:
+    - accessInstanceList:
+      - accessCidrList:
+        - 10.51.0.0/16
+        accessCidrMode: 1
+        instanceId: vpc-8za5vlpc
+        instanceRegion: ap-shanghai
+        instanceType: VPC
+      - accessCidrList:
+        - 172.17.0.0/16
+        accessCidrMode: 1
+        instanceId: vpc-ec6krnpp
+        instanceRegion: ap-guangzhou
+        instanceType: VPC
+      ccnId: ccn-p3mlp0tj
+      natInsId: nat-h1i1mf4n
+      routingMode: 1
+      switchMode: 1

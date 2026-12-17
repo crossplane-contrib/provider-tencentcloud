@@ -1,0 +1,87 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: ContentReviewTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/contentreviewtemplate
+  labels:
+    testing.upbound.io/example-name: template
+  name: template
+spec:
+  forProvider:
+    comment: tf test content review temp
+    name: tf_test_content_review_temp
+    politicalConfigure:
+    - asrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+      imgReviewInfo:
+      - blockConfidence: 60
+        labelSet:
+        - violation_photo
+        - politician
+        reviewConfidence: 100
+        switch: "ON"
+      ocrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+    pornConfigure:
+    - asrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+      imgReviewInfo:
+      - blockConfidence: 60
+        labelSet:
+        - porn
+        - vulgar
+        reviewConfidence: 100
+        switch: "ON"
+      ocrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+    prohibitedConfigure:
+    - asrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+      ocrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+    terrorismConfigure:
+    - imgReviewInfo:
+      - blockConfidence: 60
+        labelSet:
+        - guns
+        - crowd
+        reviewConfidence: 100
+        switch: "ON"
+      ocrReviewInfo:
+      - blockConfidence: 60
+        reviewConfidence: 100
+        switch: "ON"
+    userDefineConfigure:
+    - asrReviewInfo:
+      - blockConfidence: 60
+        labelSet:
+        - VOICE_1
+        - VOICE_2
+        reviewConfidence: 100
+        switch: "ON"
+      faceReviewInfo:
+      - blockConfidence: 60
+        labelSet:
+        - FACE_1
+        - FACE_2
+        reviewConfidence: 100
+        switch: "ON"
+      ocrReviewInfo:
+      - blockConfidence: 60
+        labelSet:
+        - VIDEO_1
+        - VIDEO_2
+        reviewConfidence: 100
+        switch: "ON"

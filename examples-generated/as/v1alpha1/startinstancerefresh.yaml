@@ -1,0 +1,22 @@
+apiVersion: as.tencentcloud.crossplane.io/v1alpha1
+kind: StartInstanceRefresh
+metadata:
+  annotations:
+    meta.upbound.io/example-id: as/v1alpha1/startinstancerefresh
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoScalingGroupId: asg-8n7fdm28
+    refreshMode: ROLLING_UPDATE_RESET
+    refreshSettings:
+    - checkInstanceTargetHealth: false
+      checkInstanceTargetHealthTimeout: 1800
+      rollingUpdateSettings:
+      - batchNumber: 1
+        batchPause: AUTOMATIC
+        failProcess: AUTO_PAUSE
+        maxSurge: 1
+    timeouts:
+    - create: 10m

@@ -1,0 +1,13 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterUserGroupAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerusergroupattachment
+  labels:
+    testing.upbound.io/example-name: identity_center_user_group_attachment
+  name: identity-center-user-group-attachment
+spec:
+  forProvider:
+    groupId: g-xxxxxx
+    userId: u-xxxxxx
+    zoneId: z-xxxxxx

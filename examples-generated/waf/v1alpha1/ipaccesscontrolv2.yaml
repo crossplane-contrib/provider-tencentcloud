@@ -1,0 +1,24 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: IPAccessControlV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/ipaccesscontrolv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actionType: 40
+    domain: example.com
+    instanceId: waf_2kxtlbky11bbcr4b
+    ipList:
+    - 10.0.0.10
+    - 172.0.0.16
+    - 192.168.0.30
+    jobDateTime:
+    - timeTZone: UTC+8
+      timed:
+      - endDateTime: 0
+        startDateTime: 0
+    jobType: TimedJob
+    note: note.

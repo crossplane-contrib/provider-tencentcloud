@@ -1,0 +1,17 @@
+apiVersion: cdwpg.tencentcloud.crossplane.io/v1alpha1
+kind: Userhba
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwpg/v1alpha1/userhba
+  labels:
+    testing.upbound.io/example-name: cdwpg_userhba
+  name: cdwpg-userhba
+spec:
+  forProvider:
+    hbaConfigs:
+    - address: 0.0.0.0/0
+      database: all
+      method: md5
+      type: host
+      user: all
+    instanceId: cdwpg-zpiemnyd

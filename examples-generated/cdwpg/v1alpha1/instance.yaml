@@ -1,0 +1,40 @@
+apiVersion: cdwpg.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwpg/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: instance
+  name: instance
+spec:
+  forProvider:
+    adminPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    chargeProperties:
+    - chargeType: POSTPAID_BY_HOUR
+      renewFlag: 0
+      timeSpan: 1
+      timeUnit: h
+    instanceName: test_cdwpg
+    resources:
+    - count: 2
+      diskSpec:
+      - diskCount: 1
+        diskSize: 200
+        diskType: CLOUD_HSSD
+      specName: S_4_16_H_CN
+      type: cn
+    - count: 2
+      diskSpec:
+      - diskCount: 10
+        diskSize: 20
+        diskType: CLOUD_HSSD
+      specName: S_4_16_H_CN
+      type: dn
+    tags:
+      tagKey: tagValue
+    userSubnetId: subnet-xxxxxx
+    userVpcId: vpc-xxxxxx
+    zone: ap-guangzhou-6

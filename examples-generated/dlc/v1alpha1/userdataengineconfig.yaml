@@ -1,0 +1,19 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: UserDataEngineConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/userdataengineconfig
+  labels:
+    testing.upbound.io/example-name: user_data_engine_config
+  name: user-data-engine-config
+spec:
+  forProvider:
+    dataEngineConfigPairs:
+    - configItem: qq
+      configValue: ff
+    dataEngineId: DataEngine-cgkvbas6
+    sessionResourceTemplate:
+    - driverSize: small
+      executorMaxNumbers: 1
+      executorNums: 1
+      executorSize: small

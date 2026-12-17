@@ -1,0 +1,14 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: AntiFake
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/antifake
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: www.waf.com
+    name: tf_example
+    status: 1
+    uri: /anti_fake_url.html

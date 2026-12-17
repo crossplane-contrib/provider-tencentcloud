@@ -1,0 +1,22 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: WorkflowPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/workflowpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    entityId: 53e78f97-f145-11f0-ba36-b8cef6a5af5c
+    entityType: folder
+    permissionList:
+    - permissionTargetId: "100028448903"
+      permissionTargetType: user
+      permissionTypeList:
+      - CAN_MANAGE
+    - permissionTargetId: "308335260676890624"
+      permissionTargetType: role
+      permissionTypeList:
+      - CAN_MANAGE
+    projectId: "3108707295180644352"

@@ -22,6 +22,21 @@ const shortGroupCam = "cam"
 
 // Configure configures the cam group
 func Configure(p *config.Provider) {
+	p.AddResourceConfigurator("tencentcloud_cam_role", func(r *config.Resource) {
+		r.ShortGroup = shortGroupCam
+		r.Kind = "RoleById"
+	})
+
+	p.AddResourceConfigurator("tencentcloud_cam_policy", func(r *config.Resource) {
+		r.ShortGroup = shortGroupCam
+		r.Kind = "PolicyById"
+	})
+
+	p.AddResourceConfigurator("tencentcloud_cam_role_policy_attachment", func(r *config.Resource) {
+		r.ShortGroup = shortGroupCam
+		r.Kind = "RolePolicyAttachmentById"
+	})
+
 	p.AddResourceConfigurator("tencentcloud_cam_role_by_name", func(r *config.Resource) {
 		r.ShortGroup = shortGroupCam
 		r.Kind = "Role"

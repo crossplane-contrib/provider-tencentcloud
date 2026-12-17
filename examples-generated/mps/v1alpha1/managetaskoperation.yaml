@@ -1,0 +1,12 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: ManageTaskOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/managetaskoperation
+  labels:
+    testing.upbound.io/example-name: operation
+  name: operation
+spec:
+  forProvider:
+    operationType: Abort
+    taskId: 2600010949-LiveScheduleTask-xxxx

@@ -1,0 +1,20 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: BGPInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/bgpinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceChargeType: POSTPAID_BY_MONTH
+    packageType: Standard
+    standardPackageConfig:
+    - bandwidth: 100
+      elasticBandwidthFlag: true
+      protectIpCount: 1
+      region: ap-guangzhou
+    tagInfoList:
+    - tagKey: createBy
+      tagValue: Terraform

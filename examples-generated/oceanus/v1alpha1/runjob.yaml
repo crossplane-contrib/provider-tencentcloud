@@ -1,0 +1,17 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: RunJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/runjob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    runJobDescriptions:
+    - jobConfigVersion: 10
+      jobId: cql-4xwincyn
+      runType: 1
+      startMode: LATEST
+      useOldSystemConnector: false
+    workSpaceId: space-2idq8wbr

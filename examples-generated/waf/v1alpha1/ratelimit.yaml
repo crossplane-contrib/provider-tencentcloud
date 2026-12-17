@@ -1,0 +1,31 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: RateLimit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/ratelimit
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    blockPage: 209057
+    domain: example.com
+    getParamsName:
+    - content: get
+      func: IN
+    limitHeaders:
+    - key: myKey
+      type: IN
+      value: myValue
+    limitObject: API
+    limitPaths:
+    - path: /url
+      type: EXACT
+    limitStrategy: 0
+    limitWindow:
+    - hour: 0
+      minute: 10
+      second: 0
+    name: tf-example
+    priority: 10
+    status: 1

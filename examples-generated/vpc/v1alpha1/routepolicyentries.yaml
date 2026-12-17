@@ -1,0 +1,30 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: RoutePolicyEntries
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/routepolicyentries
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    routePolicyEntrySet:
+    - action: ACCEPT
+      cidrBlock: 10.10.0.0/16
+      gatewayId: vpngw-may3cb0m
+      gatewayType: VPN
+      routeType: ANY
+    - action: ACCEPT
+      cidrBlock: 172.16.0.0/16
+      description: remark
+      gatewayType: EIP
+      priority: 10
+      routeType: ANY
+    - action: ACCEPT
+      cidrBlock: 192.168.0.0/16
+      description: remark
+      gatewayId: havip-r3ar5p86
+      gatewayType: HAVIP
+      priority: 1
+      routeType: ANY
+    routePolicyId: ${tencentcloud_vpc_route_policy.example.id}

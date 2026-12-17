@@ -1,0 +1,13 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: RestartNodesOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/restartnodesoperation
+  labels:
+    testing.upbound.io/example-name: restart_nodes_operation
+  name: restart-nodes-operation
+spec:
+  forProvider:
+    instanceId: es-xxxxxx
+    nodeNames:
+    - "1648026612002990732"

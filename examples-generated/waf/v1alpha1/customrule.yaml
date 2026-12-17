@@ -1,0 +1,26 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: CustomRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/customrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actionType: "1"
+    domain: test.com
+    expireTime: "0"
+    name: tf-example
+    redirect: /
+    sortId: "50"
+    status: "1"
+    strategies:
+    - arg: ""
+      compareFunc: ipmatch
+      content: 2.2.2.2
+      field: IP
+    - arg: ""
+      compareFunc: rematch
+      content: need query string
+      field: QUERY_STRING
