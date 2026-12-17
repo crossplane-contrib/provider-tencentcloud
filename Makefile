@@ -47,6 +47,10 @@ GO_LDFLAGS += -X $(GO_PROJECT)/internal/version.Version=$(VERSION)
 GO_SUBDIRS += cmd internal apis
 -include build/makelib/golang.mk
 
+# Generated API/controller packages are huge after exposing all provider resources;
+# lint only hand-written packages to avoid golangci-lint timeouts.
+GO_LINT_ARGS += ./apis/v1alpha1/... ./apis/v1beta1/... ./cmd/generator/... ./config/... ./internal/clients/... ./internal/controller/providerconfig/... ./internal/features/...
+
 # ====================================================================================
 # Setup Kubernetes tools
 
