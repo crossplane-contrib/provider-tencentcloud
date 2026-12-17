@@ -1,0 +1,726 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: backupconfigs.cynosdb.tencentcloud.crossplane.io
+spec:
+  group: cynosdb.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: BackupConfig
+    listKind: BackupConfigList
+    plural: backupconfigs
+    singular: backupconfig
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: BackupConfig is the Schema for the BackupConfigs API. Provides
+          a resource to create a CynosDB backup config
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: BackupConfigSpec defines the desired state of BackupConfig
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  backupTimeBeg:
+                    description: |-
+                      Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                      Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                    type: number
+                  backupTimeEnd:
+                    description: |-
+                      Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                      Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                    type: number
+                  clusterId:
+                    description: |-
+                      Cluster ID.
+                      Cluster ID.
+                    type: string
+                  logicBackupConfig:
+                    description: |-
+                      Logical backup configuration. Do not set this field if it is not enabled. Example value: [{"LogicBackupEnable": "ON","LogicBackupTimeBeg": "2023-04-24 15:06:04","LogicBackupTimeEnd": "2024-04-24 15:06:04","LogicReserveDuration": "60","LogicCrossRegionsEnable": "ON","LogicCrossRegions": ["ap-guangzhou"]}].
+                      Logical backup configuration. Do not set this field if it is not enabled. Example value: [{"LogicBackupEnable": "ON","LogicBackupTimeBeg": "2023-04-24 15:06:04","LogicBackupTimeEnd": "2024-04-24 15:06:04","LogicReserveDuration": "60","LogicCrossRegionsEnable": "ON","LogicCrossRegions": ["ap-guangzhou"]}].
+                    items:
+                      properties:
+                        logicBackupEnable:
+                          description: |-
+                            Whether to enable automatic logical backup. Value: ON, OFF.
+                            Whether to enable automatic logical backup. Value: `ON`, `OFF`.
+                          type: string
+                        logicBackupTimeBeg:
+                          description: |-
+                            Automatic logical backup start time. When logic_backup_enable is OFF, it must be 0 or not entered. Example value: 2.
+                            Automatic logical backup start time. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Example value: 2.
+                          type: number
+                        logicBackupTimeEnd:
+                          description: |-
+                            Automatic logical backup end time. When logic_backup_enable is OFF, it must be 0 or not entered. Example value: 6.
+                            Automatic logical backup end time. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Example value: 6.
+                          type: number
+                        logicCrossRegions:
+                          description: |-
+                            Logical backup across regions. Example value: ["ap-guangzhou"]. When logic_backup_enable is OFF, it must be [] or not entered.
+                            Logical backup across regions. Example value: ["ap-guangzhou"]. When `logic_backup_enable` is `OFF`, it must be `[]` or not entered.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        logicCrossRegionsEnable:
+                          description: |-
+                            Whether to enable cross-region logical backup. Cannot be input when logic_backup_enable is OFF. When logic_backup_enable is ON, logic_cross_regions_enable setting ON will take effect. Value: ON, OFF.
+                            Whether to enable cross-region logical backup. Cannot be input when `logic_backup_enable` is `OFF`. When `logic_backup_enable` is `ON`, `logic_cross_regions_enable` setting `ON` will take effect. Value: `ON`, `OFF`.
+                          type: string
+                        logicReserveDuration:
+                          description: |-
+                            Automatic logical backup retention period. When logic_backup_enable is OFF, it must be 0 or not entered. Value range: [259200,158112000]. logic_backup_enable is OFF, logic_reserve_duration cannot be set when creating.
+                            Automatic logical backup retention period. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Value range: [259200,158112000]. `logic_backup_enable` is `OFF`, `logic_reserve_duration` cannot be set when creating.
+                          type: number
+                      type: object
+                    type: array
+                  reserveDuration:
+                    description: |-
+                      Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600247 = 604800. Maximum value: 158112000.
+                      Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600*24*7 = 604800. Maximum value: 158112000.
+                    type: number
+                  snapshotSecondaryBackupConfig:
+                    description: |-
+                      Secondary snapshot backup configuration.
+                      Secondary snapshot backup configuration.
+                    items:
+                      properties:
+                        autoCopyVaults:
+                          description: |-
+                            Auto copy vault configuration list.
+                            Auto copy vault configuration list.
+                          items:
+                            properties:
+                              vaultId:
+                                description: |-
+                                  Vault ID.
+                                  Vault ID.
+                                type: string
+                              vaultRegion:
+                                description: |-
+                                  Vault region.
+                                  Vault region.
+                                type: string
+                            type: object
+                          type: array
+                        backupCustomAutoTime:
+                          description: |-
+                            Whether to use system auto time.
+                            Whether to use system auto time.
+                          type: boolean
+                        backupIntervalTime:
+                          description: |-
+                            Backup interval time.
+                            Backup interval time.
+                          type: number
+                        backupTimeBeg:
+                          description: |-
+                            Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                            Backup start time. Range: [0-24*3600]. E.g. 0:00, 1:00, 2:00 are 0, 3600, 7200.
+                          type: number
+                        backupTimeEnd:
+                          description: |-
+                            Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                            Backup end time. Range: [0-24*3600]. E.g. 0:00, 1:00, 2:00 are 0, 3600, 7200.
+                          type: number
+                        backupTriggerStrategy:
+                          description: |-
+                            Backup trigger strategy. Values: periodically (periodic auto backup), frequent (high-frequency backup).
+                            Backup trigger strategy. Values: `periodically` (periodic auto backup), `frequent` (high-frequency backup).
+                          type: string
+                        backupWeekDays:
+                          description: |-
+                            Backup week days array (length 7, Sunday to Saturday). Values: full, increment, none.
+                            Backup week days array (length 7, Sunday to Saturday). Values: full, increment, none.
+                          items:
+                            type: string
+                          type: array
+                        reserveDuration:
+                          description: |-
+                            Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600247 = 604800. Maximum value: 158112000.
+                            Backup retention period in seconds. 7 days = 604800. Max: 158112000.
+                          type: number
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  backupTimeBeg:
+                    description: |-
+                      Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                      Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                    type: number
+                  backupTimeEnd:
+                    description: |-
+                      Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                      Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                    type: number
+                  clusterId:
+                    description: |-
+                      Cluster ID.
+                      Cluster ID.
+                    type: string
+                  logicBackupConfig:
+                    description: |-
+                      Logical backup configuration. Do not set this field if it is not enabled. Example value: [{"LogicBackupEnable": "ON","LogicBackupTimeBeg": "2023-04-24 15:06:04","LogicBackupTimeEnd": "2024-04-24 15:06:04","LogicReserveDuration": "60","LogicCrossRegionsEnable": "ON","LogicCrossRegions": ["ap-guangzhou"]}].
+                      Logical backup configuration. Do not set this field if it is not enabled. Example value: [{"LogicBackupEnable": "ON","LogicBackupTimeBeg": "2023-04-24 15:06:04","LogicBackupTimeEnd": "2024-04-24 15:06:04","LogicReserveDuration": "60","LogicCrossRegionsEnable": "ON","LogicCrossRegions": ["ap-guangzhou"]}].
+                    items:
+                      properties:
+                        logicBackupEnable:
+                          description: |-
+                            Whether to enable automatic logical backup. Value: ON, OFF.
+                            Whether to enable automatic logical backup. Value: `ON`, `OFF`.
+                          type: string
+                        logicBackupTimeBeg:
+                          description: |-
+                            Automatic logical backup start time. When logic_backup_enable is OFF, it must be 0 or not entered. Example value: 2.
+                            Automatic logical backup start time. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Example value: 2.
+                          type: number
+                        logicBackupTimeEnd:
+                          description: |-
+                            Automatic logical backup end time. When logic_backup_enable is OFF, it must be 0 or not entered. Example value: 6.
+                            Automatic logical backup end time. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Example value: 6.
+                          type: number
+                        logicCrossRegions:
+                          description: |-
+                            Logical backup across regions. Example value: ["ap-guangzhou"]. When logic_backup_enable is OFF, it must be [] or not entered.
+                            Logical backup across regions. Example value: ["ap-guangzhou"]. When `logic_backup_enable` is `OFF`, it must be `[]` or not entered.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        logicCrossRegionsEnable:
+                          description: |-
+                            Whether to enable cross-region logical backup. Cannot be input when logic_backup_enable is OFF. When logic_backup_enable is ON, logic_cross_regions_enable setting ON will take effect. Value: ON, OFF.
+                            Whether to enable cross-region logical backup. Cannot be input when `logic_backup_enable` is `OFF`. When `logic_backup_enable` is `ON`, `logic_cross_regions_enable` setting `ON` will take effect. Value: `ON`, `OFF`.
+                          type: string
+                        logicReserveDuration:
+                          description: |-
+                            Automatic logical backup retention period. When logic_backup_enable is OFF, it must be 0 or not entered. Value range: [259200,158112000]. logic_backup_enable is OFF, logic_reserve_duration cannot be set when creating.
+                            Automatic logical backup retention period. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Value range: [259200,158112000]. `logic_backup_enable` is `OFF`, `logic_reserve_duration` cannot be set when creating.
+                          type: number
+                      type: object
+                    type: array
+                  reserveDuration:
+                    description: |-
+                      Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600247 = 604800. Maximum value: 158112000.
+                      Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600*24*7 = 604800. Maximum value: 158112000.
+                    type: number
+                  snapshotSecondaryBackupConfig:
+                    description: |-
+                      Secondary snapshot backup configuration.
+                      Secondary snapshot backup configuration.
+                    items:
+                      properties:
+                        autoCopyVaults:
+                          description: |-
+                            Auto copy vault configuration list.
+                            Auto copy vault configuration list.
+                          items:
+                            properties:
+                              vaultId:
+                                description: |-
+                                  Vault ID.
+                                  Vault ID.
+                                type: string
+                              vaultRegion:
+                                description: |-
+                                  Vault region.
+                                  Vault region.
+                                type: string
+                            type: object
+                          type: array
+                        backupCustomAutoTime:
+                          description: |-
+                            Whether to use system auto time.
+                            Whether to use system auto time.
+                          type: boolean
+                        backupIntervalTime:
+                          description: |-
+                            Backup interval time.
+                            Backup interval time.
+                          type: number
+                        backupTimeBeg:
+                          description: |-
+                            Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                            Backup start time. Range: [0-24*3600]. E.g. 0:00, 1:00, 2:00 are 0, 3600, 7200.
+                          type: number
+                        backupTimeEnd:
+                          description: |-
+                            Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                            Backup end time. Range: [0-24*3600]. E.g. 0:00, 1:00, 2:00 are 0, 3600, 7200.
+                          type: number
+                        backupTriggerStrategy:
+                          description: |-
+                            Backup trigger strategy. Values: periodically (periodic auto backup), frequent (high-frequency backup).
+                            Backup trigger strategy. Values: `periodically` (periodic auto backup), `frequent` (high-frequency backup).
+                          type: string
+                        backupWeekDays:
+                          description: |-
+                            Backup week days array (length 7, Sunday to Saturday). Values: full, increment, none.
+                            Backup week days array (length 7, Sunday to Saturday). Values: full, increment, none.
+                          items:
+                            type: string
+                          type: array
+                        reserveDuration:
+                          description: |-
+                            Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600247 = 604800. Maximum value: 158112000.
+                            Backup retention period in seconds. 7 days = 604800. Max: 158112000.
+                          type: number
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.backupTimeBeg is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.backupTimeBeg)
+                || (has(self.initProvider) && has(self.initProvider.backupTimeBeg))'
+            - message: spec.forProvider.backupTimeEnd is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.backupTimeEnd)
+                || (has(self.initProvider) && has(self.initProvider.backupTimeEnd))'
+            - message: spec.forProvider.clusterId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.clusterId)
+                || (has(self.initProvider) && has(self.initProvider.clusterId))'
+            - message: spec.forProvider.reserveDuration is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.reserveDuration)
+                || (has(self.initProvider) && has(self.initProvider.reserveDuration))'
+          status:
+            description: BackupConfigStatus defines the observed state of BackupConfig.
+            properties:
+              atProvider:
+                properties:
+                  backupFreq:
+                    description: |-
+                      Backup frequency. It is an array of 7 elements corresponding to Monday through Sunday. full: full backup; increment: incremental backup. This parameter cannot be modified currently and doesn't need to be entered.
+                      Backup frequency. It is an array of 7 elements corresponding to Monday through Sunday. full: full backup; increment: incremental backup. This parameter cannot be modified currently and doesn't need to be entered.
+                    items:
+                      type: string
+                    type: array
+                  backupTimeBeg:
+                    description: |-
+                      Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                      Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                    type: number
+                  backupTimeEnd:
+                    description: |-
+                      Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                      Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                    type: number
+                  backupType:
+                    description: |-
+                      Backup mode. logic: logic backup; snapshot: snapshot backup. This parameter cannot be modified currently and doesn't need to be entered.
+                      Backup mode. logic: logic backup; snapshot: snapshot backup. This parameter cannot be modified currently and doesn't need to be entered.
+                    type: string
+                  clusterId:
+                    description: |-
+                      Cluster ID.
+                      Cluster ID.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  logicBackupConfig:
+                    description: |-
+                      Logical backup configuration. Do not set this field if it is not enabled. Example value: [{"LogicBackupEnable": "ON","LogicBackupTimeBeg": "2023-04-24 15:06:04","LogicBackupTimeEnd": "2024-04-24 15:06:04","LogicReserveDuration": "60","LogicCrossRegionsEnable": "ON","LogicCrossRegions": ["ap-guangzhou"]}].
+                      Logical backup configuration. Do not set this field if it is not enabled. Example value: [{"LogicBackupEnable": "ON","LogicBackupTimeBeg": "2023-04-24 15:06:04","LogicBackupTimeEnd": "2024-04-24 15:06:04","LogicReserveDuration": "60","LogicCrossRegionsEnable": "ON","LogicCrossRegions": ["ap-guangzhou"]}].
+                    items:
+                      properties:
+                        logicBackupEnable:
+                          description: |-
+                            Whether to enable automatic logical backup. Value: ON, OFF.
+                            Whether to enable automatic logical backup. Value: `ON`, `OFF`.
+                          type: string
+                        logicBackupTimeBeg:
+                          description: |-
+                            Automatic logical backup start time. When logic_backup_enable is OFF, it must be 0 or not entered. Example value: 2.
+                            Automatic logical backup start time. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Example value: 2.
+                          type: number
+                        logicBackupTimeEnd:
+                          description: |-
+                            Automatic logical backup end time. When logic_backup_enable is OFF, it must be 0 or not entered. Example value: 6.
+                            Automatic logical backup end time. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Example value: 6.
+                          type: number
+                        logicCrossRegions:
+                          description: |-
+                            Logical backup across regions. Example value: ["ap-guangzhou"]. When logic_backup_enable is OFF, it must be [] or not entered.
+                            Logical backup across regions. Example value: ["ap-guangzhou"]. When `logic_backup_enable` is `OFF`, it must be `[]` or not entered.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        logicCrossRegionsEnable:
+                          description: |-
+                            Whether to enable cross-region logical backup. Cannot be input when logic_backup_enable is OFF. When logic_backup_enable is ON, logic_cross_regions_enable setting ON will take effect. Value: ON, OFF.
+                            Whether to enable cross-region logical backup. Cannot be input when `logic_backup_enable` is `OFF`. When `logic_backup_enable` is `ON`, `logic_cross_regions_enable` setting `ON` will take effect. Value: `ON`, `OFF`.
+                          type: string
+                        logicReserveDuration:
+                          description: |-
+                            Automatic logical backup retention period. When logic_backup_enable is OFF, it must be 0 or not entered. Value range: [259200,158112000]. logic_backup_enable is OFF, logic_reserve_duration cannot be set when creating.
+                            Automatic logical backup retention period. When `logic_backup_enable` is `OFF`, it must be `0` or not entered. Value range: [259200,158112000]. `logic_backup_enable` is `OFF`, `logic_reserve_duration` cannot be set when creating.
+                          type: number
+                      type: object
+                    type: array
+                  reserveDuration:
+                    description: |-
+                      Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600247 = 604800. Maximum value: 158112000.
+                      Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600*24*7 = 604800. Maximum value: 158112000.
+                    type: number
+                  snapshotSecondaryBackupConfig:
+                    description: |-
+                      Secondary snapshot backup configuration.
+                      Secondary snapshot backup configuration.
+                    items:
+                      properties:
+                        autoCopyVaults:
+                          description: |-
+                            Auto copy vault configuration list.
+                            Auto copy vault configuration list.
+                          items:
+                            properties:
+                              vaultId:
+                                description: |-
+                                  Vault ID.
+                                  Vault ID.
+                                type: string
+                              vaultRegion:
+                                description: |-
+                                  Vault region.
+                                  Vault region.
+                                type: string
+                            type: object
+                          type: array
+                        backupCustomAutoTime:
+                          description: |-
+                            Whether to use system auto time.
+                            Whether to use system auto time.
+                          type: boolean
+                        backupIntervalTime:
+                          description: |-
+                            Backup interval time.
+                            Backup interval time.
+                          type: number
+                        backupTimeBeg:
+                          description: |-
+                            Full backup start time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                            Backup start time. Range: [0-24*3600]. E.g. 0:00, 1:00, 2:00 are 0, 3600, 7200.
+                          type: number
+                        backupTimeEnd:
+                          description: |-
+                            Full backup end time. Value range: [0-24*3600]. For example, 0:00 AM, 1:00 AM, and 2:00 AM are represented by 0, 3600, and 7200, respectively.
+                            Backup end time. Range: [0-24*3600]. E.g. 0:00, 1:00, 2:00 are 0, 3600, 7200.
+                          type: number
+                        backupTriggerStrategy:
+                          description: |-
+                            Backup trigger strategy. Values: periodically (periodic auto backup), frequent (high-frequency backup).
+                            Backup trigger strategy. Values: `periodically` (periodic auto backup), `frequent` (high-frequency backup).
+                          type: string
+                        backupWeekDays:
+                          description: |-
+                            Backup week days array (length 7, Sunday to Saturday). Values: full, increment, none.
+                            Backup week days array (length 7, Sunday to Saturday). Values: full, increment, none.
+                          items:
+                            type: string
+                          type: array
+                        crossRegions:
+                          description: |-
+                            Cross-region backup target regions.
+                            Cross-region backup target regions.
+                          items:
+                            type: string
+                          type: array
+                        crossRegionsEnable:
+                          description: |-
+                            Whether cross-region backup is enabled. Values: yes, no.
+                            Whether cross-region backup is enabled. Values: `yes`, `no`.
+                          type: string
+                        reserveDuration:
+                          description: |-
+                            Backup retention period in seconds. Backups will be cleared after this period elapses. 7 days is represented by 3600247 = 604800. Maximum value: 158112000.
+                            Backup retention period in seconds. 7 days = 604800. Max: 158112000.
+                          type: number
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

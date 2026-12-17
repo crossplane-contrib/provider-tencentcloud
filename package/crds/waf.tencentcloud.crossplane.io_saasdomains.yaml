@@ -1,0 +1,924 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: saasdomains.waf.tencentcloud.crossplane.io
+spec:
+  group: waf.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: SaasDomain
+    listKind: SaasDomainList
+    plural: saasdomains
+    singular: saasdomain
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: SaasDomain is the Schema for the SaasDomains API. Provides a
+          resource to create a waf saas_domain
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: SaasDomainSpec defines the desired state of SaasDomain
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  activeCheck:
+                    description: |-
+                      Whether to enable active health detection, 0 represents disable and 1 represents enable.
+                      Whether to enable active health detection, 0 represents disable and 1 represents enable.
+                    type: number
+                  apiSafeStatus:
+                    description: |-
+                      Whether to enable api safe, 1 enable, 0 disable.
+                      Whether to enable api safe, 1 enable, 0 disable.
+                    type: number
+                  botStatus:
+                    description: |-
+                      Whether to enable bot, 1 enable, 0 disable.
+                      Whether to enable bot, 1 enable, 0 disable.
+                    type: number
+                  cert:
+                    description: |-
+                      Certificate content, When CertType=1, this parameter needs to be filled.
+                      Certificate content, When CertType=1, this parameter needs to be filled.
+                    type: string
+                  certType:
+                    description: |-
+                      Certificate type, 0 represents no certificate, CertType=1 represents self owned certificate, and 2 represents managed certificate.
+                      Certificate type, 0 represents no certificate, CertType=1 represents self owned certificate, and 2 represents managed certificate.
+                    type: number
+                  cipherTemplate:
+                    description: |-
+                      Encryption Suite Template, 0:default  1:Universal template 2:Security template 3:Custom template.
+                      Encryption Suite Template, 0:default  1:Universal template 2:Security template 3:Custom template.
+                    type: number
+                  ciphers:
+                    description: |-
+                      Encryption Suite Information.
+                      Encryption Suite Information.
+                    items:
+                      type: number
+                    type: array
+                  clsStatus:
+                    description: |-
+                      Whether to enable access logs, 1 enable, 0 disable.
+                      Whether to enable access logs, 1 enable, 0 disable.
+                    type: number
+                  domain:
+                    description: |-
+                      Domain names that require defense.
+                      Domain names that require defense.
+                    type: string
+                  httpsRewrite:
+                    description: |-
+                      Whether redirect to https, 1 will redirect and 0 will not.
+                      Whether redirect to https, 1 will redirect and 0 will not.
+                    type: number
+                  httpsUpstreamPort:
+                    description: |-
+                      Upstream port for https, When listen ports has https port and UpstreamScheme is HTTP, the current field needs to be filled.
+                      Upstream port for https, When listen ports has https port and UpstreamScheme is HTTP, the current field needs to be filled.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Unique ID of Instance.
+                      Unique ID of Instance.
+                    type: string
+                  ipHeaders:
+                    description: |-
+                      When is_cdn=3, this parameter needs to be filled in to indicate a custom header.
+                      When is_cdn=3, this parameter needs to be filled in to indicate a custom header.
+                    items:
+                      type: string
+                    type: array
+                  isCdn:
+                    description: |-
+                      Whether a proxy has been enabled before WAF, 0 no deployment, 1 deployment and use first IP in X-Forwarded-For as client IP, 2 deployment and use remote_addr as client IP, 3 deployment and use values of custom headers as client IP.
+                      Whether a proxy has been enabled before WAF, 0 no deployment, 1 deployment and use first IP in X-Forwarded-For as client IP, 2 deployment and use remote_addr as client IP, 3 deployment and use values of custom headers as client IP.
+                    type: number
+                  isHttp2:
+                    description: |-
+                      Whether enable HTTP2, Enabling HTTP2 requires HTTPS support, 1 means enabled, 0 does not.
+                      Whether enable HTTP2, Enabling HTTP2 requires HTTPS support, 1 means enabled, 0 does not.
+                    type: number
+                  isKeepAlive:
+                    description: |-
+                      Whether to enable keep-alive, 0 disable, 1 enable.
+                      Whether to enable keep-alive, 0 disable, 1 enable.
+                    type: string
+                  isWebsocket:
+                    description: |-
+                      Is WebSocket support enabled. 1 means enabled, 0 does not.
+                      Is WebSocket support enabled. 1 means enabled, 0 does not.
+                    type: number
+                  loadBalance:
+                    description: |-
+                      Load balancing strategy, where 0 represents polling and 1 represents IP hash and 2 weighted round robin.
+                      Load balancing strategy, where 0 represents polling and 1 represents IP hash and 2 weighted round robin.
+                    type: string
+                  ports:
+                    description: |-
+                      This field needs to be set for multiple ports in the upstream server.
+                      This field needs to be set for multiple ports in the upstream server.
+                    items:
+                      properties:
+                        port:
+                          description: |-
+                            Listening port.
+                            Listening port.
+                          type: string
+                        protocol:
+                          description: |-
+                            The listening protocol of listening port.
+                            The listening protocol of listening port.
+                          type: string
+                        upstreamPort:
+                          description: |-
+                            The upstream port for listening port.
+                            The upstream port for listening port.
+                          type: string
+                        upstreamProtocol:
+                          description: |-
+                            The upstream protocol for listening port.
+                            The upstream protocol for listening port.
+                          type: string
+                      type: object
+                    type: array
+                  privateKey:
+                    description: |-
+                      Certificate key, When CertType=1, this parameter needs to be filled.
+                      Certificate key, When CertType=1, this parameter needs to be filled.
+                    type: string
+                  proxyReadTimeout:
+                    description: |-
+                      300s.
+                      300s.
+                    type: number
+                  proxySendTimeout:
+                    description: |-
+                      300s.
+                      300s.
+                    type: number
+                  sniHost:
+                    description: |-
+                      When SniType=3, this parameter needs to be filled in to represent a custom host.
+                      When SniType=3, this parameter needs to be filled in to represent a custom host.
+                    type: string
+                  sniType:
+                    description: |-
+                      Sni type fo upstream, 0:disable SNI; 1:enable SNI and SNI equal original request host; 2:and SNI equal upstream host 3:enable SNI and equal customize host.
+                      Sni type fo upstream, 0:disable SNI; 1:enable SNI and SNI equal original request host; 2:and SNI equal upstream host 3:enable SNI and equal customize host.
+                    type: number
+                  srcList:
+                    description: |-
+                      Upstream IP List, When UpstreamType=0, this parameter needs to be filled.
+                      Upstream IP List, When UpstreamType=0, this parameter needs to be filled.
+                    items:
+                      type: string
+                    type: array
+                  sslId:
+                    description: |-
+                      Certificate ID, When CertType=2, this parameter needs to be filled.
+                      Certificate ID, When CertType=2, this parameter needs to be filled.
+                    type: string
+                  status:
+                    description: |-
+                      WAF switch status, 1: turn on WAF switch; 0: turn off WAF switch.
+                      WAF switch status, 1: turn on WAF switch; 0: turn off WAF switch.
+                    type: number
+                  tlsVersion:
+                    description: |-
+                      Version of TLS Protocol.
+                      Version of TLS Protocol.
+                    type: number
+                  upstreamDomain:
+                    description: |-
+                      Upstream domain, When UpstreamType=1, this parameter needs to be filled.
+                      Upstream domain, When UpstreamType=1, this parameter needs to be filled.
+                    type: string
+                  upstreamScheme:
+                    description: |-
+                      Upstream scheme for https, http or https.
+                      Upstream scheme for https, http or https.
+                    type: string
+                  upstreamType:
+                    description: |-
+                      Upstream type, 0 represents IP, 1 represents domain name.
+                      Upstream type, 0 represents IP, 1 represents domain name.
+                    type: number
+                  weights:
+                    description: |-
+                      Weight of each upstream.
+                      Weight of each upstream.
+                    items:
+                      type: number
+                    type: array
+                  xffReset:
+                    description: |-
+                      0:disable xff reset; 1:enable xff reset.
+                      0:disable xff reset; 1:enable xff reset.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  activeCheck:
+                    description: |-
+                      Whether to enable active health detection, 0 represents disable and 1 represents enable.
+                      Whether to enable active health detection, 0 represents disable and 1 represents enable.
+                    type: number
+                  apiSafeStatus:
+                    description: |-
+                      Whether to enable api safe, 1 enable, 0 disable.
+                      Whether to enable api safe, 1 enable, 0 disable.
+                    type: number
+                  botStatus:
+                    description: |-
+                      Whether to enable bot, 1 enable, 0 disable.
+                      Whether to enable bot, 1 enable, 0 disable.
+                    type: number
+                  cert:
+                    description: |-
+                      Certificate content, When CertType=1, this parameter needs to be filled.
+                      Certificate content, When CertType=1, this parameter needs to be filled.
+                    type: string
+                  certType:
+                    description: |-
+                      Certificate type, 0 represents no certificate, CertType=1 represents self owned certificate, and 2 represents managed certificate.
+                      Certificate type, 0 represents no certificate, CertType=1 represents self owned certificate, and 2 represents managed certificate.
+                    type: number
+                  cipherTemplate:
+                    description: |-
+                      Encryption Suite Template, 0:default  1:Universal template 2:Security template 3:Custom template.
+                      Encryption Suite Template, 0:default  1:Universal template 2:Security template 3:Custom template.
+                    type: number
+                  ciphers:
+                    description: |-
+                      Encryption Suite Information.
+                      Encryption Suite Information.
+                    items:
+                      type: number
+                    type: array
+                  clsStatus:
+                    description: |-
+                      Whether to enable access logs, 1 enable, 0 disable.
+                      Whether to enable access logs, 1 enable, 0 disable.
+                    type: number
+                  domain:
+                    description: |-
+                      Domain names that require defense.
+                      Domain names that require defense.
+                    type: string
+                  httpsRewrite:
+                    description: |-
+                      Whether redirect to https, 1 will redirect and 0 will not.
+                      Whether redirect to https, 1 will redirect and 0 will not.
+                    type: number
+                  httpsUpstreamPort:
+                    description: |-
+                      Upstream port for https, When listen ports has https port and UpstreamScheme is HTTP, the current field needs to be filled.
+                      Upstream port for https, When listen ports has https port and UpstreamScheme is HTTP, the current field needs to be filled.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Unique ID of Instance.
+                      Unique ID of Instance.
+                    type: string
+                  ipHeaders:
+                    description: |-
+                      When is_cdn=3, this parameter needs to be filled in to indicate a custom header.
+                      When is_cdn=3, this parameter needs to be filled in to indicate a custom header.
+                    items:
+                      type: string
+                    type: array
+                  isCdn:
+                    description: |-
+                      Whether a proxy has been enabled before WAF, 0 no deployment, 1 deployment and use first IP in X-Forwarded-For as client IP, 2 deployment and use remote_addr as client IP, 3 deployment and use values of custom headers as client IP.
+                      Whether a proxy has been enabled before WAF, 0 no deployment, 1 deployment and use first IP in X-Forwarded-For as client IP, 2 deployment and use remote_addr as client IP, 3 deployment and use values of custom headers as client IP.
+                    type: number
+                  isHttp2:
+                    description: |-
+                      Whether enable HTTP2, Enabling HTTP2 requires HTTPS support, 1 means enabled, 0 does not.
+                      Whether enable HTTP2, Enabling HTTP2 requires HTTPS support, 1 means enabled, 0 does not.
+                    type: number
+                  isKeepAlive:
+                    description: |-
+                      Whether to enable keep-alive, 0 disable, 1 enable.
+                      Whether to enable keep-alive, 0 disable, 1 enable.
+                    type: string
+                  isWebsocket:
+                    description: |-
+                      Is WebSocket support enabled. 1 means enabled, 0 does not.
+                      Is WebSocket support enabled. 1 means enabled, 0 does not.
+                    type: number
+                  loadBalance:
+                    description: |-
+                      Load balancing strategy, where 0 represents polling and 1 represents IP hash and 2 weighted round robin.
+                      Load balancing strategy, where 0 represents polling and 1 represents IP hash and 2 weighted round robin.
+                    type: string
+                  ports:
+                    description: |-
+                      This field needs to be set for multiple ports in the upstream server.
+                      This field needs to be set for multiple ports in the upstream server.
+                    items:
+                      properties:
+                        port:
+                          description: |-
+                            Listening port.
+                            Listening port.
+                          type: string
+                        protocol:
+                          description: |-
+                            The listening protocol of listening port.
+                            The listening protocol of listening port.
+                          type: string
+                        upstreamPort:
+                          description: |-
+                            The upstream port for listening port.
+                            The upstream port for listening port.
+                          type: string
+                        upstreamProtocol:
+                          description: |-
+                            The upstream protocol for listening port.
+                            The upstream protocol for listening port.
+                          type: string
+                      type: object
+                    type: array
+                  privateKey:
+                    description: |-
+                      Certificate key, When CertType=1, this parameter needs to be filled.
+                      Certificate key, When CertType=1, this parameter needs to be filled.
+                    type: string
+                  proxyReadTimeout:
+                    description: |-
+                      300s.
+                      300s.
+                    type: number
+                  proxySendTimeout:
+                    description: |-
+                      300s.
+                      300s.
+                    type: number
+                  sniHost:
+                    description: |-
+                      When SniType=3, this parameter needs to be filled in to represent a custom host.
+                      When SniType=3, this parameter needs to be filled in to represent a custom host.
+                    type: string
+                  sniType:
+                    description: |-
+                      Sni type fo upstream, 0:disable SNI; 1:enable SNI and SNI equal original request host; 2:and SNI equal upstream host 3:enable SNI and equal customize host.
+                      Sni type fo upstream, 0:disable SNI; 1:enable SNI and SNI equal original request host; 2:and SNI equal upstream host 3:enable SNI and equal customize host.
+                    type: number
+                  srcList:
+                    description: |-
+                      Upstream IP List, When UpstreamType=0, this parameter needs to be filled.
+                      Upstream IP List, When UpstreamType=0, this parameter needs to be filled.
+                    items:
+                      type: string
+                    type: array
+                  sslId:
+                    description: |-
+                      Certificate ID, When CertType=2, this parameter needs to be filled.
+                      Certificate ID, When CertType=2, this parameter needs to be filled.
+                    type: string
+                  status:
+                    description: |-
+                      WAF switch status, 1: turn on WAF switch; 0: turn off WAF switch.
+                      WAF switch status, 1: turn on WAF switch; 0: turn off WAF switch.
+                    type: number
+                  tlsVersion:
+                    description: |-
+                      Version of TLS Protocol.
+                      Version of TLS Protocol.
+                    type: number
+                  upstreamDomain:
+                    description: |-
+                      Upstream domain, When UpstreamType=1, this parameter needs to be filled.
+                      Upstream domain, When UpstreamType=1, this parameter needs to be filled.
+                    type: string
+                  upstreamScheme:
+                    description: |-
+                      Upstream scheme for https, http or https.
+                      Upstream scheme for https, http or https.
+                    type: string
+                  upstreamType:
+                    description: |-
+                      Upstream type, 0 represents IP, 1 represents domain name.
+                      Upstream type, 0 represents IP, 1 represents domain name.
+                    type: number
+                  weights:
+                    description: |-
+                      Weight of each upstream.
+                      Weight of each upstream.
+                    items:
+                      type: number
+                    type: array
+                  xffReset:
+                    description: |-
+                      0:disable xff reset; 1:enable xff reset.
+                      0:disable xff reset; 1:enable xff reset.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.domain is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.domain)
+                || (has(self.initProvider) && has(self.initProvider.domain))'
+            - message: spec.forProvider.instanceId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.instanceId)
+                || (has(self.initProvider) && has(self.initProvider.instanceId))'
+            - message: spec.forProvider.ports is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.ports)
+                || (has(self.initProvider) && has(self.initProvider.ports))'
+          status:
+            description: SaasDomainStatus defines the observed state of SaasDomain.
+            properties:
+              atProvider:
+                properties:
+                  activeCheck:
+                    description: |-
+                      Whether to enable active health detection, 0 represents disable and 1 represents enable.
+                      Whether to enable active health detection, 0 represents disable and 1 represents enable.
+                    type: number
+                  apiSafeStatus:
+                    description: |-
+                      Whether to enable api safe, 1 enable, 0 disable.
+                      Whether to enable api safe, 1 enable, 0 disable.
+                    type: number
+                  botStatus:
+                    description: |-
+                      Whether to enable bot, 1 enable, 0 disable.
+                      Whether to enable bot, 1 enable, 0 disable.
+                    type: number
+                  cert:
+                    description: |-
+                      Certificate content, When CertType=1, this parameter needs to be filled.
+                      Certificate content, When CertType=1, this parameter needs to be filled.
+                    type: string
+                  certType:
+                    description: |-
+                      Certificate type, 0 represents no certificate, CertType=1 represents self owned certificate, and 2 represents managed certificate.
+                      Certificate type, 0 represents no certificate, CertType=1 represents self owned certificate, and 2 represents managed certificate.
+                    type: number
+                  cipherTemplate:
+                    description: |-
+                      Encryption Suite Template, 0:default  1:Universal template 2:Security template 3:Custom template.
+                      Encryption Suite Template, 0:default  1:Universal template 2:Security template 3:Custom template.
+                    type: number
+                  ciphers:
+                    description: |-
+                      Encryption Suite Information.
+                      Encryption Suite Information.
+                    items:
+                      type: number
+                    type: array
+                  clsStatus:
+                    description: |-
+                      Whether to enable access logs, 1 enable, 0 disable.
+                      Whether to enable access logs, 1 enable, 0 disable.
+                    type: number
+                  domain:
+                    description: |-
+                      Domain names that require defense.
+                      Domain names that require defense.
+                    type: string
+                  domainId:
+                    description: |-
+                      Domain id.
+                      Domain id.
+                    type: string
+                  httpsRewrite:
+                    description: |-
+                      Whether redirect to https, 1 will redirect and 0 will not.
+                      Whether redirect to https, 1 will redirect and 0 will not.
+                    type: number
+                  httpsUpstreamPort:
+                    description: |-
+                      Upstream port for https, When listen ports has https port and UpstreamScheme is HTTP, the current field needs to be filled.
+                      Upstream port for https, When listen ports has https port and UpstreamScheme is HTTP, the current field needs to be filled.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Unique ID of Instance.
+                      Unique ID of Instance.
+                    type: string
+                  ipHeaders:
+                    description: |-
+                      When is_cdn=3, this parameter needs to be filled in to indicate a custom header.
+                      When is_cdn=3, this parameter needs to be filled in to indicate a custom header.
+                    items:
+                      type: string
+                    type: array
+                  isCdn:
+                    description: |-
+                      Whether a proxy has been enabled before WAF, 0 no deployment, 1 deployment and use first IP in X-Forwarded-For as client IP, 2 deployment and use remote_addr as client IP, 3 deployment and use values of custom headers as client IP.
+                      Whether a proxy has been enabled before WAF, 0 no deployment, 1 deployment and use first IP in X-Forwarded-For as client IP, 2 deployment and use remote_addr as client IP, 3 deployment and use values of custom headers as client IP.
+                    type: number
+                  isHttp2:
+                    description: |-
+                      Whether enable HTTP2, Enabling HTTP2 requires HTTPS support, 1 means enabled, 0 does not.
+                      Whether enable HTTP2, Enabling HTTP2 requires HTTPS support, 1 means enabled, 0 does not.
+                    type: number
+                  isKeepAlive:
+                    description: |-
+                      Whether to enable keep-alive, 0 disable, 1 enable.
+                      Whether to enable keep-alive, 0 disable, 1 enable.
+                    type: string
+                  isWebsocket:
+                    description: |-
+                      Is WebSocket support enabled. 1 means enabled, 0 does not.
+                      Is WebSocket support enabled. 1 means enabled, 0 does not.
+                    type: number
+                  loadBalance:
+                    description: |-
+                      Load balancing strategy, where 0 represents polling and 1 represents IP hash and 2 weighted round robin.
+                      Load balancing strategy, where 0 represents polling and 1 represents IP hash and 2 weighted round robin.
+                    type: string
+                  ports:
+                    description: |-
+                      This field needs to be set for multiple ports in the upstream server.
+                      This field needs to be set for multiple ports in the upstream server.
+                    items:
+                      properties:
+                        nginxServerId:
+                          description: |-
+                            Nginx server ID.
+                            Nginx server ID.
+                          type: string
+                        port:
+                          description: |-
+                            Listening port.
+                            Listening port.
+                          type: string
+                        protocol:
+                          description: |-
+                            The listening protocol of listening port.
+                            The listening protocol of listening port.
+                          type: string
+                        upstreamPort:
+                          description: |-
+                            The upstream port for listening port.
+                            The upstream port for listening port.
+                          type: string
+                        upstreamProtocol:
+                          description: |-
+                            The upstream protocol for listening port.
+                            The upstream protocol for listening port.
+                          type: string
+                      type: object
+                    type: array
+                  privateKey:
+                    description: |-
+                      Certificate key, When CertType=1, this parameter needs to be filled.
+                      Certificate key, When CertType=1, this parameter needs to be filled.
+                    type: string
+                  proxyReadTimeout:
+                    description: |-
+                      300s.
+                      300s.
+                    type: number
+                  proxySendTimeout:
+                    description: |-
+                      300s.
+                      300s.
+                    type: number
+                  sniHost:
+                    description: |-
+                      When SniType=3, this parameter needs to be filled in to represent a custom host.
+                      When SniType=3, this parameter needs to be filled in to represent a custom host.
+                    type: string
+                  sniType:
+                    description: |-
+                      Sni type fo upstream, 0:disable SNI; 1:enable SNI and SNI equal original request host; 2:and SNI equal upstream host 3:enable SNI and equal customize host.
+                      Sni type fo upstream, 0:disable SNI; 1:enable SNI and SNI equal original request host; 2:and SNI equal upstream host 3:enable SNI and equal customize host.
+                    type: number
+                  srcList:
+                    description: |-
+                      Upstream IP List, When UpstreamType=0, this parameter needs to be filled.
+                      Upstream IP List, When UpstreamType=0, this parameter needs to be filled.
+                    items:
+                      type: string
+                    type: array
+                  sslId:
+                    description: |-
+                      Certificate ID, When CertType=2, this parameter needs to be filled.
+                      Certificate ID, When CertType=2, this parameter needs to be filled.
+                    type: string
+                  status:
+                    description: |-
+                      WAF switch status, 1: turn on WAF switch; 0: turn off WAF switch.
+                      WAF switch status, 1: turn on WAF switch; 0: turn off WAF switch.
+                    type: number
+                  tlsVersion:
+                    description: |-
+                      Version of TLS Protocol.
+                      Version of TLS Protocol.
+                    type: number
+                  upstreamDomain:
+                    description: |-
+                      Upstream domain, When UpstreamType=1, this parameter needs to be filled.
+                      Upstream domain, When UpstreamType=1, this parameter needs to be filled.
+                    type: string
+                  upstreamScheme:
+                    description: |-
+                      Upstream scheme for https, http or https.
+                      Upstream scheme for https, http or https.
+                    type: string
+                  upstreamType:
+                    description: |-
+                      Upstream type, 0 represents IP, 1 represents domain name.
+                      Upstream type, 0 represents IP, 1 represents domain name.
+                    type: number
+                  weights:
+                    description: |-
+                      Weight of each upstream.
+                      Weight of each upstream.
+                    items:
+                      type: number
+                    type: array
+                  xffReset:
+                    description: |-
+                      0:disable xff reset; 1:enable xff reset.
+                      0:disable xff reset; 1:enable xff reset.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

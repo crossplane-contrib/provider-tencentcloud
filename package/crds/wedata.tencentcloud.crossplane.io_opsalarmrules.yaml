@@ -1,0 +1,1243 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: opsalarmrules.wedata.tencentcloud.crossplane.io
+spec:
+  group: wedata.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: OpsAlarmRule
+    listKind: OpsAlarmRuleList
+    plural: opsalarmrules
+    singular: opsalarmrule
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: OpsAlarmRule is the Schema for the OpsAlarmRules API. Provides
+          a resource to create a wedata ops alarm rule
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: OpsAlarmRuleSpec defines the desired state of OpsAlarmRule
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  alarmGroups:
+                    description: |-
+                      Alarm receiver configuration information.
+                      Alarm receiver configuration information.
+                    items:
+                      properties:
+                        alarmEscalationInterval:
+                          description: |-
+                            Alarm escalation interval.
+                            Alarm escalation interval.
+                          type: number
+                        alarmEscalationRecipientIds:
+                          description: |-
+                            Alarm escalator ID list. If the alarm receiver or the upper escalator does not confirm the alarm within the alarm interval, the alarm will be sent to the next level escalator.
+                            Alarm escalator ID list. If the alarm receiver or the upper escalator does not confirm the alarm within the alarm interval, the alarm will be sent to the next level escalator.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        alarmRecipientIds:
+                          description: |-
+                            Depending on the type of AlarmRecipientType, this list has different business IDs: 1 (Specified Person): Alarm Recipient ID List; 2 (Task Responsible Person): No configuration required; 3 (Duty Roster): Duty Roster ID List.
+                            Depending on the type of AlarmRecipientType, this list has different business IDs: 1 (Specified Person): Alarm Recipient ID List; 2 (Task Responsible Person): No configuration required; 3 (Duty Roster): Duty Roster ID List.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        alarmRecipientType:
+                          description: |-
+                            Alarm Recipient Type: 1. Designated Personnel, 2. Task Responsible Personnel, 3. Duty Roster (Default: 1. Designated Personnel).
+                            Alarm Recipient Type: 1. Designated Personnel, 2. Task Responsible Personnel, 3. Duty Roster (Default: 1. Designated Personnel).
+                          type: number
+                        alarmWays:
+                          description: |-
+                            Alert Channels: 1: Email, 2: SMS, 3: WeChat, 4: Voice, 5: WeChat Enterprise, 6: Http, 7: WeChat Enterprise Group, 8: Lark Group, 9: DingTalk Group, 10: Slack Group, 11: Teams Group (Default: Email), Only one channel can be selected.
+                            Alert Channels: 1: Email, 2: SMS, 3: WeChat, 4: Voice, 5: WeChat Enterprise, 6: Http, 7: WeChat Enterprise Group, 8: Lark Group, 9: DingTalk Group, 10: Slack Group, 11: Teams Group (Default: Email), Only one channel can be selected.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        notificationFatigue:
+                          description: |-
+                            Alarm notification fatigue configuration.
+                            Alarm notification fatigue configuration.
+                          items:
+                            properties:
+                              notifyCount:
+                                description: |-
+                                  Number of alarms.
+                                  Number of alarms.
+                                type: number
+                              notifyInterval:
+                                description: |-
+                                  Alarm interval, in minutes.
+                                  Alarm interval, in minutes.
+                                type: number
+                              quietIntervals:
+                                description: |-
+                                  Do not disturb time, for example, the example value [{DaysOfWeek: [1, 2], StartTime: "00:00:00", EndTime: "09:00:00"}] means do not disturb from 00:00 to 09:00 every Monday and Tuesday.
+                                  Do not disturb time, for example, the example value [{DaysOfWeek: [1, 2], StartTime: "00:00:00", EndTime: "09:00:00"}] means do not disturb from 00:00 to 09:00 every Monday and Tuesday.
+                                items:
+                                  properties:
+                                    daysOfWeek:
+                                      description: |-
+                                        According to the ISO standard, 1 represents Monday and 7 represents Sunday.
+                                        According to the ISO standard, 1 represents Monday and 7 represents Sunday.
+                                      items:
+                                        type: number
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    endTime:
+                                      description: |-
+                                        End time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                        End time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                      type: string
+                                    startTime:
+                                      description: |-
+                                        Start time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                        Start time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        webHooks:
+                          description: |-
+                            List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                            List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                          items:
+                            properties:
+                              alarmWay:
+                                description: |-
+                                  Alert channel value: 7. Enterprise WeChat group, 8. Feishu group, 9. DingTalk group, 10. Slack group, 11. Teams group.
+                                  Alert channel value: 7. Enterprise WeChat group, 8. Feishu group, 9. DingTalk group, 10. Slack group, 11. Teams group.
+                                type: string
+                              webHooks:
+                                description: |-
+                                  List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                                  List of webhook addresses for the alarm group.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  alarmLevel:
+                    description: |-
+                      Alarm level: 1. Normal, 2. Major, 3. Urgent (default 1. Normal).
+                      Alarm level: 1. Normal, 2. Major, 3. Urgent (default 1. Normal).
+                    type: number
+                  alarmRuleDetail:
+                    description: |-
+                      Alarm rule configuration information: Success alarms do not require configuration. Failure alarms can be configured as either first-failure alarms or all retry failure alarms. Timeout configuration requires the timeout type and timeout threshold. Project fluctuation alarms require the fluctuation rate and anti-shake period.
+                      Alarm rule configuration information: Success alarms do not require configuration. Failure alarms can be configured as either first-failure alarms or all retry failure alarms. Timeout configuration requires the timeout type and timeout threshold. Project fluctuation alarms require the fluctuation rate and anti-shake period.
+                    items:
+                      properties:
+                        dataBackfillOrRerunTimeOutExtInfo:
+                          description: |-
+                            Detailed configuration of re-running and re-recording instance timeout.
+                            Detailed configuration of re-running and re-recording instance timeout.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Specify the timeout value in hours. The default value is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  The timeout value is specified in minutes. The default value is 1.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                type: number
+                              scheduleTimeZone:
+                                description: |-
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                type: string
+                              type:
+                                description: |-
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                type: number
+                            type: object
+                          type: array
+                        dataBackfillOrRerunTrigger:
+                          description: |-
+                            Re-recording trigger timing: 1 - Triggered by the first failure; 2 - Triggered by completion of all retries.
+                            Re-recording trigger timing: 1 - Triggered by the first failure; 2 - Triggered by completion of all retries.
+                          type: number
+                        projectInstanceStatisticsAlarmInfoList:
+                          description: |-
+                            Project fluctuation alarm configuration details.
+                            Project fluctuation alarm configuration details.
+                          items:
+                            properties:
+                              alarmType:
+                                description: |-
+                                  Alarm type: projectFailureInstanceUpwardFluctuationAlarm: Failure instance upward fluctuation alarm; projectSuccessInstanceDownwardFluctuationAlarm: Success instance downward fluctuation alarm.
+                                  Alarm type: projectFailureInstanceUpwardFluctuationAlarm: Failure instance upward fluctuation alarm; projectSuccessInstanceDownwardFluctuationAlarm: Success instance downward fluctuation alarm.
+                                type: string
+                              instanceCount:
+                                description: |-
+                                  The cumulative number of instances on the day; the downward fluctuation of the number of failed instances on the day.
+                                  The cumulative number of instances on the day; the downward fluctuation of the number of failed instances on the day.
+                                type: number
+                              instanceThresholdCount:
+                                description: |-
+                                  The cumulative instance number fluctuation threshold.
+                                  The cumulative instance number fluctuation threshold.
+                                type: number
+                              instanceThresholdCountPercent:
+                                description: |-
+                                  The alarm threshold for the proportion of instance successes fluctuating downwards; the alarm threshold for the proportion of instance failures fluctuating upwards.
+                                  The alarm threshold for the proportion of instance successes fluctuating downwards; the alarm threshold for the proportion of instance failures fluctuating upwards.
+                                type: number
+                              isCumulant:
+                                description: |-
+                                  Whether to calculate cumulatively, false: continuous, true: cumulative.
+                                  Whether to calculate cumulatively, false: continuous, true: cumulative.
+                                type: boolean
+                              stabilizeStatisticsCycle:
+                                description: |-
+                                  Stability statistics period (number of anti-shake configuration statistics periods).
+                                  Stability statistics period (number of anti-shake configuration statistics periods).
+                                type: number
+                              stabilizeThreshold:
+                                description: |-
+                                  Stability threshold (number of statistical cycles for anti-shake configuration).
+                                  Stability threshold (number of statistical cycles for anti-shake configuration).
+                                type: number
+                            type: object
+                          type: array
+                        reconciliationExtInfo:
+                          description: |-
+                            Offline integrated reconciliation alarm configuration information.
+                            Offline integrated reconciliation alarm configuration information.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Reconciliation task timeout threshold: hours, default is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  Reconciliation task timeout threshold: minutes, default is 1.
+                                type: number
+                              mismatchCount:
+                                description: |-
+                                  Reconciliation inconsistency threshold, RuleType=reconciliationMismatch. This field needs to be configured and has no default value.
+                                  Reconciliation inconsistency threshold, RuleType=reconciliationMismatch. This field needs to be configured and has no default value.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Offline alarm rule types: reconciliationFailure: Offline reconciliation failure alarm; reconciliationOvertime: Offline reconciliation task timeout alarm (timeout must be configured); reconciliationMismatch: Offline reconciliation mismatch alarm (mismatch threshold must be configured).
+                                type: string
+                            type: object
+                          type: array
+                        timeOutExtInfo:
+                          description: |-
+                            Periodic instance timeout configuration details.
+                            Periodic instance timeout configuration details.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Specify the timeout value in hours. The default value is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  The timeout value is specified in minutes. The default value is 1.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                type: number
+                              scheduleTimeZone:
+                                description: |-
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                type: string
+                              type:
+                                description: |-
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                type: number
+                            type: object
+                          type: array
+                        trigger:
+                          description: |-
+                            Failure trigger timing: 1 - Triggered on first failure; 2 -- Triggered when all retries complete (default).
+                            Failure trigger timing: 1 - Triggered on first failure; 2 -- Triggered when all retries complete (default).
+                          type: number
+                      type: object
+                    type: array
+                  alarmRuleName:
+                    description: |-
+                      Alert rule name.
+                      Alert rule name.
+                    type: string
+                  alarmTypes:
+                    description: |-
+                      Alarm Rule Monitoring Types: failure: failure alarm; overtime: timeout alarm; success: success alarm; backTrackingOrRerunSuccess: backTrackingOrRerunSuccess: backTrackingOrRerunFailure: backTrackingOrRerunFailure. Project Fluctuation Alarms: projectFailureInstanceUpwardFluctuationAlarm: alarm if the upward fluctuation rate of failed instances exceeds the threshold. projectSuccessInstanceDownwardFluctuationAlarm: alarm if the downward fluctuation rate of successful instances exceeds the threshold. Offline Integration Task Reconciliation Alarms: reconciliationFailure: offline reconciliation task failure alarm; reconciliationOvertime: offline reconciliation task timeout alarm; reconciliationMismatch: alarm if the number of inconsistent entries in a data reconciliation task exceeds the threshold. Example value: ["failure"].
+                      Alarm Rule Monitoring Types: failure: failure alarm; overtime: timeout alarm; success: success alarm; backTrackingOrRerunSuccess: backTrackingOrRerunSuccess: backTrackingOrRerunFailure: backTrackingOrRerunFailure. Project Fluctuation Alarms: projectFailureInstanceUpwardFluctuationAlarm: alarm if the upward fluctuation rate of failed instances exceeds the threshold. projectSuccessInstanceDownwardFluctuationAlarm: alarm if the downward fluctuation rate of successful instances exceeds the threshold. Offline Integration Task Reconciliation Alarms: reconciliationFailure: offline reconciliation task failure alarm; reconciliationOvertime: offline reconciliation task timeout alarm; reconciliationMismatch: alarm if the number of inconsistent entries in a data reconciliation task exceeds the threshold. Example value: ["failure"].
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  description:
+                    description: |-
+                      Alarm rule description.
+                      Alarm rule description.
+                    type: string
+                  monitorObjectIds:
+                    description: |-
+                      A list of monitored object business IDs. Different business IDs are passed in based on the MonitorType setting. For example, 1 (Task) - MonitorObjectIds is a list of task IDs; 2 (Workflow) - MonitorObjectIds is a list of workflow IDs (workflow IDs can be obtained from the ListWorkflows interface); 3 (Project) - MonitorObjectIds is a list of project IDs. Example value: ["ddc"].
+                      A list of monitored object business IDs. Different business IDs are passed in based on the MonitorType setting. For example, 1 (Task) - MonitorObjectIds is a list of task IDs; 2 (Workflow) - MonitorObjectIds is a list of workflow IDs (workflow IDs can be obtained from the ListWorkflows interface); 3 (Project) - MonitorObjectIds is a list of project IDs. Example value: ["ddc"].
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  monitorObjectType:
+                    description: |-
+                      Monitoring object type, Task-based monitoring: Configurable by task/workflow/project: 1. Task, 2. Workflow, 3. Project (default is 1. Task). Project-based monitoring: Alerts for overall project task fluctuations, 7: Project fluctuation monitoring alerts.
+                      Monitoring object type, Task-based monitoring: Configurable by task/workflow/project: 1. Task, 2. Workflow, 3. Project (default is 1. Task). Project-based monitoring: Alerts for overall project task fluctuations, 7: Project fluctuation monitoring alerts.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  alarmGroups:
+                    description: |-
+                      Alarm receiver configuration information.
+                      Alarm receiver configuration information.
+                    items:
+                      properties:
+                        alarmEscalationInterval:
+                          description: |-
+                            Alarm escalation interval.
+                            Alarm escalation interval.
+                          type: number
+                        alarmEscalationRecipientIds:
+                          description: |-
+                            Alarm escalator ID list. If the alarm receiver or the upper escalator does not confirm the alarm within the alarm interval, the alarm will be sent to the next level escalator.
+                            Alarm escalator ID list. If the alarm receiver or the upper escalator does not confirm the alarm within the alarm interval, the alarm will be sent to the next level escalator.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        alarmRecipientIds:
+                          description: |-
+                            Depending on the type of AlarmRecipientType, this list has different business IDs: 1 (Specified Person): Alarm Recipient ID List; 2 (Task Responsible Person): No configuration required; 3 (Duty Roster): Duty Roster ID List.
+                            Depending on the type of AlarmRecipientType, this list has different business IDs: 1 (Specified Person): Alarm Recipient ID List; 2 (Task Responsible Person): No configuration required; 3 (Duty Roster): Duty Roster ID List.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        alarmRecipientType:
+                          description: |-
+                            Alarm Recipient Type: 1. Designated Personnel, 2. Task Responsible Personnel, 3. Duty Roster (Default: 1. Designated Personnel).
+                            Alarm Recipient Type: 1. Designated Personnel, 2. Task Responsible Personnel, 3. Duty Roster (Default: 1. Designated Personnel).
+                          type: number
+                        alarmWays:
+                          description: |-
+                            Alert Channels: 1: Email, 2: SMS, 3: WeChat, 4: Voice, 5: WeChat Enterprise, 6: Http, 7: WeChat Enterprise Group, 8: Lark Group, 9: DingTalk Group, 10: Slack Group, 11: Teams Group (Default: Email), Only one channel can be selected.
+                            Alert Channels: 1: Email, 2: SMS, 3: WeChat, 4: Voice, 5: WeChat Enterprise, 6: Http, 7: WeChat Enterprise Group, 8: Lark Group, 9: DingTalk Group, 10: Slack Group, 11: Teams Group (Default: Email), Only one channel can be selected.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        notificationFatigue:
+                          description: |-
+                            Alarm notification fatigue configuration.
+                            Alarm notification fatigue configuration.
+                          items:
+                            properties:
+                              notifyCount:
+                                description: |-
+                                  Number of alarms.
+                                  Number of alarms.
+                                type: number
+                              notifyInterval:
+                                description: |-
+                                  Alarm interval, in minutes.
+                                  Alarm interval, in minutes.
+                                type: number
+                              quietIntervals:
+                                description: |-
+                                  Do not disturb time, for example, the example value [{DaysOfWeek: [1, 2], StartTime: "00:00:00", EndTime: "09:00:00"}] means do not disturb from 00:00 to 09:00 every Monday and Tuesday.
+                                  Do not disturb time, for example, the example value [{DaysOfWeek: [1, 2], StartTime: "00:00:00", EndTime: "09:00:00"}] means do not disturb from 00:00 to 09:00 every Monday and Tuesday.
+                                items:
+                                  properties:
+                                    daysOfWeek:
+                                      description: |-
+                                        According to the ISO standard, 1 represents Monday and 7 represents Sunday.
+                                        According to the ISO standard, 1 represents Monday and 7 represents Sunday.
+                                      items:
+                                        type: number
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    endTime:
+                                      description: |-
+                                        End time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                        End time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                      type: string
+                                    startTime:
+                                      description: |-
+                                        Start time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                        Start time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        webHooks:
+                          description: |-
+                            List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                            List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                          items:
+                            properties:
+                              alarmWay:
+                                description: |-
+                                  Alert channel value: 7. Enterprise WeChat group, 8. Feishu group, 9. DingTalk group, 10. Slack group, 11. Teams group.
+                                  Alert channel value: 7. Enterprise WeChat group, 8. Feishu group, 9. DingTalk group, 10. Slack group, 11. Teams group.
+                                type: string
+                              webHooks:
+                                description: |-
+                                  List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                                  List of webhook addresses for the alarm group.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  alarmLevel:
+                    description: |-
+                      Alarm level: 1. Normal, 2. Major, 3. Urgent (default 1. Normal).
+                      Alarm level: 1. Normal, 2. Major, 3. Urgent (default 1. Normal).
+                    type: number
+                  alarmRuleDetail:
+                    description: |-
+                      Alarm rule configuration information: Success alarms do not require configuration. Failure alarms can be configured as either first-failure alarms or all retry failure alarms. Timeout configuration requires the timeout type and timeout threshold. Project fluctuation alarms require the fluctuation rate and anti-shake period.
+                      Alarm rule configuration information: Success alarms do not require configuration. Failure alarms can be configured as either first-failure alarms or all retry failure alarms. Timeout configuration requires the timeout type and timeout threshold. Project fluctuation alarms require the fluctuation rate and anti-shake period.
+                    items:
+                      properties:
+                        dataBackfillOrRerunTimeOutExtInfo:
+                          description: |-
+                            Detailed configuration of re-running and re-recording instance timeout.
+                            Detailed configuration of re-running and re-recording instance timeout.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Specify the timeout value in hours. The default value is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  The timeout value is specified in minutes. The default value is 1.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                type: number
+                              scheduleTimeZone:
+                                description: |-
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                type: string
+                              type:
+                                description: |-
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                type: number
+                            type: object
+                          type: array
+                        dataBackfillOrRerunTrigger:
+                          description: |-
+                            Re-recording trigger timing: 1 - Triggered by the first failure; 2 - Triggered by completion of all retries.
+                            Re-recording trigger timing: 1 - Triggered by the first failure; 2 - Triggered by completion of all retries.
+                          type: number
+                        projectInstanceStatisticsAlarmInfoList:
+                          description: |-
+                            Project fluctuation alarm configuration details.
+                            Project fluctuation alarm configuration details.
+                          items:
+                            properties:
+                              alarmType:
+                                description: |-
+                                  Alarm type: projectFailureInstanceUpwardFluctuationAlarm: Failure instance upward fluctuation alarm; projectSuccessInstanceDownwardFluctuationAlarm: Success instance downward fluctuation alarm.
+                                  Alarm type: projectFailureInstanceUpwardFluctuationAlarm: Failure instance upward fluctuation alarm; projectSuccessInstanceDownwardFluctuationAlarm: Success instance downward fluctuation alarm.
+                                type: string
+                              instanceCount:
+                                description: |-
+                                  The cumulative number of instances on the day; the downward fluctuation of the number of failed instances on the day.
+                                  The cumulative number of instances on the day; the downward fluctuation of the number of failed instances on the day.
+                                type: number
+                              instanceThresholdCount:
+                                description: |-
+                                  The cumulative instance number fluctuation threshold.
+                                  The cumulative instance number fluctuation threshold.
+                                type: number
+                              instanceThresholdCountPercent:
+                                description: |-
+                                  The alarm threshold for the proportion of instance successes fluctuating downwards; the alarm threshold for the proportion of instance failures fluctuating upwards.
+                                  The alarm threshold for the proportion of instance successes fluctuating downwards; the alarm threshold for the proportion of instance failures fluctuating upwards.
+                                type: number
+                              isCumulant:
+                                description: |-
+                                  Whether to calculate cumulatively, false: continuous, true: cumulative.
+                                  Whether to calculate cumulatively, false: continuous, true: cumulative.
+                                type: boolean
+                              stabilizeStatisticsCycle:
+                                description: |-
+                                  Stability statistics period (number of anti-shake configuration statistics periods).
+                                  Stability statistics period (number of anti-shake configuration statistics periods).
+                                type: number
+                              stabilizeThreshold:
+                                description: |-
+                                  Stability threshold (number of statistical cycles for anti-shake configuration).
+                                  Stability threshold (number of statistical cycles for anti-shake configuration).
+                                type: number
+                            type: object
+                          type: array
+                        reconciliationExtInfo:
+                          description: |-
+                            Offline integrated reconciliation alarm configuration information.
+                            Offline integrated reconciliation alarm configuration information.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Reconciliation task timeout threshold: hours, default is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  Reconciliation task timeout threshold: minutes, default is 1.
+                                type: number
+                              mismatchCount:
+                                description: |-
+                                  Reconciliation inconsistency threshold, RuleType=reconciliationMismatch. This field needs to be configured and has no default value.
+                                  Reconciliation inconsistency threshold, RuleType=reconciliationMismatch. This field needs to be configured and has no default value.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Offline alarm rule types: reconciliationFailure: Offline reconciliation failure alarm; reconciliationOvertime: Offline reconciliation task timeout alarm (timeout must be configured); reconciliationMismatch: Offline reconciliation mismatch alarm (mismatch threshold must be configured).
+                                type: string
+                            type: object
+                          type: array
+                        timeOutExtInfo:
+                          description: |-
+                            Periodic instance timeout configuration details.
+                            Periodic instance timeout configuration details.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Specify the timeout value in hours. The default value is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  The timeout value is specified in minutes. The default value is 1.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                type: number
+                              scheduleTimeZone:
+                                description: |-
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                type: string
+                              type:
+                                description: |-
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                type: number
+                            type: object
+                          type: array
+                        trigger:
+                          description: |-
+                            Failure trigger timing: 1 - Triggered on first failure; 2 -- Triggered when all retries complete (default).
+                            Failure trigger timing: 1 - Triggered on first failure; 2 -- Triggered when all retries complete (default).
+                          type: number
+                      type: object
+                    type: array
+                  alarmRuleName:
+                    description: |-
+                      Alert rule name.
+                      Alert rule name.
+                    type: string
+                  alarmTypes:
+                    description: |-
+                      Alarm Rule Monitoring Types: failure: failure alarm; overtime: timeout alarm; success: success alarm; backTrackingOrRerunSuccess: backTrackingOrRerunSuccess: backTrackingOrRerunFailure: backTrackingOrRerunFailure. Project Fluctuation Alarms: projectFailureInstanceUpwardFluctuationAlarm: alarm if the upward fluctuation rate of failed instances exceeds the threshold. projectSuccessInstanceDownwardFluctuationAlarm: alarm if the downward fluctuation rate of successful instances exceeds the threshold. Offline Integration Task Reconciliation Alarms: reconciliationFailure: offline reconciliation task failure alarm; reconciliationOvertime: offline reconciliation task timeout alarm; reconciliationMismatch: alarm if the number of inconsistent entries in a data reconciliation task exceeds the threshold. Example value: ["failure"].
+                      Alarm Rule Monitoring Types: failure: failure alarm; overtime: timeout alarm; success: success alarm; backTrackingOrRerunSuccess: backTrackingOrRerunSuccess: backTrackingOrRerunFailure: backTrackingOrRerunFailure. Project Fluctuation Alarms: projectFailureInstanceUpwardFluctuationAlarm: alarm if the upward fluctuation rate of failed instances exceeds the threshold. projectSuccessInstanceDownwardFluctuationAlarm: alarm if the downward fluctuation rate of successful instances exceeds the threshold. Offline Integration Task Reconciliation Alarms: reconciliationFailure: offline reconciliation task failure alarm; reconciliationOvertime: offline reconciliation task timeout alarm; reconciliationMismatch: alarm if the number of inconsistent entries in a data reconciliation task exceeds the threshold. Example value: ["failure"].
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  description:
+                    description: |-
+                      Alarm rule description.
+                      Alarm rule description.
+                    type: string
+                  monitorObjectIds:
+                    description: |-
+                      A list of monitored object business IDs. Different business IDs are passed in based on the MonitorType setting. For example, 1 (Task) - MonitorObjectIds is a list of task IDs; 2 (Workflow) - MonitorObjectIds is a list of workflow IDs (workflow IDs can be obtained from the ListWorkflows interface); 3 (Project) - MonitorObjectIds is a list of project IDs. Example value: ["ddc"].
+                      A list of monitored object business IDs. Different business IDs are passed in based on the MonitorType setting. For example, 1 (Task) - MonitorObjectIds is a list of task IDs; 2 (Workflow) - MonitorObjectIds is a list of workflow IDs (workflow IDs can be obtained from the ListWorkflows interface); 3 (Project) - MonitorObjectIds is a list of project IDs. Example value: ["ddc"].
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  monitorObjectType:
+                    description: |-
+                      Monitoring object type, Task-based monitoring: Configurable by task/workflow/project: 1. Task, 2. Workflow, 3. Project (default is 1. Task). Project-based monitoring: Alerts for overall project task fluctuations, 7: Project fluctuation monitoring alerts.
+                      Monitoring object type, Task-based monitoring: Configurable by task/workflow/project: 1. Task, 2. Workflow, 3. Project (default is 1. Task). Project-based monitoring: Alerts for overall project task fluctuations, 7: Project fluctuation monitoring alerts.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.alarmGroups is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.alarmGroups)
+                || (has(self.initProvider) && has(self.initProvider.alarmGroups))'
+            - message: spec.forProvider.alarmRuleName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.alarmRuleName)
+                || (has(self.initProvider) && has(self.initProvider.alarmRuleName))'
+            - message: spec.forProvider.alarmTypes is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.alarmTypes)
+                || (has(self.initProvider) && has(self.initProvider.alarmTypes))'
+            - message: spec.forProvider.monitorObjectIds is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.monitorObjectIds)
+                || (has(self.initProvider) && has(self.initProvider.monitorObjectIds))'
+            - message: spec.forProvider.projectId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.projectId)
+                || (has(self.initProvider) && has(self.initProvider.projectId))'
+          status:
+            description: OpsAlarmRuleStatus defines the observed state of OpsAlarmRule.
+            properties:
+              atProvider:
+                properties:
+                  alarmGroups:
+                    description: |-
+                      Alarm receiver configuration information.
+                      Alarm receiver configuration information.
+                    items:
+                      properties:
+                        alarmEscalationInterval:
+                          description: |-
+                            Alarm escalation interval.
+                            Alarm escalation interval.
+                          type: number
+                        alarmEscalationRecipientIds:
+                          description: |-
+                            Alarm escalator ID list. If the alarm receiver or the upper escalator does not confirm the alarm within the alarm interval, the alarm will be sent to the next level escalator.
+                            Alarm escalator ID list. If the alarm receiver or the upper escalator does not confirm the alarm within the alarm interval, the alarm will be sent to the next level escalator.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        alarmRecipientIds:
+                          description: |-
+                            Depending on the type of AlarmRecipientType, this list has different business IDs: 1 (Specified Person): Alarm Recipient ID List; 2 (Task Responsible Person): No configuration required; 3 (Duty Roster): Duty Roster ID List.
+                            Depending on the type of AlarmRecipientType, this list has different business IDs: 1 (Specified Person): Alarm Recipient ID List; 2 (Task Responsible Person): No configuration required; 3 (Duty Roster): Duty Roster ID List.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        alarmRecipientType:
+                          description: |-
+                            Alarm Recipient Type: 1. Designated Personnel, 2. Task Responsible Personnel, 3. Duty Roster (Default: 1. Designated Personnel).
+                            Alarm Recipient Type: 1. Designated Personnel, 2. Task Responsible Personnel, 3. Duty Roster (Default: 1. Designated Personnel).
+                          type: number
+                        alarmWays:
+                          description: |-
+                            Alert Channels: 1: Email, 2: SMS, 3: WeChat, 4: Voice, 5: WeChat Enterprise, 6: Http, 7: WeChat Enterprise Group, 8: Lark Group, 9: DingTalk Group, 10: Slack Group, 11: Teams Group (Default: Email), Only one channel can be selected.
+                            Alert Channels: 1: Email, 2: SMS, 3: WeChat, 4: Voice, 5: WeChat Enterprise, 6: Http, 7: WeChat Enterprise Group, 8: Lark Group, 9: DingTalk Group, 10: Slack Group, 11: Teams Group (Default: Email), Only one channel can be selected.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        notificationFatigue:
+                          description: |-
+                            Alarm notification fatigue configuration.
+                            Alarm notification fatigue configuration.
+                          items:
+                            properties:
+                              notifyCount:
+                                description: |-
+                                  Number of alarms.
+                                  Number of alarms.
+                                type: number
+                              notifyInterval:
+                                description: |-
+                                  Alarm interval, in minutes.
+                                  Alarm interval, in minutes.
+                                type: number
+                              quietIntervals:
+                                description: |-
+                                  Do not disturb time, for example, the example value [{DaysOfWeek: [1, 2], StartTime: "00:00:00", EndTime: "09:00:00"}] means do not disturb from 00:00 to 09:00 every Monday and Tuesday.
+                                  Do not disturb time, for example, the example value [{DaysOfWeek: [1, 2], StartTime: "00:00:00", EndTime: "09:00:00"}] means do not disturb from 00:00 to 09:00 every Monday and Tuesday.
+                                items:
+                                  properties:
+                                    daysOfWeek:
+                                      description: |-
+                                        According to the ISO standard, 1 represents Monday and 7 represents Sunday.
+                                        According to the ISO standard, 1 represents Monday and 7 represents Sunday.
+                                      items:
+                                        type: number
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    endTime:
+                                      description: |-
+                                        End time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                        End time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                      type: string
+                                    startTime:
+                                      description: |-
+                                        Start time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                        Start time, with precision of hours, minutes, and seconds, in the format of HH:mm:ss.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        webHooks:
+                          description: |-
+                            List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                            List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                          items:
+                            properties:
+                              alarmWay:
+                                description: |-
+                                  Alert channel value: 7. Enterprise WeChat group, 8. Feishu group, 9. DingTalk group, 10. Slack group, 11. Teams group.
+                                  Alert channel value: 7. Enterprise WeChat group, 8. Feishu group, 9. DingTalk group, 10. Slack group, 11. Teams group.
+                                type: string
+                              webHooks:
+                                description: |-
+                                  List of webhook addresses for corporate WeChat groups, Feishu groups, DingTalk groups, Slack groups, and Teams groups.
+                                  List of webhook addresses for the alarm group.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  alarmLevel:
+                    description: |-
+                      Alarm level: 1. Normal, 2. Major, 3. Urgent (default 1. Normal).
+                      Alarm level: 1. Normal, 2. Major, 3. Urgent (default 1. Normal).
+                    type: number
+                  alarmRuleDetail:
+                    description: |-
+                      Alarm rule configuration information: Success alarms do not require configuration. Failure alarms can be configured as either first-failure alarms or all retry failure alarms. Timeout configuration requires the timeout type and timeout threshold. Project fluctuation alarms require the fluctuation rate and anti-shake period.
+                      Alarm rule configuration information: Success alarms do not require configuration. Failure alarms can be configured as either first-failure alarms or all retry failure alarms. Timeout configuration requires the timeout type and timeout threshold. Project fluctuation alarms require the fluctuation rate and anti-shake period.
+                    items:
+                      properties:
+                        dataBackfillOrRerunTimeOutExtInfo:
+                          description: |-
+                            Detailed configuration of re-running and re-recording instance timeout.
+                            Detailed configuration of re-running and re-recording instance timeout.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Specify the timeout value in hours. The default value is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  The timeout value is specified in minutes. The default value is 1.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                type: number
+                              scheduleTimeZone:
+                                description: |-
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                type: string
+                              type:
+                                description: |-
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                type: number
+                            type: object
+                          type: array
+                        dataBackfillOrRerunTrigger:
+                          description: |-
+                            Re-recording trigger timing: 1 - Triggered by the first failure; 2 - Triggered by completion of all retries.
+                            Re-recording trigger timing: 1 - Triggered by the first failure; 2 - Triggered by completion of all retries.
+                          type: number
+                        projectInstanceStatisticsAlarmInfoList:
+                          description: |-
+                            Project fluctuation alarm configuration details.
+                            Project fluctuation alarm configuration details.
+                          items:
+                            properties:
+                              alarmType:
+                                description: |-
+                                  Alarm type: projectFailureInstanceUpwardFluctuationAlarm: Failure instance upward fluctuation alarm; projectSuccessInstanceDownwardFluctuationAlarm: Success instance downward fluctuation alarm.
+                                  Alarm type: projectFailureInstanceUpwardFluctuationAlarm: Failure instance upward fluctuation alarm; projectSuccessInstanceDownwardFluctuationAlarm: Success instance downward fluctuation alarm.
+                                type: string
+                              instanceCount:
+                                description: |-
+                                  The cumulative number of instances on the day; the downward fluctuation of the number of failed instances on the day.
+                                  The cumulative number of instances on the day; the downward fluctuation of the number of failed instances on the day.
+                                type: number
+                              instanceThresholdCount:
+                                description: |-
+                                  The cumulative instance number fluctuation threshold.
+                                  The cumulative instance number fluctuation threshold.
+                                type: number
+                              instanceThresholdCountPercent:
+                                description: |-
+                                  The alarm threshold for the proportion of instance successes fluctuating downwards; the alarm threshold for the proportion of instance failures fluctuating upwards.
+                                  The alarm threshold for the proportion of instance successes fluctuating downwards; the alarm threshold for the proportion of instance failures fluctuating upwards.
+                                type: number
+                              isCumulant:
+                                description: |-
+                                  Whether to calculate cumulatively, false: continuous, true: cumulative.
+                                  Whether to calculate cumulatively, false: continuous, true: cumulative.
+                                type: boolean
+                              stabilizeStatisticsCycle:
+                                description: |-
+                                  Stability statistics period (number of anti-shake configuration statistics periods).
+                                  Stability statistics period (number of anti-shake configuration statistics periods).
+                                type: number
+                              stabilizeThreshold:
+                                description: |-
+                                  Stability threshold (number of statistical cycles for anti-shake configuration).
+                                  Stability threshold (number of statistical cycles for anti-shake configuration).
+                                type: number
+                            type: object
+                          type: array
+                        reconciliationExtInfo:
+                          description: |-
+                            Offline integrated reconciliation alarm configuration information.
+                            Offline integrated reconciliation alarm configuration information.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Reconciliation task timeout threshold: hours, default is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  Reconciliation task timeout threshold: minutes, default is 1.
+                                type: number
+                              mismatchCount:
+                                description: |-
+                                  Reconciliation inconsistency threshold, RuleType=reconciliationMismatch. This field needs to be configured and has no default value.
+                                  Reconciliation inconsistency threshold, RuleType=reconciliationMismatch. This field needs to be configured and has no default value.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Offline alarm rule types: reconciliationFailure: Offline reconciliation failure alarm; reconciliationOvertime: Offline reconciliation task timeout alarm (timeout must be configured); reconciliationMismatch: Offline reconciliation mismatch alarm (mismatch threshold must be configured).
+                                type: string
+                            type: object
+                          type: array
+                        timeOutExtInfo:
+                          description: |-
+                            Periodic instance timeout configuration details.
+                            Periodic instance timeout configuration details.
+                          items:
+                            properties:
+                              hour:
+                                description: |-
+                                  Specify the timeout value in hours. The default value is 0.
+                                  Specify the timeout value in hours. The default value is 0.
+                                type: number
+                              min:
+                                description: |-
+                                  The timeout value is specified in minutes. The default value is 1.
+                                  The timeout value is specified in minutes. The default value is 1.
+                                type: number
+                              ruleType:
+                                description: |-
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                  Timeout alarm configuration: 1. Estimated running time exceeded, 2. Estimated completion time exceeded, 3. Estimated waiting time for scheduling exceeded, 4. Estimated completion within the period but not completed.
+                                type: number
+                              scheduleTimeZone:
+                                description: |-
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                  The time zone configuration corresponding to the timeout period, such as UTC+7, the default is UTC+8.
+                                type: string
+                              type:
+                                description: |-
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                  Timeout value configuration type: 1-Specified value; 2-Average value.
+                                type: number
+                            type: object
+                          type: array
+                        trigger:
+                          description: |-
+                            Failure trigger timing: 1 - Triggered on first failure; 2 -- Triggered when all retries complete (default).
+                            Failure trigger timing: 1 - Triggered on first failure; 2 -- Triggered when all retries complete (default).
+                          type: number
+                      type: object
+                    type: array
+                  alarmRuleName:
+                    description: |-
+                      Alert rule name.
+                      Alert rule name.
+                    type: string
+                  alarmTypes:
+                    description: |-
+                      Alarm Rule Monitoring Types: failure: failure alarm; overtime: timeout alarm; success: success alarm; backTrackingOrRerunSuccess: backTrackingOrRerunSuccess: backTrackingOrRerunFailure: backTrackingOrRerunFailure. Project Fluctuation Alarms: projectFailureInstanceUpwardFluctuationAlarm: alarm if the upward fluctuation rate of failed instances exceeds the threshold. projectSuccessInstanceDownwardFluctuationAlarm: alarm if the downward fluctuation rate of successful instances exceeds the threshold. Offline Integration Task Reconciliation Alarms: reconciliationFailure: offline reconciliation task failure alarm; reconciliationOvertime: offline reconciliation task timeout alarm; reconciliationMismatch: alarm if the number of inconsistent entries in a data reconciliation task exceeds the threshold. Example value: ["failure"].
+                      Alarm Rule Monitoring Types: failure: failure alarm; overtime: timeout alarm; success: success alarm; backTrackingOrRerunSuccess: backTrackingOrRerunSuccess: backTrackingOrRerunFailure: backTrackingOrRerunFailure. Project Fluctuation Alarms: projectFailureInstanceUpwardFluctuationAlarm: alarm if the upward fluctuation rate of failed instances exceeds the threshold. projectSuccessInstanceDownwardFluctuationAlarm: alarm if the downward fluctuation rate of successful instances exceeds the threshold. Offline Integration Task Reconciliation Alarms: reconciliationFailure: offline reconciliation task failure alarm; reconciliationOvertime: offline reconciliation task timeout alarm; reconciliationMismatch: alarm if the number of inconsistent entries in a data reconciliation task exceeds the threshold. Example value: ["failure"].
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  description:
+                    description: |-
+                      Alarm rule description.
+                      Alarm rule description.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  monitorObjectIds:
+                    description: |-
+                      A list of monitored object business IDs. Different business IDs are passed in based on the MonitorType setting. For example, 1 (Task) - MonitorObjectIds is a list of task IDs; 2 (Workflow) - MonitorObjectIds is a list of workflow IDs (workflow IDs can be obtained from the ListWorkflows interface); 3 (Project) - MonitorObjectIds is a list of project IDs. Example value: ["ddc"].
+                      A list of monitored object business IDs. Different business IDs are passed in based on the MonitorType setting. For example, 1 (Task) - MonitorObjectIds is a list of task IDs; 2 (Workflow) - MonitorObjectIds is a list of workflow IDs (workflow IDs can be obtained from the ListWorkflows interface); 3 (Project) - MonitorObjectIds is a list of project IDs. Example value: ["ddc"].
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  monitorObjectType:
+                    description: |-
+                      Monitoring object type, Task-based monitoring: Configurable by task/workflow/project: 1. Task, 2. Workflow, 3. Project (default is 1. Task). Project-based monitoring: Alerts for overall project task fluctuations, 7: Project fluctuation monitoring alerts.
+                      Monitoring object type, Task-based monitoring: Configurable by task/workflow/project: 1. Task, 2. Workflow, 3. Project (default is 1. Task). Project-based monitoring: Alerts for overall project task fluctuations, 7: Project fluctuation monitoring alerts.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

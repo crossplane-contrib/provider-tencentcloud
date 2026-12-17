@@ -1,0 +1,2508 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: datasourcehouseattachments.dlc.tencentcloud.crossplane.io
+spec:
+  group: dlc.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: DatasourceHouseAttachment
+    listKind: DatasourceHouseAttachmentList
+    plural: datasourcehouseattachments
+    singular: datasourcehouseattachment
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: DatasourceHouseAttachment is the Schema for the DatasourceHouseAttachments
+          API. Provides a resource to create a DLC datasource house attachment
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DatasourceHouseAttachmentSpec defines the desired state of
+              DatasourceHouseAttachment
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  dataEngineNames:
+                    description: |-
+                      Engine name, only one engine can be bound.
+                      Engine name, only one engine can be bound.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  datasourceConnectionConfig:
+                    description: |-
+                      Data source network configuration.
+                      Data source network configuration.
+                    items:
+                      properties:
+                        clickHouse:
+                          description: |-
+                            Properties of ClickHouse data source connection.
+                            Properties of ClickHouse data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        elasticsearch:
+                          description: |-
+                            Properties of Elasticsearch data source connection.
+                            Properties of Elasticsearch data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Data source ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Data source name.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                              serviceInfo:
+                                description: |-
+                                  IP and port information for accessing Elasticsearch.
+                                  IP and port information for accessing Elasticsearch.
+                                items:
+                                  properties:
+                                    ip:
+                                      description: |-
+                                        IP information.
+                                        IP information.
+                                      type: string
+                                    port:
+                                      description: |-
+                                        Port information.
+                                        Port information.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        hive:
+                          description: |-
+                            Properties of Hive data source connection.
+                            Properties of Hive data source connection.
+                          items:
+                            properties:
+                              bucketUrl:
+                                description: |-
+                                  If the type is COS, COS bucket connection needs to be filled in.
+                                  If the type is COS, COS bucket connection needs to be filled in.
+                                type: string
+                              hdfsProperties:
+                                description: |-
+                                  JSON string. If the type is HDFS, this field needs to be filled in.
+                                  JSON string. If the type is HDFS, this field needs to be filled in.
+                                type: string
+                              highAvailability:
+                                description: |-
+                                  If the type is HDFS, high availability needs to be selected.
+                                  If the type is HDFS, high availability needs to be selected.
+                                type: boolean
+                              hiveVersion:
+                                description: |-
+                                  Version number of Hive component in EMR cluster.
+                                  Version number of Hive component in EMR cluster.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  EMR cluster ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  EMR cluster name.
+                                type: string
+                              kerberosEnable:
+                                description: |-
+                                  Whether to enable Kerberos.
+                                  Whether to enable Kerberos.
+                                type: boolean
+                              kerberosInfo:
+                                description: |-
+                                  Kerberos details.
+                                  Kerberos details.
+                                items:
+                                  properties:
+                                    keyTab:
+                                      description: |-
+                                        KeyTab file value.
+                                        KeyTab file value.
+                                      type: string
+                                    krb5Conf:
+                                      description: |-
+                                        Krb5Conf file value.
+                                        Krb5Conf file value.
+                                      type: string
+                                    servicePrincipal:
+                                      description: |-
+                                        Service principal.
+                                        Service principal.
+                                      type: string
+                                  type: object
+                                type: array
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Private network information where the data source is located.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                              metaStoreUrl:
+                                description: |-
+                                  Address of Hive metastore.
+                                  Address of Hive metastore.
+                                type: string
+                              mysql:
+                                description: |-
+                                  Properties of MySQL data source connection.
+                                  Metadata database information for Hive.
+                                items:
+                                  properties:
+                                    dbName:
+                                      description: |-
+                                        Default database name.
+                                        Database name.
+                                      type: string
+                                    instanceId:
+                                      description: |-
+                                        Unique ID of the data source instance.
+                                        Database instance ID, consistent with the database side.
+                                      type: string
+                                    instanceName:
+                                      description: |-
+                                        Name of the data source.
+                                        Database instance name, consistent with the database side.
+                                      type: string
+                                    location:
+                                      description: |-
+                                        VPC and subnet information for the data source.
+                                        Network information for MySQL data source.
+                                      items:
+                                        properties:
+                                          subnetCidrBlock:
+                                            description: |-
+                                              Subnet IPv4 CIDR.
+                                              Subnet IPv4 CIDR.
+                                            type: string
+                                          subnetId:
+                                            description: |-
+                                              Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                              Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                            type: string
+                                          vpcCidrBlock:
+                                            description: |-
+                                              VPC IPv4 CIDR.
+                                              VPC IPv4 CIDR.
+                                            type: string
+                                          vpcId:
+                                            description: |-
+                                              VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                              VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              type:
+                                description: |-
+                                  Hive data source type, representing data storage location, COS or HDFS.
+                                  Hive data source type, representing data storage location, COS or HDFS.
+                                type: string
+                            type: object
+                          type: array
+                        kafka:
+                          description: |-
+                            Properties of Kafka data source connection.
+                            Properties of Kafka data source connection.
+                          items:
+                            properties:
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Kafka instance ID.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network information for Kafka data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        mysql:
+                          description: |-
+                            Properties of MySQL data source connection.
+                            Properties of MySQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Database instance ID, consistent with the database side.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Database instance name, consistent with the database side.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network information for MySQL data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        otherDatasourceConnection:
+                          description: |-
+                            Properties of other data source connection.
+                            Properties of other data source connection.
+                          items:
+                            properties:
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network parameters.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        postgreSql:
+                          description: |-
+                            Properties of PostgreSQL data source connection.
+                            Properties of PostgreSQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        sqlServer:
+                          description: |-
+                            Properties of SQLServer data source connection.
+                            Properties of SQLServer data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tcHouseD:
+                          description: |-
+                            Properties of Doris data source connection.
+                            Properties of Doris data source connection.
+                          items:
+                            properties:
+                              accessInfo:
+                                description: |-
+                                  Access information.
+                                  Access information.
+                                type: string
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Data source name.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tccHive:
+                          description: |-
+                            TccHive data catalog connection information.
+                            TccHive data catalog connection information.
+                          items:
+                            properties:
+                              endpointServiceId:
+                                description: |-
+                                  Endpoint service ID.
+                                  Endpoint service ID.
+                                type: string
+                              hiveVersion:
+                                description: |-
+                                  Version number of Hive component in EMR cluster.
+                                  Hive version.
+                                type: string
+                              hmsEndpointServiceId:
+                                description: |-
+                                  HMS endpoint service ID.
+                                  HMS endpoint service ID.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Instance ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Instance name.
+                                type: string
+                              metaStoreUrl:
+                                description: |-
+                                  Address of Hive metastore.
+                                  Thrift connection address.
+                                type: string
+                              tccConnection:
+                                description: |-
+                                  Network information.
+                                  Network information.
+                                items:
+                                  properties:
+                                    clbIp:
+                                      description: |-
+                                        Service CLB IP.
+                                        Service CLB IP.
+                                      type: string
+                                    clbPort:
+                                      description: |-
+                                        Service CLB port.
+                                        Service CLB port.
+                                      type: string
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tdsqlPostgreSql:
+                          description: |-
+                            Properties of TDSQL-PostgreSQL data source connection.
+                            Properties of TDSQL-PostgreSQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  datasourceConnectionName:
+                    description: |-
+                      Network configuration name.
+                      Network configuration name.
+                    type: string
+                  datasourceConnectionType:
+                    description: |-
+                      Data source type. Allow value: Mysql, HiveCos, HiveHdfs, HiveCHdfs, Kafka, OtherDatasourceConnection, PostgreSql, SqlServer, ClickHouse, Elasticsearch, TDSQLPostgreSql, TCHouseD, TccHive.
+                      Data source type. Allow value: Mysql, HiveCos, HiveHdfs, HiveCHdfs, Kafka, OtherDatasourceConnection, PostgreSql, SqlServer, ClickHouse, Elasticsearch, TDSQLPostgreSql, TCHouseD, TccHive.
+                    type: string
+                  networkConnectionDesc:
+                    description: |-
+                      Network configuration description.
+                      Network configuration description.
+                    type: string
+                  networkConnectionType:
+                    description: |-
+                      Network type, 2-cross-source type, 4-enhanced type.
+                      Network type, 2-cross-source type, 4-enhanced type.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  dataEngineNames:
+                    description: |-
+                      Engine name, only one engine can be bound.
+                      Engine name, only one engine can be bound.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  datasourceConnectionConfig:
+                    description: |-
+                      Data source network configuration.
+                      Data source network configuration.
+                    items:
+                      properties:
+                        clickHouse:
+                          description: |-
+                            Properties of ClickHouse data source connection.
+                            Properties of ClickHouse data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        elasticsearch:
+                          description: |-
+                            Properties of Elasticsearch data source connection.
+                            Properties of Elasticsearch data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Data source ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Data source name.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                              serviceInfo:
+                                description: |-
+                                  IP and port information for accessing Elasticsearch.
+                                  IP and port information for accessing Elasticsearch.
+                                items:
+                                  properties:
+                                    ip:
+                                      description: |-
+                                        IP information.
+                                        IP information.
+                                      type: string
+                                    port:
+                                      description: |-
+                                        Port information.
+                                        Port information.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        hive:
+                          description: |-
+                            Properties of Hive data source connection.
+                            Properties of Hive data source connection.
+                          items:
+                            properties:
+                              bucketUrl:
+                                description: |-
+                                  If the type is COS, COS bucket connection needs to be filled in.
+                                  If the type is COS, COS bucket connection needs to be filled in.
+                                type: string
+                              hdfsProperties:
+                                description: |-
+                                  JSON string. If the type is HDFS, this field needs to be filled in.
+                                  JSON string. If the type is HDFS, this field needs to be filled in.
+                                type: string
+                              highAvailability:
+                                description: |-
+                                  If the type is HDFS, high availability needs to be selected.
+                                  If the type is HDFS, high availability needs to be selected.
+                                type: boolean
+                              hiveVersion:
+                                description: |-
+                                  Version number of Hive component in EMR cluster.
+                                  Version number of Hive component in EMR cluster.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  EMR cluster ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  EMR cluster name.
+                                type: string
+                              kerberosEnable:
+                                description: |-
+                                  Whether to enable Kerberos.
+                                  Whether to enable Kerberos.
+                                type: boolean
+                              kerberosInfo:
+                                description: |-
+                                  Kerberos details.
+                                  Kerberos details.
+                                items:
+                                  properties:
+                                    keyTab:
+                                      description: |-
+                                        KeyTab file value.
+                                        KeyTab file value.
+                                      type: string
+                                    krb5Conf:
+                                      description: |-
+                                        Krb5Conf file value.
+                                        Krb5Conf file value.
+                                      type: string
+                                    servicePrincipal:
+                                      description: |-
+                                        Service principal.
+                                        Service principal.
+                                      type: string
+                                  type: object
+                                type: array
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Private network information where the data source is located.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                              metaStoreUrl:
+                                description: |-
+                                  Address of Hive metastore.
+                                  Address of Hive metastore.
+                                type: string
+                              mysql:
+                                description: |-
+                                  Properties of MySQL data source connection.
+                                  Metadata database information for Hive.
+                                items:
+                                  properties:
+                                    dbName:
+                                      description: |-
+                                        Default database name.
+                                        Database name.
+                                      type: string
+                                    instanceId:
+                                      description: |-
+                                        Unique ID of the data source instance.
+                                        Database instance ID, consistent with the database side.
+                                      type: string
+                                    instanceName:
+                                      description: |-
+                                        Name of the data source.
+                                        Database instance name, consistent with the database side.
+                                      type: string
+                                    location:
+                                      description: |-
+                                        VPC and subnet information for the data source.
+                                        Network information for MySQL data source.
+                                      items:
+                                        properties:
+                                          subnetCidrBlock:
+                                            description: |-
+                                              Subnet IPv4 CIDR.
+                                              Subnet IPv4 CIDR.
+                                            type: string
+                                          subnetId:
+                                            description: |-
+                                              Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                              Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                            type: string
+                                          vpcCidrBlock:
+                                            description: |-
+                                              VPC IPv4 CIDR.
+                                              VPC IPv4 CIDR.
+                                            type: string
+                                          vpcId:
+                                            description: |-
+                                              VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                              VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              type:
+                                description: |-
+                                  Hive data source type, representing data storage location, COS or HDFS.
+                                  Hive data source type, representing data storage location, COS or HDFS.
+                                type: string
+                            type: object
+                          type: array
+                        kafka:
+                          description: |-
+                            Properties of Kafka data source connection.
+                            Properties of Kafka data source connection.
+                          items:
+                            properties:
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Kafka instance ID.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network information for Kafka data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        mysql:
+                          description: |-
+                            Properties of MySQL data source connection.
+                            Properties of MySQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Database instance ID, consistent with the database side.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Database instance name, consistent with the database side.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network information for MySQL data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        otherDatasourceConnection:
+                          description: |-
+                            Properties of other data source connection.
+                            Properties of other data source connection.
+                          items:
+                            properties:
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network parameters.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        postgreSql:
+                          description: |-
+                            Properties of PostgreSQL data source connection.
+                            Properties of PostgreSQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        sqlServer:
+                          description: |-
+                            Properties of SQLServer data source connection.
+                            Properties of SQLServer data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tcHouseD:
+                          description: |-
+                            Properties of Doris data source connection.
+                            Properties of Doris data source connection.
+                          items:
+                            properties:
+                              accessInfo:
+                                description: |-
+                                  Access information.
+                                  Access information.
+                                type: string
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Data source name.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tccHive:
+                          description: |-
+                            TccHive data catalog connection information.
+                            TccHive data catalog connection information.
+                          items:
+                            properties:
+                              endpointServiceId:
+                                description: |-
+                                  Endpoint service ID.
+                                  Endpoint service ID.
+                                type: string
+                              hiveVersion:
+                                description: |-
+                                  Version number of Hive component in EMR cluster.
+                                  Hive version.
+                                type: string
+                              hmsEndpointServiceId:
+                                description: |-
+                                  HMS endpoint service ID.
+                                  HMS endpoint service ID.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Instance ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Instance name.
+                                type: string
+                              metaStoreUrl:
+                                description: |-
+                                  Address of Hive metastore.
+                                  Thrift connection address.
+                                type: string
+                              tccConnection:
+                                description: |-
+                                  Network information.
+                                  Network information.
+                                items:
+                                  properties:
+                                    clbIp:
+                                      description: |-
+                                        Service CLB IP.
+                                        Service CLB IP.
+                                      type: string
+                                    clbPort:
+                                      description: |-
+                                        Service CLB port.
+                                        Service CLB port.
+                                      type: string
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tdsqlPostgreSql:
+                          description: |-
+                            Properties of TDSQL-PostgreSQL data source connection.
+                            Properties of TDSQL-PostgreSQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  datasourceConnectionName:
+                    description: |-
+                      Network configuration name.
+                      Network configuration name.
+                    type: string
+                  datasourceConnectionType:
+                    description: |-
+                      Data source type. Allow value: Mysql, HiveCos, HiveHdfs, HiveCHdfs, Kafka, OtherDatasourceConnection, PostgreSql, SqlServer, ClickHouse, Elasticsearch, TDSQLPostgreSql, TCHouseD, TccHive.
+                      Data source type. Allow value: Mysql, HiveCos, HiveHdfs, HiveCHdfs, Kafka, OtherDatasourceConnection, PostgreSql, SqlServer, ClickHouse, Elasticsearch, TDSQLPostgreSql, TCHouseD, TccHive.
+                    type: string
+                  networkConnectionDesc:
+                    description: |-
+                      Network configuration description.
+                      Network configuration description.
+                    type: string
+                  networkConnectionType:
+                    description: |-
+                      Network type, 2-cross-source type, 4-enhanced type.
+                      Network type, 2-cross-source type, 4-enhanced type.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.dataEngineNames is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.dataEngineNames)
+                || (has(self.initProvider) && has(self.initProvider.dataEngineNames))'
+            - message: spec.forProvider.datasourceConnectionConfig is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.datasourceConnectionConfig)
+                || (has(self.initProvider) && has(self.initProvider.datasourceConnectionConfig))'
+            - message: spec.forProvider.datasourceConnectionName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.datasourceConnectionName)
+                || (has(self.initProvider) && has(self.initProvider.datasourceConnectionName))'
+            - message: spec.forProvider.datasourceConnectionType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.datasourceConnectionType)
+                || (has(self.initProvider) && has(self.initProvider.datasourceConnectionType))'
+            - message: spec.forProvider.networkConnectionType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.networkConnectionType)
+                || (has(self.initProvider) && has(self.initProvider.networkConnectionType))'
+          status:
+            description: DatasourceHouseAttachmentStatus defines the observed state
+              of DatasourceHouseAttachment.
+            properties:
+              atProvider:
+                properties:
+                  dataEngineNames:
+                    description: |-
+                      Engine name, only one engine can be bound.
+                      Engine name, only one engine can be bound.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  datasourceConnectionConfig:
+                    description: |-
+                      Data source network configuration.
+                      Data source network configuration.
+                    items:
+                      properties:
+                        clickHouse:
+                          description: |-
+                            Properties of ClickHouse data source connection.
+                            Properties of ClickHouse data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        elasticsearch:
+                          description: |-
+                            Properties of Elasticsearch data source connection.
+                            Properties of Elasticsearch data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Data source ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Data source name.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                              serviceInfo:
+                                description: |-
+                                  IP and port information for accessing Elasticsearch.
+                                  IP and port information for accessing Elasticsearch.
+                                items:
+                                  properties:
+                                    ip:
+                                      description: |-
+                                        IP information.
+                                        IP information.
+                                      type: string
+                                    port:
+                                      description: |-
+                                        Port information.
+                                        Port information.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        hive:
+                          description: |-
+                            Properties of Hive data source connection.
+                            Properties of Hive data source connection.
+                          items:
+                            properties:
+                              bucketUrl:
+                                description: |-
+                                  If the type is COS, COS bucket connection needs to be filled in.
+                                  If the type is COS, COS bucket connection needs to be filled in.
+                                type: string
+                              hdfsProperties:
+                                description: |-
+                                  JSON string. If the type is HDFS, this field needs to be filled in.
+                                  JSON string. If the type is HDFS, this field needs to be filled in.
+                                type: string
+                              highAvailability:
+                                description: |-
+                                  If the type is HDFS, high availability needs to be selected.
+                                  If the type is HDFS, high availability needs to be selected.
+                                type: boolean
+                              hiveVersion:
+                                description: |-
+                                  Version number of Hive component in EMR cluster.
+                                  Version number of Hive component in EMR cluster.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  EMR cluster ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  EMR cluster name.
+                                type: string
+                              kerberosEnable:
+                                description: |-
+                                  Whether to enable Kerberos.
+                                  Whether to enable Kerberos.
+                                type: boolean
+                              kerberosInfo:
+                                description: |-
+                                  Kerberos details.
+                                  Kerberos details.
+                                items:
+                                  properties:
+                                    keyTab:
+                                      description: |-
+                                        KeyTab file value.
+                                        KeyTab file value.
+                                      type: string
+                                    krb5Conf:
+                                      description: |-
+                                        Krb5Conf file value.
+                                        Krb5Conf file value.
+                                      type: string
+                                    servicePrincipal:
+                                      description: |-
+                                        Service principal.
+                                        Service principal.
+                                      type: string
+                                  type: object
+                                type: array
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Private network information where the data source is located.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                              metaStoreUrl:
+                                description: |-
+                                  Address of Hive metastore.
+                                  Address of Hive metastore.
+                                type: string
+                              mysql:
+                                description: |-
+                                  Properties of MySQL data source connection.
+                                  Metadata database information for Hive.
+                                items:
+                                  properties:
+                                    dbName:
+                                      description: |-
+                                        Default database name.
+                                        Database name.
+                                      type: string
+                                    instanceId:
+                                      description: |-
+                                        Unique ID of the data source instance.
+                                        Database instance ID, consistent with the database side.
+                                      type: string
+                                    instanceName:
+                                      description: |-
+                                        Name of the data source.
+                                        Database instance name, consistent with the database side.
+                                      type: string
+                                    location:
+                                      description: |-
+                                        VPC and subnet information for the data source.
+                                        Network information for MySQL data source.
+                                      items:
+                                        properties:
+                                          subnetCidrBlock:
+                                            description: |-
+                                              Subnet IPv4 CIDR.
+                                              Subnet IPv4 CIDR.
+                                            type: string
+                                          subnetId:
+                                            description: |-
+                                              Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                              Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                            type: string
+                                          vpcCidrBlock:
+                                            description: |-
+                                              VPC IPv4 CIDR.
+                                              VPC IPv4 CIDR.
+                                            type: string
+                                          vpcId:
+                                            description: |-
+                                              VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                              VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              type:
+                                description: |-
+                                  Hive data source type, representing data storage location, COS or HDFS.
+                                  Hive data source type, representing data storage location, COS or HDFS.
+                                type: string
+                            type: object
+                          type: array
+                        kafka:
+                          description: |-
+                            Properties of Kafka data source connection.
+                            Properties of Kafka data source connection.
+                          items:
+                            properties:
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Kafka instance ID.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network information for Kafka data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        mysql:
+                          description: |-
+                            Properties of MySQL data source connection.
+                            Properties of MySQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Database instance ID, consistent with the database side.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Database instance name, consistent with the database side.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network information for MySQL data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        otherDatasourceConnection:
+                          description: |-
+                            Properties of other data source connection.
+                            Properties of other data source connection.
+                          items:
+                            properties:
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  Network parameters.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        postgreSql:
+                          description: |-
+                            Properties of PostgreSQL data source connection.
+                            Properties of PostgreSQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        sqlServer:
+                          description: |-
+                            Properties of SQLServer data source connection.
+                            Properties of SQLServer data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tcHouseD:
+                          description: |-
+                            Properties of Doris data source connection.
+                            Properties of Doris data source connection.
+                          items:
+                            properties:
+                              accessInfo:
+                                description: |-
+                                  Access information.
+                                  Access information.
+                                type: string
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Data source name.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tccHive:
+                          description: |-
+                            TccHive data catalog connection information.
+                            TccHive data catalog connection information.
+                          items:
+                            properties:
+                              endpointServiceId:
+                                description: |-
+                                  Endpoint service ID.
+                                  Endpoint service ID.
+                                type: string
+                              hiveVersion:
+                                description: |-
+                                  Version number of Hive component in EMR cluster.
+                                  Hive version.
+                                type: string
+                              hmsEndpointServiceId:
+                                description: |-
+                                  HMS endpoint service ID.
+                                  HMS endpoint service ID.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Instance ID.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Instance name.
+                                type: string
+                              metaStoreUrl:
+                                description: |-
+                                  Address of Hive metastore.
+                                  Thrift connection address.
+                                type: string
+                              tccConnection:
+                                description: |-
+                                  Network information.
+                                  Network information.
+                                items:
+                                  properties:
+                                    clbIp:
+                                      description: |-
+                                        Service CLB IP.
+                                        Service CLB IP.
+                                      type: string
+                                    clbPort:
+                                      description: |-
+                                        Service CLB port.
+                                        Service CLB port.
+                                      type: string
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        tdsqlPostgreSql:
+                          description: |-
+                            Properties of TDSQL-PostgreSQL data source connection.
+                            Properties of TDSQL-PostgreSQL data source connection.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Default database name.
+                                  Default database name.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Unique ID of the data source instance.
+                                  Unique ID of the data source instance.
+                                type: string
+                              instanceName:
+                                description: |-
+                                  Name of the data source.
+                                  Name of the data source.
+                                type: string
+                              location:
+                                description: |-
+                                  VPC and subnet information for the data source.
+                                  VPC and subnet information for the data source.
+                                items:
+                                  properties:
+                                    subnetCidrBlock:
+                                      description: |-
+                                        Subnet IPv4 CIDR.
+                                        Subnet IPv4 CIDR.
+                                      type: string
+                                    subnetId:
+                                      description: |-
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                        Subnet instance ID where the data connection is located, such as 'subnet-bthucmmy'.
+                                      type: string
+                                    vpcCidrBlock:
+                                      description: |-
+                                        VPC IPv4 CIDR.
+                                        VPC IPv4 CIDR.
+                                      type: string
+                                    vpcId:
+                                      description: |-
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                        VPC instance ID where the data connection is located, such as 'vpc-azd4dt1c'.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  datasourceConnectionName:
+                    description: |-
+                      Network configuration name.
+                      Network configuration name.
+                    type: string
+                  datasourceConnectionType:
+                    description: |-
+                      Data source type. Allow value: Mysql, HiveCos, HiveHdfs, HiveCHdfs, Kafka, OtherDatasourceConnection, PostgreSql, SqlServer, ClickHouse, Elasticsearch, TDSQLPostgreSql, TCHouseD, TccHive.
+                      Data source type. Allow value: Mysql, HiveCos, HiveHdfs, HiveCHdfs, Kafka, OtherDatasourceConnection, PostgreSql, SqlServer, ClickHouse, Elasticsearch, TDSQLPostgreSql, TCHouseD, TccHive.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  networkConnectionDesc:
+                    description: |-
+                      Network configuration description.
+                      Network configuration description.
+                    type: string
+                  networkConnectionType:
+                    description: |-
+                      Network type, 2-cross-source type, 4-enhanced type.
+                      Network type, 2-cross-source type, 4-enhanced type.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

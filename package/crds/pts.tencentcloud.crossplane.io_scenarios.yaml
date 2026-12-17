@@ -1,0 +1,1994 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: scenarios.pts.tencentcloud.crossplane.io
+spec:
+  group: pts.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Scenario
+    listKind: ScenarioList
+    plural: scenarios
+    singular: scenario
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Scenario is the Schema for the Scenarios API. Provides a resource
+          to create a pts scenario
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ScenarioSpec defines the desired state of Scenario
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  cronId:
+                    description: |-
+                      cron job ID.
+                      cron job ID.
+                    type: string
+                  datasets:
+                    description: |-
+                      Test data set.
+                      Test data set.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File ID.
+                          type: string
+                        headLines:
+                          description: |-
+                            Header data row.
+                            Header data row.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerColumns:
+                          description: |-
+                            Parameter name array.
+                            Parameter name array.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerInFile:
+                          description: |-
+                            Whether the first line is the parameter name.
+                            Whether the first line is the parameter name.
+                          type: boolean
+                        lineCount:
+                          description: |-
+                            Number of file lines.
+                            Number of file lines.
+                          type: number
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            The file name where the test dataset is located.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            Number of file bytes.
+                          type: number
+                        split:
+                          description: |-
+                            Test whether the dataset is fragmented.
+                            Test whether the dataset is fragmented.
+                          type: boolean
+                        tailLines:
+                          description: |-
+                            Trailing data row.
+                            Trailing data row.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  description:
+                    description: |-
+                      Pts Scenario Description.
+                      Pts Scenario Description.
+                    type: string
+                  domainNameConfig:
+                    description: |-
+                      Domain name resolution configuration.
+                      Domain name resolution configuration.
+                    items:
+                      properties:
+                        dnsConfig:
+                          description: |-
+                            DNS configuration.
+                            DNS configuration.
+                          items:
+                            properties:
+                              nameservers:
+                                description: |-
+                                  DNS IP List.
+                                  DNS IP List.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostAliases:
+                          description: |-
+                            Domain name binding configuration.
+                            Domain name binding configuration.
+                          items:
+                            properties:
+                              hostNames:
+                                description: |-
+                                  List of domain names to be bound.
+                                  List of domain names to be bound.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              ip:
+                                description: |-
+                                  The IP address to be bound.
+                                  The IP address to be bound.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  extensions:
+                    description: |-
+                      deprecated.
+                      deprecated.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  load:
+                    description: |-
+                      Pressure allocation.
+                      Pressure allocation.
+                    items:
+                      properties:
+                        geoRegionsLoadDistribution:
+                          description: |-
+                            Pressure distribution.
+                            Pressure distribution.
+                          items:
+                            properties:
+                              percentage:
+                                description: |-
+                                  Percentage.
+                                  Percentage.
+                                type: number
+                              region:
+                                description: |-
+                                  Region.
+                                  Region.
+                                type: string
+                              regionId:
+                                description: |-
+                                  Regional ID.
+                                  Regional ID.
+                                type: number
+                            type: object
+                          type: array
+                        loadSpec:
+                          description: |-
+                            Pressure allocation.
+                            Pressure allocation.
+                          items:
+                            properties:
+                              concurrency:
+                                description: |-
+                                  Configuration of concurrent pressure mode.
+                                  Configuration of concurrent pressure mode.
+                                items:
+                                  properties:
+                                    gracefulStopSeconds:
+                                      description: |-
+                                        Wait time for graceful termination of the task.
+                                        Wait time for graceful termination of the task.
+                                      type: number
+                                    iterationCount:
+                                      description: |-
+                                        Number of runs.
+                                        Number of runs.
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: |-
+                                        Maximum RPS.
+                                        Maximum RPS.
+                                      type: number
+                                    stages:
+                                      description: |-
+                                        Multi-phase configuration array.
+                                        Multi-phase configuration array.
+                                      items:
+                                        properties:
+                                          durationSeconds:
+                                            description: |-
+                                              Pressure time.
+                                              Pressure time.
+                                            type: number
+                                          targetVirtualUsers:
+                                            description: |-
+                                              Number of virtual users.
+                                              Number of virtual users.
+                                            type: number
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              requestsPerSecond:
+                                description: |-
+                                  Configuration of RPS pressure mode.
+                                  Configuration of RPS pressure mode.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      description: |-
+                                        Pressure time.
+                                        Pressure time.
+                                      type: number
+                                    gracefulStopSeconds:
+                                      description: |-
+                                        Wait time for graceful termination of the task.
+                                        Elegant shutdown waiting time.
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: |-
+                                        Maximum RPS.
+                                        Maximum RPS.
+                                      type: number
+                                    resources:
+                                      description: |-
+                                        Number of resources.
+                                        Number of resources.
+                                      type: number
+                                    startRequestsPerSecond:
+                                      description: |-
+                                        Initial RPS.
+                                        Initial RPS.
+                                      type: number
+                                    targetRequestsPerSecond:
+                                      description: |-
+                                        Target RPS, invalid input parameter.
+                                        Target RPS, invalid input parameter.
+                                      type: number
+                                  type: object
+                                type: array
+                              scriptOrigin:
+                                description: |-
+                                  Built-in stress mode in script.
+                                  Built-in stress mode in script.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      description: |-
+                                        Pressure time.
+                                        Pressure testing time.
+                                      type: number
+                                    machineNumber:
+                                      description: |-
+                                        Number of machines.
+                                        Number of machines.
+                                      type: number
+                                    machineSpecification:
+                                      description: |-
+                                        Machine specification.
+                                        Machine specification.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        vpcLoadDistribution:
+                          description: |-
+                            Source of stress.
+                            Source of stress.
+                          items:
+                            properties:
+                              region:
+                                description: |-
+                                  Region.
+                                  Region.
+                                type: string
+                              regionId:
+                                description: |-
+                                  Regional ID.
+                                  Regional ID.
+                                type: number
+                              subnetIds:
+                                description: |-
+                                  Subnet ID list.
+                                  Subnet ID list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              vpcId:
+                                description: |-
+                                  VPC ID.
+                                  VPC ID.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      Pts Scenario name.
+                      Pts Scenario name.
+                    type: string
+                  plugins:
+                    description: |-
+                      SLA strategy.
+                      SLA strategy.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File id.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                  protocols:
+                    description: |-
+                      Protocol file path.
+                      Protocol file path.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File ID.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            Protocol name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File name.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  requestFiles:
+                    description: |-
+                      Request file path.
+                      Request file path.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File id.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  slaPolicy:
+                    description: |-
+                      SLA strategy.
+                      SLA strategy.
+                    items:
+                      properties:
+                        alertChannel:
+                          description: |-
+                            Alarm notification channel.
+                            Alarm notification channel.
+                          items:
+                            properties:
+                              ampConsumerId:
+                                description: |-
+                                  AMP consumer ID.
+                                  AMP consumer ID.
+                                type: string
+                              noticeId:
+                                description: |-
+                                  Notification template ID.
+                                  Notification template ID.
+                                type: string
+                            type: object
+                          type: array
+                        slaRules:
+                          description: |-
+                            SLA rules.
+                            SLA rules.
+                          items:
+                            properties:
+                              abortFlag:
+                                description: |-
+                                  Whether to stop the stress test task.
+                                  Whether to stop the stress test task.
+                                type: boolean
+                              aggregation:
+                                description: |-
+                                  Aggregation method of pressure test index.
+                                  Aggregation method of pressure test index.
+                                type: string
+                              condition:
+                                description: |-
+                                  Pressure test index condition judgment symbol.
+                                  Pressure test index condition judgment symbol.
+                                type: string
+                              for:
+                                description: |-
+                                  duraion.
+                                  duraion.
+                                type: string
+                              labelFilter:
+                                description: |-
+                                  tag.
+                                  tag.
+                                items:
+                                  properties:
+                                    labelName:
+                                      description: |-
+                                        Label name.
+                                        Label name.
+                                      type: string
+                                    labelValue:
+                                      description: |-
+                                        Label value.
+                                        Label value.
+                                      type: string
+                                  type: object
+                                type: array
+                              metric:
+                                description: |-
+                                  Pressure test index.
+                                  Pressure test index.
+                                type: string
+                              value:
+                                description: |-
+                                  Threshold value.
+                                  Threshold value.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  testScripts:
+                    description: |-
+                      Test script file information.
+                      Test script file information.
+                    items:
+                      properties:
+                        encodedContent:
+                          description: |-
+                            Base64 encoded file content.
+                            Base64 encoded file content.
+                          type: string
+                        encodedHttpArchive:
+                          description: |-
+                            Base64 encoded har structure.
+                            Base64 encoded har structure.
+                          type: string
+                        loadWeight:
+                          description: |-
+                            Script weight, range 1-100.
+                            Script weight, range 1-100.
+                          type: number
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Pressure test engine type.
+                      Pressure test engine type.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  cronId:
+                    description: |-
+                      cron job ID.
+                      cron job ID.
+                    type: string
+                  datasets:
+                    description: |-
+                      Test data set.
+                      Test data set.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File ID.
+                          type: string
+                        headLines:
+                          description: |-
+                            Header data row.
+                            Header data row.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerColumns:
+                          description: |-
+                            Parameter name array.
+                            Parameter name array.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerInFile:
+                          description: |-
+                            Whether the first line is the parameter name.
+                            Whether the first line is the parameter name.
+                          type: boolean
+                        lineCount:
+                          description: |-
+                            Number of file lines.
+                            Number of file lines.
+                          type: number
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            The file name where the test dataset is located.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            Number of file bytes.
+                          type: number
+                        split:
+                          description: |-
+                            Test whether the dataset is fragmented.
+                            Test whether the dataset is fragmented.
+                          type: boolean
+                        tailLines:
+                          description: |-
+                            Trailing data row.
+                            Trailing data row.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  description:
+                    description: |-
+                      Pts Scenario Description.
+                      Pts Scenario Description.
+                    type: string
+                  domainNameConfig:
+                    description: |-
+                      Domain name resolution configuration.
+                      Domain name resolution configuration.
+                    items:
+                      properties:
+                        dnsConfig:
+                          description: |-
+                            DNS configuration.
+                            DNS configuration.
+                          items:
+                            properties:
+                              nameservers:
+                                description: |-
+                                  DNS IP List.
+                                  DNS IP List.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostAliases:
+                          description: |-
+                            Domain name binding configuration.
+                            Domain name binding configuration.
+                          items:
+                            properties:
+                              hostNames:
+                                description: |-
+                                  List of domain names to be bound.
+                                  List of domain names to be bound.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              ip:
+                                description: |-
+                                  The IP address to be bound.
+                                  The IP address to be bound.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  extensions:
+                    description: |-
+                      deprecated.
+                      deprecated.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  load:
+                    description: |-
+                      Pressure allocation.
+                      Pressure allocation.
+                    items:
+                      properties:
+                        geoRegionsLoadDistribution:
+                          description: |-
+                            Pressure distribution.
+                            Pressure distribution.
+                          items:
+                            properties:
+                              percentage:
+                                description: |-
+                                  Percentage.
+                                  Percentage.
+                                type: number
+                              region:
+                                description: |-
+                                  Region.
+                                  Region.
+                                type: string
+                              regionId:
+                                description: |-
+                                  Regional ID.
+                                  Regional ID.
+                                type: number
+                            type: object
+                          type: array
+                        loadSpec:
+                          description: |-
+                            Pressure allocation.
+                            Pressure allocation.
+                          items:
+                            properties:
+                              concurrency:
+                                description: |-
+                                  Configuration of concurrent pressure mode.
+                                  Configuration of concurrent pressure mode.
+                                items:
+                                  properties:
+                                    gracefulStopSeconds:
+                                      description: |-
+                                        Wait time for graceful termination of the task.
+                                        Wait time for graceful termination of the task.
+                                      type: number
+                                    iterationCount:
+                                      description: |-
+                                        Number of runs.
+                                        Number of runs.
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: |-
+                                        Maximum RPS.
+                                        Maximum RPS.
+                                      type: number
+                                    stages:
+                                      description: |-
+                                        Multi-phase configuration array.
+                                        Multi-phase configuration array.
+                                      items:
+                                        properties:
+                                          durationSeconds:
+                                            description: |-
+                                              Pressure time.
+                                              Pressure time.
+                                            type: number
+                                          targetVirtualUsers:
+                                            description: |-
+                                              Number of virtual users.
+                                              Number of virtual users.
+                                            type: number
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              requestsPerSecond:
+                                description: |-
+                                  Configuration of RPS pressure mode.
+                                  Configuration of RPS pressure mode.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      description: |-
+                                        Pressure time.
+                                        Pressure time.
+                                      type: number
+                                    gracefulStopSeconds:
+                                      description: |-
+                                        Wait time for graceful termination of the task.
+                                        Elegant shutdown waiting time.
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: |-
+                                        Maximum RPS.
+                                        Maximum RPS.
+                                      type: number
+                                    resources:
+                                      description: |-
+                                        Number of resources.
+                                        Number of resources.
+                                      type: number
+                                    startRequestsPerSecond:
+                                      description: |-
+                                        Initial RPS.
+                                        Initial RPS.
+                                      type: number
+                                    targetRequestsPerSecond:
+                                      description: |-
+                                        Target RPS, invalid input parameter.
+                                        Target RPS, invalid input parameter.
+                                      type: number
+                                  type: object
+                                type: array
+                              scriptOrigin:
+                                description: |-
+                                  Built-in stress mode in script.
+                                  Built-in stress mode in script.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      description: |-
+                                        Pressure time.
+                                        Pressure testing time.
+                                      type: number
+                                    machineNumber:
+                                      description: |-
+                                        Number of machines.
+                                        Number of machines.
+                                      type: number
+                                    machineSpecification:
+                                      description: |-
+                                        Machine specification.
+                                        Machine specification.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        vpcLoadDistribution:
+                          description: |-
+                            Source of stress.
+                            Source of stress.
+                          items:
+                            properties:
+                              region:
+                                description: |-
+                                  Region.
+                                  Region.
+                                type: string
+                              regionId:
+                                description: |-
+                                  Regional ID.
+                                  Regional ID.
+                                type: number
+                              subnetIds:
+                                description: |-
+                                  Subnet ID list.
+                                  Subnet ID list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              vpcId:
+                                description: |-
+                                  VPC ID.
+                                  VPC ID.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      Pts Scenario name.
+                      Pts Scenario name.
+                    type: string
+                  plugins:
+                    description: |-
+                      SLA strategy.
+                      SLA strategy.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File id.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                  protocols:
+                    description: |-
+                      Protocol file path.
+                      Protocol file path.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File ID.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            Protocol name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File name.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  requestFiles:
+                    description: |-
+                      Request file path.
+                      Request file path.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File id.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  slaPolicy:
+                    description: |-
+                      SLA strategy.
+                      SLA strategy.
+                    items:
+                      properties:
+                        alertChannel:
+                          description: |-
+                            Alarm notification channel.
+                            Alarm notification channel.
+                          items:
+                            properties:
+                              ampConsumerId:
+                                description: |-
+                                  AMP consumer ID.
+                                  AMP consumer ID.
+                                type: string
+                              noticeId:
+                                description: |-
+                                  Notification template ID.
+                                  Notification template ID.
+                                type: string
+                            type: object
+                          type: array
+                        slaRules:
+                          description: |-
+                            SLA rules.
+                            SLA rules.
+                          items:
+                            properties:
+                              abortFlag:
+                                description: |-
+                                  Whether to stop the stress test task.
+                                  Whether to stop the stress test task.
+                                type: boolean
+                              aggregation:
+                                description: |-
+                                  Aggregation method of pressure test index.
+                                  Aggregation method of pressure test index.
+                                type: string
+                              condition:
+                                description: |-
+                                  Pressure test index condition judgment symbol.
+                                  Pressure test index condition judgment symbol.
+                                type: string
+                              for:
+                                description: |-
+                                  duraion.
+                                  duraion.
+                                type: string
+                              labelFilter:
+                                description: |-
+                                  tag.
+                                  tag.
+                                items:
+                                  properties:
+                                    labelName:
+                                      description: |-
+                                        Label name.
+                                        Label name.
+                                      type: string
+                                    labelValue:
+                                      description: |-
+                                        Label value.
+                                        Label value.
+                                      type: string
+                                  type: object
+                                type: array
+                              metric:
+                                description: |-
+                                  Pressure test index.
+                                  Pressure test index.
+                                type: string
+                              value:
+                                description: |-
+                                  Threshold value.
+                                  Threshold value.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  testScripts:
+                    description: |-
+                      Test script file information.
+                      Test script file information.
+                    items:
+                      properties:
+                        encodedContent:
+                          description: |-
+                            Base64 encoded file content.
+                            Base64 encoded file content.
+                          type: string
+                        encodedHttpArchive:
+                          description: |-
+                            Base64 encoded har structure.
+                            Base64 encoded har structure.
+                          type: string
+                        loadWeight:
+                          description: |-
+                            Script weight, range 1-100.
+                            Script weight, range 1-100.
+                          type: number
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Pressure test engine type.
+                      Pressure test engine type.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.projectId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.projectId)
+                || (has(self.initProvider) && has(self.initProvider.projectId))'
+            - message: spec.forProvider.type is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.type)
+                || (has(self.initProvider) && has(self.initProvider.type))'
+          status:
+            description: ScenarioStatus defines the observed state of Scenario.
+            properties:
+              atProvider:
+                properties:
+                  appId:
+                    description: |-
+                      App ID Note: this field may return null, indicating that a valid value cannot be obtained.
+                      App ID Note: this field may return null, indicating that a valid value cannot be obtained.
+                    type: number
+                  createdAt:
+                    description: |-
+                      Scene creation time.
+                      Scene creation time.
+                    type: string
+                  cronId:
+                    description: |-
+                      cron job ID.
+                      cron job ID.
+                    type: string
+                  datasets:
+                    description: |-
+                      Test data set.
+                      Test data set.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File ID.
+                          type: string
+                        headLines:
+                          description: |-
+                            Header data row.
+                            Header data row.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerColumns:
+                          description: |-
+                            Parameter name array.
+                            Parameter name array.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerInFile:
+                          description: |-
+                            Whether the first line is the parameter name.
+                            Whether the first line is the parameter name.
+                          type: boolean
+                        lineCount:
+                          description: |-
+                            Number of file lines.
+                            Number of file lines.
+                          type: number
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            The file name where the test dataset is located.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            Number of file bytes.
+                          type: number
+                        split:
+                          description: |-
+                            Test whether the dataset is fragmented.
+                            Test whether the dataset is fragmented.
+                          type: boolean
+                        tailLines:
+                          description: |-
+                            Trailing data row.
+                            Trailing data row.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  description:
+                    description: |-
+                      Pts Scenario Description.
+                      Pts Scenario Description.
+                    type: string
+                  domainNameConfig:
+                    description: |-
+                      Domain name resolution configuration.
+                      Domain name resolution configuration.
+                    items:
+                      properties:
+                        dnsConfig:
+                          description: |-
+                            DNS configuration.
+                            DNS configuration.
+                          items:
+                            properties:
+                              nameservers:
+                                description: |-
+                                  DNS IP List.
+                                  DNS IP List.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostAliases:
+                          description: |-
+                            Domain name binding configuration.
+                            Domain name binding configuration.
+                          items:
+                            properties:
+                              hostNames:
+                                description: |-
+                                  List of domain names to be bound.
+                                  List of domain names to be bound.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              ip:
+                                description: |-
+                                  The IP address to be bound.
+                                  The IP address to be bound.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  extensions:
+                    description: |-
+                      deprecated.
+                      deprecated.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  load:
+                    description: |-
+                      Pressure allocation.
+                      Pressure allocation.
+                    items:
+                      properties:
+                        geoRegionsLoadDistribution:
+                          description: |-
+                            Pressure distribution.
+                            Pressure distribution.
+                          items:
+                            properties:
+                              percentage:
+                                description: |-
+                                  Percentage.
+                                  Percentage.
+                                type: number
+                              region:
+                                description: |-
+                                  Region.
+                                  Region.
+                                type: string
+                              regionId:
+                                description: |-
+                                  Regional ID.
+                                  Regional ID.
+                                type: number
+                            type: object
+                          type: array
+                        loadSpec:
+                          description: |-
+                            Pressure allocation.
+                            Pressure allocation.
+                          items:
+                            properties:
+                              concurrency:
+                                description: |-
+                                  Configuration of concurrent pressure mode.
+                                  Configuration of concurrent pressure mode.
+                                items:
+                                  properties:
+                                    gracefulStopSeconds:
+                                      description: |-
+                                        Wait time for graceful termination of the task.
+                                        Wait time for graceful termination of the task.
+                                      type: number
+                                    iterationCount:
+                                      description: |-
+                                        Number of runs.
+                                        Number of runs.
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: |-
+                                        Maximum RPS.
+                                        Maximum RPS.
+                                      type: number
+                                    stages:
+                                      description: |-
+                                        Multi-phase configuration array.
+                                        Multi-phase configuration array.
+                                      items:
+                                        properties:
+                                          durationSeconds:
+                                            description: |-
+                                              Pressure time.
+                                              Pressure time.
+                                            type: number
+                                          targetVirtualUsers:
+                                            description: |-
+                                              Number of virtual users.
+                                              Number of virtual users.
+                                            type: number
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              requestsPerSecond:
+                                description: |-
+                                  Configuration of RPS pressure mode.
+                                  Configuration of RPS pressure mode.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      description: |-
+                                        Pressure time.
+                                        Pressure time.
+                                      type: number
+                                    gracefulStopSeconds:
+                                      description: |-
+                                        Wait time for graceful termination of the task.
+                                        Elegant shutdown waiting time.
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: |-
+                                        Maximum RPS.
+                                        Maximum RPS.
+                                      type: number
+                                    resources:
+                                      description: |-
+                                        Number of resources.
+                                        Number of resources.
+                                      type: number
+                                    startRequestsPerSecond:
+                                      description: |-
+                                        Initial RPS.
+                                        Initial RPS.
+                                      type: number
+                                    targetRequestsPerSecond:
+                                      description: |-
+                                        Target RPS, invalid input parameter.
+                                        Target RPS, invalid input parameter.
+                                      type: number
+                                  type: object
+                                type: array
+                              scriptOrigin:
+                                description: |-
+                                  Built-in stress mode in script.
+                                  Built-in stress mode in script.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      description: |-
+                                        Pressure time.
+                                        Pressure testing time.
+                                      type: number
+                                    machineNumber:
+                                      description: |-
+                                        Number of machines.
+                                        Number of machines.
+                                      type: number
+                                    machineSpecification:
+                                      description: |-
+                                        Machine specification.
+                                        Machine specification.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        vpcLoadDistribution:
+                          description: |-
+                            Source of stress.
+                            Source of stress.
+                          items:
+                            properties:
+                              region:
+                                description: |-
+                                  Region.
+                                  Region.
+                                type: string
+                              regionId:
+                                description: |-
+                                  Regional ID.
+                                  Regional ID.
+                                type: number
+                              subnetIds:
+                                description: |-
+                                  Subnet ID list.
+                                  Subnet ID list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              vpcId:
+                                description: |-
+                                  VPC ID.
+                                  VPC ID.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      Pts Scenario name.
+                      Pts Scenario name.
+                    type: string
+                  plugins:
+                    description: |-
+                      SLA strategy.
+                      SLA strategy.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File id.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                  protocols:
+                    description: |-
+                      Protocol file path.
+                      Protocol file path.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File ID.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            Protocol name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File name.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  requestFiles:
+                    description: |-
+                      Request file path.
+                      Request file path.
+                    items:
+                      properties:
+                        fileId:
+                          description: |-
+                            File ID.
+                            File id.
+                          type: string
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  slaPolicy:
+                    description: |-
+                      SLA strategy.
+                      SLA strategy.
+                    items:
+                      properties:
+                        alertChannel:
+                          description: |-
+                            Alarm notification channel.
+                            Alarm notification channel.
+                          items:
+                            properties:
+                              ampConsumerId:
+                                description: |-
+                                  AMP consumer ID.
+                                  AMP consumer ID.
+                                type: string
+                              noticeId:
+                                description: |-
+                                  Notification template ID.
+                                  Notification template ID.
+                                type: string
+                            type: object
+                          type: array
+                        slaRules:
+                          description: |-
+                            SLA rules.
+                            SLA rules.
+                          items:
+                            properties:
+                              abortFlag:
+                                description: |-
+                                  Whether to stop the stress test task.
+                                  Whether to stop the stress test task.
+                                type: boolean
+                              aggregation:
+                                description: |-
+                                  Aggregation method of pressure test index.
+                                  Aggregation method of pressure test index.
+                                type: string
+                              condition:
+                                description: |-
+                                  Pressure test index condition judgment symbol.
+                                  Pressure test index condition judgment symbol.
+                                type: string
+                              for:
+                                description: |-
+                                  duraion.
+                                  duraion.
+                                type: string
+                              labelFilter:
+                                description: |-
+                                  tag.
+                                  tag.
+                                items:
+                                  properties:
+                                    labelName:
+                                      description: |-
+                                        Label name.
+                                        Label name.
+                                      type: string
+                                    labelValue:
+                                      description: |-
+                                        Label value.
+                                        Label value.
+                                      type: string
+                                  type: object
+                                type: array
+                              metric:
+                                description: |-
+                                  Pressure test index.
+                                  Pressure test index.
+                                type: string
+                              value:
+                                description: |-
+                                  Threshold value.
+                                  Threshold value.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  status:
+                    description: |-
+                      Scene statu Note: this field may return null, indicating that a valid value cannot be obtained.
+                      Scene statu Note: this field may return null, indicating that a valid value cannot be obtained.
+                    type: number
+                  subAccountUin:
+                    description: |-
+                      Sub-user ID Note: this field may return null, indicating that a valid value cannot be obtained.
+                      Sub-user ID Note: this field may return null, indicating that a valid value cannot be obtained.
+                    type: string
+                  testScripts:
+                    description: |-
+                      Test script file information.
+                      Test script file information.
+                    items:
+                      properties:
+                        encodedContent:
+                          description: |-
+                            Base64 encoded file content.
+                            Base64 encoded file content.
+                          type: string
+                        encodedHttpArchive:
+                          description: |-
+                            Base64 encoded har structure.
+                            Base64 encoded har structure.
+                          type: string
+                        loadWeight:
+                          description: |-
+                            Script weight, range 1-100.
+                            Script weight, range 1-100.
+                          type: number
+                        name:
+                          description: |-
+                            Pts Scenario name.
+                            File name.
+                          type: string
+                        size:
+                          description: |-
+                            Number of file bytes.
+                            File size.
+                          type: number
+                        type:
+                          description: |-
+                            Pressure test engine type.
+                            File type.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            Update time.
+                            Update time.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Pressure test engine type.
+                      Pressure test engine type.
+                    type: string
+                  uin:
+                    description: |-
+                      User ID Note: this field may return null, indicating that a valid value cannot be obtained.
+                      User ID Note: this field may return null, indicating that a valid value cannot be obtained.
+                    type: string
+                  updatedAt:
+                    description: |-
+                      Update time.
+                      Scene modification time.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

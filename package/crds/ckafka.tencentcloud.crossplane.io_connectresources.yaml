@@ -1,0 +1,1762 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: connectresources.ckafka.tencentcloud.crossplane.io
+spec:
+  group: ckafka.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: ConnectResource
+    listKind: ConnectResourceList
+    plural: connectresources
+    singular: connectresource
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ConnectResource is the Schema for the ConnectResources API. Provides
+          a resource to create a ckafka connect_resource
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ConnectResourceSpec defines the desired state of ConnectResource
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  clickhouseConnectParam:
+                    description: |-
+                      ClickHouse configuration, required when Type is CLICKHOUSE.
+                      ClickHouse configuration, required when Type is CLICKHOUSE.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Password for Clickhouse connection source.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Clickhouse connection port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resources for Click House connection sources.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Clickhouse connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The username of the clickhouse connection source.
+                          type: string
+                      type: object
+                    type: array
+                  description:
+                    description: |-
+                      Connection source description.
+                      Connection source description.
+                    type: string
+                  dorisConnectParam:
+                    description: |-
+                      Doris configuration, required when Type is DORIS.
+                      Doris configuration, required when Type is DORIS.
+                    items:
+                      properties:
+                        bePort:
+                          description: |-
+                            Doris http CLB port, Usually mapped to port 8040 of be.
+                            Doris http CLB port, Usually mapped to port 8040 of be.
+                          type: number
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Doris  password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Doris jdbc CLB port, Usually mapped to port 9030 of fe.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Doris  instanceId.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Doris Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            Doris vip, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            Doris vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Doris  The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  dtsConnectParam:
+                    description: |-
+                      Dts configuration, required when Type is DTS.
+                      Dts configuration, required when Type is DTS.
+                    items:
+                      properties:
+                        groupId:
+                          description: |-
+                            Id of the Dts consumption group.
+                            Id of the Dts consumption group.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            The password of the Dts consumption group.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Dts port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Dts instance Id.
+                          type: string
+                        topic:
+                          description: |-
+                            Topic subscribed by Dts.
+                            Topic subscribed by Dts.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The account number of the Dts consumption group.
+                          type: string
+                      type: object
+                    type: array
+                  esConnectParam:
+                    description: |-
+                      Es configuration, required when Type is ES.
+                      Es configuration, required when Type is ES.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Es The password of the connection source.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Es port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of Es connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Es connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the Es connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the Es connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Es The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  kafkaConnectParam:
+                    description: |-
+                      Kafka configuration, required when Type is KAFKA.
+                      Kafka configuration, required when Type is KAFKA.
+                    items:
+                      properties:
+                        brokerAddress:
+                          description: |-
+                            Kafka broker ip, Mandatory when self-built.
+                            Kafka broker ip, Mandatory when self-built.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Dip task, default: false.
+                          type: boolean
+                        region:
+                          description: |-
+                            CKafka instanceId region, Required when crossing regions.
+                            CKafka instanceId region, Required when crossing regions.
+                          type: string
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Kafka instanceId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether it is a self-built cluster, default: false.
+                          type: boolean
+                      type: object
+                    type: array
+                  mariadbConnectParam:
+                    description: |-
+                      Maria DB configuration, required when Type is MARIADB.
+                      Maria DB configuration, required when Type is MARIADB.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            MariaDB password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MariaDB port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            MariaDB instanceId.
+                          type: string
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the Maria DB connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            MariaDB vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            MariaDB The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  mongodbConnectParam:
+                    description: |-
+                      Mongo DB configuration, required when Type is MONGODB.
+                      Mongo DB configuration, required when Type is MONGODB.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Password for the source of the Mongo DB connection.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MongoDB port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of Mongo DB connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Mongo DB connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance VIP of the Mongo DB connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the Mongo DB connection source, which is required when it is a Tencent Cloud instance.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The username of the Mongo DB connection source.
+                          type: string
+                      type: object
+                    type: array
+                  mysqlConnectParam:
+                    description: |-
+                      MySQL configuration, required when Type is MYSQL or TDSQL C_MYSQL.
+                      MySQL configuration, required when Type is MYSQL or TDSQL C_MYSQL.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            Required when type is TDSQL C_MYSQL.
+                            Required when type is TDSQL C_MYSQL.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Mysql connection source password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MySQL port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of My SQL connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Mysql Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the MySQL connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the My SQL connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Username of Mysql connection source.
+                          type: string
+                      type: object
+                    type: array
+                  postgresqlConnectParam:
+                    description: |-
+                      Postgresql configuration, required when Type is POSTGRESQL or TDSQL C POSTGRESQL.
+                      Postgresql configuration, required when Type is POSTGRESQL or TDSQL C POSTGRESQL.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            Required when type is TDSQL C_MYSQL.
+                            Required when type is TDSQL C_POSTGRESQL.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            PostgreSQL password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            PostgreSQL port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            PostgreSQL instanceId.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            PostgreSQL Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance VIP of the Postgresql connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The instance vpcId of the Postgresql connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            PostgreSQL The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  resourceName:
+                    description: |-
+                      connection source name.
+                      connection source name.
+                    type: string
+                  sqlserverConnectParam:
+                    description: |-
+                      SQLServer configuration, required when Type is SQLSERVER.
+                      SQLServer configuration, required when Type is SQLSERVER.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Dip task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            SQLServer password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            SQLServer port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            SQLServer instanceId.
+                          type: string
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            SQLServer instance vip, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            SQLServer vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            SQLServer The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      connection source type.
+                      connection source type.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  clickhouseConnectParam:
+                    description: |-
+                      ClickHouse configuration, required when Type is CLICKHOUSE.
+                      ClickHouse configuration, required when Type is CLICKHOUSE.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Password for Clickhouse connection source.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Clickhouse connection port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resources for Click House connection sources.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Clickhouse connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The username of the clickhouse connection source.
+                          type: string
+                      type: object
+                    type: array
+                  description:
+                    description: |-
+                      Connection source description.
+                      Connection source description.
+                    type: string
+                  dorisConnectParam:
+                    description: |-
+                      Doris configuration, required when Type is DORIS.
+                      Doris configuration, required when Type is DORIS.
+                    items:
+                      properties:
+                        bePort:
+                          description: |-
+                            Doris http CLB port, Usually mapped to port 8040 of be.
+                            Doris http CLB port, Usually mapped to port 8040 of be.
+                          type: number
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Doris  password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Doris jdbc CLB port, Usually mapped to port 9030 of fe.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Doris  instanceId.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Doris Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            Doris vip, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            Doris vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Doris  The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  dtsConnectParam:
+                    description: |-
+                      Dts configuration, required when Type is DTS.
+                      Dts configuration, required when Type is DTS.
+                    items:
+                      properties:
+                        groupId:
+                          description: |-
+                            Id of the Dts consumption group.
+                            Id of the Dts consumption group.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            The password of the Dts consumption group.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Dts port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Dts instance Id.
+                          type: string
+                        topic:
+                          description: |-
+                            Topic subscribed by Dts.
+                            Topic subscribed by Dts.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The account number of the Dts consumption group.
+                          type: string
+                      type: object
+                    type: array
+                  esConnectParam:
+                    description: |-
+                      Es configuration, required when Type is ES.
+                      Es configuration, required when Type is ES.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Es The password of the connection source.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Es port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of Es connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Es connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the Es connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the Es connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Es The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  kafkaConnectParam:
+                    description: |-
+                      Kafka configuration, required when Type is KAFKA.
+                      Kafka configuration, required when Type is KAFKA.
+                    items:
+                      properties:
+                        brokerAddress:
+                          description: |-
+                            Kafka broker ip, Mandatory when self-built.
+                            Kafka broker ip, Mandatory when self-built.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Dip task, default: false.
+                          type: boolean
+                        region:
+                          description: |-
+                            CKafka instanceId region, Required when crossing regions.
+                            CKafka instanceId region, Required when crossing regions.
+                          type: string
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Kafka instanceId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether it is a self-built cluster, default: false.
+                          type: boolean
+                      type: object
+                    type: array
+                  mariadbConnectParam:
+                    description: |-
+                      Maria DB configuration, required when Type is MARIADB.
+                      Maria DB configuration, required when Type is MARIADB.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            MariaDB password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MariaDB port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            MariaDB instanceId.
+                          type: string
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the Maria DB connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            MariaDB vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            MariaDB The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  mongodbConnectParam:
+                    description: |-
+                      Mongo DB configuration, required when Type is MONGODB.
+                      Mongo DB configuration, required when Type is MONGODB.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Password for the source of the Mongo DB connection.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MongoDB port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of Mongo DB connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Mongo DB connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance VIP of the Mongo DB connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the Mongo DB connection source, which is required when it is a Tencent Cloud instance.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The username of the Mongo DB connection source.
+                          type: string
+                      type: object
+                    type: array
+                  mysqlConnectParam:
+                    description: |-
+                      MySQL configuration, required when Type is MYSQL or TDSQL C_MYSQL.
+                      MySQL configuration, required when Type is MYSQL or TDSQL C_MYSQL.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            Required when type is TDSQL C_MYSQL.
+                            Required when type is TDSQL C_MYSQL.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Mysql connection source password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MySQL port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of My SQL connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Mysql Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the MySQL connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the My SQL connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Username of Mysql connection source.
+                          type: string
+                      type: object
+                    type: array
+                  postgresqlConnectParam:
+                    description: |-
+                      Postgresql configuration, required when Type is POSTGRESQL or TDSQL C POSTGRESQL.
+                      Postgresql configuration, required when Type is POSTGRESQL or TDSQL C POSTGRESQL.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            Required when type is TDSQL C_MYSQL.
+                            Required when type is TDSQL C_POSTGRESQL.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            PostgreSQL password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            PostgreSQL port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            PostgreSQL instanceId.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            PostgreSQL Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance VIP of the Postgresql connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The instance vpcId of the Postgresql connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            PostgreSQL The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  resourceName:
+                    description: |-
+                      connection source name.
+                      connection source name.
+                    type: string
+                  sqlserverConnectParam:
+                    description: |-
+                      SQLServer configuration, required when Type is SQLSERVER.
+                      SQLServer configuration, required when Type is SQLSERVER.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Dip task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            SQLServer password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            SQLServer port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            SQLServer instanceId.
+                          type: string
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            SQLServer instance vip, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            SQLServer vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            SQLServer The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      connection source type.
+                      connection source type.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.resourceName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.resourceName)
+                || (has(self.initProvider) && has(self.initProvider.resourceName))'
+            - message: spec.forProvider.type is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.type)
+                || (has(self.initProvider) && has(self.initProvider.type))'
+          status:
+            description: ConnectResourceStatus defines the observed state of ConnectResource.
+            properties:
+              atProvider:
+                properties:
+                  clickhouseConnectParam:
+                    description: |-
+                      ClickHouse configuration, required when Type is CLICKHOUSE.
+                      ClickHouse configuration, required when Type is CLICKHOUSE.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Password for Clickhouse connection source.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Clickhouse connection port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resources for Click House connection sources.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Clickhouse connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The username of the clickhouse connection source.
+                          type: string
+                      type: object
+                    type: array
+                  description:
+                    description: |-
+                      Connection source description.
+                      Connection source description.
+                    type: string
+                  dorisConnectParam:
+                    description: |-
+                      Doris configuration, required when Type is DORIS.
+                      Doris configuration, required when Type is DORIS.
+                    items:
+                      properties:
+                        bePort:
+                          description: |-
+                            Doris http CLB port, Usually mapped to port 8040 of be.
+                            Doris http CLB port, Usually mapped to port 8040 of be.
+                          type: number
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Doris  password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Doris jdbc CLB port, Usually mapped to port 9030 of fe.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Doris  instanceId.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Doris Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            Doris vip, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            Doris vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Doris  The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  dtsConnectParam:
+                    description: |-
+                      Dts configuration, required when Type is DTS.
+                      Dts configuration, required when Type is DTS.
+                    items:
+                      properties:
+                        groupId:
+                          description: |-
+                            Id of the Dts consumption group.
+                            Id of the Dts consumption group.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            The password of the Dts consumption group.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Dts port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Dts instance Id.
+                          type: string
+                        topic:
+                          description: |-
+                            Topic subscribed by Dts.
+                            Topic subscribed by Dts.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The account number of the Dts consumption group.
+                          type: string
+                      type: object
+                    type: array
+                  esConnectParam:
+                    description: |-
+                      Es configuration, required when Type is ES.
+                      Es configuration, required when Type is ES.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Es The password of the connection source.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            Es port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of Es connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Es connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the Es connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the Es connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Es The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  kafkaConnectParam:
+                    description: |-
+                      Kafka configuration, required when Type is KAFKA.
+                      Kafka configuration, required when Type is KAFKA.
+                    items:
+                      properties:
+                        brokerAddress:
+                          description: |-
+                            Kafka broker ip, Mandatory when self-built.
+                            Kafka broker ip, Mandatory when self-built.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Dip task, default: false.
+                          type: boolean
+                        region:
+                          description: |-
+                            CKafka instanceId region, Required when crossing regions.
+                            CKafka instanceId region, Required when crossing regions.
+                          type: string
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Kafka instanceId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether it is a self-built cluster, default: false.
+                          type: boolean
+                      type: object
+                    type: array
+                  mariadbConnectParam:
+                    description: |-
+                      Maria DB configuration, required when Type is MARIADB.
+                      Maria DB configuration, required when Type is MARIADB.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            MariaDB password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MariaDB port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            MariaDB instanceId.
+                          type: string
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the Maria DB connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            MariaDB vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            MariaDB The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  mongodbConnectParam:
+                    description: |-
+                      Mongo DB configuration, required when Type is MONGODB.
+                      Mongo DB configuration, required when Type is MONGODB.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Password for the source of the Mongo DB connection.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MongoDB port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of Mongo DB connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Whether the Mongo DB connection source is a self-built cluster.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance VIP of the Mongo DB connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the Mongo DB connection source, which is required when it is a Tencent Cloud instance.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            The username of the Mongo DB connection source.
+                          type: string
+                      type: object
+                    type: array
+                  mysqlConnectParam:
+                    description: |-
+                      MySQL configuration, required when Type is MYSQL or TDSQL C_MYSQL.
+                      MySQL configuration, required when Type is MYSQL or TDSQL C_MYSQL.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            Required when type is TDSQL C_MYSQL.
+                            Required when type is TDSQL C_MYSQL.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            Mysql connection source password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            MySQL port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            Instance resource of My SQL connection source.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            Mysql Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance vip of the MySQL connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The vpc Id of the My SQL connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            Username of Mysql connection source.
+                          type: string
+                      type: object
+                    type: array
+                  postgresqlConnectParam:
+                    description: |-
+                      Postgresql configuration, required when Type is POSTGRESQL or TDSQL C POSTGRESQL.
+                      Postgresql configuration, required when Type is POSTGRESQL or TDSQL C POSTGRESQL.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            Required when type is TDSQL C_MYSQL.
+                            Required when type is TDSQL C_POSTGRESQL.
+                          type: string
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Datahub task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            PostgreSQL password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            PostgreSQL port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            PostgreSQL instanceId.
+                          type: string
+                        selfBuilt:
+                          description: |-
+                            Whether the Clickhouse connection source is a self-built cluster.
+                            PostgreSQL Whether the connection source is a self-built cluster, default: false.
+                          type: boolean
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            The instance VIP of the Postgresql connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            The instance vpcId of the Postgresql connection source, when it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            PostgreSQL The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  resourceName:
+                    description: |-
+                      connection source name.
+                      connection source name.
+                    type: string
+                  sqlserverConnectParam:
+                    description: |-
+                      SQLServer configuration, required when Type is SQLSERVER.
+                      SQLServer configuration, required when Type is SQLSERVER.
+                    items:
+                      properties:
+                        isUpdate:
+                          description: |-
+                            Whether to update to the associated Datahub task, default: false.
+                            Whether to update to the associated Dip task, default: false.
+                          type: boolean
+                        password:
+                          description: |-
+                            Password for Clickhouse connection source.
+                            SQLServer password.
+                          type: string
+                        port:
+                          description: |-
+                            Clickhouse connection port.
+                            SQLServer port.
+                          type: number
+                        resource:
+                          description: |-
+                            Instance resources for Click House connection sources.
+                            SQLServer instanceId.
+                          type: string
+                        serviceVip:
+                          description: |-
+                            Instance VIP of the ClickHouse connection source, when it is a Tencent Cloud instance, it is required.
+                            SQLServer instance vip, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        uniqVpcId:
+                          description: |-
+                            The vpc Id of the source of the ClickHouse connection, when it is a Tencent Cloud instance, it is required.
+                            SQLServer vpcId, When it is a Tencent Cloud instance, it is required.
+                          type: string
+                        userName:
+                          description: |-
+                            The username of the clickhouse connection source.
+                            SQLServer The username of the connection source.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      connection source type.
+                      connection source type.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

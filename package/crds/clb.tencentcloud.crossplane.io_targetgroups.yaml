@@ -1,0 +1,820 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: targetgroups.clb.tencentcloud.crossplane.io
+spec:
+  group: clb.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: TargetGroup
+    listKind: TargetGroupList
+    plural: targetgroups
+    singular: targetgroup
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: TargetGroup is the Schema for the TargetGroups API. Provides
+          a resource to create a CLB target group.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: TargetGroupSpec defines the desired state of TargetGroup
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  fullListenSwitch:
+                    description: |-
+                      Whether this is a full listener target group. Only valid for v2 target groups. true: full listener target group, false: normal target group.
+                      Whether this is a full listener target group. Only valid for v2 target groups. true: full listener target group, false: normal target group.
+                    type: boolean
+                  healthCheck:
+                    description: |-
+                      Health check configuration.
+                      Health check configuration.
+                    items:
+                      properties:
+                        badLimit:
+                          description: |-
+                            Unhealthy threshold. Number of consecutive failed health checks required before marking the backend as unhealthy. Range: [2, 10]. Default: 3.
+                            Unhealthy threshold. Number of consecutive failed health checks required before marking the backend as unhealthy. Range: [2, 10]. Default: 3.
+                          type: number
+                        extendedCode:
+                          description: |-
+                            Extended status code for health check.
+                            Extended status code for health check.
+                          type: string
+                        gapTime:
+                          description: |-
+                            Health check interval in seconds. Range: [2, 300]. Default: 5.
+                            Health check interval in seconds. Range: [2, 300]. Default: 5.
+                          type: number
+                        goodLimit:
+                          description: |-
+                            Healthy threshold. Number of consecutive successful health checks required before marking the backend as healthy. Range: [2, 10]. Default: 3.
+                            Healthy threshold. Number of consecutive successful health checks required before marking the backend as healthy. Range: [2, 10]. Default: 3.
+                          type: number
+                        healthSwitch:
+                          description: |-
+                            Whether to enable health check. true: enable, false: disable.
+                            Whether to enable health check. true: enable, false: disable.
+                          type: boolean
+                        httpCheckDomain:
+                          description: |-
+                            Health check domain. For HTTP/HTTPS protocol.
+                            Health check domain. For HTTP/HTTPS protocol.
+                          type: string
+                        httpCheckMethod:
+                          description: |-
+                            Health check HTTP method. For HTTP/HTTPS protocol. Valid values: HEAD, GET. Default: HEAD.
+                            Health check HTTP method. For HTTP/HTTPS protocol. Valid values: HEAD, GET. Default: HEAD.
+                          type: string
+                        httpCheckPath:
+                          description: |-
+                            Health check path. For HTTP/HTTPS protocol. Must start with /. If not specified, / is used by default.
+                            Health check path. For HTTP/HTTPS protocol. Must start with /. If not specified, / is used by default.
+                          type: string
+                        httpCode:
+                          description: |-
+                            HTTP status codes indicating health. For HTTP/HTTPS protocol. Example: 1 (1xx), 2 (2xx), 4 (3xx), 8 (4xx), 16 (5xx). Multiple values can be combined, e.g., 7 (1xx, 2xx, 3xx).
+                            HTTP status codes indicating health. For HTTP/HTTPS protocol. Example: 1 (1xx), 2 (2xx), 4 (3xx), 8 (4xx), 16 (5xx). Multiple values can be combined, e.g., 7 (1xx, 2xx, 3xx).
+                          type: number
+                        httpVersion:
+                          description: |-
+                            HTTP version for health check. Required when health check protocol is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only valid for TCP target groups.
+                            HTTP version for health check. Required when health check protocol is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only valid for TCP target groups.
+                          type: string
+                        port:
+                          description: |-
+                            The default port of target group, add server after can use it.
+                            Health check port. If not specified, the backend server port is used by default.
+                          type: number
+                        protocol:
+                          description: |-
+                            Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                            Health check protocol. Valid values: TCP, HTTP, HTTPS, PING, CUSTOM, GRPC. Valid for v2 target groups.
+                          type: string
+                        timeout:
+                          description: |-
+                            Health check response timeout in seconds. Range: [2, 60]. Default: 2.
+                            Health check response timeout in seconds. Range: [2, 60]. Default: 2.
+                          type: number
+                      type: object
+                    type: array
+                  ipVersion:
+                    description: |-
+                      IP version type. Common values: IPv4, IPv6, IPv6FullChain.
+                      IP version type. Common values: IPv4, IPv6, IPv6FullChain.
+                    type: string
+                  keepaliveEnable:
+                    description: |-
+                      Enable keep-alive connections. Only valid for HTTP/HTTPS target groups. true: enable, false: disable. Default: false.
+                      Enable keep-alive connections. Only valid for HTTP/HTTPS target groups. true: enable, false: disable. Default: false.
+                    type: boolean
+                  port:
+                    description: |-
+                      The default port of target group, add server after can use it.
+                      The default port of target group, add server after can use it.
+                    type: number
+                  protocol:
+                    description: |-
+                      Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                      Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                    type: string
+                  scheduleAlgorithm:
+                    description: |-
+                      Scheduling algorithm. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Valid values: WRR (weighted round robin), LEAST_CONN (least connections), IP_HASH (IP hash). Default: WRR.
+                      Scheduling algorithm. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Valid values: WRR (weighted round robin), LEAST_CONN (least connections), IP_HASH (IP hash). Default: WRR.
+                    type: string
+                  sessionExpireTime:
+                    description: |-
+                      Session persistence time in seconds. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Range: 30-3600 or 0 (disabled). Default: 0 (disabled).
+                      Session persistence time in seconds. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Range: 30-3600 or 0 (disabled). Default: 0 (disabled).
+                    type: number
+                  snatEnable:
+                    description: |-
+                      Whether to enable SNAT (Source Network Address Translation) for the target group. true: enable, false: disable. Whether SNAT actually takes effect depends on the target group type (v1/v2) and protocol; the cloud side determines applicability.
+                      Whether to enable SNAT (Source Network Address Translation) for the target group. true: enable, false: disable. Whether SNAT actually takes effect depends on the target group type (v1/v2) and protocol; the cloud side determines applicability.
+                    type: boolean
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Resource tags for the target group.
+                      Resource tags for the target group.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  targetGroupInstances:
+                    description: |-
+                      It has been deprecated from version 1.77.3. please use tencentcloud_clb_target_group_instance_attachment instead. The backend server of target group bind.
+                      The backend server of target group bind.
+                    items:
+                      properties:
+                        bindIp:
+                          description: |-
+                            The internal ip of target group instance.
+                            The internal ip of target group instance.
+                          type: string
+                        newPort:
+                          description: |-
+                            The new port of target group instance.
+                            The new port of target group instance.
+                          type: number
+                        port:
+                          description: |-
+                            The default port of target group, add server after can use it.
+                            The port of target group instance.
+                          type: number
+                        weight:
+                          description: |-
+                            Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                            The weight of target group instance.
+                          type: number
+                      type: object
+                    type: array
+                  targetGroupName:
+                    description: |-
+                      Target group name.
+                      Target group name.
+                    type: string
+                  type:
+                    description: |-
+                      Target group type, currently supported v1 (legacy version target group) and v2 (new version target group), defaults to v1 (legacy version target group).
+                      Target group type, currently supported v1 (legacy version target group) and v2 (new version target group), defaults to v1 (legacy version target group).
+                    type: string
+                  vpcId:
+                    description: |-
+                      VPC ID, default is based on the network.
+                      VPC ID, default is based on the network.
+                    type: string
+                  weight:
+                    description: |-
+                      Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                      Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  fullListenSwitch:
+                    description: |-
+                      Whether this is a full listener target group. Only valid for v2 target groups. true: full listener target group, false: normal target group.
+                      Whether this is a full listener target group. Only valid for v2 target groups. true: full listener target group, false: normal target group.
+                    type: boolean
+                  healthCheck:
+                    description: |-
+                      Health check configuration.
+                      Health check configuration.
+                    items:
+                      properties:
+                        badLimit:
+                          description: |-
+                            Unhealthy threshold. Number of consecutive failed health checks required before marking the backend as unhealthy. Range: [2, 10]. Default: 3.
+                            Unhealthy threshold. Number of consecutive failed health checks required before marking the backend as unhealthy. Range: [2, 10]. Default: 3.
+                          type: number
+                        extendedCode:
+                          description: |-
+                            Extended status code for health check.
+                            Extended status code for health check.
+                          type: string
+                        gapTime:
+                          description: |-
+                            Health check interval in seconds. Range: [2, 300]. Default: 5.
+                            Health check interval in seconds. Range: [2, 300]. Default: 5.
+                          type: number
+                        goodLimit:
+                          description: |-
+                            Healthy threshold. Number of consecutive successful health checks required before marking the backend as healthy. Range: [2, 10]. Default: 3.
+                            Healthy threshold. Number of consecutive successful health checks required before marking the backend as healthy. Range: [2, 10]. Default: 3.
+                          type: number
+                        healthSwitch:
+                          description: |-
+                            Whether to enable health check. true: enable, false: disable.
+                            Whether to enable health check. true: enable, false: disable.
+                          type: boolean
+                        httpCheckDomain:
+                          description: |-
+                            Health check domain. For HTTP/HTTPS protocol.
+                            Health check domain. For HTTP/HTTPS protocol.
+                          type: string
+                        httpCheckMethod:
+                          description: |-
+                            Health check HTTP method. For HTTP/HTTPS protocol. Valid values: HEAD, GET. Default: HEAD.
+                            Health check HTTP method. For HTTP/HTTPS protocol. Valid values: HEAD, GET. Default: HEAD.
+                          type: string
+                        httpCheckPath:
+                          description: |-
+                            Health check path. For HTTP/HTTPS protocol. Must start with /. If not specified, / is used by default.
+                            Health check path. For HTTP/HTTPS protocol. Must start with /. If not specified, / is used by default.
+                          type: string
+                        httpCode:
+                          description: |-
+                            HTTP status codes indicating health. For HTTP/HTTPS protocol. Example: 1 (1xx), 2 (2xx), 4 (3xx), 8 (4xx), 16 (5xx). Multiple values can be combined, e.g., 7 (1xx, 2xx, 3xx).
+                            HTTP status codes indicating health. For HTTP/HTTPS protocol. Example: 1 (1xx), 2 (2xx), 4 (3xx), 8 (4xx), 16 (5xx). Multiple values can be combined, e.g., 7 (1xx, 2xx, 3xx).
+                          type: number
+                        httpVersion:
+                          description: |-
+                            HTTP version for health check. Required when health check protocol is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only valid for TCP target groups.
+                            HTTP version for health check. Required when health check protocol is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only valid for TCP target groups.
+                          type: string
+                        port:
+                          description: |-
+                            The default port of target group, add server after can use it.
+                            Health check port. If not specified, the backend server port is used by default.
+                          type: number
+                        protocol:
+                          description: |-
+                            Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                            Health check protocol. Valid values: TCP, HTTP, HTTPS, PING, CUSTOM, GRPC. Valid for v2 target groups.
+                          type: string
+                        timeout:
+                          description: |-
+                            Health check response timeout in seconds. Range: [2, 60]. Default: 2.
+                            Health check response timeout in seconds. Range: [2, 60]. Default: 2.
+                          type: number
+                      type: object
+                    type: array
+                  ipVersion:
+                    description: |-
+                      IP version type. Common values: IPv4, IPv6, IPv6FullChain.
+                      IP version type. Common values: IPv4, IPv6, IPv6FullChain.
+                    type: string
+                  keepaliveEnable:
+                    description: |-
+                      Enable keep-alive connections. Only valid for HTTP/HTTPS target groups. true: enable, false: disable. Default: false.
+                      Enable keep-alive connections. Only valid for HTTP/HTTPS target groups. true: enable, false: disable. Default: false.
+                    type: boolean
+                  port:
+                    description: |-
+                      The default port of target group, add server after can use it.
+                      The default port of target group, add server after can use it.
+                    type: number
+                  protocol:
+                    description: |-
+                      Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                      Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                    type: string
+                  scheduleAlgorithm:
+                    description: |-
+                      Scheduling algorithm. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Valid values: WRR (weighted round robin), LEAST_CONN (least connections), IP_HASH (IP hash). Default: WRR.
+                      Scheduling algorithm. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Valid values: WRR (weighted round robin), LEAST_CONN (least connections), IP_HASH (IP hash). Default: WRR.
+                    type: string
+                  sessionExpireTime:
+                    description: |-
+                      Session persistence time in seconds. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Range: 30-3600 or 0 (disabled). Default: 0 (disabled).
+                      Session persistence time in seconds. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Range: 30-3600 or 0 (disabled). Default: 0 (disabled).
+                    type: number
+                  snatEnable:
+                    description: |-
+                      Whether to enable SNAT (Source Network Address Translation) for the target group. true: enable, false: disable. Whether SNAT actually takes effect depends on the target group type (v1/v2) and protocol; the cloud side determines applicability.
+                      Whether to enable SNAT (Source Network Address Translation) for the target group. true: enable, false: disable. Whether SNAT actually takes effect depends on the target group type (v1/v2) and protocol; the cloud side determines applicability.
+                    type: boolean
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Resource tags for the target group.
+                      Resource tags for the target group.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  targetGroupInstances:
+                    description: |-
+                      It has been deprecated from version 1.77.3. please use tencentcloud_clb_target_group_instance_attachment instead. The backend server of target group bind.
+                      The backend server of target group bind.
+                    items:
+                      properties:
+                        bindIp:
+                          description: |-
+                            The internal ip of target group instance.
+                            The internal ip of target group instance.
+                          type: string
+                        newPort:
+                          description: |-
+                            The new port of target group instance.
+                            The new port of target group instance.
+                          type: number
+                        port:
+                          description: |-
+                            The default port of target group, add server after can use it.
+                            The port of target group instance.
+                          type: number
+                        weight:
+                          description: |-
+                            Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                            The weight of target group instance.
+                          type: number
+                      type: object
+                    type: array
+                  targetGroupName:
+                    description: |-
+                      Target group name.
+                      Target group name.
+                    type: string
+                  type:
+                    description: |-
+                      Target group type, currently supported v1 (legacy version target group) and v2 (new version target group), defaults to v1 (legacy version target group).
+                      Target group type, currently supported v1 (legacy version target group) and v2 (new version target group), defaults to v1 (legacy version target group).
+                    type: string
+                  vpcId:
+                    description: |-
+                      VPC ID, default is based on the network.
+                      VPC ID, default is based on the network.
+                    type: string
+                  weight:
+                    description: |-
+                      Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                      Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+          status:
+            description: TargetGroupStatus defines the observed state of TargetGroup.
+            properties:
+              atProvider:
+                properties:
+                  fullListenSwitch:
+                    description: |-
+                      Whether this is a full listener target group. Only valid for v2 target groups. true: full listener target group, false: normal target group.
+                      Whether this is a full listener target group. Only valid for v2 target groups. true: full listener target group, false: normal target group.
+                    type: boolean
+                  healthCheck:
+                    description: |-
+                      Health check configuration.
+                      Health check configuration.
+                    items:
+                      properties:
+                        badLimit:
+                          description: |-
+                            Unhealthy threshold. Number of consecutive failed health checks required before marking the backend as unhealthy. Range: [2, 10]. Default: 3.
+                            Unhealthy threshold. Number of consecutive failed health checks required before marking the backend as unhealthy. Range: [2, 10]. Default: 3.
+                          type: number
+                        extendedCode:
+                          description: |-
+                            Extended status code for health check.
+                            Extended status code for health check.
+                          type: string
+                        gapTime:
+                          description: |-
+                            Health check interval in seconds. Range: [2, 300]. Default: 5.
+                            Health check interval in seconds. Range: [2, 300]. Default: 5.
+                          type: number
+                        goodLimit:
+                          description: |-
+                            Healthy threshold. Number of consecutive successful health checks required before marking the backend as healthy. Range: [2, 10]. Default: 3.
+                            Healthy threshold. Number of consecutive successful health checks required before marking the backend as healthy. Range: [2, 10]. Default: 3.
+                          type: number
+                        healthSwitch:
+                          description: |-
+                            Whether to enable health check. true: enable, false: disable.
+                            Whether to enable health check. true: enable, false: disable.
+                          type: boolean
+                        httpCheckDomain:
+                          description: |-
+                            Health check domain. For HTTP/HTTPS protocol.
+                            Health check domain. For HTTP/HTTPS protocol.
+                          type: string
+                        httpCheckMethod:
+                          description: |-
+                            Health check HTTP method. For HTTP/HTTPS protocol. Valid values: HEAD, GET. Default: HEAD.
+                            Health check HTTP method. For HTTP/HTTPS protocol. Valid values: HEAD, GET. Default: HEAD.
+                          type: string
+                        httpCheckPath:
+                          description: |-
+                            Health check path. For HTTP/HTTPS protocol. Must start with /. If not specified, / is used by default.
+                            Health check path. For HTTP/HTTPS protocol. Must start with /. If not specified, / is used by default.
+                          type: string
+                        httpCode:
+                          description: |-
+                            HTTP status codes indicating health. For HTTP/HTTPS protocol. Example: 1 (1xx), 2 (2xx), 4 (3xx), 8 (4xx), 16 (5xx). Multiple values can be combined, e.g., 7 (1xx, 2xx, 3xx).
+                            HTTP status codes indicating health. For HTTP/HTTPS protocol. Example: 1 (1xx), 2 (2xx), 4 (3xx), 8 (4xx), 16 (5xx). Multiple values can be combined, e.g., 7 (1xx, 2xx, 3xx).
+                          type: number
+                        httpVersion:
+                          description: |-
+                            HTTP version for health check. Required when health check protocol is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only valid for TCP target groups.
+                            HTTP version for health check. Required when health check protocol is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only valid for TCP target groups.
+                          type: string
+                        port:
+                          description: |-
+                            The default port of target group, add server after can use it.
+                            Health check port. If not specified, the backend server port is used by default.
+                          type: number
+                        protocol:
+                          description: |-
+                            Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                            Health check protocol. Valid values: TCP, HTTP, HTTPS, PING, CUSTOM, GRPC. Valid for v2 target groups.
+                          type: string
+                        timeout:
+                          description: |-
+                            Health check response timeout in seconds. Range: [2, 60]. Default: 2.
+                            Health check response timeout in seconds. Range: [2, 60]. Default: 2.
+                          type: number
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  ipVersion:
+                    description: |-
+                      IP version type. Common values: IPv4, IPv6, IPv6FullChain.
+                      IP version type. Common values: IPv4, IPv6, IPv6FullChain.
+                    type: string
+                  keepaliveEnable:
+                    description: |-
+                      Enable keep-alive connections. Only valid for HTTP/HTTPS target groups. true: enable, false: disable. Default: false.
+                      Enable keep-alive connections. Only valid for HTTP/HTTPS target groups. true: enable, false: disable. Default: false.
+                    type: boolean
+                  port:
+                    description: |-
+                      The default port of target group, add server after can use it.
+                      The default port of target group, add server after can use it.
+                    type: number
+                  protocol:
+                    description: |-
+                      Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                      Backend forwarding protocol of the target group. this field is required for the new version (v2) target group. currently supports TCP, UDP, HTTP, HTTPS, GRPC.
+                    type: string
+                  scheduleAlgorithm:
+                    description: |-
+                      Scheduling algorithm. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Valid values: WRR (weighted round robin), LEAST_CONN (least connections), IP_HASH (IP hash). Default: WRR.
+                      Scheduling algorithm. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Valid values: WRR (weighted round robin), LEAST_CONN (least connections), IP_HASH (IP hash). Default: WRR.
+                    type: string
+                  sessionExpireTime:
+                    description: |-
+                      Session persistence time in seconds. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Range: 30-3600 or 0 (disabled). Default: 0 (disabled).
+                      Session persistence time in seconds. Only valid for v2 target groups with HTTP/HTTPS/GRPC protocols. Range: 30-3600 or 0 (disabled). Default: 0 (disabled).
+                    type: number
+                  snatEnable:
+                    description: |-
+                      Whether to enable SNAT (Source Network Address Translation) for the target group. true: enable, false: disable. Whether SNAT actually takes effect depends on the target group type (v1/v2) and protocol; the cloud side determines applicability.
+                      Whether to enable SNAT (Source Network Address Translation) for the target group. true: enable, false: disable. Whether SNAT actually takes effect depends on the target group type (v1/v2) and protocol; the cloud side determines applicability.
+                    type: boolean
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Resource tags for the target group.
+                      Resource tags for the target group.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  targetGroupInstances:
+                    description: |-
+                      It has been deprecated from version 1.77.3. please use tencentcloud_clb_target_group_instance_attachment instead. The backend server of target group bind.
+                      The backend server of target group bind.
+                    items:
+                      properties:
+                        bindIp:
+                          description: |-
+                            The internal ip of target group instance.
+                            The internal ip of target group instance.
+                          type: string
+                        newPort:
+                          description: |-
+                            The new port of target group instance.
+                            The new port of target group instance.
+                          type: number
+                        port:
+                          description: |-
+                            The default port of target group, add server after can use it.
+                            The port of target group instance.
+                          type: number
+                        weight:
+                          description: |-
+                            Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                            The weight of target group instance.
+                          type: number
+                      type: object
+                    type: array
+                  targetGroupName:
+                    description: |-
+                      Target group name.
+                      Target group name.
+                    type: string
+                  type:
+                    description: |-
+                      Target group type, currently supported v1 (legacy version target group) and v2 (new version target group), defaults to v1 (legacy version target group).
+                      Target group type, currently supported v1 (legacy version target group) and v2 (new version target group), defaults to v1 (legacy version target group).
+                    type: string
+                  vpcId:
+                    description: |-
+                      VPC ID, default is based on the network.
+                      VPC ID, default is based on the network.
+                    type: string
+                  weight:
+                    description: |-
+                      Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                      Default backend server weight. Range: [0, 100]. Only valid for v2 target groups. When set, backend servers added to the target group will use this default weight if not specified.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

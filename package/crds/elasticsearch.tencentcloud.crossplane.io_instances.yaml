@@ -1,0 +1,1436 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: instances.elasticsearch.tencentcloud.crossplane.io
+spec:
+  group: elasticsearch.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Instance
+    listKind: InstanceList
+    plural: instances
+    singular: instance
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Instance is the Schema for the Instances API. Provides an elasticsearch
+          instance resource.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: InstanceSpec defines the desired state of Instance
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  availabilityZone:
+                    description: |-
+                      Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                      Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                    type: string
+                  basicSecurityType:
+                    description: |-
+                      Whether to enable X-Pack security authentication in Basic Edition 6.8 and above. Valid values are 1 and 2. 1 is disabled, 2 is enabled, and default value is 1. Notice: this parameter is only take effect on basic license.
+                      Whether to enable X-Pack security authentication in Basic Edition 6.8 and above. Valid values are `1` and `2`. `1` is disabled, `2` is enabled, and default value is `1`. Notice: this parameter is only take effect on `basic` license.
+                    type: number
+                  cerebroPrivateAccess:
+                    description: |-
+                      Cerebro private network access status. Valid values are OPEN and CLOSE.
+                      Cerebro private network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  cerebroPrivateDomain:
+                    description: |-
+                      Cerebro private network custom domain.
+                      Cerebro private network custom domain.
+                    type: string
+                  cerebroPublicAccess:
+                    description: |-
+                      Cerebro public network access status. Valid values are OPEN and CLOSE.
+                      Cerebro public network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  chargePeriod:
+                    description: |-
+                      The tenancy of the prepaid instance, and uint is month. NOTE: it only works when charge_type is set to PREPAID.
+                      The tenancy of the prepaid instance, and uint is month. NOTE: it only works when charge_type is set to `PREPAID`.
+                    type: number
+                  chargeType:
+                    description: |-
+                      The charge type of instance. Valid values are PREPAID and POSTPAID_BY_HOUR.
+                      The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`.
+                    type: string
+                  cosBackup:
+                    description: |-
+                      COS automatic backup information.
+                      COS automatic backup information.
+                    items:
+                      properties:
+                        backupTime:
+                          description: |-
+                            Automatic backup execution time (accurate to the hour), e.g. 22:00.
+                            Automatic backup execution time (accurate to the hour), e.g. `22:00`.
+                          type: string
+                        isAutoBackup:
+                          description: |-
+                            Whether to enable automatic backup of cos.
+                            Whether to enable automatic backup of cos.
+                          type: boolean
+                      type: object
+                    type: array
+                  deployMode:
+                    description: |-
+                      Cluster deployment mode. Valid values are 0 and 1. 0 is single-AZ deployment, and 1 is multi-AZ deployment. Default value is 0.
+                      Cluster deployment mode. Valid values are `0` and `1`. `0` is single-AZ deployment, and `1` is multi-AZ deployment. Default value is `0`.
+                    type: number
+                  enableCerebro:
+                    description: |-
+                      Whether to enable Cerebro.
+                      Whether to enable Cerebro.
+                    type: boolean
+                  enableDestroyProtection:
+                    description: |-
+                      Cluster destroy protection status. Valid values are OPEN (enable protection) and CLOSE (disable protection).
+                      Cluster destroy protection status. Valid values are `OPEN` (enable protection) and `CLOSE` (disable protection).
+                    type: string
+                  esAcl:
+                    description: |-
+                      Kibana Access Control Configuration.
+                      Kibana Access Control Configuration.
+                    items:
+                      properties:
+                        blackList:
+                          description: |-
+                            Blacklist of kibana access.
+                            Blacklist of kibana access.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        whiteList:
+                          description: |-
+                            Whitelist of kibana access.
+                            Whitelist of kibana access.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                  esPublicAcl:
+                    description: |-
+                      Public network access control list.
+                      Public network access control list.
+                    items:
+                      properties:
+                        whiteIpList:
+                          description: |-
+                            Access Whitelist.
+                            Access Whitelist.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                  forceDelete:
+                    description: |-
+                      Whether to force delete the instance. Default is false. Set it to true while deleting the instance.
+                      Whether to force delete the instance. Default is `false`. Set it to `true` while deleting the instance.
+                    type: boolean
+                  instanceName:
+                    description: |-
+                      Name of the instance, which can contain 1 to 50 English letters, Chinese characters, digits, dashes(-), or underscores(_).
+                      Name of the instance, which can contain 1 to 50 English letters, Chinese characters, digits, dashes(-), or underscores(_).
+                    type: string
+                  kibanaPrivateAccess:
+                    description: |-
+                      Kibana private network access status. Valid values are OPEN and CLOSE.
+                      Kibana private network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  kibanaPublicAccess:
+                    description: |-
+                      Kibana public network access status. Valid values are OPEN and CLOSE.
+                      Kibana public network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  licenseType:
+                    description: |-
+                      License type. Valid values are oss, basic and platinum. The default value is platinum.
+                      License type. Valid values are `oss`, `basic` and `platinum`. The default value is `platinum`.
+                    type: string
+                  multiZoneInfos:
+                    description: |-
+                      Details of AZs in multi-AZ deployment mode (which is required when deploy_mode is 1).
+                      Details of AZs in multi-AZ deployment mode (which is required when deploy_mode is `1`).
+                    items:
+                      properties:
+                        availabilityZone:
+                          description: |-
+                            Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                            Availability zone.
+                          type: string
+                        subnetId:
+                          description: |-
+                            The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                            The ID of a VPC subnetwork.
+                          type: string
+                      type: object
+                    type: array
+                  nodeInfoList:
+                    description: |-
+                      Node information list, which is used to describe the specification information of various types of nodes in the cluster, such as node type, node quantity, node specification, disk type, and disk size.
+                      Node information list, which is used to describe the specification information of various types of nodes in the cluster, such as node type, node quantity, node specification, disk type, and disk size.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Node disk size. Unit is GB, and default value is 100. Big Data and High IO models do not support the specified disk size and have no default values.
+                            Node disk size. Unit is GB, and default value is `100`. Big Data and High IO models do not support the specified disk size and have no default values.
+                          type: number
+                        diskType:
+                          description: |-
+                            Node disk type. Valid values are CLOUD_SSD, CLOUD_PREMIUM, CLOUD_HSSD, CLOUD_BSSD, CLOUD_BIGDATA and CLOUD_HIGHIO. The default value is CLOUD_SSD. Big Data and High IO models do not support the specified disk type and have no default values.
+                            Node disk type. Valid values are `CLOUD_SSD`, `CLOUD_PREMIUM`, `CLOUD_HSSD`, `CLOUD_BSSD`, `CLOUD_BIGDATA` and `CLOUD_HIGHIO`. The default value is `CLOUD_SSD`. Big Data and High IO models do not support the specified disk type and have no default values.
+                          type: string
+                        encrypt:
+                          description: |-
+                            Decides to encrypt this disk or not.
+                            Decides to encrypt this disk or not.
+                          type: boolean
+                        nodeNum:
+                          description: |-
+                            Number of nodes.
+                            Number of nodes.
+                          type: number
+                        nodeType:
+                          description: |-
+                            Node specification, and valid values refer to document of tencentcloud.
+                            Node specification, and valid values refer to [document of tencentcloud](https://intl.cloud.tencent.com/document/product/845/18376).
+                          type: string
+                        type:
+                          description: |-
+                            Node type. Valid values are hotData, warmData, dedicatedMaster, dedicatedCoordinating and dedicatedMl. The default value is hotData.
+                            Node type. Valid values are `hotData`, `warmData`, `dedicatedMaster`, `dedicatedCoordinating` and `dedicatedMl`. The default value is `hotData`.
+                          type: string
+                      type: object
+                    type: array
+                  passwordSecretRef:
+                    description: |-
+                      Password to an instance, the password needs to be 8 to 16 characters, including at least two items ([a-z,A-Z], [0-9] and [-!@#$%&^*+=_:;,.?] special symbols.
+                      Password to an instance, the password needs to be 8 to 16 characters, including at least two items ([a-z,A-Z], [0-9] and [-!@#$%&^*+=_:;,.?] special symbols.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  protocol:
+                    description: |-
+                      Create an https cluster, default is http.
+                      Create an https cluster, default is http.
+                    type: string
+                  publicAccess:
+                    description: |-
+                      ES cluster public network access status. Valid values are OPEN and CLOSE. Cannot be changed at the same time as es_acl.
+                      ES cluster public network access status. Valid values are `OPEN` and `CLOSE`. Cannot be changed at the same time as `es_acl`.
+                    type: string
+                  renewFlag:
+                    description: |-
+                      When enabled, the instance will be renew automatically when it reach the end of the prepaid tenancy. Valid values are RENEW_FLAG_AUTO and RENEW_FLAG_MANUAL. NOTE: it only works when charge_type is set to PREPAID.
+                      When enabled, the instance will be renew automatically when it reach the end of the prepaid tenancy. Valid values are `RENEW_FLAG_AUTO` and `RENEW_FLAG_MANUAL`. NOTE: it only works when charge_type is set to `PREPAID`.
+                    type: string
+                  sceneType:
+                    description: |-
+                      Scenario based template type. 0: Not enabled; 1: Universal; 2: Log; 3: Search.
+                      Scenario based template type. 0: Not enabled; 1: Universal; 2: Log; 3: Search.
+                    type: number
+                  subProductCode:
+                    description: |-
+                      Sub-product code of the instance. Valid values: sp_es_io2 (open source), sp_es_basic (basic), sp_es_platinum (platinum), sp_es_enterprise (enterprise), sp_es_cdc_platinum (CDC platinum), sp_es_enlogging (logging enhanced), sp_es_aisearch (AI search enhanced), sp_tsearch_io2 (tsearch), sp_es_logstash (logstash). If omitted, the value is mapped from license_type by the backend. NOTE: this field can only be set when creating the instance.
+                      Sub-product code of the instance. Valid values: `sp_es_io2` (open source), `sp_es_basic` (basic), `sp_es_platinum` (platinum), `sp_es_enterprise` (enterprise), `sp_es_cdc_platinum` (CDC platinum), `sp_es_enlogging` (logging enhanced), `sp_es_aisearch` (AI search enhanced), `sp_tsearch_io2` (tsearch), `sp_es_logstash` (logstash). If omitted, the value is mapped from `license_type` by the backend. NOTE: this field can only be set when creating the instance.
+                    type: string
+                  subnetId:
+                    description: |-
+                      The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                      The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                    type: string
+                  subnetIdRef:
+                    description: Reference to a Subnet in vpc to populate subnetId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  subnetIdSelector:
+                    description: Selector for a Subnet in vpc to populate subnetId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      A mapping of tags to assign to the instance. For tag limits, please refer to Use Limits.
+                      A mapping of tags to assign to the instance. For tag limits, please refer to [Use Limits](https://intl.cloud.tencent.com/document/product/651/13354).
+                    type: object
+                    x-kubernetes-map-type: granular
+                  version:
+                    description: |-
+                      Version of the instance. Valid values are 5.6.4, 6.4.3, 6.8.2, 7.5.1 and 7.10.1.
+                      Version of the instance. Valid values are `5.6.4`, `6.4.3`, `6.8.2`, `7.5.1` and `7.10.1`.
+                    type: string
+                  vpcId:
+                    description: |-
+                      The ID of a VPC network.
+                      The ID of a VPC network.
+                    type: string
+                  vpcIdRef:
+                    description: Reference to a VPC in vpc to populate vpcId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  vpcIdSelector:
+                    description: Selector for a VPC in vpc to populate vpcId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  webNodeTypeInfo:
+                    description: |-
+                      Visual node configuration.
+                      Visual node configuration.
+                    items:
+                      properties:
+                        nodeNum:
+                          description: |-
+                            Number of nodes.
+                            Visual node number.
+                          type: number
+                        nodeType:
+                          description: |-
+                            Node specification, and valid values refer to document of tencentcloud.
+                            Visual node specifications.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  availabilityZone:
+                    description: |-
+                      Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                      Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                    type: string
+                  basicSecurityType:
+                    description: |-
+                      Whether to enable X-Pack security authentication in Basic Edition 6.8 and above. Valid values are 1 and 2. 1 is disabled, 2 is enabled, and default value is 1. Notice: this parameter is only take effect on basic license.
+                      Whether to enable X-Pack security authentication in Basic Edition 6.8 and above. Valid values are `1` and `2`. `1` is disabled, `2` is enabled, and default value is `1`. Notice: this parameter is only take effect on `basic` license.
+                    type: number
+                  cerebroPrivateAccess:
+                    description: |-
+                      Cerebro private network access status. Valid values are OPEN and CLOSE.
+                      Cerebro private network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  cerebroPrivateDomain:
+                    description: |-
+                      Cerebro private network custom domain.
+                      Cerebro private network custom domain.
+                    type: string
+                  cerebroPublicAccess:
+                    description: |-
+                      Cerebro public network access status. Valid values are OPEN and CLOSE.
+                      Cerebro public network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  chargePeriod:
+                    description: |-
+                      The tenancy of the prepaid instance, and uint is month. NOTE: it only works when charge_type is set to PREPAID.
+                      The tenancy of the prepaid instance, and uint is month. NOTE: it only works when charge_type is set to `PREPAID`.
+                    type: number
+                  chargeType:
+                    description: |-
+                      The charge type of instance. Valid values are PREPAID and POSTPAID_BY_HOUR.
+                      The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`.
+                    type: string
+                  cosBackup:
+                    description: |-
+                      COS automatic backup information.
+                      COS automatic backup information.
+                    items:
+                      properties:
+                        backupTime:
+                          description: |-
+                            Automatic backup execution time (accurate to the hour), e.g. 22:00.
+                            Automatic backup execution time (accurate to the hour), e.g. `22:00`.
+                          type: string
+                        isAutoBackup:
+                          description: |-
+                            Whether to enable automatic backup of cos.
+                            Whether to enable automatic backup of cos.
+                          type: boolean
+                      type: object
+                    type: array
+                  deployMode:
+                    description: |-
+                      Cluster deployment mode. Valid values are 0 and 1. 0 is single-AZ deployment, and 1 is multi-AZ deployment. Default value is 0.
+                      Cluster deployment mode. Valid values are `0` and `1`. `0` is single-AZ deployment, and `1` is multi-AZ deployment. Default value is `0`.
+                    type: number
+                  enableCerebro:
+                    description: |-
+                      Whether to enable Cerebro.
+                      Whether to enable Cerebro.
+                    type: boolean
+                  enableDestroyProtection:
+                    description: |-
+                      Cluster destroy protection status. Valid values are OPEN (enable protection) and CLOSE (disable protection).
+                      Cluster destroy protection status. Valid values are `OPEN` (enable protection) and `CLOSE` (disable protection).
+                    type: string
+                  esAcl:
+                    description: |-
+                      Kibana Access Control Configuration.
+                      Kibana Access Control Configuration.
+                    items:
+                      properties:
+                        blackList:
+                          description: |-
+                            Blacklist of kibana access.
+                            Blacklist of kibana access.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        whiteList:
+                          description: |-
+                            Whitelist of kibana access.
+                            Whitelist of kibana access.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                  esPublicAcl:
+                    description: |-
+                      Public network access control list.
+                      Public network access control list.
+                    items:
+                      properties:
+                        whiteIpList:
+                          description: |-
+                            Access Whitelist.
+                            Access Whitelist.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                  forceDelete:
+                    description: |-
+                      Whether to force delete the instance. Default is false. Set it to true while deleting the instance.
+                      Whether to force delete the instance. Default is `false`. Set it to `true` while deleting the instance.
+                    type: boolean
+                  instanceName:
+                    description: |-
+                      Name of the instance, which can contain 1 to 50 English letters, Chinese characters, digits, dashes(-), or underscores(_).
+                      Name of the instance, which can contain 1 to 50 English letters, Chinese characters, digits, dashes(-), or underscores(_).
+                    type: string
+                  kibanaPrivateAccess:
+                    description: |-
+                      Kibana private network access status. Valid values are OPEN and CLOSE.
+                      Kibana private network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  kibanaPublicAccess:
+                    description: |-
+                      Kibana public network access status. Valid values are OPEN and CLOSE.
+                      Kibana public network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  licenseType:
+                    description: |-
+                      License type. Valid values are oss, basic and platinum. The default value is platinum.
+                      License type. Valid values are `oss`, `basic` and `platinum`. The default value is `platinum`.
+                    type: string
+                  multiZoneInfos:
+                    description: |-
+                      Details of AZs in multi-AZ deployment mode (which is required when deploy_mode is 1).
+                      Details of AZs in multi-AZ deployment mode (which is required when deploy_mode is `1`).
+                    items:
+                      properties:
+                        availabilityZone:
+                          description: |-
+                            Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                            Availability zone.
+                          type: string
+                        subnetId:
+                          description: |-
+                            The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                            The ID of a VPC subnetwork.
+                          type: string
+                      type: object
+                    type: array
+                  nodeInfoList:
+                    description: |-
+                      Node information list, which is used to describe the specification information of various types of nodes in the cluster, such as node type, node quantity, node specification, disk type, and disk size.
+                      Node information list, which is used to describe the specification information of various types of nodes in the cluster, such as node type, node quantity, node specification, disk type, and disk size.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Node disk size. Unit is GB, and default value is 100. Big Data and High IO models do not support the specified disk size and have no default values.
+                            Node disk size. Unit is GB, and default value is `100`. Big Data and High IO models do not support the specified disk size and have no default values.
+                          type: number
+                        diskType:
+                          description: |-
+                            Node disk type. Valid values are CLOUD_SSD, CLOUD_PREMIUM, CLOUD_HSSD, CLOUD_BSSD, CLOUD_BIGDATA and CLOUD_HIGHIO. The default value is CLOUD_SSD. Big Data and High IO models do not support the specified disk type and have no default values.
+                            Node disk type. Valid values are `CLOUD_SSD`, `CLOUD_PREMIUM`, `CLOUD_HSSD`, `CLOUD_BSSD`, `CLOUD_BIGDATA` and `CLOUD_HIGHIO`. The default value is `CLOUD_SSD`. Big Data and High IO models do not support the specified disk type and have no default values.
+                          type: string
+                        encrypt:
+                          description: |-
+                            Decides to encrypt this disk or not.
+                            Decides to encrypt this disk or not.
+                          type: boolean
+                        nodeNum:
+                          description: |-
+                            Number of nodes.
+                            Number of nodes.
+                          type: number
+                        nodeType:
+                          description: |-
+                            Node specification, and valid values refer to document of tencentcloud.
+                            Node specification, and valid values refer to [document of tencentcloud](https://intl.cloud.tencent.com/document/product/845/18376).
+                          type: string
+                        type:
+                          description: |-
+                            Node type. Valid values are hotData, warmData, dedicatedMaster, dedicatedCoordinating and dedicatedMl. The default value is hotData.
+                            Node type. Valid values are `hotData`, `warmData`, `dedicatedMaster`, `dedicatedCoordinating` and `dedicatedMl`. The default value is `hotData`.
+                          type: string
+                      type: object
+                    type: array
+                  protocol:
+                    description: |-
+                      Create an https cluster, default is http.
+                      Create an https cluster, default is http.
+                    type: string
+                  publicAccess:
+                    description: |-
+                      ES cluster public network access status. Valid values are OPEN and CLOSE. Cannot be changed at the same time as es_acl.
+                      ES cluster public network access status. Valid values are `OPEN` and `CLOSE`. Cannot be changed at the same time as `es_acl`.
+                    type: string
+                  renewFlag:
+                    description: |-
+                      When enabled, the instance will be renew automatically when it reach the end of the prepaid tenancy. Valid values are RENEW_FLAG_AUTO and RENEW_FLAG_MANUAL. NOTE: it only works when charge_type is set to PREPAID.
+                      When enabled, the instance will be renew automatically when it reach the end of the prepaid tenancy. Valid values are `RENEW_FLAG_AUTO` and `RENEW_FLAG_MANUAL`. NOTE: it only works when charge_type is set to `PREPAID`.
+                    type: string
+                  sceneType:
+                    description: |-
+                      Scenario based template type. 0: Not enabled; 1: Universal; 2: Log; 3: Search.
+                      Scenario based template type. 0: Not enabled; 1: Universal; 2: Log; 3: Search.
+                    type: number
+                  subProductCode:
+                    description: |-
+                      Sub-product code of the instance. Valid values: sp_es_io2 (open source), sp_es_basic (basic), sp_es_platinum (platinum), sp_es_enterprise (enterprise), sp_es_cdc_platinum (CDC platinum), sp_es_enlogging (logging enhanced), sp_es_aisearch (AI search enhanced), sp_tsearch_io2 (tsearch), sp_es_logstash (logstash). If omitted, the value is mapped from license_type by the backend. NOTE: this field can only be set when creating the instance.
+                      Sub-product code of the instance. Valid values: `sp_es_io2` (open source), `sp_es_basic` (basic), `sp_es_platinum` (platinum), `sp_es_enterprise` (enterprise), `sp_es_cdc_platinum` (CDC platinum), `sp_es_enlogging` (logging enhanced), `sp_es_aisearch` (AI search enhanced), `sp_tsearch_io2` (tsearch), `sp_es_logstash` (logstash). If omitted, the value is mapped from `license_type` by the backend. NOTE: this field can only be set when creating the instance.
+                    type: string
+                  subnetId:
+                    description: |-
+                      The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                      The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                    type: string
+                  subnetIdRef:
+                    description: Reference to a Subnet in vpc to populate subnetId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  subnetIdSelector:
+                    description: Selector for a Subnet in vpc to populate subnetId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      A mapping of tags to assign to the instance. For tag limits, please refer to Use Limits.
+                      A mapping of tags to assign to the instance. For tag limits, please refer to [Use Limits](https://intl.cloud.tencent.com/document/product/651/13354).
+                    type: object
+                    x-kubernetes-map-type: granular
+                  version:
+                    description: |-
+                      Version of the instance. Valid values are 5.6.4, 6.4.3, 6.8.2, 7.5.1 and 7.10.1.
+                      Version of the instance. Valid values are `5.6.4`, `6.4.3`, `6.8.2`, `7.5.1` and `7.10.1`.
+                    type: string
+                  vpcId:
+                    description: |-
+                      The ID of a VPC network.
+                      The ID of a VPC network.
+                    type: string
+                  vpcIdRef:
+                    description: Reference to a VPC in vpc to populate vpcId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  vpcIdSelector:
+                    description: Selector for a VPC in vpc to populate vpcId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  webNodeTypeInfo:
+                    description: |-
+                      Visual node configuration.
+                      Visual node configuration.
+                    items:
+                      properties:
+                        nodeNum:
+                          description: |-
+                            Number of nodes.
+                            Visual node number.
+                          type: number
+                        nodeType:
+                          description: |-
+                            Node specification, and valid values refer to document of tencentcloud.
+                            Visual node specifications.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.passwordSecretRef is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.passwordSecretRef)'
+            - message: spec.forProvider.version is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.version)
+                || (has(self.initProvider) && has(self.initProvider.version))'
+          status:
+            description: InstanceStatus defines the observed state of Instance.
+            properties:
+              atProvider:
+                properties:
+                  availabilityZone:
+                    description: |-
+                      Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                      Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                    type: string
+                  basicSecurityType:
+                    description: |-
+                      Whether to enable X-Pack security authentication in Basic Edition 6.8 and above. Valid values are 1 and 2. 1 is disabled, 2 is enabled, and default value is 1. Notice: this parameter is only take effect on basic license.
+                      Whether to enable X-Pack security authentication in Basic Edition 6.8 and above. Valid values are `1` and `2`. `1` is disabled, `2` is enabled, and default value is `1`. Notice: this parameter is only take effect on `basic` license.
+                    type: number
+                  cerebroPrivateAccess:
+                    description: |-
+                      Cerebro private network access status. Valid values are OPEN and CLOSE.
+                      Cerebro private network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  cerebroPrivateDomain:
+                    description: |-
+                      Cerebro private network custom domain.
+                      Cerebro private network custom domain.
+                    type: string
+                  cerebroPublicAccess:
+                    description: |-
+                      Cerebro public network access status. Valid values are OPEN and CLOSE.
+                      Cerebro public network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  chargePeriod:
+                    description: |-
+                      The tenancy of the prepaid instance, and uint is month. NOTE: it only works when charge_type is set to PREPAID.
+                      The tenancy of the prepaid instance, and uint is month. NOTE: it only works when charge_type is set to `PREPAID`.
+                    type: number
+                  chargeType:
+                    description: |-
+                      The charge type of instance. Valid values are PREPAID and POSTPAID_BY_HOUR.
+                      The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`.
+                    type: string
+                  cosBackup:
+                    description: |-
+                      COS automatic backup information.
+                      COS automatic backup information.
+                    items:
+                      properties:
+                        backupTime:
+                          description: |-
+                            Automatic backup execution time (accurate to the hour), e.g. 22:00.
+                            Automatic backup execution time (accurate to the hour), e.g. `22:00`.
+                          type: string
+                        isAutoBackup:
+                          description: |-
+                            Whether to enable automatic backup of cos.
+                            Whether to enable automatic backup of cos.
+                          type: boolean
+                      type: object
+                    type: array
+                  createTime:
+                    description: |-
+                      Instance creation time.
+                      Instance creation time.
+                    type: string
+                  deployMode:
+                    description: |-
+                      Cluster deployment mode. Valid values are 0 and 1. 0 is single-AZ deployment, and 1 is multi-AZ deployment. Default value is 0.
+                      Cluster deployment mode. Valid values are `0` and `1`. `0` is single-AZ deployment, and `1` is multi-AZ deployment. Default value is `0`.
+                    type: number
+                  elasticsearchDomain:
+                    description: |-
+                      Elasticsearch domain name.
+                      Elasticsearch domain name.
+                    type: string
+                  elasticsearchPort:
+                    description: |-
+                      Elasticsearch port.
+                      Elasticsearch port.
+                    type: number
+                  elasticsearchVip:
+                    description: |-
+                      Elasticsearch VIP.
+                      Elasticsearch VIP.
+                    type: string
+                  enableCerebro:
+                    description: |-
+                      Whether to enable Cerebro.
+                      Whether to enable Cerebro.
+                    type: boolean
+                  enableDestroyProtection:
+                    description: |-
+                      Cluster destroy protection status. Valid values are OPEN (enable protection) and CLOSE (disable protection).
+                      Cluster destroy protection status. Valid values are `OPEN` (enable protection) and `CLOSE` (disable protection).
+                    type: string
+                  esAcl:
+                    description: |-
+                      Kibana Access Control Configuration.
+                      Kibana Access Control Configuration.
+                    items:
+                      properties:
+                        blackList:
+                          description: |-
+                            Blacklist of kibana access.
+                            Blacklist of kibana access.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        whiteList:
+                          description: |-
+                            Whitelist of kibana access.
+                            Whitelist of kibana access.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                  esPublicAcl:
+                    description: |-
+                      Public network access control list.
+                      Public network access control list.
+                    items:
+                      properties:
+                        whiteIpList:
+                          description: |-
+                            Access Whitelist.
+                            Access Whitelist.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                  esPublicUrl:
+                    description: |-
+                      Es public network address.
+                      Es public network address.
+                    type: string
+                  forceDelete:
+                    description: |-
+                      Whether to force delete the instance. Default is false. Set it to true while deleting the instance.
+                      Whether to force delete the instance. Default is `false`. Set it to `true` while deleting the instance.
+                    type: boolean
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  instanceName:
+                    description: |-
+                      Name of the instance, which can contain 1 to 50 English letters, Chinese characters, digits, dashes(-), or underscores(_).
+                      Name of the instance, which can contain 1 to 50 English letters, Chinese characters, digits, dashes(-), or underscores(_).
+                    type: string
+                  kibanaPrivateAccess:
+                    description: |-
+                      Kibana private network access status. Valid values are OPEN and CLOSE.
+                      Kibana private network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  kibanaPrivateUrl:
+                    description: |-
+                      Kibana private URL.
+                      Kibana private URL.
+                    type: string
+                  kibanaPublicAccess:
+                    description: |-
+                      Kibana public network access status. Valid values are OPEN and CLOSE.
+                      Kibana public network access status. Valid values are `OPEN` and `CLOSE`.
+                    type: string
+                  kibanaUrl:
+                    description: |-
+                      Kibana access URL.
+                      Kibana access URL.
+                    type: string
+                  licenseType:
+                    description: |-
+                      License type. Valid values are oss, basic and platinum. The default value is platinum.
+                      License type. Valid values are `oss`, `basic` and `platinum`. The default value is `platinum`.
+                    type: string
+                  multiZoneInfos:
+                    description: |-
+                      Details of AZs in multi-AZ deployment mode (which is required when deploy_mode is 1).
+                      Details of AZs in multi-AZ deployment mode (which is required when deploy_mode is `1`).
+                    items:
+                      properties:
+                        availabilityZone:
+                          description: |-
+                            Availability zone. When create multi-az es, this parameter must be the primary availability zone.
+                            Availability zone.
+                          type: string
+                        subnetId:
+                          description: |-
+                            The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                            The ID of a VPC subnetwork.
+                          type: string
+                      type: object
+                    type: array
+                  nodeInfoList:
+                    description: |-
+                      Node information list, which is used to describe the specification information of various types of nodes in the cluster, such as node type, node quantity, node specification, disk type, and disk size.
+                      Node information list, which is used to describe the specification information of various types of nodes in the cluster, such as node type, node quantity, node specification, disk type, and disk size.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Node disk size. Unit is GB, and default value is 100. Big Data and High IO models do not support the specified disk size and have no default values.
+                            Node disk size. Unit is GB, and default value is `100`. Big Data and High IO models do not support the specified disk size and have no default values.
+                          type: number
+                        diskType:
+                          description: |-
+                            Node disk type. Valid values are CLOUD_SSD, CLOUD_PREMIUM, CLOUD_HSSD, CLOUD_BSSD, CLOUD_BIGDATA and CLOUD_HIGHIO. The default value is CLOUD_SSD. Big Data and High IO models do not support the specified disk type and have no default values.
+                            Node disk type. Valid values are `CLOUD_SSD`, `CLOUD_PREMIUM`, `CLOUD_HSSD`, `CLOUD_BSSD`, `CLOUD_BIGDATA` and `CLOUD_HIGHIO`. The default value is `CLOUD_SSD`. Big Data and High IO models do not support the specified disk type and have no default values.
+                          type: string
+                        encrypt:
+                          description: |-
+                            Decides to encrypt this disk or not.
+                            Decides to encrypt this disk or not.
+                          type: boolean
+                        nodeNum:
+                          description: |-
+                            Number of nodes.
+                            Number of nodes.
+                          type: number
+                        nodeType:
+                          description: |-
+                            Node specification, and valid values refer to document of tencentcloud.
+                            Node specification, and valid values refer to [document of tencentcloud](https://intl.cloud.tencent.com/document/product/845/18376).
+                          type: string
+                        type:
+                          description: |-
+                            Node type. Valid values are hotData, warmData, dedicatedMaster, dedicatedCoordinating and dedicatedMl. The default value is hotData.
+                            Node type. Valid values are `hotData`, `warmData`, `dedicatedMaster`, `dedicatedCoordinating` and `dedicatedMl`. The default value is `hotData`.
+                          type: string
+                      type: object
+                    type: array
+                  protocol:
+                    description: |-
+                      Create an https cluster, default is http.
+                      Create an https cluster, default is http.
+                    type: string
+                  publicAccess:
+                    description: |-
+                      ES cluster public network access status. Valid values are OPEN and CLOSE. Cannot be changed at the same time as es_acl.
+                      ES cluster public network access status. Valid values are `OPEN` and `CLOSE`. Cannot be changed at the same time as `es_acl`.
+                    type: string
+                  renewFlag:
+                    description: |-
+                      When enabled, the instance will be renew automatically when it reach the end of the prepaid tenancy. Valid values are RENEW_FLAG_AUTO and RENEW_FLAG_MANUAL. NOTE: it only works when charge_type is set to PREPAID.
+                      When enabled, the instance will be renew automatically when it reach the end of the prepaid tenancy. Valid values are `RENEW_FLAG_AUTO` and `RENEW_FLAG_MANUAL`. NOTE: it only works when charge_type is set to `PREPAID`.
+                    type: string
+                  sceneType:
+                    description: |-
+                      Scenario based template type. 0: Not enabled; 1: Universal; 2: Log; 3: Search.
+                      Scenario based template type. 0: Not enabled; 1: Universal; 2: Log; 3: Search.
+                    type: number
+                  subProductCode:
+                    description: |-
+                      Sub-product code of the instance. Valid values: sp_es_io2 (open source), sp_es_basic (basic), sp_es_platinum (platinum), sp_es_enterprise (enterprise), sp_es_cdc_platinum (CDC platinum), sp_es_enlogging (logging enhanced), sp_es_aisearch (AI search enhanced), sp_tsearch_io2 (tsearch), sp_es_logstash (logstash). If omitted, the value is mapped from license_type by the backend. NOTE: this field can only be set when creating the instance.
+                      Sub-product code of the instance. Valid values: `sp_es_io2` (open source), `sp_es_basic` (basic), `sp_es_platinum` (platinum), `sp_es_enterprise` (enterprise), `sp_es_cdc_platinum` (CDC platinum), `sp_es_enlogging` (logging enhanced), `sp_es_aisearch` (AI search enhanced), `sp_tsearch_io2` (tsearch), `sp_es_logstash` (logstash). If omitted, the value is mapped from `license_type` by the backend. NOTE: this field can only be set when creating the instance.
+                    type: string
+                  subnetId:
+                    description: |-
+                      The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                      The ID of a VPC subnetwork. When create multi-az es, this parameter must be the subnet in the primary availability zone.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      A mapping of tags to assign to the instance. For tag limits, please refer to Use Limits.
+                      A mapping of tags to assign to the instance. For tag limits, please refer to [Use Limits](https://intl.cloud.tencent.com/document/product/651/13354).
+                    type: object
+                    x-kubernetes-map-type: granular
+                  version:
+                    description: |-
+                      Version of the instance. Valid values are 5.6.4, 6.4.3, 6.8.2, 7.5.1 and 7.10.1.
+                      Version of the instance. Valid values are `5.6.4`, `6.4.3`, `6.8.2`, `7.5.1` and `7.10.1`.
+                    type: string
+                  vpcId:
+                    description: |-
+                      The ID of a VPC network.
+                      The ID of a VPC network.
+                    type: string
+                  webNodeTypeInfo:
+                    description: |-
+                      Visual node configuration.
+                      Visual node configuration.
+                    items:
+                      properties:
+                        nodeNum:
+                          description: |-
+                            Number of nodes.
+                            Visual node number.
+                          type: number
+                        nodeType:
+                          description: |-
+                            Node specification, and valid values refer to document of tencentcloud.
+                            Visual node specifications.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,1152 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: realtimelogdeliveries.teo.tencentcloud.crossplane.io
+spec:
+  group: teo.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: RealtimeLogDelivery
+    listKind: RealtimeLogDeliveryList
+    plural: realtimelogdeliveries
+    singular: realtimelogdelivery
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: RealtimeLogDelivery is the Schema for the RealtimeLogDeliverys
+          API. Provides a resource to create a teo teo_realtime_log_delivery
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: RealtimeLogDeliverySpec defines the desired state of RealtimeLogDelivery
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  area:
+                    description: |-
+                      Data delivery area, possible values are: mainland: within mainland China; overseas: worldwide (excluding mainland China).
+                      Data delivery area, possible values are: `mainland`: within mainland China; `overseas`: worldwide (excluding mainland China).
+                    type: string
+                  cls:
+                    description: |-
+                      CLS configuration information. This parameter is required when TaskType is cls.
+                      CLS configuration information. This parameter is required when TaskType is cls.
+                    items:
+                      properties:
+                        logSetId:
+                          description: |-
+                            Tencent Cloud CLS log set ID.
+                            Tencent Cloud CLS log set ID.
+                          type: string
+                        logSetRegion:
+                          description: |-
+                            The region where the Tencent Cloud CLS log set is located.
+                            The region where the Tencent Cloud CLS log set is located.
+                          type: string
+                        topicId:
+                          description: |-
+                            Tencent Cloud CLS log topic ID.
+                            Tencent Cloud CLS log topic ID.
+                          type: string
+                      type: object
+                    type: array
+                  customEndpoint:
+                    description: |-
+                      Customize the configuration information of the HTTP service. This parameter is required when TaskType is set to custom_endpoint.
+                      Customize the configuration information of the HTTP service. This parameter is required when TaskType is set to custom_endpoint.
+                    items:
+                      properties:
+                        accessId:
+                          description: |-
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                          type: string
+                        accessKey:
+                          description: |-
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                          type: string
+                        compressType:
+                          description: |-
+                            Data compression type, the possible values are: gzip: use gzip compression. If it is not filled in, compression is not enabled.
+                            Data compression type, the possible values are: `gzip`: use gzip compression. If it is not filled in, compression is not enabled.
+                          type: string
+                        headers:
+                          description: |-
+                            The custom request header carried when delivering logs. If the header name you fill in is the default header carried by EdgeOne log push, such as Content-Type, then the header value you fill in will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of logs included in each POST request.
+                            The custom request header carried when delivering logs. If the header name you fill in is the default header carried by EdgeOne log push, such as Content-Type, then the header value you fill in will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of logs included in each POST request.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Extract data from the specified location in the HTTP request and response. The values are: ReqHeader: extract the specified field value from the HTTP request header; RspHeader: extract the specified field value from the HTTP response header; Cookie: extract the specified field value from the Cookie.
+                                  HTTP header name.
+                                type: string
+                              value:
+                                description: |-
+                                  The value of the filter condition.
+                                  HTTP header value.
+                                type: string
+                            type: object
+                          type: array
+                        protocol:
+                          description: |-
+                            When sending logs via POST request, the application layer protocol type used can be: http: HTTP protocol; https: HTTPS protocol. If not filled in, the protocol type will be parsed according to the filled in URL address.
+                            When sending logs via POST request, the application layer protocol type used can be: `http`: HTTP protocol; `https`: HTTPS protocol. If not filled in, the protocol type will be parsed according to the filled in URL address.
+                          type: string
+                        url:
+                          description: |-
+                            The custom HTTP interface address for real-time log delivery. Currently, only HTTP/HTTPS protocols are supported.
+                            The custom HTTP interface address for real-time log delivery. Currently, only HTTP/HTTPS protocols are supported.
+                          type: string
+                      type: object
+                    type: array
+                  customFields:
+                    description: |-
+                      The list of custom fields delivered supports extracting specified field values from HTTP request headers, response headers, and cookies. Custom field names cannot be repeated and cannot exceed 200 fields.
+                      The list of custom fields delivered supports extracting specified field values from HTTP request headers, response headers, and cookies. Custom field names cannot be repeated and cannot exceed 200 fields.
+                    items:
+                      properties:
+                        enabled:
+                          description: |-
+                            Whether to deliver this field. If left blank, this field will not be delivered.
+                            Whether to deliver this field. If left blank, this field will not be delivered.
+                          type: boolean
+                        name:
+                          description: |-
+                            Extract data from the specified location in the HTTP request and response. The values are: ReqHeader: extract the specified field value from the HTTP request header; RspHeader: extract the specified field value from the HTTP response header; Cookie: extract the specified field value from the Cookie.
+                            Extract data from the specified location in the HTTP request and response. The values are: `ReqHeader`: extract the specified field value from the HTTP request header; `RspHeader`: extract the specified field value from the HTTP response header; `Cookie`: extract the specified field value from the Cookie.
+                          type: string
+                        value:
+                          description: |-
+                            The value of the filter condition.
+                            The name of the parameter whose value needs to be extracted, for example: Accept-Language.
+                          type: string
+                      type: object
+                    type: array
+                  deliveryConditions:
+                    description: |-
+                      The filter condition for log delivery. If it is not filled, all logs will be delivered.
+                      The filter condition for log delivery. If it is not filled, all logs will be delivered.
+                    items:
+                      properties:
+                        conditions:
+                          description: |-
+                            Log filtering conditions, the detailed filtering conditions are as follows: - EdgeResponseStatusCode: filter according to the status code returned by the EdgeOne node to the client. Supported operators: equal, great, less, great_equal, less_equal; Value range: any integer greater than or equal to 0; - OriginResponseStatusCode: filter according to the origin response status code. Supported operators: equal, great, less, great_equal, less_equal; Value range: any integer greater than or equal to -1; - SecurityAction: filter according to the final disposal action after the request hits the security rule. Supported operators: equal; Optional options are as follows: -: unknown/miss; Monitor: observe; JSChallenge: JavaScript challenge; Deny: intercept; Allow: allow; BlockIP: IP ban; Redirect: redirect; ReturnCustomPage: return to a custom page; ManagedChallenge: managed challenge; Silence: silent; LongDelay: respond after a long wait; ShortDelay: respond after a short wait; -SecurityModule: filter according to the name of the security module that finally handles the request. Supported operators: equal; Optional options: -: unknown/missed; CustomRule: Web Protection - Custom Rules; RateLimitingCustomRule: Web Protection - Rate Limiting Rules; ManagedRule: Web Protection - Managed Rules; L7DDoS: Web Protection - CC Attack Protection; BotManagement: Bot Management - Bot Basic Management; BotClientReputation: Bot Management - Client Profile Analysis; BotBehaviorAnalysis: Bot Management - Bot Intelligent Analysis; BotCustomRule: Bot Management - Custom Bot Rules; BotActiveDetection: Bot Management - Active Feature Recognition.
+                            Log filtering conditions, the detailed filtering conditions are as follows: - `EdgeResponseStatusCode`: filter according to the status code returned by the EdgeOne node to the client. Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`; Value range: any integer greater than or equal to 0; - `OriginResponseStatusCode`: filter according to the origin response status code. Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`; Value range: any integer greater than or equal to -1; - `SecurityAction`: filter according to the final disposal action after the request hits the security rule. Supported operators: `equal`; Optional options are as follows: `-`: unknown/miss; `Monitor`: observe; `JSChallenge`: JavaScript challenge; `Deny`: intercept; `Allow`: allow; `BlockIP`: IP ban; `Redirect`: redirect; `ReturnCustomPage`: return to a custom page; `ManagedChallenge`: managed challenge; `Silence`: silent; `LongDelay`: respond after a long wait; `ShortDelay`: respond after a short wait; -`SecurityModule`: filter according to the name of the security module that finally handles the request. Supported operators: `equal`; Optional options: `-`: unknown/missed; `CustomRule`: Web Protection - Custom Rules; `RateLimitingCustomRule`: Web Protection - Rate Limiting Rules; `ManagedRule`: Web Protection - Managed Rules; `L7DDoS`: Web Protection - CC Attack Protection; `BotManagement`: Bot Management - Bot Basic Management; `BotClientReputation`: Bot Management - Client Profile Analysis; `BotBehaviorAnalysis`: Bot Management - Bot Intelligent Analysis; `BotCustomRule`: Bot Management - Custom Bot Rules; `BotActiveDetection`: Bot Management - Active Feature Recognition.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  The key of the filter condition.
+                                  The key of the filter condition.
+                                type: string
+                              operator:
+                                description: |-
+                                  Query condition operator, operation types are: equals: equal; notEquals: not equal; include: include; notInclude: not include; startWith: start with value; notStartWith: not start with value; endWith: end with value; notEndWith: not end with value.
+                                  Query condition operator, operation types are: `equals`: equal; `notEquals`: not equal; `include`: include; `notInclude`: not include; `startWith`: start with value; `notStartWith`: not start with value; `endWith`: end with value; `notEndWith`: not end with value.
+                                type: string
+                              value:
+                                description: |-
+                                  The value of the filter condition.
+                                  The value of the filter condition.
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  deliveryStatus:
+                    description: |-
+                      The status of the real-time log delivery task. The values are: enabled: enabled; disabled: disabled. Leave it blank to keep the original configuration. Not required when creating.
+                      The status of the real-time log delivery task. The values are: `enabled`: enabled; `disabled`: disabled. Leave it blank to keep the original configuration. Not required when creating.
+                    type: string
+                  entityList:
+                    description: |-
+                      List of entities (seven-layer domain names or four-layer proxy instances) corresponding to real-time log delivery tasks. Example values are as follows: Seven-layer domain name: domain.example.com; four-layer proxy instance: sid-2s69eb5wcms7. For values, refer to: https://cloud.tencent.com/document/api/1552/80690, https://cloud.tencent.com/document/api/1552/86336.
+                      List of entities (seven-layer domain names or four-layer proxy instances) corresponding to real-time log delivery tasks. Example values are as follows: Seven-layer domain name: `domain.example.com`; four-layer proxy instance: sid-2s69eb5wcms7. For values, refer to: `https://cloud.tencent.com/document/api/1552/80690`, `https://cloud.tencent.com/document/api/1552/86336`.
+                    items:
+                      type: string
+                    type: array
+                  fields:
+                    description: |-
+                      A list of preset fields for delivery.
+                      A list of preset fields for delivery.
+                    items:
+                      type: string
+                    type: array
+                  logFormat:
+                    description: |-
+                      The output format of log delivery. If it is not filled, it means the default format. The default format logic is as follows: when TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each JSON object is a log; when TaskType is s3, the default format is JSON Lines; in particular, when TaskType is cls, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.
+                      The output format of log delivery. If it is not filled, it means the default format. The default format logic is as follows: when TaskType is `custom_endpoint`, the default format is an array of multiple JSON objects, each JSON object is a log; when TaskType is `s3`, the default format is JSON Lines; in particular, when TaskType is `cls`, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.
+                    items:
+                      properties:
+                        batchPrefix:
+                          description: |-
+                            A string to be added before each log delivery batch. Each log delivery batch may contain multiple log records.
+                            A string to be added before each log delivery batch. Each log delivery batch may contain multiple log records.
+                          type: string
+                        batchSuffix:
+                          description: |-
+                            A string to append after each log delivery batch.
+                            A string to append after each log delivery batch.
+                          type: string
+                        fieldDelimiter:
+                          description: "In a single log record, a string is inserted
+                            between fields as a separator. The possible values are:
+                            \t: tab character; ,: comma; ;: semicolon.\nIn a single
+                            log record, a string is inserted between fields as a separator.
+                            The possible values are: `\t`: tab character; `,`: comma;
+                            `;`: semicolon."
+                          type: string
+                        formatType:
+                          description: |-
+                            The default output format type for log delivery. The possible values are: json: Use the default log output format JSON Lines. The fields in a single log are presented as key-value pairs; csv: Use the default log output format csv. Only field values are presented in a single log, without field names.
+                            The default output format type for log delivery. The possible values are: `json`: Use the default log output format JSON Lines. The fields in a single log are presented as key-value pairs; `csv`: Use the default log output format csv. Only field values are presented in a single log, without field names.
+                          type: string
+                        recordDelimiter:
+                          description: "The string inserted between log records as
+                            a separator. The possible values are:  : newline character;
+                            \t: tab character; ,: comma.\nThe string inserted between
+                            log records as a separator. The possible values are: `\n`:
+                            newline character; `\t`: tab character; `,`: comma."
+                          type: string
+                        recordPrefix:
+                          description: |-
+                            A string to prepend to each log record.
+                            A string to prepend to each log record.
+                          type: string
+                        recordSuffix:
+                          description: |-
+                            A string to append to each log record.
+                            A string to append to each log record.
+                          type: string
+                      type: object
+                    type: array
+                  logType:
+                    description: |-
+                      Data delivery type, the values are: domain: site acceleration log; application: four-layer proxy log; web-rateLiming: rate limit and CC attack protection log; web-attack: managed rule log; web-rule: custom rule log; web-bot: Bot management log.
+                      Data delivery type, the values are: `domain`: site acceleration log; `application`: four-layer proxy log; `web-rateLiming`: rate limit and CC attack protection log; `web-attack`: managed rule log; `web-rule`: custom rule log; `web-bot`: Bot management log.
+                    type: string
+                  s3:
+                    description: |-
+                      Configuration information of AWS S3 compatible storage bucket. This parameter is required when TaskType is s3.
+                      Configuration information of AWS S3 compatible storage bucket. This parameter is required when TaskType is s3.
+                    items:
+                      properties:
+                        accessId:
+                          description: |-
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                            The Access Key ID used to access the bucket.
+                          type: string
+                        accessKeySecretRef:
+                          description: |-
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                            The secret key used to access the bucket.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        bucket:
+                          description: |-
+                            Bucket name and log storage directory, for example: your_bucket_name/EO-logs/. If this directory does not exist in the bucket, it will be created automatically.
+                            Bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If this directory does not exist in the bucket, it will be created automatically.
+                          type: string
+                        compressType:
+                          description: |-
+                            Data compression type, the possible values are: gzip: use gzip compression. If it is not filled in, compression is not enabled.
+                            Data compression type, the values are: gzip: gzip compression. If it is not filled in, compression is not enabled.
+                          type: string
+                        endpoint:
+                          description: |-
+                            URLs that do not include bucket names or paths, for example: https://storage.googleapis.com, https://s3.ap-northeast-2.amazonaws.com, https://cos.ap-nanjing.myqcloud.com.
+                            URLs that do not include bucket names or paths, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, `https://cos.ap-nanjing.myqcloud.com`.
+                          type: string
+                        region:
+                          description: |-
+                            The region where the bucket is located, for example: ap-northeast-2.
+                            The region where the bucket is located, for example: ap-northeast-2.
+                          type: string
+                      required:
+                      - accessKeySecretRef
+                      type: object
+                    type: array
+                  sample:
+                    description: |-
+                      The sampling ratio is in thousandths, with a value range of 1-1000. For example, filling in 605 means the sampling ratio is 60.5%. Leaving it blank means the sampling ratio is 100%.
+                      The sampling ratio is in thousandths, with a value range of 1-1000. For example, filling in 605 means the sampling ratio is 60.5%. Leaving it blank means the sampling ratio is 100%.
+                    type: number
+                  taskName:
+                    description: |-
+                      The name of the real-time log delivery task. The format is a combination of numbers, English, -, and _. The maximum length is 200 characters.
+                      The name of the real-time log delivery task. The format is a combination of numbers, English, -, and _. The maximum length is 200 characters.
+                    type: string
+                  taskType:
+                    description: |-
+                      The real-time log delivery task type. The possible values are: cls: push to Tencent Cloud CLS; custom_endpoint: push to a custom HTTP(S) address; s3: push to an AWS S3 compatible storage bucket address; log_analysis: push to EdgeOne log analysis.
+                      The real-time log delivery task type. The possible values are: `cls`: push to Tencent Cloud CLS; `custom_endpoint`: push to a custom HTTP(S) address; `s3`: push to an AWS S3 compatible storage bucket address; `log_analysis`: push to EdgeOne log analysis.
+                    type: string
+                  zoneId:
+                    description: |-
+                      ID of the site.
+                      ID of the site.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  area:
+                    description: |-
+                      Data delivery area, possible values are: mainland: within mainland China; overseas: worldwide (excluding mainland China).
+                      Data delivery area, possible values are: `mainland`: within mainland China; `overseas`: worldwide (excluding mainland China).
+                    type: string
+                  cls:
+                    description: |-
+                      CLS configuration information. This parameter is required when TaskType is cls.
+                      CLS configuration information. This parameter is required when TaskType is cls.
+                    items:
+                      properties:
+                        logSetId:
+                          description: |-
+                            Tencent Cloud CLS log set ID.
+                            Tencent Cloud CLS log set ID.
+                          type: string
+                        logSetRegion:
+                          description: |-
+                            The region where the Tencent Cloud CLS log set is located.
+                            The region where the Tencent Cloud CLS log set is located.
+                          type: string
+                        topicId:
+                          description: |-
+                            Tencent Cloud CLS log topic ID.
+                            Tencent Cloud CLS log topic ID.
+                          type: string
+                      type: object
+                    type: array
+                  customEndpoint:
+                    description: |-
+                      Customize the configuration information of the HTTP service. This parameter is required when TaskType is set to custom_endpoint.
+                      Customize the configuration information of the HTTP service. This parameter is required when TaskType is set to custom_endpoint.
+                    items:
+                      properties:
+                        accessId:
+                          description: |-
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                          type: string
+                        accessKey:
+                          description: |-
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                          type: string
+                        compressType:
+                          description: |-
+                            Data compression type, the possible values are: gzip: use gzip compression. If it is not filled in, compression is not enabled.
+                            Data compression type, the possible values are: `gzip`: use gzip compression. If it is not filled in, compression is not enabled.
+                          type: string
+                        headers:
+                          description: |-
+                            The custom request header carried when delivering logs. If the header name you fill in is the default header carried by EdgeOne log push, such as Content-Type, then the header value you fill in will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of logs included in each POST request.
+                            The custom request header carried when delivering logs. If the header name you fill in is the default header carried by EdgeOne log push, such as Content-Type, then the header value you fill in will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of logs included in each POST request.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Extract data from the specified location in the HTTP request and response. The values are: ReqHeader: extract the specified field value from the HTTP request header; RspHeader: extract the specified field value from the HTTP response header; Cookie: extract the specified field value from the Cookie.
+                                  HTTP header name.
+                                type: string
+                              value:
+                                description: |-
+                                  The value of the filter condition.
+                                  HTTP header value.
+                                type: string
+                            type: object
+                          type: array
+                        protocol:
+                          description: |-
+                            When sending logs via POST request, the application layer protocol type used can be: http: HTTP protocol; https: HTTPS protocol. If not filled in, the protocol type will be parsed according to the filled in URL address.
+                            When sending logs via POST request, the application layer protocol type used can be: `http`: HTTP protocol; `https`: HTTPS protocol. If not filled in, the protocol type will be parsed according to the filled in URL address.
+                          type: string
+                        url:
+                          description: |-
+                            The custom HTTP interface address for real-time log delivery. Currently, only HTTP/HTTPS protocols are supported.
+                            The custom HTTP interface address for real-time log delivery. Currently, only HTTP/HTTPS protocols are supported.
+                          type: string
+                      type: object
+                    type: array
+                  customFields:
+                    description: |-
+                      The list of custom fields delivered supports extracting specified field values from HTTP request headers, response headers, and cookies. Custom field names cannot be repeated and cannot exceed 200 fields.
+                      The list of custom fields delivered supports extracting specified field values from HTTP request headers, response headers, and cookies. Custom field names cannot be repeated and cannot exceed 200 fields.
+                    items:
+                      properties:
+                        enabled:
+                          description: |-
+                            Whether to deliver this field. If left blank, this field will not be delivered.
+                            Whether to deliver this field. If left blank, this field will not be delivered.
+                          type: boolean
+                        name:
+                          description: |-
+                            Extract data from the specified location in the HTTP request and response. The values are: ReqHeader: extract the specified field value from the HTTP request header; RspHeader: extract the specified field value from the HTTP response header; Cookie: extract the specified field value from the Cookie.
+                            Extract data from the specified location in the HTTP request and response. The values are: `ReqHeader`: extract the specified field value from the HTTP request header; `RspHeader`: extract the specified field value from the HTTP response header; `Cookie`: extract the specified field value from the Cookie.
+                          type: string
+                        value:
+                          description: |-
+                            The value of the filter condition.
+                            The name of the parameter whose value needs to be extracted, for example: Accept-Language.
+                          type: string
+                      type: object
+                    type: array
+                  deliveryConditions:
+                    description: |-
+                      The filter condition for log delivery. If it is not filled, all logs will be delivered.
+                      The filter condition for log delivery. If it is not filled, all logs will be delivered.
+                    items:
+                      properties:
+                        conditions:
+                          description: |-
+                            Log filtering conditions, the detailed filtering conditions are as follows: - EdgeResponseStatusCode: filter according to the status code returned by the EdgeOne node to the client. Supported operators: equal, great, less, great_equal, less_equal; Value range: any integer greater than or equal to 0; - OriginResponseStatusCode: filter according to the origin response status code. Supported operators: equal, great, less, great_equal, less_equal; Value range: any integer greater than or equal to -1; - SecurityAction: filter according to the final disposal action after the request hits the security rule. Supported operators: equal; Optional options are as follows: -: unknown/miss; Monitor: observe; JSChallenge: JavaScript challenge; Deny: intercept; Allow: allow; BlockIP: IP ban; Redirect: redirect; ReturnCustomPage: return to a custom page; ManagedChallenge: managed challenge; Silence: silent; LongDelay: respond after a long wait; ShortDelay: respond after a short wait; -SecurityModule: filter according to the name of the security module that finally handles the request. Supported operators: equal; Optional options: -: unknown/missed; CustomRule: Web Protection - Custom Rules; RateLimitingCustomRule: Web Protection - Rate Limiting Rules; ManagedRule: Web Protection - Managed Rules; L7DDoS: Web Protection - CC Attack Protection; BotManagement: Bot Management - Bot Basic Management; BotClientReputation: Bot Management - Client Profile Analysis; BotBehaviorAnalysis: Bot Management - Bot Intelligent Analysis; BotCustomRule: Bot Management - Custom Bot Rules; BotActiveDetection: Bot Management - Active Feature Recognition.
+                            Log filtering conditions, the detailed filtering conditions are as follows: - `EdgeResponseStatusCode`: filter according to the status code returned by the EdgeOne node to the client. Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`; Value range: any integer greater than or equal to 0; - `OriginResponseStatusCode`: filter according to the origin response status code. Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`; Value range: any integer greater than or equal to -1; - `SecurityAction`: filter according to the final disposal action after the request hits the security rule. Supported operators: `equal`; Optional options are as follows: `-`: unknown/miss; `Monitor`: observe; `JSChallenge`: JavaScript challenge; `Deny`: intercept; `Allow`: allow; `BlockIP`: IP ban; `Redirect`: redirect; `ReturnCustomPage`: return to a custom page; `ManagedChallenge`: managed challenge; `Silence`: silent; `LongDelay`: respond after a long wait; `ShortDelay`: respond after a short wait; -`SecurityModule`: filter according to the name of the security module that finally handles the request. Supported operators: `equal`; Optional options: `-`: unknown/missed; `CustomRule`: Web Protection - Custom Rules; `RateLimitingCustomRule`: Web Protection - Rate Limiting Rules; `ManagedRule`: Web Protection - Managed Rules; `L7DDoS`: Web Protection - CC Attack Protection; `BotManagement`: Bot Management - Bot Basic Management; `BotClientReputation`: Bot Management - Client Profile Analysis; `BotBehaviorAnalysis`: Bot Management - Bot Intelligent Analysis; `BotCustomRule`: Bot Management - Custom Bot Rules; `BotActiveDetection`: Bot Management - Active Feature Recognition.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  The key of the filter condition.
+                                  The key of the filter condition.
+                                type: string
+                              operator:
+                                description: |-
+                                  Query condition operator, operation types are: equals: equal; notEquals: not equal; include: include; notInclude: not include; startWith: start with value; notStartWith: not start with value; endWith: end with value; notEndWith: not end with value.
+                                  Query condition operator, operation types are: `equals`: equal; `notEquals`: not equal; `include`: include; `notInclude`: not include; `startWith`: start with value; `notStartWith`: not start with value; `endWith`: end with value; `notEndWith`: not end with value.
+                                type: string
+                              value:
+                                description: |-
+                                  The value of the filter condition.
+                                  The value of the filter condition.
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  deliveryStatus:
+                    description: |-
+                      The status of the real-time log delivery task. The values are: enabled: enabled; disabled: disabled. Leave it blank to keep the original configuration. Not required when creating.
+                      The status of the real-time log delivery task. The values are: `enabled`: enabled; `disabled`: disabled. Leave it blank to keep the original configuration. Not required when creating.
+                    type: string
+                  entityList:
+                    description: |-
+                      List of entities (seven-layer domain names or four-layer proxy instances) corresponding to real-time log delivery tasks. Example values are as follows: Seven-layer domain name: domain.example.com; four-layer proxy instance: sid-2s69eb5wcms7. For values, refer to: https://cloud.tencent.com/document/api/1552/80690, https://cloud.tencent.com/document/api/1552/86336.
+                      List of entities (seven-layer domain names or four-layer proxy instances) corresponding to real-time log delivery tasks. Example values are as follows: Seven-layer domain name: `domain.example.com`; four-layer proxy instance: sid-2s69eb5wcms7. For values, refer to: `https://cloud.tencent.com/document/api/1552/80690`, `https://cloud.tencent.com/document/api/1552/86336`.
+                    items:
+                      type: string
+                    type: array
+                  fields:
+                    description: |-
+                      A list of preset fields for delivery.
+                      A list of preset fields for delivery.
+                    items:
+                      type: string
+                    type: array
+                  logFormat:
+                    description: |-
+                      The output format of log delivery. If it is not filled, it means the default format. The default format logic is as follows: when TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each JSON object is a log; when TaskType is s3, the default format is JSON Lines; in particular, when TaskType is cls, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.
+                      The output format of log delivery. If it is not filled, it means the default format. The default format logic is as follows: when TaskType is `custom_endpoint`, the default format is an array of multiple JSON objects, each JSON object is a log; when TaskType is `s3`, the default format is JSON Lines; in particular, when TaskType is `cls`, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.
+                    items:
+                      properties:
+                        batchPrefix:
+                          description: |-
+                            A string to be added before each log delivery batch. Each log delivery batch may contain multiple log records.
+                            A string to be added before each log delivery batch. Each log delivery batch may contain multiple log records.
+                          type: string
+                        batchSuffix:
+                          description: |-
+                            A string to append after each log delivery batch.
+                            A string to append after each log delivery batch.
+                          type: string
+                        fieldDelimiter:
+                          description: "In a single log record, a string is inserted
+                            between fields as a separator. The possible values are:
+                            \t: tab character; ,: comma; ;: semicolon.\nIn a single
+                            log record, a string is inserted between fields as a separator.
+                            The possible values are: `\t`: tab character; `,`: comma;
+                            `;`: semicolon."
+                          type: string
+                        formatType:
+                          description: |-
+                            The default output format type for log delivery. The possible values are: json: Use the default log output format JSON Lines. The fields in a single log are presented as key-value pairs; csv: Use the default log output format csv. Only field values are presented in a single log, without field names.
+                            The default output format type for log delivery. The possible values are: `json`: Use the default log output format JSON Lines. The fields in a single log are presented as key-value pairs; `csv`: Use the default log output format csv. Only field values are presented in a single log, without field names.
+                          type: string
+                        recordDelimiter:
+                          description: "The string inserted between log records as
+                            a separator. The possible values are:  : newline character;
+                            \t: tab character; ,: comma.\nThe string inserted between
+                            log records as a separator. The possible values are: `\n`:
+                            newline character; `\t`: tab character; `,`: comma."
+                          type: string
+                        recordPrefix:
+                          description: |-
+                            A string to prepend to each log record.
+                            A string to prepend to each log record.
+                          type: string
+                        recordSuffix:
+                          description: |-
+                            A string to append to each log record.
+                            A string to append to each log record.
+                          type: string
+                      type: object
+                    type: array
+                  logType:
+                    description: |-
+                      Data delivery type, the values are: domain: site acceleration log; application: four-layer proxy log; web-rateLiming: rate limit and CC attack protection log; web-attack: managed rule log; web-rule: custom rule log; web-bot: Bot management log.
+                      Data delivery type, the values are: `domain`: site acceleration log; `application`: four-layer proxy log; `web-rateLiming`: rate limit and CC attack protection log; `web-attack`: managed rule log; `web-rule`: custom rule log; `web-bot`: Bot management log.
+                    type: string
+                  s3:
+                    description: |-
+                      Configuration information of AWS S3 compatible storage bucket. This parameter is required when TaskType is s3.
+                      Configuration information of AWS S3 compatible storage bucket. This parameter is required when TaskType is s3.
+                    items:
+                      properties:
+                        accessId:
+                          description: |-
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                            The Access Key ID used to access the bucket.
+                          type: string
+                        bucket:
+                          description: |-
+                            Bucket name and log storage directory, for example: your_bucket_name/EO-logs/. If this directory does not exist in the bucket, it will be created automatically.
+                            Bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If this directory does not exist in the bucket, it will be created automatically.
+                          type: string
+                        compressType:
+                          description: |-
+                            Data compression type, the possible values are: gzip: use gzip compression. If it is not filled in, compression is not enabled.
+                            Data compression type, the values are: gzip: gzip compression. If it is not filled in, compression is not enabled.
+                          type: string
+                        endpoint:
+                          description: |-
+                            URLs that do not include bucket names or paths, for example: https://storage.googleapis.com, https://s3.ap-northeast-2.amazonaws.com, https://cos.ap-nanjing.myqcloud.com.
+                            URLs that do not include bucket names or paths, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, `https://cos.ap-nanjing.myqcloud.com`.
+                          type: string
+                        region:
+                          description: |-
+                            The region where the bucket is located, for example: ap-northeast-2.
+                            The region where the bucket is located, for example: ap-northeast-2.
+                          type: string
+                      type: object
+                    type: array
+                  sample:
+                    description: |-
+                      The sampling ratio is in thousandths, with a value range of 1-1000. For example, filling in 605 means the sampling ratio is 60.5%. Leaving it blank means the sampling ratio is 100%.
+                      The sampling ratio is in thousandths, with a value range of 1-1000. For example, filling in 605 means the sampling ratio is 60.5%. Leaving it blank means the sampling ratio is 100%.
+                    type: number
+                  taskName:
+                    description: |-
+                      The name of the real-time log delivery task. The format is a combination of numbers, English, -, and _. The maximum length is 200 characters.
+                      The name of the real-time log delivery task. The format is a combination of numbers, English, -, and _. The maximum length is 200 characters.
+                    type: string
+                  taskType:
+                    description: |-
+                      The real-time log delivery task type. The possible values are: cls: push to Tencent Cloud CLS; custom_endpoint: push to a custom HTTP(S) address; s3: push to an AWS S3 compatible storage bucket address; log_analysis: push to EdgeOne log analysis.
+                      The real-time log delivery task type. The possible values are: `cls`: push to Tencent Cloud CLS; `custom_endpoint`: push to a custom HTTP(S) address; `s3`: push to an AWS S3 compatible storage bucket address; `log_analysis`: push to EdgeOne log analysis.
+                    type: string
+                  zoneId:
+                    description: |-
+                      ID of the site.
+                      ID of the site.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.area is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.area)
+                || (has(self.initProvider) && has(self.initProvider.area))'
+            - message: spec.forProvider.entityList is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.entityList)
+                || (has(self.initProvider) && has(self.initProvider.entityList))'
+            - message: spec.forProvider.fields is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.fields)
+                || (has(self.initProvider) && has(self.initProvider.fields))'
+            - message: spec.forProvider.logType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.logType)
+                || (has(self.initProvider) && has(self.initProvider.logType))'
+            - message: spec.forProvider.sample is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.sample)
+                || (has(self.initProvider) && has(self.initProvider.sample))'
+            - message: spec.forProvider.taskName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.taskName)
+                || (has(self.initProvider) && has(self.initProvider.taskName))'
+            - message: spec.forProvider.taskType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.taskType)
+                || (has(self.initProvider) && has(self.initProvider.taskType))'
+            - message: spec.forProvider.zoneId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.zoneId)
+                || (has(self.initProvider) && has(self.initProvider.zoneId))'
+          status:
+            description: RealtimeLogDeliveryStatus defines the observed state of RealtimeLogDelivery.
+            properties:
+              atProvider:
+                properties:
+                  area:
+                    description: |-
+                      Data delivery area, possible values are: mainland: within mainland China; overseas: worldwide (excluding mainland China).
+                      Data delivery area, possible values are: `mainland`: within mainland China; `overseas`: worldwide (excluding mainland China).
+                    type: string
+                  cls:
+                    description: |-
+                      CLS configuration information. This parameter is required when TaskType is cls.
+                      CLS configuration information. This parameter is required when TaskType is cls.
+                    items:
+                      properties:
+                        logSetId:
+                          description: |-
+                            Tencent Cloud CLS log set ID.
+                            Tencent Cloud CLS log set ID.
+                          type: string
+                        logSetRegion:
+                          description: |-
+                            The region where the Tencent Cloud CLS log set is located.
+                            The region where the Tencent Cloud CLS log set is located.
+                          type: string
+                        topicId:
+                          description: |-
+                            Tencent Cloud CLS log topic ID.
+                            Tencent Cloud CLS log topic ID.
+                          type: string
+                      type: object
+                    type: array
+                  customEndpoint:
+                    description: |-
+                      Customize the configuration information of the HTTP service. This parameter is required when TaskType is set to custom_endpoint.
+                      Customize the configuration information of the HTTP service. This parameter is required when TaskType is set to custom_endpoint.
+                    items:
+                      properties:
+                        accessId:
+                          description: |-
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                          type: string
+                        accessKey:
+                          description: |-
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                            Fill in the custom SecretKey to generate the encrypted signature. This parameter is required if the source site requires authentication.
+                          type: string
+                        compressType:
+                          description: |-
+                            Data compression type, the possible values are: gzip: use gzip compression. If it is not filled in, compression is not enabled.
+                            Data compression type, the possible values are: `gzip`: use gzip compression. If it is not filled in, compression is not enabled.
+                          type: string
+                        headers:
+                          description: |-
+                            The custom request header carried when delivering logs. If the header name you fill in is the default header carried by EdgeOne log push, such as Content-Type, then the header value you fill in will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of logs included in each POST request.
+                            The custom request header carried when delivering logs. If the header name you fill in is the default header carried by EdgeOne log push, such as Content-Type, then the header value you fill in will overwrite the default value. The header value references a single variable ${batchSize} to obtain the number of logs included in each POST request.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Extract data from the specified location in the HTTP request and response. The values are: ReqHeader: extract the specified field value from the HTTP request header; RspHeader: extract the specified field value from the HTTP response header; Cookie: extract the specified field value from the Cookie.
+                                  HTTP header name.
+                                type: string
+                              value:
+                                description: |-
+                                  The value of the filter condition.
+                                  HTTP header value.
+                                type: string
+                            type: object
+                          type: array
+                        protocol:
+                          description: |-
+                            When sending logs via POST request, the application layer protocol type used can be: http: HTTP protocol; https: HTTPS protocol. If not filled in, the protocol type will be parsed according to the filled in URL address.
+                            When sending logs via POST request, the application layer protocol type used can be: `http`: HTTP protocol; `https`: HTTPS protocol. If not filled in, the protocol type will be parsed according to the filled in URL address.
+                          type: string
+                        url:
+                          description: |-
+                            The custom HTTP interface address for real-time log delivery. Currently, only HTTP/HTTPS protocols are supported.
+                            The custom HTTP interface address for real-time log delivery. Currently, only HTTP/HTTPS protocols are supported.
+                          type: string
+                      type: object
+                    type: array
+                  customFields:
+                    description: |-
+                      The list of custom fields delivered supports extracting specified field values from HTTP request headers, response headers, and cookies. Custom field names cannot be repeated and cannot exceed 200 fields.
+                      The list of custom fields delivered supports extracting specified field values from HTTP request headers, response headers, and cookies. Custom field names cannot be repeated and cannot exceed 200 fields.
+                    items:
+                      properties:
+                        enabled:
+                          description: |-
+                            Whether to deliver this field. If left blank, this field will not be delivered.
+                            Whether to deliver this field. If left blank, this field will not be delivered.
+                          type: boolean
+                        name:
+                          description: |-
+                            Extract data from the specified location in the HTTP request and response. The values are: ReqHeader: extract the specified field value from the HTTP request header; RspHeader: extract the specified field value from the HTTP response header; Cookie: extract the specified field value from the Cookie.
+                            Extract data from the specified location in the HTTP request and response. The values are: `ReqHeader`: extract the specified field value from the HTTP request header; `RspHeader`: extract the specified field value from the HTTP response header; `Cookie`: extract the specified field value from the Cookie.
+                          type: string
+                        value:
+                          description: |-
+                            The value of the filter condition.
+                            The name of the parameter whose value needs to be extracted, for example: Accept-Language.
+                          type: string
+                      type: object
+                    type: array
+                  deliveryConditions:
+                    description: |-
+                      The filter condition for log delivery. If it is not filled, all logs will be delivered.
+                      The filter condition for log delivery. If it is not filled, all logs will be delivered.
+                    items:
+                      properties:
+                        conditions:
+                          description: |-
+                            Log filtering conditions, the detailed filtering conditions are as follows: - EdgeResponseStatusCode: filter according to the status code returned by the EdgeOne node to the client. Supported operators: equal, great, less, great_equal, less_equal; Value range: any integer greater than or equal to 0; - OriginResponseStatusCode: filter according to the origin response status code. Supported operators: equal, great, less, great_equal, less_equal; Value range: any integer greater than or equal to -1; - SecurityAction: filter according to the final disposal action after the request hits the security rule. Supported operators: equal; Optional options are as follows: -: unknown/miss; Monitor: observe; JSChallenge: JavaScript challenge; Deny: intercept; Allow: allow; BlockIP: IP ban; Redirect: redirect; ReturnCustomPage: return to a custom page; ManagedChallenge: managed challenge; Silence: silent; LongDelay: respond after a long wait; ShortDelay: respond after a short wait; -SecurityModule: filter according to the name of the security module that finally handles the request. Supported operators: equal; Optional options: -: unknown/missed; CustomRule: Web Protection - Custom Rules; RateLimitingCustomRule: Web Protection - Rate Limiting Rules; ManagedRule: Web Protection - Managed Rules; L7DDoS: Web Protection - CC Attack Protection; BotManagement: Bot Management - Bot Basic Management; BotClientReputation: Bot Management - Client Profile Analysis; BotBehaviorAnalysis: Bot Management - Bot Intelligent Analysis; BotCustomRule: Bot Management - Custom Bot Rules; BotActiveDetection: Bot Management - Active Feature Recognition.
+                            Log filtering conditions, the detailed filtering conditions are as follows: - `EdgeResponseStatusCode`: filter according to the status code returned by the EdgeOne node to the client. Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`; Value range: any integer greater than or equal to 0; - `OriginResponseStatusCode`: filter according to the origin response status code. Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`; Value range: any integer greater than or equal to -1; - `SecurityAction`: filter according to the final disposal action after the request hits the security rule. Supported operators: `equal`; Optional options are as follows: `-`: unknown/miss; `Monitor`: observe; `JSChallenge`: JavaScript challenge; `Deny`: intercept; `Allow`: allow; `BlockIP`: IP ban; `Redirect`: redirect; `ReturnCustomPage`: return to a custom page; `ManagedChallenge`: managed challenge; `Silence`: silent; `LongDelay`: respond after a long wait; `ShortDelay`: respond after a short wait; -`SecurityModule`: filter according to the name of the security module that finally handles the request. Supported operators: `equal`; Optional options: `-`: unknown/missed; `CustomRule`: Web Protection - Custom Rules; `RateLimitingCustomRule`: Web Protection - Rate Limiting Rules; `ManagedRule`: Web Protection - Managed Rules; `L7DDoS`: Web Protection - CC Attack Protection; `BotManagement`: Bot Management - Bot Basic Management; `BotClientReputation`: Bot Management - Client Profile Analysis; `BotBehaviorAnalysis`: Bot Management - Bot Intelligent Analysis; `BotCustomRule`: Bot Management - Custom Bot Rules; `BotActiveDetection`: Bot Management - Active Feature Recognition.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  The key of the filter condition.
+                                  The key of the filter condition.
+                                type: string
+                              operator:
+                                description: |-
+                                  Query condition operator, operation types are: equals: equal; notEquals: not equal; include: include; notInclude: not include; startWith: start with value; notStartWith: not start with value; endWith: end with value; notEndWith: not end with value.
+                                  Query condition operator, operation types are: `equals`: equal; `notEquals`: not equal; `include`: include; `notInclude`: not include; `startWith`: start with value; `notStartWith`: not start with value; `endWith`: end with value; `notEndWith`: not end with value.
+                                type: string
+                              value:
+                                description: |-
+                                  The value of the filter condition.
+                                  The value of the filter condition.
+                                items:
+                                  type: string
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  deliveryStatus:
+                    description: |-
+                      The status of the real-time log delivery task. The values are: enabled: enabled; disabled: disabled. Leave it blank to keep the original configuration. Not required when creating.
+                      The status of the real-time log delivery task. The values are: `enabled`: enabled; `disabled`: disabled. Leave it blank to keep the original configuration. Not required when creating.
+                    type: string
+                  entityList:
+                    description: |-
+                      List of entities (seven-layer domain names or four-layer proxy instances) corresponding to real-time log delivery tasks. Example values are as follows: Seven-layer domain name: domain.example.com; four-layer proxy instance: sid-2s69eb5wcms7. For values, refer to: https://cloud.tencent.com/document/api/1552/80690, https://cloud.tencent.com/document/api/1552/86336.
+                      List of entities (seven-layer domain names or four-layer proxy instances) corresponding to real-time log delivery tasks. Example values are as follows: Seven-layer domain name: `domain.example.com`; four-layer proxy instance: sid-2s69eb5wcms7. For values, refer to: `https://cloud.tencent.com/document/api/1552/80690`, `https://cloud.tencent.com/document/api/1552/86336`.
+                    items:
+                      type: string
+                    type: array
+                  fields:
+                    description: |-
+                      A list of preset fields for delivery.
+                      A list of preset fields for delivery.
+                    items:
+                      type: string
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  logFormat:
+                    description: |-
+                      The output format of log delivery. If it is not filled, it means the default format. The default format logic is as follows: when TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each JSON object is a log; when TaskType is s3, the default format is JSON Lines; in particular, when TaskType is cls, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.
+                      The output format of log delivery. If it is not filled, it means the default format. The default format logic is as follows: when TaskType is `custom_endpoint`, the default format is an array of multiple JSON objects, each JSON object is a log; when TaskType is `s3`, the default format is JSON Lines; in particular, when TaskType is `cls`, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.
+                    items:
+                      properties:
+                        batchPrefix:
+                          description: |-
+                            A string to be added before each log delivery batch. Each log delivery batch may contain multiple log records.
+                            A string to be added before each log delivery batch. Each log delivery batch may contain multiple log records.
+                          type: string
+                        batchSuffix:
+                          description: |-
+                            A string to append after each log delivery batch.
+                            A string to append after each log delivery batch.
+                          type: string
+                        fieldDelimiter:
+                          description: "In a single log record, a string is inserted
+                            between fields as a separator. The possible values are:
+                            \t: tab character; ,: comma; ;: semicolon.\nIn a single
+                            log record, a string is inserted between fields as a separator.
+                            The possible values are: `\t`: tab character; `,`: comma;
+                            `;`: semicolon."
+                          type: string
+                        formatType:
+                          description: |-
+                            The default output format type for log delivery. The possible values are: json: Use the default log output format JSON Lines. The fields in a single log are presented as key-value pairs; csv: Use the default log output format csv. Only field values are presented in a single log, without field names.
+                            The default output format type for log delivery. The possible values are: `json`: Use the default log output format JSON Lines. The fields in a single log are presented as key-value pairs; `csv`: Use the default log output format csv. Only field values are presented in a single log, without field names.
+                          type: string
+                        recordDelimiter:
+                          description: "The string inserted between log records as
+                            a separator. The possible values are:  : newline character;
+                            \t: tab character; ,: comma.\nThe string inserted between
+                            log records as a separator. The possible values are: `\n`:
+                            newline character; `\t`: tab character; `,`: comma."
+                          type: string
+                        recordPrefix:
+                          description: |-
+                            A string to prepend to each log record.
+                            A string to prepend to each log record.
+                          type: string
+                        recordSuffix:
+                          description: |-
+                            A string to append to each log record.
+                            A string to append to each log record.
+                          type: string
+                      type: object
+                    type: array
+                  logType:
+                    description: |-
+                      Data delivery type, the values are: domain: site acceleration log; application: four-layer proxy log; web-rateLiming: rate limit and CC attack protection log; web-attack: managed rule log; web-rule: custom rule log; web-bot: Bot management log.
+                      Data delivery type, the values are: `domain`: site acceleration log; `application`: four-layer proxy log; `web-rateLiming`: rate limit and CC attack protection log; `web-attack`: managed rule log; `web-rule`: custom rule log; `web-bot`: Bot management log.
+                    type: string
+                  s3:
+                    description: |-
+                      Configuration information of AWS S3 compatible storage bucket. This parameter is required when TaskType is s3.
+                      Configuration information of AWS S3 compatible storage bucket. This parameter is required when TaskType is s3.
+                    items:
+                      properties:
+                        accessId:
+                          description: |-
+                            Fill in a custom SecretId to generate an encrypted signature. This parameter is required if the source site requires authentication.
+                            The Access Key ID used to access the bucket.
+                          type: string
+                        bucket:
+                          description: |-
+                            Bucket name and log storage directory, for example: your_bucket_name/EO-logs/. If this directory does not exist in the bucket, it will be created automatically.
+                            Bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If this directory does not exist in the bucket, it will be created automatically.
+                          type: string
+                        compressType:
+                          description: |-
+                            Data compression type, the possible values are: gzip: use gzip compression. If it is not filled in, compression is not enabled.
+                            Data compression type, the values are: gzip: gzip compression. If it is not filled in, compression is not enabled.
+                          type: string
+                        endpoint:
+                          description: |-
+                            URLs that do not include bucket names or paths, for example: https://storage.googleapis.com, https://s3.ap-northeast-2.amazonaws.com, https://cos.ap-nanjing.myqcloud.com.
+                            URLs that do not include bucket names or paths, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, `https://cos.ap-nanjing.myqcloud.com`.
+                          type: string
+                        region:
+                          description: |-
+                            The region where the bucket is located, for example: ap-northeast-2.
+                            The region where the bucket is located, for example: ap-northeast-2.
+                          type: string
+                      type: object
+                    type: array
+                  sample:
+                    description: |-
+                      The sampling ratio is in thousandths, with a value range of 1-1000. For example, filling in 605 means the sampling ratio is 60.5%. Leaving it blank means the sampling ratio is 100%.
+                      The sampling ratio is in thousandths, with a value range of 1-1000. For example, filling in 605 means the sampling ratio is 60.5%. Leaving it blank means the sampling ratio is 100%.
+                    type: number
+                  taskId:
+                    description: |-
+                      Real-time log delivery task ID.
+                      Real-time log delivery task ID.
+                    type: string
+                  taskName:
+                    description: |-
+                      The name of the real-time log delivery task. The format is a combination of numbers, English, -, and _. The maximum length is 200 characters.
+                      The name of the real-time log delivery task. The format is a combination of numbers, English, -, and _. The maximum length is 200 characters.
+                    type: string
+                  taskType:
+                    description: |-
+                      The real-time log delivery task type. The possible values are: cls: push to Tencent Cloud CLS; custom_endpoint: push to a custom HTTP(S) address; s3: push to an AWS S3 compatible storage bucket address; log_analysis: push to EdgeOne log analysis.
+                      The real-time log delivery task type. The possible values are: `cls`: push to Tencent Cloud CLS; `custom_endpoint`: push to a custom HTTP(S) address; `s3`: push to an AWS S3 compatible storage bucket address; `log_analysis`: push to EdgeOne log analysis.
+                    type: string
+                  zoneId:
+                    description: |-
+                      ID of the site.
+                      ID of the site.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

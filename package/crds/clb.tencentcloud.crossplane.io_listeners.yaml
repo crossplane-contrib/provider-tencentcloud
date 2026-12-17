@@ -1,0 +1,1183 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: listeners.clb.tencentcloud.crossplane.io
+spec:
+  group: clb.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Listener
+    listKind: ListenerList
+    plural: listeners
+    singular: listener
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Listener is the Schema for the Listeners API. Provides a resource
+          to create a CLB listener.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ListenerSpec defines the desired state of Listener
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  certificateCaId:
+                    description: |-
+                      ID of the client certificate. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when the ssl mode is MUTUAL.
+                      ID of the client certificate. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when the ssl mode is `MUTUAL`.
+                    type: string
+                  certificateId:
+                    description: |-
+                      ID of the server certificate. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when it is available.
+                      ID of the server certificate. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when it is available.
+                    type: string
+                  certificateSslMode:
+                    description: |-
+                      Type of certificate. Valid values: UNIDIRECTIONAL, MUTUAL. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when it is available.
+                      Type of certificate. Valid values: `UNIDIRECTIONAL`, `MUTUAL`. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when it is available.
+                    type: string
+                  clbId:
+                    description: |-
+                      ID of the CLB instance.
+                      ID of the CLB instance.
+                    type: string
+                  clbIdRef:
+                    description: Reference to a Instance to populate clbId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  clbIdSelector:
+                    description: Selector for a Instance to populate clbId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  dataCompressMode:
+                    description: |-
+                      Data compression mode. Valid values: transparent, compatibility.
+                      Data compression mode. Valid values: `transparent`, `compatibility`.
+                    type: string
+                  deregisterTargetRst:
+                    description: |-
+                      Reschedule function: the switch for unbinding backend services. When enabled, rescheduling is triggered when a backend service is unbound. Only supported by TCP/UDP listeners.
+                      Reschedule function: the switch for unbinding backend services. When enabled, rescheduling is triggered when a backend service is unbound. Only supported by `TCP`/`UDP` listeners.
+                    type: boolean
+                  endPort:
+                    description: |-
+                      This parameter is used to specify the end port and is required when creating a port range listener. Only one member can be passed in when inputting the Ports parameter, which is used to specify the start port. If you want to try the port range feature, please submit a ticket.
+                      This parameter is used to specify the end port and is required when creating a port range listener. Only one member can be passed in when inputting the `Ports` parameter, which is used to specify the start port. If you want to try the port range feature, please [submit a ticket](https://console.cloud.tencent.com/workorder/category).
+                    type: number
+                  h2cSwitch:
+                    description: |-
+                      Whether to enable H2C for intranet HTTP listeners. true: enable, false: disable (default). When enabled, the listener only supports creating L7 rules with backend forwarding type GRPC or GRPCS; GRPC or GRPCS must be explicitly specified in the forwarding type when creating rules.
+                      Whether to enable H2C for intranet `HTTP` listeners. `true`: enable, `false`: disable (default). When enabled, the listener only supports creating L7 rules with backend forwarding type `GRPC` or `GRPCS`; `GRPC` or `GRPCS` must be explicitly specified in the forwarding type when creating rules.
+                    type: boolean
+                  healthCheckContextType:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the input format of the health check. Valid values: HEX, TEXT. When HEX, the characters of send_context/recv_context can only be selected from 0123456789ABCDEF and the length must be even. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the input format of the health check. Valid values: `HEX`, `TEXT`. When `HEX`, the characters of `send_context`/`recv_context` can only be selected from `0123456789ABCDEF` and the length must be even. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckHealthNum:
+                    description: |-
+                      Health threshold. Default 3, meaning the backend is considered healthy after 3 consecutive successful probes. Value range: 2-10.
+                      Health threshold. Default 3, meaning the backend is considered healthy after 3 consecutive successful probes. Value range: 2-10.
+                    type: number
+                  healthCheckHttpCode:
+                    description: |-
+                      Health check status code (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Value range: 1-31, default 31. 1=1xx healthy, 2=2xx, 4=3xx, 8=4xx, 16=5xx. To treat multiple return codes as healthy, add the corresponding values together.
+                      Health check status code (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Value range: 1-31, default 31. `1`=1xx healthy, `2`=2xx, `4`=3xx, `8`=4xx, `16`=5xx. To treat multiple return codes as healthy, add the corresponding values together.
+                    type: number
+                  healthCheckHttpDomain:
+                    description: |-
+                      Health check domain, carried in the HTTP Host header (only applicable to HTTP/HTTPS listeners and the HTTP health check method of TCP listeners; for TCP listeners using HTTP health check, this field is required).
+                      Health check domain, carried in the HTTP Host header (only applicable to HTTP/HTTPS listeners and the HTTP health check method of TCP listeners; for TCP listeners using HTTP health check, this field is required).
+                    type: string
+                  healthCheckHttpMethod:
+                    description: |-
+                      Health check method (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Default HEAD. Valid values: HEAD, GET.
+                      Health check method (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Default `HEAD`. Valid values: `HEAD`, `GET`.
+                    type: string
+                  healthCheckHttpPath:
+                    description: |-
+                      Health check path (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners).
+                      Health check path (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners).
+                    type: string
+                  healthCheckHttpVersion:
+                    description: |-
+                      HTTP version of the backend service. Required when health_check_type is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only applicable to TCP listeners.
+                      HTTP version of the backend service. Required when `health_check_type` is `HTTP`. Valid values: `HTTP/1.0`, `HTTP/1.1`. Only applicable to `TCP` listeners.
+                    type: string
+                  healthCheckIntervalTime:
+                    description: |-
+                      Health check probe interval in seconds. Default 5. Value range: 2-300 for IPv4 CLB instances and 5-300 for IPv6 CLB instances. Note: some older IPv4 CLB instances have a range of 5-300.
+                      Health check probe interval in seconds. Default 5. Value range: 2-300 for IPv4 CLB instances and 5-300 for IPv6 CLB instances. Note: some older IPv4 CLB instances have a range of 5-300.
+                    type: number
+                  healthCheckPort:
+                    description: |-
+                      Health check port. Defaults to the backend service port; leave blank unless a specific port is required. Pass -1 to restore the default. Only applicable to TCP/UDP listeners.
+                      Health check port. Defaults to the backend service port; leave blank unless a specific port is required. Pass `-1` to restore the default. Only applicable to `TCP`/`UDP` listeners.
+                    type: number
+                  healthCheckRecvContext:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the result returned by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the result returned by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckSendContext:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the request content sent by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the request content sent by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckSwitch:
+                    description: |-
+                      Indicates whether health check is enabled.
+                      Indicates whether health check is enabled.
+                    type: boolean
+                  healthCheckTimeOut:
+                    description: |-
+                      Response timeout of health check in seconds. Value range: 2-60, default 2. The response timeout must be less than the check interval.
+                      Response timeout of health check in seconds. Value range: 2-60, default 2. The response timeout must be less than the check interval.
+                    type: number
+                  healthCheckType:
+                    description: |-
+                      Health check protocol. Valid values: TCP, HTTP, HTTPS, GRPC, PING, CUSTOM. UDP listeners support PING/CUSTOM; TCP listeners support TCP/HTTP/CUSTOM; TCP_SSL/QUIC listeners support TCP/HTTP; HTTP rules support HTTP/GRPC; HTTPS rules support HTTP/HTTPS/GRPC. Defaults: HTTP for HTTP listeners, TCP for TCP/TCP_SSL/QUIC listeners, PING for UDP listeners; for HTTPS listeners the default matches the backend forwarding protocol.
+                      Health check protocol. Valid values: `TCP`, `HTTP`, `HTTPS`, `GRPC`, `PING`, `CUSTOM`. UDP listeners support `PING`/`CUSTOM`; TCP listeners support `TCP`/`HTTP`/`CUSTOM`; TCP_SSL/QUIC listeners support `TCP`/`HTTP`; HTTP rules support `HTTP`/`GRPC`; HTTPS rules support `HTTP`/`HTTPS`/`GRPC`. Defaults: `HTTP` for HTTP listeners, `TCP` for TCP/TCP_SSL/QUIC listeners, `PING` for UDP listeners; for HTTPS listeners the default matches the backend forwarding protocol.
+                    type: string
+                  healthCheckUnhealthNum:
+                    description: |-
+                      Unhealthy threshold. Default 3, meaning the backend is considered unhealthy after 3 consecutive failed probes. Value range: 2-10.
+                      Unhealthy threshold. Default 3, meaning the backend is considered unhealthy after 3 consecutive failed probes. Value range: 2-10.
+                    type: number
+                  healthSourceIpType:
+                    description: |-
+                      Health check source IP type. 0: use the CLB VIP as the source IP, 1: use a 100.64 IP range as the source IP.
+                      Health check source IP type. `0`: use the CLB VIP as the source IP, `1`: use a 100.64 IP range as the source IP.
+                    type: number
+                  idleConnectTimeout:
+                    description: |-
+                      Idle connection timeout. This parameter is only available for TCP/UDP listeners, in seconds. Default: 900s for TCP listeners, 300s for UDP listeners. Value range: 10-900 for shared and dedicated instances; 10-1980 for LCU-supported CLB instances. To set a value beyond the range, please submit a ticket for application.
+                      Idle connection timeout. This parameter is only available for TCP/UDP listeners, in seconds. Default: 900s for TCP listeners, 300s for UDP listeners. Value range: 10-900 for shared and dedicated instances; 10-1980 for LCU-supported CLB instances. To set a value beyond the range, please submit a ticket for application.
+                    type: number
+                  keepaliveEnable:
+                    description: |-
+                      Whether to enable persistent connection (long connection). Only applicable to HTTP/HTTPS listeners. Valid values: 0 (disable, default), 1 (enable). This feature is currently in beta.
+                      Whether to enable persistent connection (long connection). Only applicable to `HTTP`/`HTTPS` listeners. Valid values: `0` (disable, default), `1` (enable). This feature is currently in beta.
+                    type: number
+                  listenerName:
+                    description: |-
+                      Name of the CLB listener, 1-80 characters. Supports letters, Chinese and other common international language characters, digits, hyphen '-' and underscore '_' (Unicode supplementary characters such as emoji are not allowed).
+                      Name of the CLB listener, 1-80 characters. Supports letters, Chinese and other common international language characters, digits, hyphen '-' and underscore '_' (Unicode supplementary characters such as emoji are not allowed).
+                    type: string
+                  maxConn:
+                    description: |-
+                      Listener-level maximum concurrent connections. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                      Listener-level maximum concurrent connections. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                    type: number
+                  maxCps:
+                    description: |-
+                      Listener-level maximum new connections per second. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                      Listener-level maximum new connections per second. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                    type: number
+                  multiCertInfo:
+                    description: |-
+                      Certificate information, supporting multiple server certificates with different algorithm types at the same time. Only applicable to TCP_SSL listeners and HTTPS listeners with SNI disabled. When creating a TCP_SSL listener or an HTTPS listener with SNI disabled, at least one of certificate/multi_cert_info must be specified, but they cannot be specified at the same time.
+                      Certificate information, supporting multiple server certificates with different algorithm types at the same time. Only applicable to `TCP_SSL` listeners and `HTTPS` listeners with SNI disabled. When creating a `TCP_SSL` listener or an `HTTPS` listener with SNI disabled, at least one of `certificate`/`multi_cert_info` must be specified, but they cannot be specified at the same time.
+                    items:
+                      properties:
+                        certIdList:
+                          description: |-
+                            List of server certificate ID.
+                            List of server certificate ID.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        sslMode:
+                          description: |-
+                            Authentication type. Values: UNIDIRECTIONAL (one-way authentication), MUTUAL (two-way authentication).
+                            Authentication type. Values: UNIDIRECTIONAL (one-way authentication), MUTUAL (two-way authentication).
+                          type: string
+                      type: object
+                    type: array
+                  port:
+                    description: |-
+                      Port of the CLB listener. Port range: [1 - 65535].
+                      Port of the CLB listener. Port range: [1 - 65535].
+                    type: number
+                  protocol:
+                    description: |-
+                      Type of protocol within the listener. Valid values: TCP, UDP, HTTP, HTTPS, TCP_SSL and QUIC.
+                      Type of protocol within the listener. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`, `TCP_SSL` and `QUIC`.
+                    type: string
+                  proxyProtocol:
+                    description: |-
+                      Enable proxy protocol for TCP_SSL and QUIC listeners. Note: this field is not returned by the DescribeListeners API, so it will not be refreshed in state after creation.
+                      Enable proxy protocol for TCP_SSL and QUIC listeners. Note: this field is not returned by the DescribeListeners API, so it will not be refreshed in state after creation.
+                    type: boolean
+                  rescheduleExpandTarget:
+                    description: |-
+                      The rescheduling function, a switch for scaling backend services, triggers rescheduling when backend servers are added or removed. Only supported by TCP/UDP listeners.
+                      The rescheduling function, a switch for scaling backend services, triggers rescheduling when backend servers are added or removed. Only supported by TCP/UDP listeners.
+                    type: boolean
+                  rescheduleInterval:
+                    description: |-
+                      Rescheduled trigger duration, ranging from 0 to 3600 seconds. Supported only by TCP/UDP listeners.
+                      Rescheduled trigger duration, ranging from 0 to 3600 seconds. Supported only by TCP/UDP listeners.
+                    type: number
+                  rescheduleStartTime:
+                    description: |-
+                      Reschedule the trigger start time, with a value ranging from 0 to 3600 seconds. Only supported by TCP/UDP listeners.
+                      Reschedule the trigger start time, with a value ranging from 0 to 3600 seconds. Only supported by TCP/UDP listeners.
+                    type: number
+                  rescheduleTargetZeroWeight:
+                    description: |-
+                      The rescheduling function, with a weight of 0 as a switch, triggers rescheduling when the weight of the backend server is set to 0. Only supported by TCP/UDP listeners.
+                      The rescheduling function, with a weight of 0 as a switch, triggers rescheduling when the weight of the backend server is set to 0. Only supported by TCP/UDP listeners.
+                    type: boolean
+                  rescheduleUnhealthy:
+                    description: |-
+                      Rescheduling function, health check exception switch. Enabling this switch triggers rescheduling when a backend server fails a health check. Supported only by TCP/UDP listeners.
+                      Rescheduling function, health check exception switch. Enabling this switch triggers rescheduling when a backend server fails a health check. Supported only by TCP/UDP listeners.
+                    type: boolean
+                  scheduler:
+                    description: |-
+                      Scheduling method. Valid values: WRR (weighted round-robin), LEAST_CONN (least connections). Default is WRR. Only applicable to TCP/UDP/TCP_SSL/QUIC listeners.
+                      Scheduling method. Valid values: `WRR` (weighted round-robin), `LEAST_CONN` (least connections). Default is `WRR`. Only applicable to `TCP`/`UDP`/`TCP_SSL`/`QUIC` listeners.
+                    type: string
+                  sessionExpireTime:
+                    description: |-
+                      Session persistence time in seconds. Value range: 30-3600, default 0 (disabled). Only applicable to TCP/UDP listeners.
+                      Session persistence time in seconds. Value range: 30-3600, default 0 (disabled). Only applicable to `TCP`/`UDP` listeners.
+                    type: number
+                  sessionType:
+                    description: |-
+                      Session persistence type. NORMAL (default): default session persistence type; QUIC_CID: session persistence by QUIC connection ID. Only applicable to TCP/UDP listeners; L7 listeners should be configured in the forwarding rule. If QUIC_CID is selected, protocol must be UDP, scheduler must be WRR, and only IPv4 is supported.
+                      Session persistence type. `NORMAL` (default): default session persistence type; `QUIC_CID`: session persistence by QUIC connection ID. Only applicable to `TCP`/`UDP` listeners; L7 listeners should be configured in the forwarding rule. If `QUIC_CID` is selected, `protocol` must be `UDP`, `scheduler` must be `WRR`, and only IPv4 is supported.
+                    type: string
+                  snatEnable:
+                    description: |-
+                      Whether to enable SNAT (source IP replacement). true: enable, false: disable (default). Note: when SNAT is enabled, the client source IP is replaced and the pass-through client source IP option is disabled, and vice versa.
+                      Whether to enable SNAT (source IP replacement). `true`: enable, `false`: disable (default). Note: when SNAT is enabled, the client source IP is replaced and the pass-through client source IP option is disabled, and vice versa.
+                    type: boolean
+                  sniSwitch:
+                    description: |-
+                      Indicates whether SNI is enabled. Only applicable to HTTPS listeners. 0: disabled, 1: enabled.
+                      Indicates whether SNI is enabled. Only applicable to `HTTPS` listeners. `0`: disabled, `1`: enabled.
+                    type: boolean
+                  targetType:
+                    description: |-
+                      Backend target type. Valid values: NODE, TARGETGROUP, TARGETGROUP-V2. NODE means binding ordinary nodes, TARGETGROUP means binding a target group. Only applicable to TCP/UDP listeners; L7 listeners should be configured in the forwarding rule.
+                      Backend target type. Valid values: `NODE`, `TARGETGROUP`, `TARGETGROUP-V2`. `NODE` means binding ordinary nodes, `TARGETGROUP` means binding a target group. Only applicable to `TCP`/`UDP` listeners; L7 listeners should be configured in the forwarding rule.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  certificateCaId:
+                    description: |-
+                      ID of the client certificate. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when the ssl mode is MUTUAL.
+                      ID of the client certificate. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when the ssl mode is `MUTUAL`.
+                    type: string
+                  certificateId:
+                    description: |-
+                      ID of the server certificate. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when it is available.
+                      ID of the server certificate. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when it is available.
+                    type: string
+                  certificateSslMode:
+                    description: |-
+                      Type of certificate. Valid values: UNIDIRECTIONAL, MUTUAL. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when it is available.
+                      Type of certificate. Valid values: `UNIDIRECTIONAL`, `MUTUAL`. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when it is available.
+                    type: string
+                  clbId:
+                    description: |-
+                      ID of the CLB instance.
+                      ID of the CLB instance.
+                    type: string
+                  clbIdRef:
+                    description: Reference to a Instance to populate clbId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  clbIdSelector:
+                    description: Selector for a Instance to populate clbId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  dataCompressMode:
+                    description: |-
+                      Data compression mode. Valid values: transparent, compatibility.
+                      Data compression mode. Valid values: `transparent`, `compatibility`.
+                    type: string
+                  deregisterTargetRst:
+                    description: |-
+                      Reschedule function: the switch for unbinding backend services. When enabled, rescheduling is triggered when a backend service is unbound. Only supported by TCP/UDP listeners.
+                      Reschedule function: the switch for unbinding backend services. When enabled, rescheduling is triggered when a backend service is unbound. Only supported by `TCP`/`UDP` listeners.
+                    type: boolean
+                  endPort:
+                    description: |-
+                      This parameter is used to specify the end port and is required when creating a port range listener. Only one member can be passed in when inputting the Ports parameter, which is used to specify the start port. If you want to try the port range feature, please submit a ticket.
+                      This parameter is used to specify the end port and is required when creating a port range listener. Only one member can be passed in when inputting the `Ports` parameter, which is used to specify the start port. If you want to try the port range feature, please [submit a ticket](https://console.cloud.tencent.com/workorder/category).
+                    type: number
+                  h2cSwitch:
+                    description: |-
+                      Whether to enable H2C for intranet HTTP listeners. true: enable, false: disable (default). When enabled, the listener only supports creating L7 rules with backend forwarding type GRPC or GRPCS; GRPC or GRPCS must be explicitly specified in the forwarding type when creating rules.
+                      Whether to enable H2C for intranet `HTTP` listeners. `true`: enable, `false`: disable (default). When enabled, the listener only supports creating L7 rules with backend forwarding type `GRPC` or `GRPCS`; `GRPC` or `GRPCS` must be explicitly specified in the forwarding type when creating rules.
+                    type: boolean
+                  healthCheckContextType:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the input format of the health check. Valid values: HEX, TEXT. When HEX, the characters of send_context/recv_context can only be selected from 0123456789ABCDEF and the length must be even. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the input format of the health check. Valid values: `HEX`, `TEXT`. When `HEX`, the characters of `send_context`/`recv_context` can only be selected from `0123456789ABCDEF` and the length must be even. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckHealthNum:
+                    description: |-
+                      Health threshold. Default 3, meaning the backend is considered healthy after 3 consecutive successful probes. Value range: 2-10.
+                      Health threshold. Default 3, meaning the backend is considered healthy after 3 consecutive successful probes. Value range: 2-10.
+                    type: number
+                  healthCheckHttpCode:
+                    description: |-
+                      Health check status code (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Value range: 1-31, default 31. 1=1xx healthy, 2=2xx, 4=3xx, 8=4xx, 16=5xx. To treat multiple return codes as healthy, add the corresponding values together.
+                      Health check status code (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Value range: 1-31, default 31. `1`=1xx healthy, `2`=2xx, `4`=3xx, `8`=4xx, `16`=5xx. To treat multiple return codes as healthy, add the corresponding values together.
+                    type: number
+                  healthCheckHttpDomain:
+                    description: |-
+                      Health check domain, carried in the HTTP Host header (only applicable to HTTP/HTTPS listeners and the HTTP health check method of TCP listeners; for TCP listeners using HTTP health check, this field is required).
+                      Health check domain, carried in the HTTP Host header (only applicable to HTTP/HTTPS listeners and the HTTP health check method of TCP listeners; for TCP listeners using HTTP health check, this field is required).
+                    type: string
+                  healthCheckHttpMethod:
+                    description: |-
+                      Health check method (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Default HEAD. Valid values: HEAD, GET.
+                      Health check method (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Default `HEAD`. Valid values: `HEAD`, `GET`.
+                    type: string
+                  healthCheckHttpPath:
+                    description: |-
+                      Health check path (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners).
+                      Health check path (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners).
+                    type: string
+                  healthCheckHttpVersion:
+                    description: |-
+                      HTTP version of the backend service. Required when health_check_type is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only applicable to TCP listeners.
+                      HTTP version of the backend service. Required when `health_check_type` is `HTTP`. Valid values: `HTTP/1.0`, `HTTP/1.1`. Only applicable to `TCP` listeners.
+                    type: string
+                  healthCheckIntervalTime:
+                    description: |-
+                      Health check probe interval in seconds. Default 5. Value range: 2-300 for IPv4 CLB instances and 5-300 for IPv6 CLB instances. Note: some older IPv4 CLB instances have a range of 5-300.
+                      Health check probe interval in seconds. Default 5. Value range: 2-300 for IPv4 CLB instances and 5-300 for IPv6 CLB instances. Note: some older IPv4 CLB instances have a range of 5-300.
+                    type: number
+                  healthCheckPort:
+                    description: |-
+                      Health check port. Defaults to the backend service port; leave blank unless a specific port is required. Pass -1 to restore the default. Only applicable to TCP/UDP listeners.
+                      Health check port. Defaults to the backend service port; leave blank unless a specific port is required. Pass `-1` to restore the default. Only applicable to `TCP`/`UDP` listeners.
+                    type: number
+                  healthCheckRecvContext:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the result returned by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the result returned by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckSendContext:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the request content sent by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the request content sent by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckSwitch:
+                    description: |-
+                      Indicates whether health check is enabled.
+                      Indicates whether health check is enabled.
+                    type: boolean
+                  healthCheckTimeOut:
+                    description: |-
+                      Response timeout of health check in seconds. Value range: 2-60, default 2. The response timeout must be less than the check interval.
+                      Response timeout of health check in seconds. Value range: 2-60, default 2. The response timeout must be less than the check interval.
+                    type: number
+                  healthCheckType:
+                    description: |-
+                      Health check protocol. Valid values: TCP, HTTP, HTTPS, GRPC, PING, CUSTOM. UDP listeners support PING/CUSTOM; TCP listeners support TCP/HTTP/CUSTOM; TCP_SSL/QUIC listeners support TCP/HTTP; HTTP rules support HTTP/GRPC; HTTPS rules support HTTP/HTTPS/GRPC. Defaults: HTTP for HTTP listeners, TCP for TCP/TCP_SSL/QUIC listeners, PING for UDP listeners; for HTTPS listeners the default matches the backend forwarding protocol.
+                      Health check protocol. Valid values: `TCP`, `HTTP`, `HTTPS`, `GRPC`, `PING`, `CUSTOM`. UDP listeners support `PING`/`CUSTOM`; TCP listeners support `TCP`/`HTTP`/`CUSTOM`; TCP_SSL/QUIC listeners support `TCP`/`HTTP`; HTTP rules support `HTTP`/`GRPC`; HTTPS rules support `HTTP`/`HTTPS`/`GRPC`. Defaults: `HTTP` for HTTP listeners, `TCP` for TCP/TCP_SSL/QUIC listeners, `PING` for UDP listeners; for HTTPS listeners the default matches the backend forwarding protocol.
+                    type: string
+                  healthCheckUnhealthNum:
+                    description: |-
+                      Unhealthy threshold. Default 3, meaning the backend is considered unhealthy after 3 consecutive failed probes. Value range: 2-10.
+                      Unhealthy threshold. Default 3, meaning the backend is considered unhealthy after 3 consecutive failed probes. Value range: 2-10.
+                    type: number
+                  healthSourceIpType:
+                    description: |-
+                      Health check source IP type. 0: use the CLB VIP as the source IP, 1: use a 100.64 IP range as the source IP.
+                      Health check source IP type. `0`: use the CLB VIP as the source IP, `1`: use a 100.64 IP range as the source IP.
+                    type: number
+                  idleConnectTimeout:
+                    description: |-
+                      Idle connection timeout. This parameter is only available for TCP/UDP listeners, in seconds. Default: 900s for TCP listeners, 300s for UDP listeners. Value range: 10-900 for shared and dedicated instances; 10-1980 for LCU-supported CLB instances. To set a value beyond the range, please submit a ticket for application.
+                      Idle connection timeout. This parameter is only available for TCP/UDP listeners, in seconds. Default: 900s for TCP listeners, 300s for UDP listeners. Value range: 10-900 for shared and dedicated instances; 10-1980 for LCU-supported CLB instances. To set a value beyond the range, please submit a ticket for application.
+                    type: number
+                  keepaliveEnable:
+                    description: |-
+                      Whether to enable persistent connection (long connection). Only applicable to HTTP/HTTPS listeners. Valid values: 0 (disable, default), 1 (enable). This feature is currently in beta.
+                      Whether to enable persistent connection (long connection). Only applicable to `HTTP`/`HTTPS` listeners. Valid values: `0` (disable, default), `1` (enable). This feature is currently in beta.
+                    type: number
+                  listenerName:
+                    description: |-
+                      Name of the CLB listener, 1-80 characters. Supports letters, Chinese and other common international language characters, digits, hyphen '-' and underscore '_' (Unicode supplementary characters such as emoji are not allowed).
+                      Name of the CLB listener, 1-80 characters. Supports letters, Chinese and other common international language characters, digits, hyphen '-' and underscore '_' (Unicode supplementary characters such as emoji are not allowed).
+                    type: string
+                  maxConn:
+                    description: |-
+                      Listener-level maximum concurrent connections. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                      Listener-level maximum concurrent connections. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                    type: number
+                  maxCps:
+                    description: |-
+                      Listener-level maximum new connections per second. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                      Listener-level maximum new connections per second. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                    type: number
+                  multiCertInfo:
+                    description: |-
+                      Certificate information, supporting multiple server certificates with different algorithm types at the same time. Only applicable to TCP_SSL listeners and HTTPS listeners with SNI disabled. When creating a TCP_SSL listener or an HTTPS listener with SNI disabled, at least one of certificate/multi_cert_info must be specified, but they cannot be specified at the same time.
+                      Certificate information, supporting multiple server certificates with different algorithm types at the same time. Only applicable to `TCP_SSL` listeners and `HTTPS` listeners with SNI disabled. When creating a `TCP_SSL` listener or an `HTTPS` listener with SNI disabled, at least one of `certificate`/`multi_cert_info` must be specified, but they cannot be specified at the same time.
+                    items:
+                      properties:
+                        certIdList:
+                          description: |-
+                            List of server certificate ID.
+                            List of server certificate ID.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        sslMode:
+                          description: |-
+                            Authentication type. Values: UNIDIRECTIONAL (one-way authentication), MUTUAL (two-way authentication).
+                            Authentication type. Values: UNIDIRECTIONAL (one-way authentication), MUTUAL (two-way authentication).
+                          type: string
+                      type: object
+                    type: array
+                  port:
+                    description: |-
+                      Port of the CLB listener. Port range: [1 - 65535].
+                      Port of the CLB listener. Port range: [1 - 65535].
+                    type: number
+                  protocol:
+                    description: |-
+                      Type of protocol within the listener. Valid values: TCP, UDP, HTTP, HTTPS, TCP_SSL and QUIC.
+                      Type of protocol within the listener. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`, `TCP_SSL` and `QUIC`.
+                    type: string
+                  proxyProtocol:
+                    description: |-
+                      Enable proxy protocol for TCP_SSL and QUIC listeners. Note: this field is not returned by the DescribeListeners API, so it will not be refreshed in state after creation.
+                      Enable proxy protocol for TCP_SSL and QUIC listeners. Note: this field is not returned by the DescribeListeners API, so it will not be refreshed in state after creation.
+                    type: boolean
+                  rescheduleExpandTarget:
+                    description: |-
+                      The rescheduling function, a switch for scaling backend services, triggers rescheduling when backend servers are added or removed. Only supported by TCP/UDP listeners.
+                      The rescheduling function, a switch for scaling backend services, triggers rescheduling when backend servers are added or removed. Only supported by TCP/UDP listeners.
+                    type: boolean
+                  rescheduleInterval:
+                    description: |-
+                      Rescheduled trigger duration, ranging from 0 to 3600 seconds. Supported only by TCP/UDP listeners.
+                      Rescheduled trigger duration, ranging from 0 to 3600 seconds. Supported only by TCP/UDP listeners.
+                    type: number
+                  rescheduleStartTime:
+                    description: |-
+                      Reschedule the trigger start time, with a value ranging from 0 to 3600 seconds. Only supported by TCP/UDP listeners.
+                      Reschedule the trigger start time, with a value ranging from 0 to 3600 seconds. Only supported by TCP/UDP listeners.
+                    type: number
+                  rescheduleTargetZeroWeight:
+                    description: |-
+                      The rescheduling function, with a weight of 0 as a switch, triggers rescheduling when the weight of the backend server is set to 0. Only supported by TCP/UDP listeners.
+                      The rescheduling function, with a weight of 0 as a switch, triggers rescheduling when the weight of the backend server is set to 0. Only supported by TCP/UDP listeners.
+                    type: boolean
+                  rescheduleUnhealthy:
+                    description: |-
+                      Rescheduling function, health check exception switch. Enabling this switch triggers rescheduling when a backend server fails a health check. Supported only by TCP/UDP listeners.
+                      Rescheduling function, health check exception switch. Enabling this switch triggers rescheduling when a backend server fails a health check. Supported only by TCP/UDP listeners.
+                    type: boolean
+                  scheduler:
+                    description: |-
+                      Scheduling method. Valid values: WRR (weighted round-robin), LEAST_CONN (least connections). Default is WRR. Only applicable to TCP/UDP/TCP_SSL/QUIC listeners.
+                      Scheduling method. Valid values: `WRR` (weighted round-robin), `LEAST_CONN` (least connections). Default is `WRR`. Only applicable to `TCP`/`UDP`/`TCP_SSL`/`QUIC` listeners.
+                    type: string
+                  sessionExpireTime:
+                    description: |-
+                      Session persistence time in seconds. Value range: 30-3600, default 0 (disabled). Only applicable to TCP/UDP listeners.
+                      Session persistence time in seconds. Value range: 30-3600, default 0 (disabled). Only applicable to `TCP`/`UDP` listeners.
+                    type: number
+                  sessionType:
+                    description: |-
+                      Session persistence type. NORMAL (default): default session persistence type; QUIC_CID: session persistence by QUIC connection ID. Only applicable to TCP/UDP listeners; L7 listeners should be configured in the forwarding rule. If QUIC_CID is selected, protocol must be UDP, scheduler must be WRR, and only IPv4 is supported.
+                      Session persistence type. `NORMAL` (default): default session persistence type; `QUIC_CID`: session persistence by QUIC connection ID. Only applicable to `TCP`/`UDP` listeners; L7 listeners should be configured in the forwarding rule. If `QUIC_CID` is selected, `protocol` must be `UDP`, `scheduler` must be `WRR`, and only IPv4 is supported.
+                    type: string
+                  snatEnable:
+                    description: |-
+                      Whether to enable SNAT (source IP replacement). true: enable, false: disable (default). Note: when SNAT is enabled, the client source IP is replaced and the pass-through client source IP option is disabled, and vice versa.
+                      Whether to enable SNAT (source IP replacement). `true`: enable, `false`: disable (default). Note: when SNAT is enabled, the client source IP is replaced and the pass-through client source IP option is disabled, and vice versa.
+                    type: boolean
+                  sniSwitch:
+                    description: |-
+                      Indicates whether SNI is enabled. Only applicable to HTTPS listeners. 0: disabled, 1: enabled.
+                      Indicates whether SNI is enabled. Only applicable to `HTTPS` listeners. `0`: disabled, `1`: enabled.
+                    type: boolean
+                  targetType:
+                    description: |-
+                      Backend target type. Valid values: NODE, TARGETGROUP, TARGETGROUP-V2. NODE means binding ordinary nodes, TARGETGROUP means binding a target group. Only applicable to TCP/UDP listeners; L7 listeners should be configured in the forwarding rule.
+                      Backend target type. Valid values: `NODE`, `TARGETGROUP`, `TARGETGROUP-V2`. `NODE` means binding ordinary nodes, `TARGETGROUP` means binding a target group. Only applicable to `TCP`/`UDP` listeners; L7 listeners should be configured in the forwarding rule.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.listenerName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.listenerName)
+                || (has(self.initProvider) && has(self.initProvider.listenerName))'
+            - message: spec.forProvider.protocol is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.protocol)
+                || (has(self.initProvider) && has(self.initProvider.protocol))'
+          status:
+            description: ListenerStatus defines the observed state of Listener.
+            properties:
+              atProvider:
+                properties:
+                  certificateCaId:
+                    description: |-
+                      ID of the client certificate. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when the ssl mode is MUTUAL.
+                      ID of the client certificate. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when the ssl mode is `MUTUAL`.
+                    type: string
+                  certificateId:
+                    description: |-
+                      ID of the server certificate. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when it is available.
+                      ID of the server certificate. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when it is available.
+                    type: string
+                  certificateSslMode:
+                    description: |-
+                      Type of certificate. Valid values: UNIDIRECTIONAL, MUTUAL. NOTES: Only supports listeners of HTTPS and TCP_SSL protocol and must be set when it is available.
+                      Type of certificate. Valid values: `UNIDIRECTIONAL`, `MUTUAL`. NOTES: Only supports listeners of `HTTPS` and `TCP_SSL` protocol and must be set when it is available.
+                    type: string
+                  clbId:
+                    description: |-
+                      ID of the CLB instance.
+                      ID of the CLB instance.
+                    type: string
+                  dataCompressMode:
+                    description: |-
+                      Data compression mode. Valid values: transparent, compatibility.
+                      Data compression mode. Valid values: `transparent`, `compatibility`.
+                    type: string
+                  deregisterTargetRst:
+                    description: |-
+                      Reschedule function: the switch for unbinding backend services. When enabled, rescheduling is triggered when a backend service is unbound. Only supported by TCP/UDP listeners.
+                      Reschedule function: the switch for unbinding backend services. When enabled, rescheduling is triggered when a backend service is unbound. Only supported by `TCP`/`UDP` listeners.
+                    type: boolean
+                  endPort:
+                    description: |-
+                      This parameter is used to specify the end port and is required when creating a port range listener. Only one member can be passed in when inputting the Ports parameter, which is used to specify the start port. If you want to try the port range feature, please submit a ticket.
+                      This parameter is used to specify the end port and is required when creating a port range listener. Only one member can be passed in when inputting the `Ports` parameter, which is used to specify the start port. If you want to try the port range feature, please [submit a ticket](https://console.cloud.tencent.com/workorder/category).
+                    type: number
+                  h2cSwitch:
+                    description: |-
+                      Whether to enable H2C for intranet HTTP listeners. true: enable, false: disable (default). When enabled, the listener only supports creating L7 rules with backend forwarding type GRPC or GRPCS; GRPC or GRPCS must be explicitly specified in the forwarding type when creating rules.
+                      Whether to enable H2C for intranet `HTTP` listeners. `true`: enable, `false`: disable (default). When enabled, the listener only supports creating L7 rules with backend forwarding type `GRPC` or `GRPCS`; `GRPC` or `GRPCS` must be explicitly specified in the forwarding type when creating rules.
+                    type: boolean
+                  healthCheckContextType:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the input format of the health check. Valid values: HEX, TEXT. When HEX, the characters of send_context/recv_context can only be selected from 0123456789ABCDEF and the length must be even. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the input format of the health check. Valid values: `HEX`, `TEXT`. When `HEX`, the characters of `send_context`/`recv_context` can only be selected from `0123456789ABCDEF` and the length must be even. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckHealthNum:
+                    description: |-
+                      Health threshold. Default 3, meaning the backend is considered healthy after 3 consecutive successful probes. Value range: 2-10.
+                      Health threshold. Default 3, meaning the backend is considered healthy after 3 consecutive successful probes. Value range: 2-10.
+                    type: number
+                  healthCheckHttpCode:
+                    description: |-
+                      Health check status code (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Value range: 1-31, default 31. 1=1xx healthy, 2=2xx, 4=3xx, 8=4xx, 16=5xx. To treat multiple return codes as healthy, add the corresponding values together.
+                      Health check status code (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Value range: 1-31, default 31. `1`=1xx healthy, `2`=2xx, `4`=3xx, `8`=4xx, `16`=5xx. To treat multiple return codes as healthy, add the corresponding values together.
+                    type: number
+                  healthCheckHttpDomain:
+                    description: |-
+                      Health check domain, carried in the HTTP Host header (only applicable to HTTP/HTTPS listeners and the HTTP health check method of TCP listeners; for TCP listeners using HTTP health check, this field is required).
+                      Health check domain, carried in the HTTP Host header (only applicable to HTTP/HTTPS listeners and the HTTP health check method of TCP listeners; for TCP listeners using HTTP health check, this field is required).
+                    type: string
+                  healthCheckHttpMethod:
+                    description: |-
+                      Health check method (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Default HEAD. Valid values: HEAD, GET.
+                      Health check method (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners). Default `HEAD`. Valid values: `HEAD`, `GET`.
+                    type: string
+                  healthCheckHttpPath:
+                    description: |-
+                      Health check path (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners).
+                      Health check path (only applicable to HTTP/HTTPS forwarding rules and the HTTP health check method of TCP listeners).
+                    type: string
+                  healthCheckHttpVersion:
+                    description: |-
+                      HTTP version of the backend service. Required when health_check_type is HTTP. Valid values: HTTP/1.0, HTTP/1.1. Only applicable to TCP listeners.
+                      HTTP version of the backend service. Required when `health_check_type` is `HTTP`. Valid values: `HTTP/1.0`, `HTTP/1.1`. Only applicable to `TCP` listeners.
+                    type: string
+                  healthCheckIntervalTime:
+                    description: |-
+                      Health check probe interval in seconds. Default 5. Value range: 2-300 for IPv4 CLB instances and 5-300 for IPv6 CLB instances. Note: some older IPv4 CLB instances have a range of 5-300.
+                      Health check probe interval in seconds. Default 5. Value range: 2-300 for IPv4 CLB instances and 5-300 for IPv6 CLB instances. Note: some older IPv4 CLB instances have a range of 5-300.
+                    type: number
+                  healthCheckPort:
+                    description: |-
+                      Health check port. Defaults to the backend service port; leave blank unless a specific port is required. Pass -1 to restore the default. Only applicable to TCP/UDP listeners.
+                      Health check port. Defaults to the backend service port; leave blank unless a specific port is required. Pass `-1` to restore the default. Only applicable to `TCP`/`UDP` listeners.
+                    type: number
+                  healthCheckRecvContext:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the result returned by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the result returned by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckSendContext:
+                    description: |-
+                      Custom probe parameter. Required when health_check_type is CUSTOM, representing the request content sent by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to TCP/UDP listeners.
+                      Custom probe parameter. Required when `health_check_type` is `CUSTOM`, representing the request content sent by the health check. Only ASCII visible characters are allowed, max length 500. Only applicable to `TCP`/`UDP` listeners.
+                    type: string
+                  healthCheckSwitch:
+                    description: |-
+                      Indicates whether health check is enabled.
+                      Indicates whether health check is enabled.
+                    type: boolean
+                  healthCheckTimeOut:
+                    description: |-
+                      Response timeout of health check in seconds. Value range: 2-60, default 2. The response timeout must be less than the check interval.
+                      Response timeout of health check in seconds. Value range: 2-60, default 2. The response timeout must be less than the check interval.
+                    type: number
+                  healthCheckType:
+                    description: |-
+                      Health check protocol. Valid values: TCP, HTTP, HTTPS, GRPC, PING, CUSTOM. UDP listeners support PING/CUSTOM; TCP listeners support TCP/HTTP/CUSTOM; TCP_SSL/QUIC listeners support TCP/HTTP; HTTP rules support HTTP/GRPC; HTTPS rules support HTTP/HTTPS/GRPC. Defaults: HTTP for HTTP listeners, TCP for TCP/TCP_SSL/QUIC listeners, PING for UDP listeners; for HTTPS listeners the default matches the backend forwarding protocol.
+                      Health check protocol. Valid values: `TCP`, `HTTP`, `HTTPS`, `GRPC`, `PING`, `CUSTOM`. UDP listeners support `PING`/`CUSTOM`; TCP listeners support `TCP`/`HTTP`/`CUSTOM`; TCP_SSL/QUIC listeners support `TCP`/`HTTP`; HTTP rules support `HTTP`/`GRPC`; HTTPS rules support `HTTP`/`HTTPS`/`GRPC`. Defaults: `HTTP` for HTTP listeners, `TCP` for TCP/TCP_SSL/QUIC listeners, `PING` for UDP listeners; for HTTPS listeners the default matches the backend forwarding protocol.
+                    type: string
+                  healthCheckUnhealthNum:
+                    description: |-
+                      Unhealthy threshold. Default 3, meaning the backend is considered unhealthy after 3 consecutive failed probes. Value range: 2-10.
+                      Unhealthy threshold. Default 3, meaning the backend is considered unhealthy after 3 consecutive failed probes. Value range: 2-10.
+                    type: number
+                  healthSourceIpType:
+                    description: |-
+                      Health check source IP type. 0: use the CLB VIP as the source IP, 1: use a 100.64 IP range as the source IP.
+                      Health check source IP type. `0`: use the CLB VIP as the source IP, `1`: use a 100.64 IP range as the source IP.
+                    type: number
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  idleConnectTimeout:
+                    description: |-
+                      Idle connection timeout. This parameter is only available for TCP/UDP listeners, in seconds. Default: 900s for TCP listeners, 300s for UDP listeners. Value range: 10-900 for shared and dedicated instances; 10-1980 for LCU-supported CLB instances. To set a value beyond the range, please submit a ticket for application.
+                      Idle connection timeout. This parameter is only available for TCP/UDP listeners, in seconds. Default: 900s for TCP listeners, 300s for UDP listeners. Value range: 10-900 for shared and dedicated instances; 10-1980 for LCU-supported CLB instances. To set a value beyond the range, please submit a ticket for application.
+                    type: number
+                  keepaliveEnable:
+                    description: |-
+                      Whether to enable persistent connection (long connection). Only applicable to HTTP/HTTPS listeners. Valid values: 0 (disable, default), 1 (enable). This feature is currently in beta.
+                      Whether to enable persistent connection (long connection). Only applicable to `HTTP`/`HTTPS` listeners. Valid values: `0` (disable, default), `1` (enable). This feature is currently in beta.
+                    type: number
+                  listenerId:
+                    description: |-
+                      ID of this CLB listener.
+                      ID of this CLB listener.
+                    type: string
+                  listenerName:
+                    description: |-
+                      Name of the CLB listener, 1-80 characters. Supports letters, Chinese and other common international language characters, digits, hyphen '-' and underscore '_' (Unicode supplementary characters such as emoji are not allowed).
+                      Name of the CLB listener, 1-80 characters. Supports letters, Chinese and other common international language characters, digits, hyphen '-' and underscore '_' (Unicode supplementary characters such as emoji are not allowed).
+                    type: string
+                  maxConn:
+                    description: |-
+                      Listener-level maximum concurrent connections. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                      Listener-level maximum concurrent connections. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                    type: number
+                  maxCps:
+                    description: |-
+                      Listener-level maximum new connections per second. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                      Listener-level maximum new connections per second. Currently only supported for performance capacity-type CLB instances with TCP/UDP/TCP_SSL/QUIC listeners. Pass -1 to indicate no limit at the listener level. Basic network instances do not support this parameter.
+                    type: number
+                  multiCertInfo:
+                    description: |-
+                      Certificate information, supporting multiple server certificates with different algorithm types at the same time. Only applicable to TCP_SSL listeners and HTTPS listeners with SNI disabled. When creating a TCP_SSL listener or an HTTPS listener with SNI disabled, at least one of certificate/multi_cert_info must be specified, but they cannot be specified at the same time.
+                      Certificate information, supporting multiple server certificates with different algorithm types at the same time. Only applicable to `TCP_SSL` listeners and `HTTPS` listeners with SNI disabled. When creating a `TCP_SSL` listener or an `HTTPS` listener with SNI disabled, at least one of `certificate`/`multi_cert_info` must be specified, but they cannot be specified at the same time.
+                    items:
+                      properties:
+                        certIdList:
+                          description: |-
+                            List of server certificate ID.
+                            List of server certificate ID.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        sslMode:
+                          description: |-
+                            Authentication type. Values: UNIDIRECTIONAL (one-way authentication), MUTUAL (two-way authentication).
+                            Authentication type. Values: UNIDIRECTIONAL (one-way authentication), MUTUAL (two-way authentication).
+                          type: string
+                      type: object
+                    type: array
+                  port:
+                    description: |-
+                      Port of the CLB listener. Port range: [1 - 65535].
+                      Port of the CLB listener. Port range: [1 - 65535].
+                    type: number
+                  protocol:
+                    description: |-
+                      Type of protocol within the listener. Valid values: TCP, UDP, HTTP, HTTPS, TCP_SSL and QUIC.
+                      Type of protocol within the listener. Valid values: `TCP`, `UDP`, `HTTP`, `HTTPS`, `TCP_SSL` and `QUIC`.
+                    type: string
+                  proxyProtocol:
+                    description: |-
+                      Enable proxy protocol for TCP_SSL and QUIC listeners. Note: this field is not returned by the DescribeListeners API, so it will not be refreshed in state after creation.
+                      Enable proxy protocol for TCP_SSL and QUIC listeners. Note: this field is not returned by the DescribeListeners API, so it will not be refreshed in state after creation.
+                    type: boolean
+                  rescheduleExpandTarget:
+                    description: |-
+                      The rescheduling function, a switch for scaling backend services, triggers rescheduling when backend servers are added or removed. Only supported by TCP/UDP listeners.
+                      The rescheduling function, a switch for scaling backend services, triggers rescheduling when backend servers are added or removed. Only supported by TCP/UDP listeners.
+                    type: boolean
+                  rescheduleInterval:
+                    description: |-
+                      Rescheduled trigger duration, ranging from 0 to 3600 seconds. Supported only by TCP/UDP listeners.
+                      Rescheduled trigger duration, ranging from 0 to 3600 seconds. Supported only by TCP/UDP listeners.
+                    type: number
+                  rescheduleStartTime:
+                    description: |-
+                      Reschedule the trigger start time, with a value ranging from 0 to 3600 seconds. Only supported by TCP/UDP listeners.
+                      Reschedule the trigger start time, with a value ranging from 0 to 3600 seconds. Only supported by TCP/UDP listeners.
+                    type: number
+                  rescheduleTargetZeroWeight:
+                    description: |-
+                      The rescheduling function, with a weight of 0 as a switch, triggers rescheduling when the weight of the backend server is set to 0. Only supported by TCP/UDP listeners.
+                      The rescheduling function, with a weight of 0 as a switch, triggers rescheduling when the weight of the backend server is set to 0. Only supported by TCP/UDP listeners.
+                    type: boolean
+                  rescheduleUnhealthy:
+                    description: |-
+                      Rescheduling function, health check exception switch. Enabling this switch triggers rescheduling when a backend server fails a health check. Supported only by TCP/UDP listeners.
+                      Rescheduling function, health check exception switch. Enabling this switch triggers rescheduling when a backend server fails a health check. Supported only by TCP/UDP listeners.
+                    type: boolean
+                  scheduler:
+                    description: |-
+                      Scheduling method. Valid values: WRR (weighted round-robin), LEAST_CONN (least connections). Default is WRR. Only applicable to TCP/UDP/TCP_SSL/QUIC listeners.
+                      Scheduling method. Valid values: `WRR` (weighted round-robin), `LEAST_CONN` (least connections). Default is `WRR`. Only applicable to `TCP`/`UDP`/`TCP_SSL`/`QUIC` listeners.
+                    type: string
+                  sessionExpireTime:
+                    description: |-
+                      Session persistence time in seconds. Value range: 30-3600, default 0 (disabled). Only applicable to TCP/UDP listeners.
+                      Session persistence time in seconds. Value range: 30-3600, default 0 (disabled). Only applicable to `TCP`/`UDP` listeners.
+                    type: number
+                  sessionType:
+                    description: |-
+                      Session persistence type. NORMAL (default): default session persistence type; QUIC_CID: session persistence by QUIC connection ID. Only applicable to TCP/UDP listeners; L7 listeners should be configured in the forwarding rule. If QUIC_CID is selected, protocol must be UDP, scheduler must be WRR, and only IPv4 is supported.
+                      Session persistence type. `NORMAL` (default): default session persistence type; `QUIC_CID`: session persistence by QUIC connection ID. Only applicable to `TCP`/`UDP` listeners; L7 listeners should be configured in the forwarding rule. If `QUIC_CID` is selected, `protocol` must be `UDP`, `scheduler` must be `WRR`, and only IPv4 is supported.
+                    type: string
+                  snatEnable:
+                    description: |-
+                      Whether to enable SNAT (source IP replacement). true: enable, false: disable (default). Note: when SNAT is enabled, the client source IP is replaced and the pass-through client source IP option is disabled, and vice versa.
+                      Whether to enable SNAT (source IP replacement). `true`: enable, `false`: disable (default). Note: when SNAT is enabled, the client source IP is replaced and the pass-through client source IP option is disabled, and vice versa.
+                    type: boolean
+                  sniSwitch:
+                    description: |-
+                      Indicates whether SNI is enabled. Only applicable to HTTPS listeners. 0: disabled, 1: enabled.
+                      Indicates whether SNI is enabled. Only applicable to `HTTPS` listeners. `0`: disabled, `1`: enabled.
+                    type: boolean
+                  targetType:
+                    description: |-
+                      Backend target type. Valid values: NODE, TARGETGROUP, TARGETGROUP-V2. NODE means binding ordinary nodes, TARGETGROUP means binding a target group. Only applicable to TCP/UDP listeners; L7 listeners should be configured in the forwarding rule.
+                      Backend target type. Valid values: `NODE`, `TARGETGROUP`, `TARGETGROUP-V2`. `NODE` means binding ordinary nodes, `TARGETGROUP` means binding a target group. Only applicable to `TCP`/`UDP` listeners; L7 listeners should be configured in the forwarding rule.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,617 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: disasterrecoverysitepairs.bdrc.tencentcloud.crossplane.io
+spec:
+  group: bdrc.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: DisasterRecoverySitePair
+    listKind: DisasterRecoverySitePairList
+    plural: disasterrecoverysitepairs
+    singular: disasterrecoverysitepair
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: DisasterRecoverySitePair is the Schema for the DisasterRecoverySitePairs
+          API. Provides a resource to create a BDRC (Backup and Disaster Recovery
+          Center) disaster recovery site pair.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DisasterRecoverySitePairSpec defines the desired state of
+              DisasterRecoverySitePair
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  copyType:
+                    description: |-
+                      Replication technology, SYN (synchronous) / ASY (asynchronous).
+                      Replication technology, SYN (synchronous) / ASY (asynchronous).
+                    type: string
+                  disasterRecoveryType:
+                    description: |-
+                      Disaster recovery type, CROSS_REGION (cross-region) or CROSS_ZONE (cross-zone).
+                      Disaster recovery type, CROSS_REGION (cross-region) or CROSS_ZONE (cross-zone).
+                    type: string
+                  sitePairName:
+                    description: |-
+                      Site pair name, max length is 60 characters.
+                      Site pair name, max length is 60 characters.
+                    type: string
+                  sitePairProductType:
+                    description: |-
+                      Site pair product type, including DISK, CFS, INSTANCE.
+                      Site pair product type, including DISK, CFS, INSTANCE.
+                    type: string
+                  sourceRegion:
+                    description: |-
+                      Production site region.
+                      Production site region.
+                    type: string
+                  sourceVpc:
+                    description: |-
+                      Production site VPC.
+                      Production site VPC.
+                    type: string
+                  sourceZone:
+                    description: |-
+                      Production site availability zone.
+                      Production site availability zone.
+                    type: string
+                  targetRegion:
+                    description: |-
+                      Disaster recovery site region.
+                      Disaster recovery site region.
+                    type: string
+                  targetVpc:
+                    description: |-
+                      Disaster recovery site VPC.
+                      Disaster recovery site VPC.
+                    type: string
+                  targetZone:
+                    description: |-
+                      Disaster recovery site availability zone.
+                      Disaster recovery site availability zone.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  copyType:
+                    description: |-
+                      Replication technology, SYN (synchronous) / ASY (asynchronous).
+                      Replication technology, SYN (synchronous) / ASY (asynchronous).
+                    type: string
+                  disasterRecoveryType:
+                    description: |-
+                      Disaster recovery type, CROSS_REGION (cross-region) or CROSS_ZONE (cross-zone).
+                      Disaster recovery type, CROSS_REGION (cross-region) or CROSS_ZONE (cross-zone).
+                    type: string
+                  sitePairName:
+                    description: |-
+                      Site pair name, max length is 60 characters.
+                      Site pair name, max length is 60 characters.
+                    type: string
+                  sitePairProductType:
+                    description: |-
+                      Site pair product type, including DISK, CFS, INSTANCE.
+                      Site pair product type, including DISK, CFS, INSTANCE.
+                    type: string
+                  sourceRegion:
+                    description: |-
+                      Production site region.
+                      Production site region.
+                    type: string
+                  sourceVpc:
+                    description: |-
+                      Production site VPC.
+                      Production site VPC.
+                    type: string
+                  sourceZone:
+                    description: |-
+                      Production site availability zone.
+                      Production site availability zone.
+                    type: string
+                  targetRegion:
+                    description: |-
+                      Disaster recovery site region.
+                      Disaster recovery site region.
+                    type: string
+                  targetVpc:
+                    description: |-
+                      Disaster recovery site VPC.
+                      Disaster recovery site VPC.
+                    type: string
+                  targetZone:
+                    description: |-
+                      Disaster recovery site availability zone.
+                      Disaster recovery site availability zone.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.disasterRecoveryType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.disasterRecoveryType)
+                || (has(self.initProvider) && has(self.initProvider.disasterRecoveryType))'
+            - message: spec.forProvider.sitePairProductType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.sitePairProductType)
+                || (has(self.initProvider) && has(self.initProvider.sitePairProductType))'
+            - message: spec.forProvider.sourceRegion is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.sourceRegion)
+                || (has(self.initProvider) && has(self.initProvider.sourceRegion))'
+            - message: spec.forProvider.sourceVpc is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.sourceVpc)
+                || (has(self.initProvider) && has(self.initProvider.sourceVpc))'
+            - message: spec.forProvider.sourceZone is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.sourceZone)
+                || (has(self.initProvider) && has(self.initProvider.sourceZone))'
+            - message: spec.forProvider.targetRegion is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.targetRegion)
+                || (has(self.initProvider) && has(self.initProvider.targetRegion))'
+            - message: spec.forProvider.targetVpc is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.targetVpc)
+                || (has(self.initProvider) && has(self.initProvider.targetVpc))'
+            - message: spec.forProvider.targetZone is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.targetZone)
+                || (has(self.initProvider) && has(self.initProvider.targetZone))'
+          status:
+            description: DisasterRecoverySitePairStatus defines the observed state
+              of DisasterRecoverySitePair.
+            properties:
+              atProvider:
+                properties:
+                  accountUin:
+                    description: |-
+                      Master account Uin of the account that created the site pair.
+                      Master account Uin of the account that created the site pair.
+                    type: string
+                  bindProtectGroupCount:
+                    description: |-
+                      Number of bound protection groups.
+                      Number of bound protection groups.
+                    type: number
+                  copyType:
+                    description: |-
+                      Replication technology, SYN (synchronous) / ASY (asynchronous).
+                      Replication technology, SYN (synchronous) / ASY (asynchronous).
+                    type: string
+                  createFrom:
+                    description: |-
+                      Creation source, LOCAL (local creation) / PEER (peer creation).
+                      Creation source, LOCAL (local creation) / PEER (peer creation).
+                    type: string
+                  createTime:
+                    description: |-
+                      Creation time.
+                      Creation time.
+                    type: string
+                  crossCloudDetails:
+                    description: |-
+                      Extra information for cross-cloud scenarios (only returned when IsCrossCloud=true).
+                      Extra information for cross-cloud scenarios (only returned when IsCrossCloud=true).
+                    items:
+                      properties:
+                        peerRegionName:
+                          description: Peer cloud region display name.
+                          type: string
+                        peerVpcName:
+                          description: Peer cloud VPC display name.
+                          type: string
+                        peerZoneName:
+                          description: Peer cloud availability zone display name.
+                          type: string
+                        sourceAppId:
+                          description: Source cloud AppId.
+                          type: number
+                        sourceCloudName:
+                          description: Source cloud name (peer cloud name in cross-cloud).
+                          type: string
+                        sourceSubAccountUin:
+                          description: Source cloud sub account Uin.
+                          type: string
+                        sourceUin:
+                          description: Source cloud master account Uin.
+                          type: string
+                        sourceUserName:
+                          description: Source cloud user name.
+                          type: string
+                        targetAppId:
+                          description: Target cloud AppId.
+                          type: number
+                        targetCloudName:
+                          description: Target cloud name (local cloud name in cross-cloud).
+                          type: string
+                        targetSubAccountUin:
+                          description: Target cloud sub account Uin.
+                          type: string
+                        targetUin:
+                          description: Target cloud master account Uin.
+                          type: string
+                      type: object
+                    type: array
+                  disasterRecoveryType:
+                    description: |-
+                      Disaster recovery type, CROSS_REGION (cross-region) or CROSS_ZONE (cross-zone).
+                      Disaster recovery type, CROSS_REGION (cross-region) or CROSS_ZONE (cross-zone).
+                    type: string
+                  errorRecoveryPointObjectiveCopyPairSet:
+                    description: |-
+                      List of copy pair IDs with RPO anomalies.
+                      List of copy pair IDs with RPO anomalies.
+                    items:
+                      type: string
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  protectedResourceSet:
+                    description: |-
+                      List of protected resources grouped by resource type.
+                      List of protected resources grouped by resource type.
+                    items:
+                      properties:
+                        resourceIdSet:
+                          description: List of protected source resource IDs under
+                            this type.
+                          items:
+                            type: string
+                          type: array
+                        resourceType:
+                          description: Resource type (consistent with SitePairType,
+                            such as DISK/CFS/INSTANCE).
+                          type: string
+                      type: object
+                    type: array
+                  protectedResourceStatusSet:
+                    description: |-
+                      Status statistics of protected resources.
+                      Status statistics of protected resources.
+                    items:
+                      properties:
+                        count:
+                          description: Number of resources under this status.
+                          type: number
+                        status:
+                          description: Copy pair status.
+                          type: string
+                      type: object
+                    type: array
+                  sitePairId:
+                    description: |-
+                      Site pair ID.
+                      Site pair ID.
+                    type: string
+                  sitePairName:
+                    description: |-
+                      Site pair name, max length is 60 characters.
+                      Site pair name, max length is 60 characters.
+                    type: string
+                  sitePairProductType:
+                    description: |-
+                      Site pair product type, including DISK, CFS, INSTANCE.
+                      Site pair product type, including DISK, CFS, INSTANCE.
+                    type: string
+                  sitePairState:
+                    description: |-
+                      Site pair state.
+                      Site pair state.
+                    type: string
+                  sourceRegion:
+                    description: |-
+                      Production site region.
+                      Production site region.
+                    type: string
+                  sourceVpc:
+                    description: |-
+                      Production site VPC.
+                      Production site VPC.
+                    type: string
+                  sourceZone:
+                    description: |-
+                      Production site availability zone.
+                      Production site availability zone.
+                    type: string
+                  subAccountUin:
+                    description: |-
+                      Sub account Uin of the account that created the site pair.
+                      Sub account Uin of the account that created the site pair.
+                    type: string
+                  targetRegion:
+                    description: |-
+                      Disaster recovery site region.
+                      Disaster recovery site region.
+                    type: string
+                  targetVpc:
+                    description: |-
+                      Disaster recovery site VPC.
+                      Disaster recovery site VPC.
+                    type: string
+                  targetZone:
+                    description: |-
+                      Disaster recovery site availability zone.
+                      Disaster recovery site availability zone.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

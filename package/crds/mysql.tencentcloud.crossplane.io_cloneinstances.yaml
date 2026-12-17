@@ -1,0 +1,932 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: cloneinstances.mysql.tencentcloud.crossplane.io
+spec:
+  group: mysql.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: CloneInstance
+    listKind: CloneInstanceList
+    plural: cloneinstances
+    singular: cloneinstance
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: CloneInstance is the Schema for the CloneInstances API. Provides
+          a resource to create a TencentDB for MySQL (CDB) clone instance from an
+          existing source instance, optionally rolling back to a specified time point
+          or backup set.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CloneInstanceSpec defines the desired state of CloneInstance
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  backupZone:
+                    description: |-
+                      Slave 2 zone. Updatable via UpgradeDBInstance.
+                      Slave 2 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  cageId:
+                    description: |-
+                      Financial cage ID.
+                      Financial cage ID.
+                    type: string
+                  clusterTopology:
+                    description: |-
+                      Cloud disk node topology. Updatable via UpgradeDBInstance.
+                      Cloud disk node topology. Updatable via `UpgradeDBInstance`.
+                    items:
+                      properties:
+                        readOnlyNodes:
+                          description: |-
+                            RO node topology list.
+                            RO node topology list.
+                          items:
+                            properties:
+                              isRandomZone:
+                                description: |-
+                                  Whether distributed in a random zone. YES - random zone.
+                                  Whether distributed in a random zone. YES - random zone.
+                                type: string
+                              nodeId:
+                                description: |-
+                                  Node ID.
+                                  Node ID.
+                                type: string
+                              zone:
+                                description: |-
+                                  Instance zone.
+                                  RO node zone.
+                                type: string
+                            type: object
+                          type: array
+                        readWriteNode:
+                          description: |-
+                            RW node topology.
+                            RW node topology.
+                          items:
+                            properties:
+                              nodeId:
+                                description: |-
+                                  Node ID.
+                                  Node ID.
+                                type: string
+                              zone:
+                                description: |-
+                                  Instance zone.
+                                  RW node zone.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  cpu:
+                    description: |-
+                      CPU cores. Updatable via UpgradeDBInstance.
+                      CPU cores. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  deployGroupId:
+                    description: |-
+                      Placement group ID.
+                      Placement group ID.
+                    type: string
+                  deployMode:
+                    description: |-
+                      Deploy mode. 0 - single zone, 1 - multi zone. Updatable via UpgradeDBInstance.
+                      Deploy mode. 0 - single zone, 1 - multi zone. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  deviceType:
+                    description: |-
+                      Instance type. Updatable via UpgradeDBInstance.
+                      Instance type. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  dryRun:
+                    description: |-
+                      Dry-run flag. true: only pre-check, false: send normal request.
+                      Dry-run flag. true: only pre-check, false: send normal request.
+                    type: boolean
+                  fourthZone:
+                    description: |-
+                      Slave 3 zone. Updatable via UpgradeDBInstance.
+                      Slave 3 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Source MySQL (CDB) instance ID to clone from.
+                      Source MySQL (CDB) instance ID to clone from.
+                    type: string
+                  instanceName:
+                    description: |-
+                      Cloned instance name.
+                      Cloned instance name.
+                    type: string
+                  instanceNodes:
+                    description: |-
+                      Instance node count.
+                      Instance node count.
+                    type: number
+                  masterZone:
+                    description: |-
+                      Master zone.
+                      Master zone.
+                    type: string
+                  memory:
+                    description: |-
+                      Instance memory in MB. Updatable via UpgradeDBInstance.
+                      Instance memory in MB. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  payType:
+                    description: |-
+                      Payment type. PRE_PAID - prepaid, USED_PAID - postpaid. Default is postpaid.
+                      Payment type. PRE_PAID - prepaid, USED_PAID - postpaid. Default is postpaid.
+                    type: string
+                  period:
+                    description: |-
+                      Instance duration in months. Required when pay_type is PRE_PAID.
+                      Instance duration in months. Required when `pay_type` is PRE_PAID.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project ID. Default is 0.
+                      Project ID. Default is 0.
+                    type: number
+                  protectMode:
+                    description: |-
+                      Data replication mode. 0 - async, 1 - semisync, 2 - strongsync. Updatable via UpgradeDBInstance.
+                      Data replication mode. 0 - async, 1 - semisync, 2 - strongsync. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  resourceTags:
+                    description: |-
+                      Instance tags.
+                      Instance tags.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroup:
+                    description: |-
+                      Security group IDs.
+                      Security group IDs.
+                    items:
+                      type: string
+                    type: array
+                  slaveZone:
+                    description: |-
+                      Slave 1 zone. Updatable via UpgradeDBInstance.
+                      Slave 1 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  specifiedBackupId:
+                    description: |-
+                      Backup file ID to clone from. Mutually exclusive with specified_rollback_time.
+                      Backup file ID to clone from. Mutually exclusive with `specified_rollback_time`.
+                    type: number
+                  specifiedRollbackTime:
+                    description: |-
+                      Rollback time (yyyy-mm-dd hh:mm:ss). Mutually exclusive with specified_backup_id.
+                      Rollback time (yyyy-mm-dd hh:mm:ss). Mutually exclusive with `specified_backup_id`.
+                    type: string
+                  specifiedSubBackupId:
+                    description: |-
+                      Cross-region backup ID.
+                      Cross-region backup ID.
+                    type: number
+                  srcRegion:
+                    description: |-
+                      Source instance region for cross-region clone.
+                      Source instance region for cross-region clone.
+                    type: string
+                  uniqSubnetId:
+                    description: |-
+                      Subnet ID. If uniq_vpc_id is set, this value is required.
+                      Subnet ID. If `uniq_vpc_id` is set, this value is required.
+                    type: string
+                  uniqVpcId:
+                    description: |-
+                      VPC ID.
+                      VPC ID.
+                    type: string
+                  volume:
+                    description: |-
+                      Instance disk size in GB. Updatable via UpgradeDBInstance.
+                      Instance disk size in GB. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  zone:
+                    description: |-
+                      Instance zone.
+                      Instance zone.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  backupZone:
+                    description: |-
+                      Slave 2 zone. Updatable via UpgradeDBInstance.
+                      Slave 2 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  cageId:
+                    description: |-
+                      Financial cage ID.
+                      Financial cage ID.
+                    type: string
+                  clusterTopology:
+                    description: |-
+                      Cloud disk node topology. Updatable via UpgradeDBInstance.
+                      Cloud disk node topology. Updatable via `UpgradeDBInstance`.
+                    items:
+                      properties:
+                        readOnlyNodes:
+                          description: |-
+                            RO node topology list.
+                            RO node topology list.
+                          items:
+                            properties:
+                              isRandomZone:
+                                description: |-
+                                  Whether distributed in a random zone. YES - random zone.
+                                  Whether distributed in a random zone. YES - random zone.
+                                type: string
+                              nodeId:
+                                description: |-
+                                  Node ID.
+                                  Node ID.
+                                type: string
+                              zone:
+                                description: |-
+                                  Instance zone.
+                                  RO node zone.
+                                type: string
+                            type: object
+                          type: array
+                        readWriteNode:
+                          description: |-
+                            RW node topology.
+                            RW node topology.
+                          items:
+                            properties:
+                              nodeId:
+                                description: |-
+                                  Node ID.
+                                  Node ID.
+                                type: string
+                              zone:
+                                description: |-
+                                  Instance zone.
+                                  RW node zone.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  cpu:
+                    description: |-
+                      CPU cores. Updatable via UpgradeDBInstance.
+                      CPU cores. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  deployGroupId:
+                    description: |-
+                      Placement group ID.
+                      Placement group ID.
+                    type: string
+                  deployMode:
+                    description: |-
+                      Deploy mode. 0 - single zone, 1 - multi zone. Updatable via UpgradeDBInstance.
+                      Deploy mode. 0 - single zone, 1 - multi zone. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  deviceType:
+                    description: |-
+                      Instance type. Updatable via UpgradeDBInstance.
+                      Instance type. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  dryRun:
+                    description: |-
+                      Dry-run flag. true: only pre-check, false: send normal request.
+                      Dry-run flag. true: only pre-check, false: send normal request.
+                    type: boolean
+                  fourthZone:
+                    description: |-
+                      Slave 3 zone. Updatable via UpgradeDBInstance.
+                      Slave 3 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Source MySQL (CDB) instance ID to clone from.
+                      Source MySQL (CDB) instance ID to clone from.
+                    type: string
+                  instanceName:
+                    description: |-
+                      Cloned instance name.
+                      Cloned instance name.
+                    type: string
+                  instanceNodes:
+                    description: |-
+                      Instance node count.
+                      Instance node count.
+                    type: number
+                  masterZone:
+                    description: |-
+                      Master zone.
+                      Master zone.
+                    type: string
+                  memory:
+                    description: |-
+                      Instance memory in MB. Updatable via UpgradeDBInstance.
+                      Instance memory in MB. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  payType:
+                    description: |-
+                      Payment type. PRE_PAID - prepaid, USED_PAID - postpaid. Default is postpaid.
+                      Payment type. PRE_PAID - prepaid, USED_PAID - postpaid. Default is postpaid.
+                    type: string
+                  period:
+                    description: |-
+                      Instance duration in months. Required when pay_type is PRE_PAID.
+                      Instance duration in months. Required when `pay_type` is PRE_PAID.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project ID. Default is 0.
+                      Project ID. Default is 0.
+                    type: number
+                  protectMode:
+                    description: |-
+                      Data replication mode. 0 - async, 1 - semisync, 2 - strongsync. Updatable via UpgradeDBInstance.
+                      Data replication mode. 0 - async, 1 - semisync, 2 - strongsync. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  resourceTags:
+                    description: |-
+                      Instance tags.
+                      Instance tags.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroup:
+                    description: |-
+                      Security group IDs.
+                      Security group IDs.
+                    items:
+                      type: string
+                    type: array
+                  slaveZone:
+                    description: |-
+                      Slave 1 zone. Updatable via UpgradeDBInstance.
+                      Slave 1 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  specifiedBackupId:
+                    description: |-
+                      Backup file ID to clone from. Mutually exclusive with specified_rollback_time.
+                      Backup file ID to clone from. Mutually exclusive with `specified_rollback_time`.
+                    type: number
+                  specifiedRollbackTime:
+                    description: |-
+                      Rollback time (yyyy-mm-dd hh:mm:ss). Mutually exclusive with specified_backup_id.
+                      Rollback time (yyyy-mm-dd hh:mm:ss). Mutually exclusive with `specified_backup_id`.
+                    type: string
+                  specifiedSubBackupId:
+                    description: |-
+                      Cross-region backup ID.
+                      Cross-region backup ID.
+                    type: number
+                  srcRegion:
+                    description: |-
+                      Source instance region for cross-region clone.
+                      Source instance region for cross-region clone.
+                    type: string
+                  uniqSubnetId:
+                    description: |-
+                      Subnet ID. If uniq_vpc_id is set, this value is required.
+                      Subnet ID. If `uniq_vpc_id` is set, this value is required.
+                    type: string
+                  uniqVpcId:
+                    description: |-
+                      VPC ID.
+                      VPC ID.
+                    type: string
+                  volume:
+                    description: |-
+                      Instance disk size in GB. Updatable via UpgradeDBInstance.
+                      Instance disk size in GB. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  zone:
+                    description: |-
+                      Instance zone.
+                      Instance zone.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.instanceId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.instanceId)
+                || (has(self.initProvider) && has(self.initProvider.instanceId))'
+          status:
+            description: CloneInstanceStatus defines the observed state of CloneInstance.
+            properties:
+              atProvider:
+                properties:
+                  backupZone:
+                    description: |-
+                      Slave 2 zone. Updatable via UpgradeDBInstance.
+                      Slave 2 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  cageId:
+                    description: |-
+                      Financial cage ID.
+                      Financial cage ID.
+                    type: string
+                  clusterTopology:
+                    description: |-
+                      Cloud disk node topology. Updatable via UpgradeDBInstance.
+                      Cloud disk node topology. Updatable via `UpgradeDBInstance`.
+                    items:
+                      properties:
+                        readOnlyNodes:
+                          description: |-
+                            RO node topology list.
+                            RO node topology list.
+                          items:
+                            properties:
+                              isRandomZone:
+                                description: |-
+                                  Whether distributed in a random zone. YES - random zone.
+                                  Whether distributed in a random zone. YES - random zone.
+                                type: string
+                              nodeId:
+                                description: |-
+                                  Node ID.
+                                  Node ID.
+                                type: string
+                              zone:
+                                description: |-
+                                  Instance zone.
+                                  RO node zone.
+                                type: string
+                            type: object
+                          type: array
+                        readWriteNode:
+                          description: |-
+                            RW node topology.
+                            RW node topology.
+                          items:
+                            properties:
+                              nodeId:
+                                description: |-
+                                  Node ID.
+                                  Node ID.
+                                type: string
+                              zone:
+                                description: |-
+                                  Instance zone.
+                                  RW node zone.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  cpu:
+                    description: |-
+                      CPU cores. Updatable via UpgradeDBInstance.
+                      CPU cores. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  deployGroupId:
+                    description: |-
+                      Placement group ID.
+                      Placement group ID.
+                    type: string
+                  deployMode:
+                    description: |-
+                      Deploy mode. 0 - single zone, 1 - multi zone. Updatable via UpgradeDBInstance.
+                      Deploy mode. 0 - single zone, 1 - multi zone. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  deviceType:
+                    description: |-
+                      Instance type. Updatable via UpgradeDBInstance.
+                      Instance type. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  dryRun:
+                    description: |-
+                      Dry-run flag. true: only pre-check, false: send normal request.
+                      Dry-run flag. true: only pre-check, false: send normal request.
+                    type: boolean
+                  fourthZone:
+                    description: |-
+                      Slave 3 zone. Updatable via UpgradeDBInstance.
+                      Slave 3 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Source MySQL (CDB) instance ID to clone from.
+                      Source MySQL (CDB) instance ID to clone from.
+                    type: string
+                  instanceName:
+                    description: |-
+                      Cloned instance name.
+                      Cloned instance name.
+                    type: string
+                  instanceNodes:
+                    description: |-
+                      Instance node count.
+                      Instance node count.
+                    type: number
+                  masterZone:
+                    description: |-
+                      Master zone.
+                      Master zone.
+                    type: string
+                  memory:
+                    description: |-
+                      Instance memory in MB. Updatable via UpgradeDBInstance.
+                      Instance memory in MB. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  payType:
+                    description: |-
+                      Payment type. PRE_PAID - prepaid, USED_PAID - postpaid. Default is postpaid.
+                      Payment type. PRE_PAID - prepaid, USED_PAID - postpaid. Default is postpaid.
+                    type: string
+                  period:
+                    description: |-
+                      Instance duration in months. Required when pay_type is PRE_PAID.
+                      Instance duration in months. Required when `pay_type` is PRE_PAID.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project ID. Default is 0.
+                      Project ID. Default is 0.
+                    type: number
+                  protectMode:
+                    description: |-
+                      Data replication mode. 0 - async, 1 - semisync, 2 - strongsync. Updatable via UpgradeDBInstance.
+                      Data replication mode. 0 - async, 1 - semisync, 2 - strongsync. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  resourceTags:
+                    description: |-
+                      Instance tags.
+                      Instance tags.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroup:
+                    description: |-
+                      Security group IDs.
+                      Security group IDs.
+                    items:
+                      type: string
+                    type: array
+                  slaveZone:
+                    description: |-
+                      Slave 1 zone. Updatable via UpgradeDBInstance.
+                      Slave 1 zone. Updatable via `UpgradeDBInstance`.
+                    type: string
+                  specifiedBackupId:
+                    description: |-
+                      Backup file ID to clone from. Mutually exclusive with specified_rollback_time.
+                      Backup file ID to clone from. Mutually exclusive with `specified_rollback_time`.
+                    type: number
+                  specifiedRollbackTime:
+                    description: |-
+                      Rollback time (yyyy-mm-dd hh:mm:ss). Mutually exclusive with specified_backup_id.
+                      Rollback time (yyyy-mm-dd hh:mm:ss). Mutually exclusive with `specified_backup_id`.
+                    type: string
+                  specifiedSubBackupId:
+                    description: |-
+                      Cross-region backup ID.
+                      Cross-region backup ID.
+                    type: number
+                  srcRegion:
+                    description: |-
+                      Source instance region for cross-region clone.
+                      Source instance region for cross-region clone.
+                    type: string
+                  uniqSubnetId:
+                    description: |-
+                      Subnet ID. If uniq_vpc_id is set, this value is required.
+                      Subnet ID. If `uniq_vpc_id` is set, this value is required.
+                    type: string
+                  uniqVpcId:
+                    description: |-
+                      VPC ID.
+                      VPC ID.
+                    type: string
+                  volume:
+                    description: |-
+                      Instance disk size in GB. Updatable via UpgradeDBInstance.
+                      Instance disk size in GB. Updatable via `UpgradeDBInstance`.
+                    type: number
+                  zone:
+                    description: |-
+                      Instance zone.
+                      Instance zone.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

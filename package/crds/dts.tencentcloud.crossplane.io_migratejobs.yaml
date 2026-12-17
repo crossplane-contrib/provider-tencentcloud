@@ -1,0 +1,2117 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: migratejobs.dts.tencentcloud.crossplane.io
+spec:
+  group: dts.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: MigrateJob
+    listKind: MigrateJobList
+    plural: migratejobs
+    singular: migratejob
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: MigrateJob is the Schema for the MigrateJobs API. Provides a
+          resource to create a DTS migrate job
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: MigrateJobSpec defines the desired state of MigrateJob
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  autoRetryTimeRangeMinutes:
+                    description: |-
+                      The automatic retry time period can be set from 5 to 720 minutes, with 0 indicating no retry.
+                      The automatic retry time period can be set from 5 to 720 minutes, with 0 indicating no retry.
+                    type: number
+                  dstInfo:
+                    description: |-
+                      Target database information.
+                      Target database information.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                          type: string
+                        databaseType:
+                          description: |-
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                          type: string
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        info:
+                          description: |-
+                            Database information.
+                            Database information.
+                          items:
+                            properties:
+                              account:
+                                description: |-
+                                  Instance account.
+                                  Instance account.
+                                type: string
+                              accountMode:
+                                description: |-
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                type: string
+                              accountRole:
+                                description: |-
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                type: string
+                              ccnGwId:
+                                description: |-
+                                  CCN instance ID such as ccn-afp6kltc.
+                                  CCN instance ID such as ccn-afp6kltc.
+                                type: string
+                              cvmInstanceId:
+                                description: |-
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                type: string
+                              dbKernel:
+                                description: |-
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                type: string
+                              engineVersion:
+                                description: |-
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                type: string
+                              host:
+                                description: |-
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                type: string
+                              passwordSecretRef:
+                                description: |-
+                                  Instance password.
+                                  Instance password.
+                                properties:
+                                  key:
+                                    description: The key to select.
+                                    type: string
+                                  name:
+                                    description: Name of the secret.
+                                    type: string
+                                  namespace:
+                                    description: Namespace of the secret.
+                                    type: string
+                                required:
+                                - key
+                                - name
+                                - namespace
+                                type: object
+                              port:
+                                description: |-
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: number
+                              role:
+                                description: |-
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                type: string
+                              subnetId:
+                                description: |-
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                              tmpSecretId:
+                                description: |-
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpSecretKey:
+                                description: |-
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpToken:
+                                description: |-
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              uniqDcgId:
+                                description: |-
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                type: string
+                              uniqVpnGwId:
+                                description: |-
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                type: string
+                              user:
+                                description: |-
+                                  Instance username.
+                                  Instance username.
+                                type: string
+                              vpcId:
+                                description: |-
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                            type: object
+                          type: array
+                        nodeType:
+                          description: |-
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                          type: string
+                        region:
+                          description: |-
+                            Instance region.
+                            Instance region.
+                          type: string
+                        supplier:
+                          description: |-
+                            Instance service provider, such as aliyun and others.
+                            Instance service provider, such as `aliyun` and `others`.
+                          type: string
+                      type: object
+                    type: array
+                  expectRunTime:
+                    description: |-
+                      Expected start time in the format of 2006-01-02 15:04:05, which is required if RunMode is timed.
+                      Expected start time in the format of `2006-01-02 15:04:05`, which is required if RunMode is timed.
+                    type: string
+                  migrateOption:
+                    description: |-
+                      Migration job configuration options, used to describe how the task performs migration.
+                      Migration job configuration options, used to describe how the task performs migration.
+                    items:
+                      properties:
+                        consistency:
+                          description: |-
+                            Data consistency check option. Data consistency check is disabled by default.
+                            Data consistency check option. Data consistency check is disabled by default.
+                          items:
+                            properties:
+                              mode:
+                                description: |-
+                                  Data consistency check type. Valid values: full, noCheck, notConfigured.
+                                  Data consistency check type. Valid values: full, noCheck, notConfigured.
+                                type: string
+                            type: object
+                          type: array
+                        databaseTable:
+                          description: |-
+                            Migration object option, you need to tell the migration service which library table objects to migrate.
+                            Migration object option, you need to tell the migration service which library table objects to migrate.
+                          items:
+                            properties:
+                              advancedObjects:
+                                description: |-
+                                  Advanced object types, such as trigger, function, procedure, event. Note: If you want to migrate and synchronize advanced objects, the corresponding advanced object type should be included in this configuration.
+                                  Advanced object types, such as trigger, function, procedure, event. Note: If you want to migrate and synchronize advanced objects, the corresponding advanced object type should be included in this configuration.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              databases:
+                                description: |-
+                                  Migration object, which is required if ObjectMode is partial.
+                                  Migration object, which is required if ObjectMode is partial.
+                                items:
+                                  properties:
+                                    dbMode:
+                                      description: |-
+                                        Database selection mode, which is required if ObjectMode is partial. Valid values: all, partial.
+                                        Database selection mode, which is required if ObjectMode is partial. Valid values: all, partial.
+                                      type: string
+                                    dbName:
+                                      description: |-
+                                        Name of the database to be migrated or synced, which is required if ObjectMode is partial.
+                                        Name of the database to be migrated or synced, which is required if ObjectMode is partial.
+                                      type: string
+                                    eventMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    events:
+                                      description: |-
+                                        This parameter is required if EventMode is partial.
+                                        This parameter is required if EventMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    functionMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    functions:
+                                      description: |-
+                                        This parameter is required if FunctionMode is partial.
+                                        This parameter is required if FunctionMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    newDbName:
+                                      description: |-
+                                        Name of the database after migration or sync, which is the same as the source database name by default.
+                                        Name of the database after migration or sync, which is the same as the source database name by default.
+                                      type: string
+                                    newSchemaName:
+                                      description: |-
+                                        Name of the schema after migration or sync.
+                                        Name of the schema after migration or sync.
+                                      type: string
+                                    procedureMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    procedures:
+                                      description: |-
+                                        This parameter is required if ProcedureMode is partial.
+                                        This parameter is required if ProcedureMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    roleMode:
+                                      description: |-
+                                        Role selection mode, which is exclusive to PostgreSQL. Valid values: all, partial.
+                                        Role selection mode, which is exclusive to PostgreSQL. Valid values: all, partial.
+                                      type: string
+                                    roles:
+                                      description: |-
+                                        Role, which is exclusive to PostgreSQL and required if RoleMode is partial.
+                                        Role, which is exclusive to PostgreSQL and required if RoleMode is partial.
+                                      items:
+                                        properties:
+                                          newRoleName:
+                                            description: |-
+                                              Role name after migration.
+                                              Role name after migration.
+                                            type: string
+                                          roleName:
+                                            description: |-
+                                              Role name.
+                                              Role name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    schemaMode:
+                                      description: |-
+                                        Schema selection mode. Valid values: all, partial.
+                                        Schema selection mode. Valid values: all, partial.
+                                      type: string
+                                    schemaName:
+                                      description: |-
+                                        The schema to be migrated or synced.
+                                        The schema to be migrated or synced.
+                                      type: string
+                                    tableMode:
+                                      description: |-
+                                        Table selection mode, which is required if DBMode is partial. Valid values: all, partial.
+                                        Table selection mode, which is required if DBMode is partial. Valid values: all, partial.
+                                      type: string
+                                    tables:
+                                      description: |-
+                                        The set of table objects, which is required if TableMode is partial.
+                                        The set of table objects, which is required if TableMode is partial.
+                                      items:
+                                        properties:
+                                          newTableName:
+                                            description: |-
+                                              New name of the migrated table. This parameter is required when TableEditMode is rename. It is mutually exclusive with TmpTables..
+                                              New name of the migrated table. This parameter is required when TableEditMode is rename. It is mutually exclusive with TmpTables..
+                                            type: string
+                                          tableEditMode:
+                                            description: |-
+                                              Table editing type. Valid values: rename (table mapping); pt (additional table sync).
+                                              Table editing type. Valid values: rename (table mapping); pt (additional table sync).
+                                            type: string
+                                          tableName:
+                                            description: |-
+                                              Name of the migrated table, which is case-sensitive.
+                                              Name of the migrated table, which is case-sensitive.
+                                            type: string
+                                          tmpTables:
+                                            description: |-
+                                              The temp tables to be migrated. This parameter is mutually exclusive with NewTableName. It is valid only when the configured migration objects are table-level ones and TableEditMode is pt. To migrate temp tables generated when pt-osc or other tools are used during the migration process, you must configure this parameter first. For example, if you want to perform the pt-osc operation on a table named 't1', configure this parameter as ['_t1_new','_t1_old']; to perform the gh-ost operation on t1, configure it as ['_t1_ghc','_t1_gho','_t1_del']. Temp tables generated by pt-osc and gh-ost operations can be configured at the same time.
+                                              The temp tables to be migrated. This parameter is mutually exclusive with NewTableName. It is valid only when the configured migration objects are table-level ones and TableEditMode is pt. To migrate temp tables generated when pt-osc or other tools are used during the migration process, you must configure this parameter first. For example, if you want to perform the pt-osc operation on a table named 't1', configure this parameter as ['_t1_new','_t1_old']; to perform the gh-ost operation on t1, configure it as ['_t1_ghc','_t1_gho','_t1_del']. Temp tables generated by pt-osc and gh-ost operations can be configured at the same time.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    triggerMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    triggers:
+                                      description: |-
+                                        This parameter is required if TriggerMode is partial.
+                                        This parameter is required if TriggerMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    viewMode:
+                                      description: |-
+                                        View selection mode. Valid values: all, partial.
+                                        View selection mode. Valid values: all, partial.
+                                      type: string
+                                    views:
+                                      description: |-
+                                        The set of view objects, which is required if ViewMode is partial.
+                                        The set of view objects, which is required if ViewMode is partial.
+                                      items:
+                                        properties:
+                                          newViewName:
+                                            description: |-
+                                              View name after migration.
+                                              View name after migration.
+                                            type: string
+                                          viewName:
+                                            description: |-
+                                              View name.
+                                              View name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              objectMode:
+                                description: |-
+                                  Migration object type. Valid values: all, partial.
+                                  Migration object type. Valid values: all, partial.
+                                type: string
+                            type: object
+                          type: array
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            Additional information. You can set additional parameters for certain database types.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        isDstReadOnly:
+                          description: |-
+                            Whether to set the target database to read-only during migration, which takes effect only for MySQL databases. Valid values: true, false. Default value: false.
+                            Whether to set the target database to read-only during migration, which takes effect only for MySQL databases. Valid values: true, false. Default value: false.
+                          type: boolean
+                        isMigrateAccount:
+                          description: |-
+                            Whether to migrate accounts.
+                            Whether to migrate accounts.
+                          type: boolean
+                        isOverrideRoot:
+                          description: |-
+                            Whether to use the Root account in the source database to overwrite that in the target database. Valid values: false, true. For database/table or structural migration, you should specify false. Note that this parameter takes effect only for OldDTS.
+                            Whether to use the Root account in the source database to overwrite that in the target database. Valid values: false, true. For database/table or structural migration, you should specify false. Note that this parameter takes effect only for OldDTS.
+                          type: boolean
+                        migrateType:
+                          description: |-
+                            Migration type. Valid values: full, structure, fullAndIncrement. Default value: fullAndIncrement.
+                            Migration type. Valid values: full, structure, fullAndIncrement. Default value: fullAndIncrement.
+                          type: string
+                      type: object
+                    type: array
+                  runMode:
+                    description: |-
+                      Running mode. Valid values: immediate, timed.
+                      Running mode. Valid values: immediate, timed.
+                    type: string
+                  serviceId:
+                    description: |-
+                      Migrate service Id from tencentcloud_dts_migrate_service.
+                      Migrate service Id from `tencentcloud_dts_migrate_service`.
+                    type: string
+                  srcInfo:
+                    description: |-
+                      Source instance information.
+                      Source instance information.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                          type: string
+                        databaseType:
+                          description: |-
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                          type: string
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin', 'AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        info:
+                          description: |-
+                            Database information.
+                            Database information.
+                          items:
+                            properties:
+                              account:
+                                description: |-
+                                  Instance account.
+                                  Instance account.
+                                type: string
+                              accountMode:
+                                description: |-
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                type: string
+                              accountRole:
+                                description: |-
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                type: string
+                              ccnGwId:
+                                description: |-
+                                  CCN instance ID such as ccn-afp6kltc.
+                                  CCN instance ID such as ccn-afp6kltc.
+                                type: string
+                              cvmInstanceId:
+                                description: |-
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                type: string
+                              dbKernel:
+                                description: |-
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                type: string
+                              engineVersion:
+                                description: |-
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                type: string
+                              host:
+                                description: |-
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                type: string
+                              passwordSecretRef:
+                                description: |-
+                                  Instance password.
+                                  Instance password.
+                                properties:
+                                  key:
+                                    description: The key to select.
+                                    type: string
+                                  name:
+                                    description: Name of the secret.
+                                    type: string
+                                  namespace:
+                                    description: Namespace of the secret.
+                                    type: string
+                                required:
+                                - key
+                                - name
+                                - namespace
+                                type: object
+                              port:
+                                description: |-
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: number
+                              role:
+                                description: |-
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                type: string
+                              subnetId:
+                                description: |-
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                              tmpSecretId:
+                                description: |-
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpSecretKey:
+                                description: |-
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpToken:
+                                description: |-
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              uniqDcgId:
+                                description: |-
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                type: string
+                              uniqVpnGwId:
+                                description: |-
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                type: string
+                              user:
+                                description: |-
+                                  Instance username.
+                                  Instance username.
+                                type: string
+                              vpcId:
+                                description: |-
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                            type: object
+                          type: array
+                        nodeType:
+                          description: |-
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                          type: string
+                        region:
+                          description: |-
+                            Instance region.
+                            Instance region.
+                          type: string
+                        supplier:
+                          description: |-
+                            Instance service provider, such as aliyun and others.
+                            Instance service provider, such as `aliyun` and `others`.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  autoRetryTimeRangeMinutes:
+                    description: |-
+                      The automatic retry time period can be set from 5 to 720 minutes, with 0 indicating no retry.
+                      The automatic retry time period can be set from 5 to 720 minutes, with 0 indicating no retry.
+                    type: number
+                  dstInfo:
+                    description: |-
+                      Target database information.
+                      Target database information.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                          type: string
+                        databaseType:
+                          description: |-
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                          type: string
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        info:
+                          description: |-
+                            Database information.
+                            Database information.
+                          items:
+                            properties:
+                              account:
+                                description: |-
+                                  Instance account.
+                                  Instance account.
+                                type: string
+                              accountMode:
+                                description: |-
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                type: string
+                              accountRole:
+                                description: |-
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                type: string
+                              ccnGwId:
+                                description: |-
+                                  CCN instance ID such as ccn-afp6kltc.
+                                  CCN instance ID such as ccn-afp6kltc.
+                                type: string
+                              cvmInstanceId:
+                                description: |-
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                type: string
+                              dbKernel:
+                                description: |-
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                type: string
+                              engineVersion:
+                                description: |-
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                type: string
+                              host:
+                                description: |-
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                type: string
+                              port:
+                                description: |-
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: number
+                              role:
+                                description: |-
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                type: string
+                              subnetId:
+                                description: |-
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                              tmpSecretId:
+                                description: |-
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpSecretKey:
+                                description: |-
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpToken:
+                                description: |-
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              uniqDcgId:
+                                description: |-
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                type: string
+                              uniqVpnGwId:
+                                description: |-
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                type: string
+                              user:
+                                description: |-
+                                  Instance username.
+                                  Instance username.
+                                type: string
+                              vpcId:
+                                description: |-
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                            type: object
+                          type: array
+                        nodeType:
+                          description: |-
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                          type: string
+                        region:
+                          description: |-
+                            Instance region.
+                            Instance region.
+                          type: string
+                        supplier:
+                          description: |-
+                            Instance service provider, such as aliyun and others.
+                            Instance service provider, such as `aliyun` and `others`.
+                          type: string
+                      type: object
+                    type: array
+                  expectRunTime:
+                    description: |-
+                      Expected start time in the format of 2006-01-02 15:04:05, which is required if RunMode is timed.
+                      Expected start time in the format of `2006-01-02 15:04:05`, which is required if RunMode is timed.
+                    type: string
+                  migrateOption:
+                    description: |-
+                      Migration job configuration options, used to describe how the task performs migration.
+                      Migration job configuration options, used to describe how the task performs migration.
+                    items:
+                      properties:
+                        consistency:
+                          description: |-
+                            Data consistency check option. Data consistency check is disabled by default.
+                            Data consistency check option. Data consistency check is disabled by default.
+                          items:
+                            properties:
+                              mode:
+                                description: |-
+                                  Data consistency check type. Valid values: full, noCheck, notConfigured.
+                                  Data consistency check type. Valid values: full, noCheck, notConfigured.
+                                type: string
+                            type: object
+                          type: array
+                        databaseTable:
+                          description: |-
+                            Migration object option, you need to tell the migration service which library table objects to migrate.
+                            Migration object option, you need to tell the migration service which library table objects to migrate.
+                          items:
+                            properties:
+                              advancedObjects:
+                                description: |-
+                                  Advanced object types, such as trigger, function, procedure, event. Note: If you want to migrate and synchronize advanced objects, the corresponding advanced object type should be included in this configuration.
+                                  Advanced object types, such as trigger, function, procedure, event. Note: If you want to migrate and synchronize advanced objects, the corresponding advanced object type should be included in this configuration.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              databases:
+                                description: |-
+                                  Migration object, which is required if ObjectMode is partial.
+                                  Migration object, which is required if ObjectMode is partial.
+                                items:
+                                  properties:
+                                    dbMode:
+                                      description: |-
+                                        Database selection mode, which is required if ObjectMode is partial. Valid values: all, partial.
+                                        Database selection mode, which is required if ObjectMode is partial. Valid values: all, partial.
+                                      type: string
+                                    dbName:
+                                      description: |-
+                                        Name of the database to be migrated or synced, which is required if ObjectMode is partial.
+                                        Name of the database to be migrated or synced, which is required if ObjectMode is partial.
+                                      type: string
+                                    eventMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    events:
+                                      description: |-
+                                        This parameter is required if EventMode is partial.
+                                        This parameter is required if EventMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    functionMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    functions:
+                                      description: |-
+                                        This parameter is required if FunctionMode is partial.
+                                        This parameter is required if FunctionMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    newDbName:
+                                      description: |-
+                                        Name of the database after migration or sync, which is the same as the source database name by default.
+                                        Name of the database after migration or sync, which is the same as the source database name by default.
+                                      type: string
+                                    newSchemaName:
+                                      description: |-
+                                        Name of the schema after migration or sync.
+                                        Name of the schema after migration or sync.
+                                      type: string
+                                    procedureMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    procedures:
+                                      description: |-
+                                        This parameter is required if ProcedureMode is partial.
+                                        This parameter is required if ProcedureMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    roleMode:
+                                      description: |-
+                                        Role selection mode, which is exclusive to PostgreSQL. Valid values: all, partial.
+                                        Role selection mode, which is exclusive to PostgreSQL. Valid values: all, partial.
+                                      type: string
+                                    roles:
+                                      description: |-
+                                        Role, which is exclusive to PostgreSQL and required if RoleMode is partial.
+                                        Role, which is exclusive to PostgreSQL and required if RoleMode is partial.
+                                      items:
+                                        properties:
+                                          newRoleName:
+                                            description: |-
+                                              Role name after migration.
+                                              Role name after migration.
+                                            type: string
+                                          roleName:
+                                            description: |-
+                                              Role name.
+                                              Role name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    schemaMode:
+                                      description: |-
+                                        Schema selection mode. Valid values: all, partial.
+                                        Schema selection mode. Valid values: all, partial.
+                                      type: string
+                                    schemaName:
+                                      description: |-
+                                        The schema to be migrated or synced.
+                                        The schema to be migrated or synced.
+                                      type: string
+                                    tableMode:
+                                      description: |-
+                                        Table selection mode, which is required if DBMode is partial. Valid values: all, partial.
+                                        Table selection mode, which is required if DBMode is partial. Valid values: all, partial.
+                                      type: string
+                                    tables:
+                                      description: |-
+                                        The set of table objects, which is required if TableMode is partial.
+                                        The set of table objects, which is required if TableMode is partial.
+                                      items:
+                                        properties:
+                                          newTableName:
+                                            description: |-
+                                              New name of the migrated table. This parameter is required when TableEditMode is rename. It is mutually exclusive with TmpTables..
+                                              New name of the migrated table. This parameter is required when TableEditMode is rename. It is mutually exclusive with TmpTables..
+                                            type: string
+                                          tableEditMode:
+                                            description: |-
+                                              Table editing type. Valid values: rename (table mapping); pt (additional table sync).
+                                              Table editing type. Valid values: rename (table mapping); pt (additional table sync).
+                                            type: string
+                                          tableName:
+                                            description: |-
+                                              Name of the migrated table, which is case-sensitive.
+                                              Name of the migrated table, which is case-sensitive.
+                                            type: string
+                                          tmpTables:
+                                            description: |-
+                                              The temp tables to be migrated. This parameter is mutually exclusive with NewTableName. It is valid only when the configured migration objects are table-level ones and TableEditMode is pt. To migrate temp tables generated when pt-osc or other tools are used during the migration process, you must configure this parameter first. For example, if you want to perform the pt-osc operation on a table named 't1', configure this parameter as ['_t1_new','_t1_old']; to perform the gh-ost operation on t1, configure it as ['_t1_ghc','_t1_gho','_t1_del']. Temp tables generated by pt-osc and gh-ost operations can be configured at the same time.
+                                              The temp tables to be migrated. This parameter is mutually exclusive with NewTableName. It is valid only when the configured migration objects are table-level ones and TableEditMode is pt. To migrate temp tables generated when pt-osc or other tools are used during the migration process, you must configure this parameter first. For example, if you want to perform the pt-osc operation on a table named 't1', configure this parameter as ['_t1_new','_t1_old']; to perform the gh-ost operation on t1, configure it as ['_t1_ghc','_t1_gho','_t1_del']. Temp tables generated by pt-osc and gh-ost operations can be configured at the same time.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    triggerMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    triggers:
+                                      description: |-
+                                        This parameter is required if TriggerMode is partial.
+                                        This parameter is required if TriggerMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    viewMode:
+                                      description: |-
+                                        View selection mode. Valid values: all, partial.
+                                        View selection mode. Valid values: all, partial.
+                                      type: string
+                                    views:
+                                      description: |-
+                                        The set of view objects, which is required if ViewMode is partial.
+                                        The set of view objects, which is required if ViewMode is partial.
+                                      items:
+                                        properties:
+                                          newViewName:
+                                            description: |-
+                                              View name after migration.
+                                              View name after migration.
+                                            type: string
+                                          viewName:
+                                            description: |-
+                                              View name.
+                                              View name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              objectMode:
+                                description: |-
+                                  Migration object type. Valid values: all, partial.
+                                  Migration object type. Valid values: all, partial.
+                                type: string
+                            type: object
+                          type: array
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            Additional information. You can set additional parameters for certain database types.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        isDstReadOnly:
+                          description: |-
+                            Whether to set the target database to read-only during migration, which takes effect only for MySQL databases. Valid values: true, false. Default value: false.
+                            Whether to set the target database to read-only during migration, which takes effect only for MySQL databases. Valid values: true, false. Default value: false.
+                          type: boolean
+                        isMigrateAccount:
+                          description: |-
+                            Whether to migrate accounts.
+                            Whether to migrate accounts.
+                          type: boolean
+                        isOverrideRoot:
+                          description: |-
+                            Whether to use the Root account in the source database to overwrite that in the target database. Valid values: false, true. For database/table or structural migration, you should specify false. Note that this parameter takes effect only for OldDTS.
+                            Whether to use the Root account in the source database to overwrite that in the target database. Valid values: false, true. For database/table or structural migration, you should specify false. Note that this parameter takes effect only for OldDTS.
+                          type: boolean
+                        migrateType:
+                          description: |-
+                            Migration type. Valid values: full, structure, fullAndIncrement. Default value: fullAndIncrement.
+                            Migration type. Valid values: full, structure, fullAndIncrement. Default value: fullAndIncrement.
+                          type: string
+                      type: object
+                    type: array
+                  runMode:
+                    description: |-
+                      Running mode. Valid values: immediate, timed.
+                      Running mode. Valid values: immediate, timed.
+                    type: string
+                  serviceId:
+                    description: |-
+                      Migrate service Id from tencentcloud_dts_migrate_service.
+                      Migrate service Id from `tencentcloud_dts_migrate_service`.
+                    type: string
+                  srcInfo:
+                    description: |-
+                      Source instance information.
+                      Source instance information.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                          type: string
+                        databaseType:
+                          description: |-
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                          type: string
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin', 'AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        info:
+                          description: |-
+                            Database information.
+                            Database information.
+                          items:
+                            properties:
+                              account:
+                                description: |-
+                                  Instance account.
+                                  Instance account.
+                                type: string
+                              accountMode:
+                                description: |-
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                type: string
+                              accountRole:
+                                description: |-
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                type: string
+                              ccnGwId:
+                                description: |-
+                                  CCN instance ID such as ccn-afp6kltc.
+                                  CCN instance ID such as ccn-afp6kltc.
+                                type: string
+                              cvmInstanceId:
+                                description: |-
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                type: string
+                              dbKernel:
+                                description: |-
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                type: string
+                              engineVersion:
+                                description: |-
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                type: string
+                              host:
+                                description: |-
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                type: string
+                              port:
+                                description: |-
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: number
+                              role:
+                                description: |-
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                type: string
+                              subnetId:
+                                description: |-
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                              tmpSecretId:
+                                description: |-
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpSecretKey:
+                                description: |-
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpToken:
+                                description: |-
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              uniqDcgId:
+                                description: |-
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                type: string
+                              uniqVpnGwId:
+                                description: |-
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                type: string
+                              user:
+                                description: |-
+                                  Instance username.
+                                  Instance username.
+                                type: string
+                              vpcId:
+                                description: |-
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                            type: object
+                          type: array
+                        nodeType:
+                          description: |-
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                          type: string
+                        region:
+                          description: |-
+                            Instance region.
+                            Instance region.
+                          type: string
+                        supplier:
+                          description: |-
+                            Instance service provider, such as aliyun and others.
+                            Instance service provider, such as `aliyun` and `others`.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.dstInfo is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.dstInfo)
+                || (has(self.initProvider) && has(self.initProvider.dstInfo))'
+            - message: spec.forProvider.migrateOption is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.migrateOption)
+                || (has(self.initProvider) && has(self.initProvider.migrateOption))'
+            - message: spec.forProvider.runMode is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.runMode)
+                || (has(self.initProvider) && has(self.initProvider.runMode))'
+            - message: spec.forProvider.serviceId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.serviceId)
+                || (has(self.initProvider) && has(self.initProvider.serviceId))'
+            - message: spec.forProvider.srcInfo is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.srcInfo)
+                || (has(self.initProvider) && has(self.initProvider.srcInfo))'
+          status:
+            description: MigrateJobStatus defines the observed state of MigrateJob.
+            properties:
+              atProvider:
+                properties:
+                  autoRetryTimeRangeMinutes:
+                    description: |-
+                      The automatic retry time period can be set from 5 to 720 minutes, with 0 indicating no retry.
+                      The automatic retry time period can be set from 5 to 720 minutes, with 0 indicating no retry.
+                    type: number
+                  dstInfo:
+                    description: |-
+                      Target database information.
+                      Target database information.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                          type: string
+                        databaseType:
+                          description: |-
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                          type: string
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        info:
+                          description: |-
+                            Database information.
+                            Database information.
+                          items:
+                            properties:
+                              account:
+                                description: |-
+                                  Instance account.
+                                  Instance account.
+                                type: string
+                              accountMode:
+                                description: |-
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                type: string
+                              accountRole:
+                                description: |-
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                type: string
+                              ccnGwId:
+                                description: |-
+                                  CCN instance ID such as ccn-afp6kltc.
+                                  CCN instance ID such as ccn-afp6kltc.
+                                type: string
+                              cvmInstanceId:
+                                description: |-
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                type: string
+                              dbKernel:
+                                description: |-
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                type: string
+                              engineVersion:
+                                description: |-
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                type: string
+                              host:
+                                description: |-
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                type: string
+                              port:
+                                description: |-
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: number
+                              role:
+                                description: |-
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                type: string
+                              subnetId:
+                                description: |-
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                              tmpSecretId:
+                                description: |-
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpSecretKey:
+                                description: |-
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpToken:
+                                description: |-
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              uniqDcgId:
+                                description: |-
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                type: string
+                              uniqVpnGwId:
+                                description: |-
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                type: string
+                              user:
+                                description: |-
+                                  Instance username.
+                                  Instance username.
+                                type: string
+                              vpcId:
+                                description: |-
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                            type: object
+                          type: array
+                        nodeType:
+                          description: |-
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                          type: string
+                        region:
+                          description: |-
+                            Instance region.
+                            Instance region.
+                          type: string
+                        supplier:
+                          description: |-
+                            Instance service provider, such as aliyun and others.
+                            Instance service provider, such as `aliyun` and `others`.
+                          type: string
+                      type: object
+                    type: array
+                  expectRunTime:
+                    description: |-
+                      Expected start time in the format of 2006-01-02 15:04:05, which is required if RunMode is timed.
+                      Expected start time in the format of `2006-01-02 15:04:05`, which is required if RunMode is timed.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  migrateOption:
+                    description: |-
+                      Migration job configuration options, used to describe how the task performs migration.
+                      Migration job configuration options, used to describe how the task performs migration.
+                    items:
+                      properties:
+                        consistency:
+                          description: |-
+                            Data consistency check option. Data consistency check is disabled by default.
+                            Data consistency check option. Data consistency check is disabled by default.
+                          items:
+                            properties:
+                              mode:
+                                description: |-
+                                  Data consistency check type. Valid values: full, noCheck, notConfigured.
+                                  Data consistency check type. Valid values: full, noCheck, notConfigured.
+                                type: string
+                            type: object
+                          type: array
+                        databaseTable:
+                          description: |-
+                            Migration object option, you need to tell the migration service which library table objects to migrate.
+                            Migration object option, you need to tell the migration service which library table objects to migrate.
+                          items:
+                            properties:
+                              advancedObjects:
+                                description: |-
+                                  Advanced object types, such as trigger, function, procedure, event. Note: If you want to migrate and synchronize advanced objects, the corresponding advanced object type should be included in this configuration.
+                                  Advanced object types, such as trigger, function, procedure, event. Note: If you want to migrate and synchronize advanced objects, the corresponding advanced object type should be included in this configuration.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              databases:
+                                description: |-
+                                  Migration object, which is required if ObjectMode is partial.
+                                  Migration object, which is required if ObjectMode is partial.
+                                items:
+                                  properties:
+                                    dbMode:
+                                      description: |-
+                                        Database selection mode, which is required if ObjectMode is partial. Valid values: all, partial.
+                                        Database selection mode, which is required if ObjectMode is partial. Valid values: all, partial.
+                                      type: string
+                                    dbName:
+                                      description: |-
+                                        Name of the database to be migrated or synced, which is required if ObjectMode is partial.
+                                        Name of the database to be migrated or synced, which is required if ObjectMode is partial.
+                                      type: string
+                                    eventMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    events:
+                                      description: |-
+                                        This parameter is required if EventMode is partial.
+                                        This parameter is required if EventMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    functionMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    functions:
+                                      description: |-
+                                        This parameter is required if FunctionMode is partial.
+                                        This parameter is required if FunctionMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    newDbName:
+                                      description: |-
+                                        Name of the database after migration or sync, which is the same as the source database name by default.
+                                        Name of the database after migration or sync, which is the same as the source database name by default.
+                                      type: string
+                                    newSchemaName:
+                                      description: |-
+                                        Name of the schema after migration or sync.
+                                        Name of the schema after migration or sync.
+                                      type: string
+                                    procedureMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    procedures:
+                                      description: |-
+                                        This parameter is required if ProcedureMode is partial.
+                                        This parameter is required if ProcedureMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    roleMode:
+                                      description: |-
+                                        Role selection mode, which is exclusive to PostgreSQL. Valid values: all, partial.
+                                        Role selection mode, which is exclusive to PostgreSQL. Valid values: all, partial.
+                                      type: string
+                                    roles:
+                                      description: |-
+                                        Role, which is exclusive to PostgreSQL and required if RoleMode is partial.
+                                        Role, which is exclusive to PostgreSQL and required if RoleMode is partial.
+                                      items:
+                                        properties:
+                                          newRoleName:
+                                            description: |-
+                                              Role name after migration.
+                                              Role name after migration.
+                                            type: string
+                                          roleName:
+                                            description: |-
+                                              Role name.
+                                              Role name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    schemaMode:
+                                      description: |-
+                                        Schema selection mode. Valid values: all, partial.
+                                        Schema selection mode. Valid values: all, partial.
+                                      type: string
+                                    schemaName:
+                                      description: |-
+                                        The schema to be migrated or synced.
+                                        The schema to be migrated or synced.
+                                      type: string
+                                    tableMode:
+                                      description: |-
+                                        Table selection mode, which is required if DBMode is partial. Valid values: all, partial.
+                                        Table selection mode, which is required if DBMode is partial. Valid values: all, partial.
+                                      type: string
+                                    tables:
+                                      description: |-
+                                        The set of table objects, which is required if TableMode is partial.
+                                        The set of table objects, which is required if TableMode is partial.
+                                      items:
+                                        properties:
+                                          newTableName:
+                                            description: |-
+                                              New name of the migrated table. This parameter is required when TableEditMode is rename. It is mutually exclusive with TmpTables..
+                                              New name of the migrated table. This parameter is required when TableEditMode is rename. It is mutually exclusive with TmpTables..
+                                            type: string
+                                          tableEditMode:
+                                            description: |-
+                                              Table editing type. Valid values: rename (table mapping); pt (additional table sync).
+                                              Table editing type. Valid values: rename (table mapping); pt (additional table sync).
+                                            type: string
+                                          tableName:
+                                            description: |-
+                                              Name of the migrated table, which is case-sensitive.
+                                              Name of the migrated table, which is case-sensitive.
+                                            type: string
+                                          tmpTables:
+                                            description: |-
+                                              The temp tables to be migrated. This parameter is mutually exclusive with NewTableName. It is valid only when the configured migration objects are table-level ones and TableEditMode is pt. To migrate temp tables generated when pt-osc or other tools are used during the migration process, you must configure this parameter first. For example, if you want to perform the pt-osc operation on a table named 't1', configure this parameter as ['_t1_new','_t1_old']; to perform the gh-ost operation on t1, configure it as ['_t1_ghc','_t1_gho','_t1_del']. Temp tables generated by pt-osc and gh-ost operations can be configured at the same time.
+                                              The temp tables to be migrated. This parameter is mutually exclusive with NewTableName. It is valid only when the configured migration objects are table-level ones and TableEditMode is pt. To migrate temp tables generated when pt-osc or other tools are used during the migration process, you must configure this parameter first. For example, if you want to perform the pt-osc operation on a table named 't1', configure this parameter as ['_t1_new','_t1_old']; to perform the gh-ost operation on t1, configure it as ['_t1_ghc','_t1_gho','_t1_del']. Temp tables generated by pt-osc and gh-ost operations can be configured at the same time.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    triggerMode:
+                                      description: |-
+                                        Sync mode. Valid values: partial, all.
+                                        Sync mode. Valid values: partial, all.
+                                      type: string
+                                    triggers:
+                                      description: |-
+                                        This parameter is required if TriggerMode is partial.
+                                        This parameter is required if TriggerMode is partial.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    viewMode:
+                                      description: |-
+                                        View selection mode. Valid values: all, partial.
+                                        View selection mode. Valid values: all, partial.
+                                      type: string
+                                    views:
+                                      description: |-
+                                        The set of view objects, which is required if ViewMode is partial.
+                                        The set of view objects, which is required if ViewMode is partial.
+                                      items:
+                                        properties:
+                                          newViewName:
+                                            description: |-
+                                              View name after migration.
+                                              View name after migration.
+                                            type: string
+                                          viewName:
+                                            description: |-
+                                              View name.
+                                              View name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              objectMode:
+                                description: |-
+                                  Migration object type. Valid values: all, partial.
+                                  Migration object type. Valid values: all, partial.
+                                type: string
+                            type: object
+                          type: array
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            Additional information. You can set additional parameters for certain database types.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        isDstReadOnly:
+                          description: |-
+                            Whether to set the target database to read-only during migration, which takes effect only for MySQL databases. Valid values: true, false. Default value: false.
+                            Whether to set the target database to read-only during migration, which takes effect only for MySQL databases. Valid values: true, false. Default value: false.
+                          type: boolean
+                        isMigrateAccount:
+                          description: |-
+                            Whether to migrate accounts.
+                            Whether to migrate accounts.
+                          type: boolean
+                        isOverrideRoot:
+                          description: |-
+                            Whether to use the Root account in the source database to overwrite that in the target database. Valid values: false, true. For database/table or structural migration, you should specify false. Note that this parameter takes effect only for OldDTS.
+                            Whether to use the Root account in the source database to overwrite that in the target database. Valid values: false, true. For database/table or structural migration, you should specify false. Note that this parameter takes effect only for OldDTS.
+                          type: boolean
+                        migrateType:
+                          description: |-
+                            Migration type. Valid values: full, structure, fullAndIncrement. Default value: fullAndIncrement.
+                            Migration type. Valid values: full, structure, fullAndIncrement. Default value: fullAndIncrement.
+                          type: string
+                      type: object
+                    type: array
+                  runMode:
+                    description: |-
+                      Running mode. Valid values: immediate, timed.
+                      Running mode. Valid values: immediate, timed.
+                    type: string
+                  serviceId:
+                    description: |-
+                      Migrate service Id from tencentcloud_dts_migrate_service.
+                      Migrate service Id from `tencentcloud_dts_migrate_service`.
+                    type: string
+                  srcInfo:
+                    description: |-
+                      Source instance information.
+                      Source instance information.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                            Instances network access type. Valid values: extranet (public network); ipv6 (public IPv6); cvm (self-build on CVM); dcg (Direct Connect); vpncloud (VPN access); cdb (database); ccn (CCN); intranet (intranet); vpc (VPC). Note that the valid values are subject to the current link.
+                          type: string
+                        databaseType:
+                          description: |-
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                            Database type, such as mysql, redis, mongodb, postgresql, mariadb, and percona.
+                          type: string
+                        extraAttr:
+                          description: |-
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin','AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                            For MongoDB, you can define the following parameters: ['AuthDatabase':'admin', 'AuthFlag': '1', 'AuthMechanism':'SCRAM-SHA-1'].
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Option key.
+                                  Option key.
+                                type: string
+                              value:
+                                description: |-
+                                  Option value.
+                                  Option value.
+                                type: string
+                            type: object
+                          type: array
+                        info:
+                          description: |-
+                            Database information.
+                            Database information.
+                          items:
+                            properties:
+                              account:
+                                description: |-
+                                  Instance account.
+                                  Instance account.
+                                type: string
+                              accountMode:
+                                description: |-
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                  The account to which the resource belongs. Valid values: empty or self (the current account); other (another account).
+                                type: string
+                              accountRole:
+                                description: |-
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                  The role used for cross-account migration, which can contain [a-zA-Z0-9-_]+.
+                                type: string
+                              ccnGwId:
+                                description: |-
+                                  CCN instance ID such as ccn-afp6kltc.
+                                  CCN instance ID such as ccn-afp6kltc.
+                                type: string
+                              cvmInstanceId:
+                                description: |-
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                  Short CVM instance ID in the format of ins-olgl39y8, which is required if the access type is cvm. It is the same as the instance ID displayed in the CVM console.
+                                type: string
+                              dbKernel:
+                                description: |-
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                  Kernel version, such as the different kernel versions of MariaDB.
+                                type: string
+                              engineVersion:
+                                description: |-
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                  Database version in the format of 5.6 or 5.7, which takes effect only if the instance is an RDS instance. Default value: 5.6.
+                                type: string
+                              host:
+                                description: |-
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance IP address, which is required for the following access types: public network, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: string
+                              instanceId:
+                                description: |-
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                  Database instance ID in the format of cdb-powiqx8q, which is required if the access type is cdb.
+                                type: string
+                              port:
+                                description: |-
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                  Instance port, which is required for the following access types: public network, self-build on CVM, Direct Connect, VPN, CCN, intranet, and VPC.
+                                type: number
+                              role:
+                                description: |-
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                  Node role in a distributed database, such as the mongos node in MongoDB.
+                                type: string
+                              subnetId:
+                                description: |-
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  ID of the subnet in the VPC in the format of subnet-3paxmkdz, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                              tmpSecretId:
+                                description: |-
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretId, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpSecretKey:
+                                description: |-
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                  Temporary SecretKey, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              tmpToken:
+                                description: |-
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                  Temporary token, you can obtain the temporary key by GetFederationToken.
+                                type: string
+                              uniqDcgId:
+                                description: |-
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                  Direct Connect gateway ID in the format of dcg-0rxtqqxb, which is required if the access type is dcg.
+                                type: string
+                              uniqVpnGwId:
+                                description: |-
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                  VPN gateway ID in the format of vpngw-9ghexg7q, which is required if the access type is vpncloud.
+                                type: string
+                              user:
+                                description: |-
+                                  Instance username.
+                                  Instance username.
+                                type: string
+                              vpcId:
+                                description: |-
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                  VPC ID in the format of vpc-92jblxto, which is required if the access type is vpc, vpncloud, ccn, or dcg.
+                                type: string
+                            type: object
+                          type: array
+                        nodeType:
+                          description: |-
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                            Node type, empty or simple indicates a general node, cluster indicates a cluster node; for mongo services, valid values: replicaset (mongodb replica set), standalone (mongodb single node), cluster (mongodb cluster); for redis instances, valid values: empty or simple (single node), cluster (cluster), cluster-cache (cache cluster), cluster-proxy (proxy cluster).
+                          type: string
+                        region:
+                          description: |-
+                            Instance region.
+                            Instance region.
+                          type: string
+                        supplier:
+                          description: |-
+                            Instance service provider, such as aliyun and others.
+                            Instance service provider, such as `aliyun` and `others`.
+                          type: string
+                      type: object
+                    type: array
+                  status:
+                    description: |-
+                      Task status. Valid values: created(Created), checking (Checking), checkPass (Check passed), checkNotPass (Check not passed), readyRun (Ready for running), running (Running), readyComplete (Preparation completed), success (Successful), failed (Failed), stopping (Stopping), completing (Completing), pausing (Pausing), manualPaused (Paused).
+                      Task status. Valid values: created(Created), checking (Checking), checkPass (Check passed), checkNotPass (Check not passed), readyRun (Ready for running), running (Running), readyComplete (Preparation completed), success (Successful), failed (Failed), stopping (Stopping), completing (Completing), pausing (Pausing), manualPaused (Paused).
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

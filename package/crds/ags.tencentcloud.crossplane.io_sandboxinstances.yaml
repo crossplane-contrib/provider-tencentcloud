@@ -1,0 +1,1351 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: sandboxinstances.ags.tencentcloud.crossplane.io
+spec:
+  group: ags.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: SandboxInstance
+    listKind: SandboxInstanceList
+    plural: sandboxinstances
+    singular: sandboxinstance
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: SandboxInstance is the Schema for the SandboxInstances API. Provides
+          a resource to start an AGS sandbox instance.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: SandboxInstanceSpec defines the desired state of SandboxInstance
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  authMode:
+                    description: |-
+                      Authentication mode of the sandbox access. Valid values: DEFAULT (token authentication, the default value), TOKEN (token authentication, every port access requires a token), NONE (no authentication, no port access requires a token), PUBLIC (public mode, the ENVD management port 49983 requires a token while other ports do not).
+                      Authentication mode of the sandbox access. Valid values: `DEFAULT` (token authentication, the default value), `TOKEN` (token authentication, every port access requires a token), `NONE` (no authentication, no port access requires a token), `PUBLIC` (public mode, the ENVD management port 49983 requires a token while other ports do not).
+                    type: string
+                  computerConfiguration:
+                    description: |-
+                      Desktop environment configuration of the sandbox instance.
+                      Desktop environment configuration of the sandbox instance.
+                    items:
+                      properties:
+                        osWorldConfiguration:
+                          description: |-
+                            Built-in OSWorld configuration.
+                            Built-in OSWorld configuration.
+                          items:
+                            properties:
+                              version:
+                                description: 'Built-in OSWorld version. Valid values:
+                                  `osworld1`, `osworld2`. Default value: `osworld1`.'
+                                type: string
+                            type: object
+                          type: array
+                        waaConfiguration:
+                          description: |-
+                            WAA sandbox configuration.
+                            WAA sandbox configuration.
+                          items:
+                            properties:
+                              imageId:
+                                description: |-
+                                  Id of the resource, which is the same as instance_id.
+                                  Custom WAA image id.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  customConfiguration:
+                    description: |-
+                      Custom configuration of the sandbox instance.
+                      Custom configuration of the sandbox instance.
+                    items:
+                      properties:
+                        args:
+                          description: |-
+                            Startup arguments. The order is preserved.
+                            Startup arguments. The order is preserved.
+                          items:
+                            type: string
+                          type: array
+                        command:
+                          description: |-
+                            Startup command.
+                            Startup command.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        dnsConfig:
+                          description: |-
+                            Sandbox DNS configuration.
+                            Sandbox DNS configuration.
+                          items:
+                            properties:
+                              options:
+                                description: |-
+                                  Options, corresponding to the options of resolv.conf.
+                                  Options, corresponding to the options of resolv.conf.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              searches:
+                                description: |-
+                                  Search domains, corresponding to the search directive of resolv.conf.
+                                  Search domains, corresponding to the `search` directive of resolv.conf.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              servers:
+                                description: |-
+                                  DNS server addresses. Valid IP addresses are required. Default value: 10.0.0.1.
+                                  DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        env:
+                          description: |-
+                            Environment variables.
+                            Environment variables.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Environment variable name.
+                                  Environment variable name.
+                                type: string
+                              value:
+                                description: |-
+                                  Environment variable value.
+                                  Environment variable value.
+                                type: string
+                            type: object
+                          type: array
+                        image:
+                          description: |-
+                            Image address.
+                            Image address.
+                          type: string
+                        imageRegistryType:
+                          description: |-
+                            Image registry type. Valid values: enterprise, personal, custom.
+                            Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+                          type: string
+                        ports:
+                          description: |-
+                            Port configuration.
+                            Port configuration.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Environment variable name.
+                                  Port name.
+                                type: string
+                              port:
+                                description: |-
+                                  Port number.
+                                  Port number.
+                                type: number
+                              protocol:
+                                description: |-
+                                  Protocol.
+                                  Protocol.
+                                type: string
+                            type: object
+                          type: array
+                        probe:
+                          description: |-
+                            Probe configuration.
+                            Probe configuration.
+                          items:
+                            properties:
+                              failureThreshold:
+                                description: |-
+                                  Number of consecutive failures required to mark the probe as unhealthy.
+                                  Number of consecutive failures required to mark the probe as unhealthy.
+                                type: number
+                              httpGet:
+                                description: |-
+                                  HTTP GET probe configuration.
+                                  HTTP GET probe configuration.
+                                items:
+                                  properties:
+                                    path:
+                                      description: |-
+                                        Request path.
+                                        Request path.
+                                      type: string
+                                    port:
+                                      description: |-
+                                        Port number.
+                                        Request port.
+                                      type: number
+                                    scheme:
+                                      description: |-
+                                        Request scheme.
+                                        Request scheme.
+                                      type: string
+                                  type: object
+                                type: array
+                              probePeriodMs:
+                                description: |-
+                                  Interval in milliseconds between two probes.
+                                  Interval in milliseconds between two probes.
+                                type: number
+                              probeTimeoutMs:
+                                description: |-
+                                  Timeout in milliseconds of a single probe.
+                                  Timeout in milliseconds of a single probe.
+                                type: number
+                              readyTimeoutMs:
+                                description: |-
+                                  Timeout in milliseconds for the probe to become ready.
+                                  Timeout in milliseconds for the probe to become ready.
+                                type: number
+                              successThreshold:
+                                description: |-
+                                  Number of consecutive successes required to mark the probe as healthy.
+                                  Number of consecutive successes required to mark the probe as healthy.
+                                type: number
+                            type: object
+                          type: array
+                        resources:
+                          description: |-
+                            Resource configuration.
+                            Resource configuration.
+                          items:
+                            properties:
+                              cpu:
+                                description: |-
+                                  Amount of cpu resources.
+                                  Amount of cpu resources.
+                                type: string
+                              memory:
+                                description: |-
+                                  Amount of memory resources.
+                                  Amount of memory resources.
+                                type: string
+                              storage:
+                                description: |-
+                                  Custom disk size. Valid values: 1Gi, 5Gi, 10Gi, 20Gi.
+                                  Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+                                type: string
+                            type: object
+                          type: array
+                        securityContext:
+                          description: |-
+                            Sandbox security context.
+                            Sandbox security context.
+                          items:
+                            properties:
+                              capabilities:
+                                description: |-
+                                  POSIX capabilities that can be added to or removed from the running container.
+                                  POSIX capabilities that can be added to or removed from the running container.
+                                items:
+                                  properties:
+                                    add:
+                                      description: |-
+                                        Capabilities to add. Reference value: ["SYS_ADMIN"].
+                                        Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    drop:
+                                      description: |-
+                                        Capabilities to drop. Reference value: ["ALL"].
+                                        Capabilities to drop. Reference value: `["ALL"]`.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              privileged:
+                                description: |-
+                                  Whether the sandbox runs in privileged mode. Default value: true.
+                                  Whether the sandbox runs in privileged mode. Default value: `true`.
+                                type: boolean
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  metadata:
+                    description: |-
+                      Metadata of the sandbox instance. The x-ags- name prefix is reserved by the system: such entries are added by the cloud side, are not tracked in the state and must not be configured, otherwise a permanent diff is reported.
+                      Metadata of the sandbox instance. The `x-ags-` name prefix is reserved by the system: such entries are added by the cloud side, are not tracked in the state and must not be configured, otherwise a permanent diff is reported.
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            Environment variable name.
+                            Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+                          type: string
+                        value:
+                          description: |-
+                            Environment variable value.
+                            Metadata value.
+                          type: string
+                      type: object
+                    type: array
+                  mountOptions:
+                    description: |-
+                      Storage mount configuration of the sandbox instance.
+                      Storage mount configuration of the sandbox instance.
+                    items:
+                      properties:
+                        mountPath:
+                          description: |-
+                            Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+                            Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+                          type: string
+                        name:
+                          description: |-
+                            Environment variable name.
+                            Name of the storage configuration in the sandbox tool.
+                          type: string
+                        readOnly:
+                          description: |-
+                            Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+                            Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+                          type: boolean
+                        subPath:
+                          description: |-
+                            Sub path of the storage mounted into the sandbox instance.
+                            Sub path of the storage mounted into the sandbox instance.
+                          type: string
+                      type: object
+                    type: array
+                  snapshotId:
+                    description: |-
+                      Id of the sandbox snapshot to start from.
+                      Id of the sandbox snapshot to start from.
+                    type: string
+                  sourceInstanceId:
+                    description: |-
+                      Id of the source sandbox instance to clone.
+                      Id of the source sandbox instance to clone.
+                    type: string
+                  timeout:
+                    description: |-
+                      How long the sandbox instance keeps running before it is reclaimed automatically, for example 5m, 300s or 1h. Default value: 5m. Minimum 30s, maximum 24h. It is refreshed from the cloud side timeout in seconds on read.
+                      How long the sandbox instance keeps running before it is reclaimed automatically, for example `5m`, `300s` or `1h`. Default value: `5m`. Minimum `30s`, maximum `24h`. It is refreshed from the cloud side timeout in seconds on read.
+                    type: string
+                  toolId:
+                    description: |-
+                      Id of the sandbox tool. At least one of tool_id and tool_name must be specified.
+                      Id of the sandbox tool. At least one of `tool_id` and `tool_name` must be specified.
+                    type: string
+                  toolName:
+                    description: |-
+                      Name of the sandbox tool. At least one of tool_id and tool_name must be specified.
+                      Name of the sandbox tool. At least one of `tool_id` and `tool_name` must be specified.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  authMode:
+                    description: |-
+                      Authentication mode of the sandbox access. Valid values: DEFAULT (token authentication, the default value), TOKEN (token authentication, every port access requires a token), NONE (no authentication, no port access requires a token), PUBLIC (public mode, the ENVD management port 49983 requires a token while other ports do not).
+                      Authentication mode of the sandbox access. Valid values: `DEFAULT` (token authentication, the default value), `TOKEN` (token authentication, every port access requires a token), `NONE` (no authentication, no port access requires a token), `PUBLIC` (public mode, the ENVD management port 49983 requires a token while other ports do not).
+                    type: string
+                  computerConfiguration:
+                    description: |-
+                      Desktop environment configuration of the sandbox instance.
+                      Desktop environment configuration of the sandbox instance.
+                    items:
+                      properties:
+                        osWorldConfiguration:
+                          description: |-
+                            Built-in OSWorld configuration.
+                            Built-in OSWorld configuration.
+                          items:
+                            properties:
+                              version:
+                                description: 'Built-in OSWorld version. Valid values:
+                                  `osworld1`, `osworld2`. Default value: `osworld1`.'
+                                type: string
+                            type: object
+                          type: array
+                        waaConfiguration:
+                          description: |-
+                            WAA sandbox configuration.
+                            WAA sandbox configuration.
+                          items:
+                            properties:
+                              imageId:
+                                description: |-
+                                  Id of the resource, which is the same as instance_id.
+                                  Custom WAA image id.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  customConfiguration:
+                    description: |-
+                      Custom configuration of the sandbox instance.
+                      Custom configuration of the sandbox instance.
+                    items:
+                      properties:
+                        args:
+                          description: |-
+                            Startup arguments. The order is preserved.
+                            Startup arguments. The order is preserved.
+                          items:
+                            type: string
+                          type: array
+                        command:
+                          description: |-
+                            Startup command.
+                            Startup command.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        dnsConfig:
+                          description: |-
+                            Sandbox DNS configuration.
+                            Sandbox DNS configuration.
+                          items:
+                            properties:
+                              options:
+                                description: |-
+                                  Options, corresponding to the options of resolv.conf.
+                                  Options, corresponding to the options of resolv.conf.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              searches:
+                                description: |-
+                                  Search domains, corresponding to the search directive of resolv.conf.
+                                  Search domains, corresponding to the `search` directive of resolv.conf.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              servers:
+                                description: |-
+                                  DNS server addresses. Valid IP addresses are required. Default value: 10.0.0.1.
+                                  DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        env:
+                          description: |-
+                            Environment variables.
+                            Environment variables.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Environment variable name.
+                                  Environment variable name.
+                                type: string
+                              value:
+                                description: |-
+                                  Environment variable value.
+                                  Environment variable value.
+                                type: string
+                            type: object
+                          type: array
+                        image:
+                          description: |-
+                            Image address.
+                            Image address.
+                          type: string
+                        imageRegistryType:
+                          description: |-
+                            Image registry type. Valid values: enterprise, personal, custom.
+                            Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+                          type: string
+                        ports:
+                          description: |-
+                            Port configuration.
+                            Port configuration.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Environment variable name.
+                                  Port name.
+                                type: string
+                              port:
+                                description: |-
+                                  Port number.
+                                  Port number.
+                                type: number
+                              protocol:
+                                description: |-
+                                  Protocol.
+                                  Protocol.
+                                type: string
+                            type: object
+                          type: array
+                        probe:
+                          description: |-
+                            Probe configuration.
+                            Probe configuration.
+                          items:
+                            properties:
+                              failureThreshold:
+                                description: |-
+                                  Number of consecutive failures required to mark the probe as unhealthy.
+                                  Number of consecutive failures required to mark the probe as unhealthy.
+                                type: number
+                              httpGet:
+                                description: |-
+                                  HTTP GET probe configuration.
+                                  HTTP GET probe configuration.
+                                items:
+                                  properties:
+                                    path:
+                                      description: |-
+                                        Request path.
+                                        Request path.
+                                      type: string
+                                    port:
+                                      description: |-
+                                        Port number.
+                                        Request port.
+                                      type: number
+                                    scheme:
+                                      description: |-
+                                        Request scheme.
+                                        Request scheme.
+                                      type: string
+                                  type: object
+                                type: array
+                              probePeriodMs:
+                                description: |-
+                                  Interval in milliseconds between two probes.
+                                  Interval in milliseconds between two probes.
+                                type: number
+                              probeTimeoutMs:
+                                description: |-
+                                  Timeout in milliseconds of a single probe.
+                                  Timeout in milliseconds of a single probe.
+                                type: number
+                              readyTimeoutMs:
+                                description: |-
+                                  Timeout in milliseconds for the probe to become ready.
+                                  Timeout in milliseconds for the probe to become ready.
+                                type: number
+                              successThreshold:
+                                description: |-
+                                  Number of consecutive successes required to mark the probe as healthy.
+                                  Number of consecutive successes required to mark the probe as healthy.
+                                type: number
+                            type: object
+                          type: array
+                        resources:
+                          description: |-
+                            Resource configuration.
+                            Resource configuration.
+                          items:
+                            properties:
+                              cpu:
+                                description: |-
+                                  Amount of cpu resources.
+                                  Amount of cpu resources.
+                                type: string
+                              memory:
+                                description: |-
+                                  Amount of memory resources.
+                                  Amount of memory resources.
+                                type: string
+                              storage:
+                                description: |-
+                                  Custom disk size. Valid values: 1Gi, 5Gi, 10Gi, 20Gi.
+                                  Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+                                type: string
+                            type: object
+                          type: array
+                        securityContext:
+                          description: |-
+                            Sandbox security context.
+                            Sandbox security context.
+                          items:
+                            properties:
+                              capabilities:
+                                description: |-
+                                  POSIX capabilities that can be added to or removed from the running container.
+                                  POSIX capabilities that can be added to or removed from the running container.
+                                items:
+                                  properties:
+                                    add:
+                                      description: |-
+                                        Capabilities to add. Reference value: ["SYS_ADMIN"].
+                                        Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    drop:
+                                      description: |-
+                                        Capabilities to drop. Reference value: ["ALL"].
+                                        Capabilities to drop. Reference value: `["ALL"]`.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              privileged:
+                                description: |-
+                                  Whether the sandbox runs in privileged mode. Default value: true.
+                                  Whether the sandbox runs in privileged mode. Default value: `true`.
+                                type: boolean
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  metadata:
+                    description: |-
+                      Metadata of the sandbox instance. The x-ags- name prefix is reserved by the system: such entries are added by the cloud side, are not tracked in the state and must not be configured, otherwise a permanent diff is reported.
+                      Metadata of the sandbox instance. The `x-ags-` name prefix is reserved by the system: such entries are added by the cloud side, are not tracked in the state and must not be configured, otherwise a permanent diff is reported.
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            Environment variable name.
+                            Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+                          type: string
+                        value:
+                          description: |-
+                            Environment variable value.
+                            Metadata value.
+                          type: string
+                      type: object
+                    type: array
+                  mountOptions:
+                    description: |-
+                      Storage mount configuration of the sandbox instance.
+                      Storage mount configuration of the sandbox instance.
+                    items:
+                      properties:
+                        mountPath:
+                          description: |-
+                            Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+                            Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+                          type: string
+                        name:
+                          description: |-
+                            Environment variable name.
+                            Name of the storage configuration in the sandbox tool.
+                          type: string
+                        readOnly:
+                          description: |-
+                            Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+                            Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+                          type: boolean
+                        subPath:
+                          description: |-
+                            Sub path of the storage mounted into the sandbox instance.
+                            Sub path of the storage mounted into the sandbox instance.
+                          type: string
+                      type: object
+                    type: array
+                  snapshotId:
+                    description: |-
+                      Id of the sandbox snapshot to start from.
+                      Id of the sandbox snapshot to start from.
+                    type: string
+                  sourceInstanceId:
+                    description: |-
+                      Id of the source sandbox instance to clone.
+                      Id of the source sandbox instance to clone.
+                    type: string
+                  timeout:
+                    description: |-
+                      How long the sandbox instance keeps running before it is reclaimed automatically, for example 5m, 300s or 1h. Default value: 5m. Minimum 30s, maximum 24h. It is refreshed from the cloud side timeout in seconds on read.
+                      How long the sandbox instance keeps running before it is reclaimed automatically, for example `5m`, `300s` or `1h`. Default value: `5m`. Minimum `30s`, maximum `24h`. It is refreshed from the cloud side timeout in seconds on read.
+                    type: string
+                  toolId:
+                    description: |-
+                      Id of the sandbox tool. At least one of tool_id and tool_name must be specified.
+                      Id of the sandbox tool. At least one of `tool_id` and `tool_name` must be specified.
+                    type: string
+                  toolName:
+                    description: |-
+                      Name of the sandbox tool. At least one of tool_id and tool_name must be specified.
+                      Name of the sandbox tool. At least one of `tool_id` and `tool_name` must be specified.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.computerConfiguration is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.computerConfiguration)
+                || (has(self.initProvider) && has(self.initProvider.computerConfiguration))'
+          status:
+            description: SandboxInstanceStatus defines the observed state of SandboxInstance.
+            properties:
+              atProvider:
+                properties:
+                  authMode:
+                    description: |-
+                      Authentication mode of the sandbox access. Valid values: DEFAULT (token authentication, the default value), TOKEN (token authentication, every port access requires a token), NONE (no authentication, no port access requires a token), PUBLIC (public mode, the ENVD management port 49983 requires a token while other ports do not).
+                      Authentication mode of the sandbox access. Valid values: `DEFAULT` (token authentication, the default value), `TOKEN` (token authentication, every port access requires a token), `NONE` (no authentication, no port access requires a token), `PUBLIC` (public mode, the ENVD management port 49983 requires a token while other ports do not).
+                    type: string
+                  computerConfiguration:
+                    description: |-
+                      Desktop environment configuration of the sandbox instance.
+                      Desktop environment configuration of the sandbox instance.
+                    items:
+                      properties:
+                        osWorldConfiguration:
+                          description: |-
+                            Built-in OSWorld configuration.
+                            Built-in OSWorld configuration.
+                          items:
+                            properties:
+                              version:
+                                description: 'Built-in OSWorld version. Valid values:
+                                  `osworld1`, `osworld2`. Default value: `osworld1`.'
+                                type: string
+                            type: object
+                          type: array
+                        waaConfiguration:
+                          description: |-
+                            WAA sandbox configuration.
+                            WAA sandbox configuration.
+                          items:
+                            properties:
+                              imageId:
+                                description: |-
+                                  Id of the resource, which is the same as instance_id.
+                                  Custom WAA image id.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  createTime:
+                    description: |-
+                      Creation time in ISO 8601 format.
+                      Creation time in ISO 8601 format.
+                    type: string
+                  customConfiguration:
+                    description: |-
+                      Custom configuration of the sandbox instance.
+                      Custom configuration of the sandbox instance.
+                    items:
+                      properties:
+                        args:
+                          description: |-
+                            Startup arguments. The order is preserved.
+                            Startup arguments. The order is preserved.
+                          items:
+                            type: string
+                          type: array
+                        command:
+                          description: |-
+                            Startup command.
+                            Startup command.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        dnsConfig:
+                          description: |-
+                            Sandbox DNS configuration.
+                            Sandbox DNS configuration.
+                          items:
+                            properties:
+                              options:
+                                description: |-
+                                  Options, corresponding to the options of resolv.conf.
+                                  Options, corresponding to the options of resolv.conf.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              searches:
+                                description: |-
+                                  Search domains, corresponding to the search directive of resolv.conf.
+                                  Search domains, corresponding to the `search` directive of resolv.conf.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              servers:
+                                description: |-
+                                  DNS server addresses. Valid IP addresses are required. Default value: 10.0.0.1.
+                                  DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        env:
+                          description: |-
+                            Environment variables.
+                            Environment variables.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Environment variable name.
+                                  Environment variable name.
+                                type: string
+                              value:
+                                description: |-
+                                  Environment variable value.
+                                  Environment variable value.
+                                type: string
+                            type: object
+                          type: array
+                        image:
+                          description: |-
+                            Image address.
+                            Image address.
+                          type: string
+                        imageRegistryType:
+                          description: |-
+                            Image registry type. Valid values: enterprise, personal, custom.
+                            Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+                          type: string
+                        ports:
+                          description: |-
+                            Port configuration.
+                            Port configuration.
+                          items:
+                            properties:
+                              name:
+                                description: |-
+                                  Environment variable name.
+                                  Port name.
+                                type: string
+                              port:
+                                description: |-
+                                  Port number.
+                                  Port number.
+                                type: number
+                              protocol:
+                                description: |-
+                                  Protocol.
+                                  Protocol.
+                                type: string
+                            type: object
+                          type: array
+                        probe:
+                          description: |-
+                            Probe configuration.
+                            Probe configuration.
+                          items:
+                            properties:
+                              failureThreshold:
+                                description: |-
+                                  Number of consecutive failures required to mark the probe as unhealthy.
+                                  Number of consecutive failures required to mark the probe as unhealthy.
+                                type: number
+                              httpGet:
+                                description: |-
+                                  HTTP GET probe configuration.
+                                  HTTP GET probe configuration.
+                                items:
+                                  properties:
+                                    path:
+                                      description: |-
+                                        Request path.
+                                        Request path.
+                                      type: string
+                                    port:
+                                      description: |-
+                                        Port number.
+                                        Request port.
+                                      type: number
+                                    scheme:
+                                      description: |-
+                                        Request scheme.
+                                        Request scheme.
+                                      type: string
+                                  type: object
+                                type: array
+                              probePeriodMs:
+                                description: |-
+                                  Interval in milliseconds between two probes.
+                                  Interval in milliseconds between two probes.
+                                type: number
+                              probeTimeoutMs:
+                                description: |-
+                                  Timeout in milliseconds of a single probe.
+                                  Timeout in milliseconds of a single probe.
+                                type: number
+                              readyTimeoutMs:
+                                description: |-
+                                  Timeout in milliseconds for the probe to become ready.
+                                  Timeout in milliseconds for the probe to become ready.
+                                type: number
+                              successThreshold:
+                                description: |-
+                                  Number of consecutive successes required to mark the probe as healthy.
+                                  Number of consecutive successes required to mark the probe as healthy.
+                                type: number
+                            type: object
+                          type: array
+                        resources:
+                          description: |-
+                            Resource configuration.
+                            Resource configuration.
+                          items:
+                            properties:
+                              cpu:
+                                description: |-
+                                  Amount of cpu resources.
+                                  Amount of cpu resources.
+                                type: string
+                              memory:
+                                description: |-
+                                  Amount of memory resources.
+                                  Amount of memory resources.
+                                type: string
+                              storage:
+                                description: |-
+                                  Custom disk size. Valid values: 1Gi, 5Gi, 10Gi, 20Gi.
+                                  Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+                                type: string
+                            type: object
+                          type: array
+                        securityContext:
+                          description: |-
+                            Sandbox security context.
+                            Sandbox security context.
+                          items:
+                            properties:
+                              capabilities:
+                                description: |-
+                                  POSIX capabilities that can be added to or removed from the running container.
+                                  POSIX capabilities that can be added to or removed from the running container.
+                                items:
+                                  properties:
+                                    add:
+                                      description: |-
+                                        Capabilities to add. Reference value: ["SYS_ADMIN"].
+                                        Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    drop:
+                                      description: |-
+                                        Capabilities to drop. Reference value: ["ALL"].
+                                        Capabilities to drop. Reference value: `["ALL"]`.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              privileged:
+                                description: |-
+                                  Whether the sandbox runs in privileged mode. Default value: true.
+                                  Whether the sandbox runs in privileged mode. Default value: `true`.
+                                type: boolean
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  expiresAt:
+                    description: |-
+                      Expiration time in ISO 8601 format. null means the instance never expires.
+                      Expiration time in ISO 8601 format. `null` means the instance never expires.
+                    type: string
+                  id:
+                    description: Id of the resource, which is the same as instance_id.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Unique identifier of the sandbox instance.
+                      Unique identifier of the sandbox instance.
+                    type: string
+                  metadata:
+                    description: |-
+                      Metadata of the sandbox instance. The x-ags- name prefix is reserved by the system: such entries are added by the cloud side, are not tracked in the state and must not be configured, otherwise a permanent diff is reported.
+                      Metadata of the sandbox instance. The `x-ags-` name prefix is reserved by the system: such entries are added by the cloud side, are not tracked in the state and must not be configured, otherwise a permanent diff is reported.
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            Environment variable name.
+                            Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+                          type: string
+                        value:
+                          description: |-
+                            Environment variable value.
+                            Metadata value.
+                          type: string
+                      type: object
+                    type: array
+                  mountOptions:
+                    description: |-
+                      Storage mount configuration of the sandbox instance.
+                      Storage mount configuration of the sandbox instance.
+                    items:
+                      properties:
+                        mountPath:
+                          description: |-
+                            Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+                            Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+                          type: string
+                        name:
+                          description: |-
+                            Environment variable name.
+                            Name of the storage configuration in the sandbox tool.
+                          type: string
+                        readOnly:
+                          description: |-
+                            Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+                            Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+                          type: boolean
+                        subPath:
+                          description: |-
+                            Sub path of the storage mounted into the sandbox instance.
+                            Sub path of the storage mounted into the sandbox instance.
+                          type: string
+                      type: object
+                    type: array
+                  networkMode:
+                    description: |-
+                      Network mode. Valid values: PUBLIC (public network access), SANDBOX (no network), INTERNAL_SERVICE (Tencent Cloud internal public service). It can override the network configuration of the tool level, but when a tool itself does not support VPC networks, the VPC mode chosen for the instance is invalid.
+                      Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public service). It can override the network configuration of the tool level, but when a tool itself does not support VPC networks, the VPC mode chosen for the instance is invalid.
+                    type: string
+                  persistent:
+                    description: |-
+                      Whether the sandbox instance is a persistent instance.
+                      Whether the sandbox instance is a persistent instance.
+                    type: boolean
+                  snapshotId:
+                    description: |-
+                      Id of the sandbox snapshot to start from.
+                      Id of the sandbox snapshot to start from.
+                    type: string
+                  sourceInstanceId:
+                    description: |-
+                      Id of the source sandbox instance to clone.
+                      Id of the source sandbox instance to clone.
+                    type: string
+                  status:
+                    description: |-
+                      Status of the instance. Valid values: STARTING (starting), RUNNING (running), STOPPING (stopping), STOPPED (stopped), STOP_FAILED (stop failed), FAILED (failed), RESIZING (the specification is being updated).
+                      Status of the instance. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (the specification is being updated).
+                    type: string
+                  stopReason:
+                    description: |-
+                      Stop reason: manual (manual), timeout (timeout), error (error) or system (system). It only has a value when the status is STOPPED, STOP_FAILED or FAILED. When the provider fails to stop the instance, the status is STOP_FAILED and the reason is error.
+                      Stop reason: `manual` (manual), `timeout` (timeout), `error` (error) or `system` (system). It only has a value when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+                    type: string
+                  timeout:
+                    description: |-
+                      How long the sandbox instance keeps running before it is reclaimed automatically, for example 5m, 300s or 1h. Default value: 5m. Minimum 30s, maximum 24h. It is refreshed from the cloud side timeout in seconds on read.
+                      How long the sandbox instance keeps running before it is reclaimed automatically, for example `5m`, `300s` or `1h`. Default value: `5m`. Minimum `30s`, maximum `24h`. It is refreshed from the cloud side timeout in seconds on read.
+                    type: string
+                  toolId:
+                    description: |-
+                      Id of the sandbox tool. At least one of tool_id and tool_name must be specified.
+                      Id of the sandbox tool. At least one of `tool_id` and `tool_name` must be specified.
+                    type: string
+                  toolName:
+                    description: |-
+                      Name of the sandbox tool. At least one of tool_id and tool_name must be specified.
+                      Name of the sandbox tool. At least one of `tool_id` and `tool_name` must be specified.
+                    type: string
+                  updateTime:
+                    description: |-
+                      Last update time in ISO 8601 format.
+                      Last update time in ISO 8601 format.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,1172 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: applicationconfigs.apm.tencentcloud.crossplane.io
+spec:
+  group: apm.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: ApplicationConfig
+    listKind: ApplicationConfigList
+    plural: applicationconfigs
+    singular: applicationconfig
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ApplicationConfig is the Schema for the ApplicationConfigs API.
+          Provides a resource to create a APM application config
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ApplicationConfigSpec defines the desired state of ApplicationConfig
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  agentEnable:
+                    description: |-
+                      Whether agent is enabled.
+                      Whether agent is enabled.
+                    type: boolean
+                  agentOperationConfigView:
+                    description: |-
+                      Related configurations of the probe APIs.
+                      Related configurations of the probe APIs.
+                    items:
+                      properties:
+                        ignoreOperation:
+                          description: |-
+                            Effective when RetentionValid is false. It indicates blocklist configuration in API settings. The APIs specified in the configuration do not support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Effective when RetentionValid is false. It indicates blocklist configuration in API settings. The APIs specified in the configuration do not support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        retentionOperation:
+                          description: |-
+                            Effective when RetentionValid is true. It indicates allowlist configuration in API settings. Only the APIs specified in the configuration support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Effective when RetentionValid is true. It indicates allowlist configuration in API settings. Only the APIs specified in the configuration support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        retentionValid:
+                          description: |-
+                            Whether allowlist configuration is enabled for the current API.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether allowlist configuration is enabled for the current API.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                      type: object
+                    type: array
+                  dashboardTopicId:
+                    description: |-
+                      dashboard ID.
+                      dashboard ID.
+                    type: string
+                  disableCpuUsed:
+                    description: |-
+                      Specifies the CPU threshold for probe fusing.
+                      Specifies the CPU threshold for probe fusing.
+                    type: number
+                  disableMemoryUsed:
+                    description: |-
+                      Specifies the memory threshold for probe fusing.
+                      Specifies the memory threshold for probe fusing.
+                    type: number
+                  enableDashboardConfig:
+                    description: |-
+                      Whether to enable the dashboard configuration for applications. false: disabled (consistent with the business system configuration); true: enabled (application-level configuration).
+                      Whether to enable the dashboard configuration for applications. false: disabled (consistent with the business system configuration); true: enabled (application-level configuration).
+                    type: boolean
+                  enableLogConfig:
+                    description: |-
+                      Whether to enable application log configuration.
+                      Whether to enable application log configuration.
+                    type: boolean
+                  enableSecurityConfig:
+                    description: |-
+                      Whether to enable application security configuration.
+                      Whether to enable application security configuration.
+                    type: boolean
+                  enableSnapshot:
+                    description: |-
+                      Whether thread profiling is enabled.
+                      Whether thread profiling is enabled.
+                    type: boolean
+                  errorCodeFilter:
+                    description: |-
+                      Error code filtering, separated by commas.
+                      Error code filtering, separated by commas.
+                    type: string
+                  eventEnable:
+                    description: |-
+                      Switch for enabling application diagnosis.
+                      Switch for enabling application diagnosis.
+                    type: boolean
+                  exceptionFilter:
+                    description: |-
+                      Regex rules for exception filtering, separated by commas.
+                      Regex rules for exception filtering, separated by commas.
+                    type: string
+                  ignoreOperationName:
+                    description: |-
+                      APIs to be filtered.
+                      APIs to be filtered.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Business system ID.
+                      Business system ID.
+                    type: string
+                  instrumentList:
+                    description: |-
+                      Component List.
+                      Component List.
+                    items:
+                      properties:
+                        enable:
+                          description: |-
+                            Component switch.
+                            Component switch.
+                          type: boolean
+                        name:
+                          description: |-
+                            Component name.
+                            Component name.
+                          type: string
+                      type: object
+                    type: array
+                  isDeleteAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of deleting arbitrary files. (0 - disabled; 1: enabled.).
+                      Whether to enable the detection of deleting arbitrary files. (0 - disabled; 1: enabled.).
+                    type: number
+                  isDeserializationAnalysis:
+                    description: |-
+                      Whether to enable deserialization detection. (0 - disabled; 1 - enabled).
+                      Whether to enable deserialization detection. (0 - disabled; 1 - enabled).
+                    type: number
+                  isDirectoryTraversalAnalysis:
+                    description: |-
+                      Whether to enable traversal detection of the directory. (0 - disabled; 1 - enabled).
+                      Whether to enable traversal detection of the directory. (0 - disabled; 1 - enabled).
+                    type: number
+                  isExpressionInjectionAnalysis:
+                    description: |-
+                      Whether to enable expression injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable expression injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isIncludeAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of the inclusion of arbitrary files. (0: disabled, 1: enabled.).
+                      Whether to enable the detection of the inclusion of arbitrary files. (0: disabled, 1: enabled.).
+                    type: number
+                  isInstrumentationVulnerabilityScan:
+                    description: |-
+                      Whether to enable detection of component vulnerability.
+                      Whether to enable detection of component vulnerability.
+                    type: number
+                  isJndiInjectionAnalysis:
+                    description: |-
+                      Whether to enable JNDI injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable JNDI injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isJniInjectionAnalysis:
+                    description: |-
+                      Whether to enable JNI injection detection. (0 - disabled, 1 - enabled).
+                      Whether to enable JNI injection detection. (0 - disabled, 1 - enabled).
+                    type: number
+                  isMemoryHijackingAnalysis:
+                    description: |-
+                      Whether to enable detection of Java webshell.
+                      Whether to enable detection of Java webshell.
+                    type: number
+                  isReadAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of reading arbitrary files. (0 - disabled; 1 - enabled.).
+                      Whether to enable the detection of reading arbitrary files. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isRelatedDashboard:
+                    description: |-
+                      Whether to associate with Dashboard. 0: disabled; 1: enabled.
+                      Whether to associate with Dashboard. 0: disabled; 1: enabled.
+                    type: number
+                  isRelatedLog:
+                    description: |-
+                      Log switch. 0: Off; 1: On.
+                      Log switch. 0: Off; 1: On.
+                    type: number
+                  isRemoteCommandExecutionAnalysis:
+                    description: |-
+                      Whether remote command detection is enabled.
+                      Whether remote command detection is enabled.
+                    type: number
+                  isScriptEngineInjectionAnalysis:
+                    description: |-
+                      Whether to enable script engine injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable script engine injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isSqlInjectionAnalysis:
+                    description: |-
+                      Whether to enable SQL injection analysis.
+                      Whether to enable SQL injection analysis.
+                    type: number
+                  isTemplateEngineInjectionAnalysis:
+                    description: |-
+                      Whether to enable template engine injection detection. (0: disabled; 1: enabled.).
+                      Whether to enable template engine injection detection. (0: disabled; 1: enabled.).
+                    type: number
+                  isUploadAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of uploading arbitrary files. (0 - disabled; 1 - enabled.).
+                      Whether to enable the detection of uploading arbitrary files. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isWebshellBackdoorAnalysis:
+                    description: |-
+                      Whether to enable Webshell backdoor detection. (0 - disabled; 1 - enabled).
+                      Whether to enable Webshell backdoor detection. (0 - disabled; 1 - enabled).
+                    type: number
+                  logIndexType:
+                    description: |-
+                      CLS index type. (0 = full-text index; 1 = key-value index).
+                      CLS index type. (0 = full-text index; 1 = key-value index).
+                    type: number
+                  logRegion:
+                    description: |-
+                      Log region.
+                      Log region.
+                    type: string
+                  logSet:
+                    description: |-
+                      CLS log set/ES cluster ID.
+                      CLS log set/ES cluster ID.
+                    type: string
+                  logSource:
+                    description: |-
+                      Log source: CLS or ES.
+                      Log source: CLS or ES.
+                    type: string
+                  logTopicId:
+                    description: |-
+                      Log topic ID.
+                      Log topic ID.
+                    type: string
+                  logTraceIdKey:
+                    description: |-
+                      Index key of traceId. It is valid when the CLS index type is key-value index.
+                      Index key of traceId. It is valid when the CLS index type is key-value index.
+                    type: string
+                  serviceName:
+                    description: |-
+                      Application name.
+                      Application name.
+                    type: string
+                  snapshotTimeout:
+                    description: |-
+                      Timeout threshold for thread profiling.
+                      Timeout threshold for thread profiling.
+                    type: number
+                  traceSquash:
+                    description: |-
+                      Whether link compression is enabled.
+                      Whether link compression is enabled.
+                    type: boolean
+                  urlAutoConvergenceEnable:
+                    description: |-
+                      Automatic convergence switch for APIs. 0: disabled | 1: enabled.
+                      Automatic convergence switch for APIs. 0: disabled | 1: enabled.
+                    type: boolean
+                  urlConvergence:
+                    description: |-
+                      Regex rules for URL convergence, separated by commas.
+                      Regex rules for URL convergence, separated by commas.
+                    type: string
+                  urlConvergenceSwitch:
+                    description: |-
+                      URL convergence switch. 0: Off; 1: On.
+                      URL convergence switch. 0: Off; 1: On.
+                    type: number
+                  urlConvergenceThreshold:
+                    description: |-
+                      URL convergence threshold.
+                      URL convergence threshold.
+                    type: number
+                  urlExclude:
+                    description: |-
+                      Regex rules for URL exclusion, separated by commas.
+                      Regex rules for URL exclusion, separated by commas.
+                    type: string
+                  urlLongSegmentThreshold:
+                    description: |-
+                      Convergence threshold for URL long segments.
+                      Convergence threshold for URL long segments.
+                    type: number
+                  urlNumberSegmentThreshold:
+                    description: |-
+                      Convergence threshold for URL numerical segments.
+                      Convergence threshold for URL numerical segments.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  agentEnable:
+                    description: |-
+                      Whether agent is enabled.
+                      Whether agent is enabled.
+                    type: boolean
+                  agentOperationConfigView:
+                    description: |-
+                      Related configurations of the probe APIs.
+                      Related configurations of the probe APIs.
+                    items:
+                      properties:
+                        ignoreOperation:
+                          description: |-
+                            Effective when RetentionValid is false. It indicates blocklist configuration in API settings. The APIs specified in the configuration do not support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Effective when RetentionValid is false. It indicates blocklist configuration in API settings. The APIs specified in the configuration do not support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        retentionOperation:
+                          description: |-
+                            Effective when RetentionValid is true. It indicates allowlist configuration in API settings. Only the APIs specified in the configuration support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Effective when RetentionValid is true. It indicates allowlist configuration in API settings. Only the APIs specified in the configuration support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        retentionValid:
+                          description: |-
+                            Whether allowlist configuration is enabled for the current API.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether allowlist configuration is enabled for the current API.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                      type: object
+                    type: array
+                  dashboardTopicId:
+                    description: |-
+                      dashboard ID.
+                      dashboard ID.
+                    type: string
+                  disableCpuUsed:
+                    description: |-
+                      Specifies the CPU threshold for probe fusing.
+                      Specifies the CPU threshold for probe fusing.
+                    type: number
+                  disableMemoryUsed:
+                    description: |-
+                      Specifies the memory threshold for probe fusing.
+                      Specifies the memory threshold for probe fusing.
+                    type: number
+                  enableDashboardConfig:
+                    description: |-
+                      Whether to enable the dashboard configuration for applications. false: disabled (consistent with the business system configuration); true: enabled (application-level configuration).
+                      Whether to enable the dashboard configuration for applications. false: disabled (consistent with the business system configuration); true: enabled (application-level configuration).
+                    type: boolean
+                  enableLogConfig:
+                    description: |-
+                      Whether to enable application log configuration.
+                      Whether to enable application log configuration.
+                    type: boolean
+                  enableSecurityConfig:
+                    description: |-
+                      Whether to enable application security configuration.
+                      Whether to enable application security configuration.
+                    type: boolean
+                  enableSnapshot:
+                    description: |-
+                      Whether thread profiling is enabled.
+                      Whether thread profiling is enabled.
+                    type: boolean
+                  errorCodeFilter:
+                    description: |-
+                      Error code filtering, separated by commas.
+                      Error code filtering, separated by commas.
+                    type: string
+                  eventEnable:
+                    description: |-
+                      Switch for enabling application diagnosis.
+                      Switch for enabling application diagnosis.
+                    type: boolean
+                  exceptionFilter:
+                    description: |-
+                      Regex rules for exception filtering, separated by commas.
+                      Regex rules for exception filtering, separated by commas.
+                    type: string
+                  ignoreOperationName:
+                    description: |-
+                      APIs to be filtered.
+                      APIs to be filtered.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Business system ID.
+                      Business system ID.
+                    type: string
+                  instrumentList:
+                    description: |-
+                      Component List.
+                      Component List.
+                    items:
+                      properties:
+                        enable:
+                          description: |-
+                            Component switch.
+                            Component switch.
+                          type: boolean
+                        name:
+                          description: |-
+                            Component name.
+                            Component name.
+                          type: string
+                      type: object
+                    type: array
+                  isDeleteAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of deleting arbitrary files. (0 - disabled; 1: enabled.).
+                      Whether to enable the detection of deleting arbitrary files. (0 - disabled; 1: enabled.).
+                    type: number
+                  isDeserializationAnalysis:
+                    description: |-
+                      Whether to enable deserialization detection. (0 - disabled; 1 - enabled).
+                      Whether to enable deserialization detection. (0 - disabled; 1 - enabled).
+                    type: number
+                  isDirectoryTraversalAnalysis:
+                    description: |-
+                      Whether to enable traversal detection of the directory. (0 - disabled; 1 - enabled).
+                      Whether to enable traversal detection of the directory. (0 - disabled; 1 - enabled).
+                    type: number
+                  isExpressionInjectionAnalysis:
+                    description: |-
+                      Whether to enable expression injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable expression injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isIncludeAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of the inclusion of arbitrary files. (0: disabled, 1: enabled.).
+                      Whether to enable the detection of the inclusion of arbitrary files. (0: disabled, 1: enabled.).
+                    type: number
+                  isInstrumentationVulnerabilityScan:
+                    description: |-
+                      Whether to enable detection of component vulnerability.
+                      Whether to enable detection of component vulnerability.
+                    type: number
+                  isJndiInjectionAnalysis:
+                    description: |-
+                      Whether to enable JNDI injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable JNDI injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isJniInjectionAnalysis:
+                    description: |-
+                      Whether to enable JNI injection detection. (0 - disabled, 1 - enabled).
+                      Whether to enable JNI injection detection. (0 - disabled, 1 - enabled).
+                    type: number
+                  isMemoryHijackingAnalysis:
+                    description: |-
+                      Whether to enable detection of Java webshell.
+                      Whether to enable detection of Java webshell.
+                    type: number
+                  isReadAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of reading arbitrary files. (0 - disabled; 1 - enabled.).
+                      Whether to enable the detection of reading arbitrary files. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isRelatedDashboard:
+                    description: |-
+                      Whether to associate with Dashboard. 0: disabled; 1: enabled.
+                      Whether to associate with Dashboard. 0: disabled; 1: enabled.
+                    type: number
+                  isRelatedLog:
+                    description: |-
+                      Log switch. 0: Off; 1: On.
+                      Log switch. 0: Off; 1: On.
+                    type: number
+                  isRemoteCommandExecutionAnalysis:
+                    description: |-
+                      Whether remote command detection is enabled.
+                      Whether remote command detection is enabled.
+                    type: number
+                  isScriptEngineInjectionAnalysis:
+                    description: |-
+                      Whether to enable script engine injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable script engine injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isSqlInjectionAnalysis:
+                    description: |-
+                      Whether to enable SQL injection analysis.
+                      Whether to enable SQL injection analysis.
+                    type: number
+                  isTemplateEngineInjectionAnalysis:
+                    description: |-
+                      Whether to enable template engine injection detection. (0: disabled; 1: enabled.).
+                      Whether to enable template engine injection detection. (0: disabled; 1: enabled.).
+                    type: number
+                  isUploadAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of uploading arbitrary files. (0 - disabled; 1 - enabled.).
+                      Whether to enable the detection of uploading arbitrary files. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isWebshellBackdoorAnalysis:
+                    description: |-
+                      Whether to enable Webshell backdoor detection. (0 - disabled; 1 - enabled).
+                      Whether to enable Webshell backdoor detection. (0 - disabled; 1 - enabled).
+                    type: number
+                  logIndexType:
+                    description: |-
+                      CLS index type. (0 = full-text index; 1 = key-value index).
+                      CLS index type. (0 = full-text index; 1 = key-value index).
+                    type: number
+                  logRegion:
+                    description: |-
+                      Log region.
+                      Log region.
+                    type: string
+                  logSet:
+                    description: |-
+                      CLS log set/ES cluster ID.
+                      CLS log set/ES cluster ID.
+                    type: string
+                  logSource:
+                    description: |-
+                      Log source: CLS or ES.
+                      Log source: CLS or ES.
+                    type: string
+                  logTopicId:
+                    description: |-
+                      Log topic ID.
+                      Log topic ID.
+                    type: string
+                  logTraceIdKey:
+                    description: |-
+                      Index key of traceId. It is valid when the CLS index type is key-value index.
+                      Index key of traceId. It is valid when the CLS index type is key-value index.
+                    type: string
+                  serviceName:
+                    description: |-
+                      Application name.
+                      Application name.
+                    type: string
+                  snapshotTimeout:
+                    description: |-
+                      Timeout threshold for thread profiling.
+                      Timeout threshold for thread profiling.
+                    type: number
+                  traceSquash:
+                    description: |-
+                      Whether link compression is enabled.
+                      Whether link compression is enabled.
+                    type: boolean
+                  urlAutoConvergenceEnable:
+                    description: |-
+                      Automatic convergence switch for APIs. 0: disabled | 1: enabled.
+                      Automatic convergence switch for APIs. 0: disabled | 1: enabled.
+                    type: boolean
+                  urlConvergence:
+                    description: |-
+                      Regex rules for URL convergence, separated by commas.
+                      Regex rules for URL convergence, separated by commas.
+                    type: string
+                  urlConvergenceSwitch:
+                    description: |-
+                      URL convergence switch. 0: Off; 1: On.
+                      URL convergence switch. 0: Off; 1: On.
+                    type: number
+                  urlConvergenceThreshold:
+                    description: |-
+                      URL convergence threshold.
+                      URL convergence threshold.
+                    type: number
+                  urlExclude:
+                    description: |-
+                      Regex rules for URL exclusion, separated by commas.
+                      Regex rules for URL exclusion, separated by commas.
+                    type: string
+                  urlLongSegmentThreshold:
+                    description: |-
+                      Convergence threshold for URL long segments.
+                      Convergence threshold for URL long segments.
+                    type: number
+                  urlNumberSegmentThreshold:
+                    description: |-
+                      Convergence threshold for URL numerical segments.
+                      Convergence threshold for URL numerical segments.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.instanceId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.instanceId)
+                || (has(self.initProvider) && has(self.initProvider.instanceId))'
+            - message: spec.forProvider.serviceName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.serviceName)
+                || (has(self.initProvider) && has(self.initProvider.serviceName))'
+            - message: spec.forProvider.urlConvergenceSwitch is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.urlConvergenceSwitch)
+                || (has(self.initProvider) && has(self.initProvider.urlConvergenceSwitch))'
+          status:
+            description: ApplicationConfigStatus defines the observed state of ApplicationConfig.
+            properties:
+              atProvider:
+                properties:
+                  agentEnable:
+                    description: |-
+                      Whether agent is enabled.
+                      Whether agent is enabled.
+                    type: boolean
+                  agentOperationConfigView:
+                    description: |-
+                      Related configurations of the probe APIs.
+                      Related configurations of the probe APIs.
+                    items:
+                      properties:
+                        ignoreOperation:
+                          description: |-
+                            Effective when RetentionValid is false. It indicates blocklist configuration in API settings. The APIs specified in the configuration do not support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Effective when RetentionValid is false. It indicates blocklist configuration in API settings. The APIs specified in the configuration do not support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        retentionOperation:
+                          description: |-
+                            Effective when RetentionValid is true. It indicates allowlist configuration in API settings. Only the APIs specified in the configuration support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Effective when RetentionValid is true. It indicates allowlist configuration in API settings. Only the APIs specified in the configuration support collection.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        retentionValid:
+                          description: |-
+                            Whether allowlist configuration is enabled for the current API.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether allowlist configuration is enabled for the current API.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                      type: object
+                    type: array
+                  dashboardTopicId:
+                    description: |-
+                      dashboard ID.
+                      dashboard ID.
+                    type: string
+                  disableCpuUsed:
+                    description: |-
+                      Specifies the CPU threshold for probe fusing.
+                      Specifies the CPU threshold for probe fusing.
+                    type: number
+                  disableMemoryUsed:
+                    description: |-
+                      Specifies the memory threshold for probe fusing.
+                      Specifies the memory threshold for probe fusing.
+                    type: number
+                  enableDashboardConfig:
+                    description: |-
+                      Whether to enable the dashboard configuration for applications. false: disabled (consistent with the business system configuration); true: enabled (application-level configuration).
+                      Whether to enable the dashboard configuration for applications. false: disabled (consistent with the business system configuration); true: enabled (application-level configuration).
+                    type: boolean
+                  enableLogConfig:
+                    description: |-
+                      Whether to enable application log configuration.
+                      Whether to enable application log configuration.
+                    type: boolean
+                  enableSecurityConfig:
+                    description: |-
+                      Whether to enable application security configuration.
+                      Whether to enable application security configuration.
+                    type: boolean
+                  enableSnapshot:
+                    description: |-
+                      Whether thread profiling is enabled.
+                      Whether thread profiling is enabled.
+                    type: boolean
+                  errorCodeFilter:
+                    description: |-
+                      Error code filtering, separated by commas.
+                      Error code filtering, separated by commas.
+                    type: string
+                  eventEnable:
+                    description: |-
+                      Switch for enabling application diagnosis.
+                      Switch for enabling application diagnosis.
+                    type: boolean
+                  exceptionFilter:
+                    description: |-
+                      Regex rules for exception filtering, separated by commas.
+                      Regex rules for exception filtering, separated by commas.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  ignoreOperationName:
+                    description: |-
+                      APIs to be filtered.
+                      APIs to be filtered.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Business system ID.
+                      Business system ID.
+                    type: string
+                  instrumentList:
+                    description: |-
+                      Component List.
+                      Component List.
+                    items:
+                      properties:
+                        enable:
+                          description: |-
+                            Component switch.
+                            Component switch.
+                          type: boolean
+                        name:
+                          description: |-
+                            Component name.
+                            Component name.
+                          type: string
+                      type: object
+                    type: array
+                  isDeleteAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of deleting arbitrary files. (0 - disabled; 1: enabled.).
+                      Whether to enable the detection of deleting arbitrary files. (0 - disabled; 1: enabled.).
+                    type: number
+                  isDeserializationAnalysis:
+                    description: |-
+                      Whether to enable deserialization detection. (0 - disabled; 1 - enabled).
+                      Whether to enable deserialization detection. (0 - disabled; 1 - enabled).
+                    type: number
+                  isDirectoryTraversalAnalysis:
+                    description: |-
+                      Whether to enable traversal detection of the directory. (0 - disabled; 1 - enabled).
+                      Whether to enable traversal detection of the directory. (0 - disabled; 1 - enabled).
+                    type: number
+                  isExpressionInjectionAnalysis:
+                    description: |-
+                      Whether to enable expression injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable expression injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isIncludeAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of the inclusion of arbitrary files. (0: disabled, 1: enabled.).
+                      Whether to enable the detection of the inclusion of arbitrary files. (0: disabled, 1: enabled.).
+                    type: number
+                  isInstrumentationVulnerabilityScan:
+                    description: |-
+                      Whether to enable detection of component vulnerability.
+                      Whether to enable detection of component vulnerability.
+                    type: number
+                  isJndiInjectionAnalysis:
+                    description: |-
+                      Whether to enable JNDI injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable JNDI injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isJniInjectionAnalysis:
+                    description: |-
+                      Whether to enable JNI injection detection. (0 - disabled, 1 - enabled).
+                      Whether to enable JNI injection detection. (0 - disabled, 1 - enabled).
+                    type: number
+                  isMemoryHijackingAnalysis:
+                    description: |-
+                      Whether to enable detection of Java webshell.
+                      Whether to enable detection of Java webshell.
+                    type: number
+                  isReadAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of reading arbitrary files. (0 - disabled; 1 - enabled.).
+                      Whether to enable the detection of reading arbitrary files. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isRelatedDashboard:
+                    description: |-
+                      Whether to associate with Dashboard. 0: disabled; 1: enabled.
+                      Whether to associate with Dashboard. 0: disabled; 1: enabled.
+                    type: number
+                  isRelatedLog:
+                    description: |-
+                      Log switch. 0: Off; 1: On.
+                      Log switch. 0: Off; 1: On.
+                    type: number
+                  isRemoteCommandExecutionAnalysis:
+                    description: |-
+                      Whether remote command detection is enabled.
+                      Whether remote command detection is enabled.
+                    type: number
+                  isScriptEngineInjectionAnalysis:
+                    description: |-
+                      Whether to enable script engine injection detection. (0 - disabled; 1 - enabled.).
+                      Whether to enable script engine injection detection. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isSqlInjectionAnalysis:
+                    description: |-
+                      Whether to enable SQL injection analysis.
+                      Whether to enable SQL injection analysis.
+                    type: number
+                  isTemplateEngineInjectionAnalysis:
+                    description: |-
+                      Whether to enable template engine injection detection. (0: disabled; 1: enabled.).
+                      Whether to enable template engine injection detection. (0: disabled; 1: enabled.).
+                    type: number
+                  isUploadAnyFileAnalysis:
+                    description: |-
+                      Whether to enable the detection of uploading arbitrary files. (0 - disabled; 1 - enabled.).
+                      Whether to enable the detection of uploading arbitrary files. (0 - disabled; 1 - enabled.).
+                    type: number
+                  isWebshellBackdoorAnalysis:
+                    description: |-
+                      Whether to enable Webshell backdoor detection. (0 - disabled; 1 - enabled).
+                      Whether to enable Webshell backdoor detection. (0 - disabled; 1 - enabled).
+                    type: number
+                  logIndexType:
+                    description: |-
+                      CLS index type. (0 = full-text index; 1 = key-value index).
+                      CLS index type. (0 = full-text index; 1 = key-value index).
+                    type: number
+                  logRegion:
+                    description: |-
+                      Log region.
+                      Log region.
+                    type: string
+                  logSet:
+                    description: |-
+                      CLS log set/ES cluster ID.
+                      CLS log set/ES cluster ID.
+                    type: string
+                  logSource:
+                    description: |-
+                      Log source: CLS or ES.
+                      Log source: CLS or ES.
+                    type: string
+                  logTopicId:
+                    description: |-
+                      Log topic ID.
+                      Log topic ID.
+                    type: string
+                  logTraceIdKey:
+                    description: |-
+                      Index key of traceId. It is valid when the CLS index type is key-value index.
+                      Index key of traceId. It is valid when the CLS index type is key-value index.
+                    type: string
+                  serviceName:
+                    description: |-
+                      Application name.
+                      Application name.
+                    type: string
+                  snapshotTimeout:
+                    description: |-
+                      Timeout threshold for thread profiling.
+                      Timeout threshold for thread profiling.
+                    type: number
+                  traceSquash:
+                    description: |-
+                      Whether link compression is enabled.
+                      Whether link compression is enabled.
+                    type: boolean
+                  urlAutoConvergenceEnable:
+                    description: |-
+                      Automatic convergence switch for APIs. 0: disabled | 1: enabled.
+                      Automatic convergence switch for APIs. 0: disabled | 1: enabled.
+                    type: boolean
+                  urlConvergence:
+                    description: |-
+                      Regex rules for URL convergence, separated by commas.
+                      Regex rules for URL convergence, separated by commas.
+                    type: string
+                  urlConvergenceSwitch:
+                    description: |-
+                      URL convergence switch. 0: Off; 1: On.
+                      URL convergence switch. 0: Off; 1: On.
+                    type: number
+                  urlConvergenceThreshold:
+                    description: |-
+                      URL convergence threshold.
+                      URL convergence threshold.
+                    type: number
+                  urlExclude:
+                    description: |-
+                      Regex rules for URL exclusion, separated by commas.
+                      Regex rules for URL exclusion, separated by commas.
+                    type: string
+                  urlLongSegmentThreshold:
+                    description: |-
+                      Convergence threshold for URL long segments.
+                      Convergence threshold for URL long segments.
+                    type: number
+                  urlNumberSegmentThreshold:
+                    description: |-
+                      Convergence threshold for URL numerical segments.
+                      Convergence threshold for URL numerical segments.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

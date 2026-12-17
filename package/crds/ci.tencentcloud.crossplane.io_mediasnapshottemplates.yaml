@@ -1,0 +1,705 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: mediasnapshottemplates.ci.tencentcloud.crossplane.io
+spec:
+  group: ci.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: MediaSnapshotTemplate
+    listKind: MediaSnapshotTemplateList
+    plural: mediasnapshottemplates
+    singular: mediasnapshottemplate
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: MediaSnapshotTemplate is the Schema for the MediaSnapshotTemplates
+          API. Provides a resource to create a ci media_snapshot_template
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: MediaSnapshotTemplateSpec defines the desired state of MediaSnapshotTemplate
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  bucket:
+                    description: |-
+                      bucket name.
+                      bucket name.
+                    type: string
+                  name:
+                    description: |-
+                      The template name only supports Chinese, English, numbers, _, - and *.
+                      The template name only supports `Chinese`, `English`, `numbers`, `_`, `-` and `*`.
+                    type: string
+                  snapshot:
+                    description: |-
+                      screenshot.
+                      screenshot.
+                    items:
+                      properties:
+                        blackLevel:
+                          description: |-
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, Value reference range [30, 100], indicating the proportion of black pixels, the smaller the value, the smaller the proportion of black pixels, Start>0, the parameter setting is invalid, no filter black screen, Start =0 parameter is valid, the start time of the frame capture is the first frame non-black screen start.
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, Value reference range [30, 100], indicating the proportion of black pixels, the smaller the value, the smaller the proportion of black pixels, Start&gt;0, the parameter setting is invalid, no filter black screen, Start =0 parameter is valid, the start time of the frame capture is the first frame non-black screen start.
+                          type: string
+                        ciParam:
+                          description: |-
+                            Screenshot image processing parameters, for example: imageMogr2/format/png.
+                            Screenshot image processing parameters, for example: imageMogr2/format/png.
+                          type: string
+                        count:
+                          description: |-
+                            Number of screenshots, range (0 10000].
+                            Number of screenshots, range (0 10000].
+                          type: string
+                        height:
+                          description: |-
+                            high, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video.
+                            high, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video.
+                          type: string
+                        isCheckBlack:
+                          description: |-
+                            Whether to enable black screen detection true/false.
+                            Whether to enable black screen detection true/false.
+                          type: string
+                        isCheckCount:
+                          description: |-
+                            Whether to check the number of screenshots forcibly, when using custom interval mode to take screenshots, the video time is not long enough to capture Count screenshots, you can switch to average screenshot mode to capture Count screenshots.
+                            Whether to check the number of screenshots forcibly, when using custom interval mode to take screenshots, the video time is not long enough to capture Count screenshots, you can switch to average screenshot mode to capture Count screenshots.
+                          type: string
+                        mode:
+                          description: |-
+                            Screenshot mode, value range: {Interval, Average, KeyFrame}- Interval means interval mode Average means average mode- KeyFrame represents the key frame mode- Interval mode: Start, TimeInterval, The Count parameter takes effect. When Count is set and TimeInterval is not set, Indicates to capture all frames, a total of Count pictures- Average mode: Start, the Count parameter takes effect. express.
+                            Screenshot mode, value range: {Interval, Average, KeyFrame}- Interval means interval mode Average means average mode- KeyFrame represents the key frame mode- Interval mode: Start, TimeInterval, The Count parameter takes effect. When Count is set and TimeInterval is not set, Indicates to capture all frames, a total of Count pictures- Average mode: Start, the Count parameter takes effect. express.
+                          type: string
+                        pixelBlackThreshold:
+                          description: |-
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, The threshold for judging whether a pixel is a black point, value range: [0, 255].
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, The threshold for judging whether a pixel is a black point, value range: [0, 255].
+                          type: string
+                        snapshotOutMode:
+                          description: |-
+                            Screenshot output mode parameters, Value range: {OnlySnapshot, OnlySprite, SnapshotAndSprite}, OnlySnapshot means output only screenshot mode OnlySprite means only output sprite mode SnapshotAndSprite means output screenshot and sprite mode.
+                            Screenshot output mode parameters, Value range: {OnlySnapshot, OnlySprite, SnapshotAndSprite}, OnlySnapshot means output only screenshot mode OnlySprite means only output sprite mode SnapshotAndSprite means output screenshot and sprite mode.
+                          type: string
+                        spriteSnapshotConfig:
+                          description: |-
+                            Screenshot output configuration.
+                            Screenshot output configuration.
+                          items:
+                            properties:
+                              cellHeight:
+                                description: |-
+                                  Single image height Value range: [8, 4096], Unit: px.
+                                  Single image height Value range: [8, 4096], Unit: px.
+                                type: string
+                              cellWidth:
+                                description: |-
+                                  Single image width Value range: [8, 4096], Unit: px.
+                                  Single image width Value range: [8, 4096], Unit: px.
+                                type: string
+                              color:
+                                description: |-
+                                  See https://www.ffmpeg.org/ffmpeg-utils.html#color-syntax for details on supported colors.
+                                  See `https://www.ffmpeg.org/ffmpeg-utils.html#color-syntax` for details on supported colors.
+                                type: string
+                              columns:
+                                description: |-
+                                  Number of screenshot columns, value range: [1, 10000].
+                                  Number of screenshot columns, value range: [1, 10000].
+                                type: string
+                              lines:
+                                description: |-
+                                  Number of screenshot lines, value range: [1, 10000].
+                                  Number of screenshot lines, value range: [1, 10000].
+                                type: string
+                              margin:
+                                description: |-
+                                  screenshot margin size, Value range: [8, 4096], Unit: px.
+                                  screenshot margin size, Value range: [8, 4096], Unit: px.
+                                type: string
+                              padding:
+                                description: |-
+                                  screenshot padding size, Value range: [8, 4096], Unit: px.
+                                  screenshot padding size, Value range: [8, 4096], Unit: px.
+                                type: string
+                            type: object
+                          type: array
+                        start:
+                          description: |-
+                            Starting time, [0 video duration] in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                            Starting time, [0 video duration] in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                          type: string
+                        timeInterval:
+                          description: |-
+                            Screenshot time interval, (0 3600], in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                            Screenshot time interval, (0 3600], in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                          type: string
+                        width:
+                          description: |-
+                            wide, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video.
+                            wide, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  bucket:
+                    description: |-
+                      bucket name.
+                      bucket name.
+                    type: string
+                  name:
+                    description: |-
+                      The template name only supports Chinese, English, numbers, _, - and *.
+                      The template name only supports `Chinese`, `English`, `numbers`, `_`, `-` and `*`.
+                    type: string
+                  snapshot:
+                    description: |-
+                      screenshot.
+                      screenshot.
+                    items:
+                      properties:
+                        blackLevel:
+                          description: |-
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, Value reference range [30, 100], indicating the proportion of black pixels, the smaller the value, the smaller the proportion of black pixels, Start>0, the parameter setting is invalid, no filter black screen, Start =0 parameter is valid, the start time of the frame capture is the first frame non-black screen start.
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, Value reference range [30, 100], indicating the proportion of black pixels, the smaller the value, the smaller the proportion of black pixels, Start&gt;0, the parameter setting is invalid, no filter black screen, Start =0 parameter is valid, the start time of the frame capture is the first frame non-black screen start.
+                          type: string
+                        ciParam:
+                          description: |-
+                            Screenshot image processing parameters, for example: imageMogr2/format/png.
+                            Screenshot image processing parameters, for example: imageMogr2/format/png.
+                          type: string
+                        count:
+                          description: |-
+                            Number of screenshots, range (0 10000].
+                            Number of screenshots, range (0 10000].
+                          type: string
+                        height:
+                          description: |-
+                            high, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video.
+                            high, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video.
+                          type: string
+                        isCheckBlack:
+                          description: |-
+                            Whether to enable black screen detection true/false.
+                            Whether to enable black screen detection true/false.
+                          type: string
+                        isCheckCount:
+                          description: |-
+                            Whether to check the number of screenshots forcibly, when using custom interval mode to take screenshots, the video time is not long enough to capture Count screenshots, you can switch to average screenshot mode to capture Count screenshots.
+                            Whether to check the number of screenshots forcibly, when using custom interval mode to take screenshots, the video time is not long enough to capture Count screenshots, you can switch to average screenshot mode to capture Count screenshots.
+                          type: string
+                        mode:
+                          description: |-
+                            Screenshot mode, value range: {Interval, Average, KeyFrame}- Interval means interval mode Average means average mode- KeyFrame represents the key frame mode- Interval mode: Start, TimeInterval, The Count parameter takes effect. When Count is set and TimeInterval is not set, Indicates to capture all frames, a total of Count pictures- Average mode: Start, the Count parameter takes effect. express.
+                            Screenshot mode, value range: {Interval, Average, KeyFrame}- Interval means interval mode Average means average mode- KeyFrame represents the key frame mode- Interval mode: Start, TimeInterval, The Count parameter takes effect. When Count is set and TimeInterval is not set, Indicates to capture all frames, a total of Count pictures- Average mode: Start, the Count parameter takes effect. express.
+                          type: string
+                        pixelBlackThreshold:
+                          description: |-
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, The threshold for judging whether a pixel is a black point, value range: [0, 255].
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, The threshold for judging whether a pixel is a black point, value range: [0, 255].
+                          type: string
+                        snapshotOutMode:
+                          description: |-
+                            Screenshot output mode parameters, Value range: {OnlySnapshot, OnlySprite, SnapshotAndSprite}, OnlySnapshot means output only screenshot mode OnlySprite means only output sprite mode SnapshotAndSprite means output screenshot and sprite mode.
+                            Screenshot output mode parameters, Value range: {OnlySnapshot, OnlySprite, SnapshotAndSprite}, OnlySnapshot means output only screenshot mode OnlySprite means only output sprite mode SnapshotAndSprite means output screenshot and sprite mode.
+                          type: string
+                        spriteSnapshotConfig:
+                          description: |-
+                            Screenshot output configuration.
+                            Screenshot output configuration.
+                          items:
+                            properties:
+                              cellHeight:
+                                description: |-
+                                  Single image height Value range: [8, 4096], Unit: px.
+                                  Single image height Value range: [8, 4096], Unit: px.
+                                type: string
+                              cellWidth:
+                                description: |-
+                                  Single image width Value range: [8, 4096], Unit: px.
+                                  Single image width Value range: [8, 4096], Unit: px.
+                                type: string
+                              color:
+                                description: |-
+                                  See https://www.ffmpeg.org/ffmpeg-utils.html#color-syntax for details on supported colors.
+                                  See `https://www.ffmpeg.org/ffmpeg-utils.html#color-syntax` for details on supported colors.
+                                type: string
+                              columns:
+                                description: |-
+                                  Number of screenshot columns, value range: [1, 10000].
+                                  Number of screenshot columns, value range: [1, 10000].
+                                type: string
+                              lines:
+                                description: |-
+                                  Number of screenshot lines, value range: [1, 10000].
+                                  Number of screenshot lines, value range: [1, 10000].
+                                type: string
+                              margin:
+                                description: |-
+                                  screenshot margin size, Value range: [8, 4096], Unit: px.
+                                  screenshot margin size, Value range: [8, 4096], Unit: px.
+                                type: string
+                              padding:
+                                description: |-
+                                  screenshot padding size, Value range: [8, 4096], Unit: px.
+                                  screenshot padding size, Value range: [8, 4096], Unit: px.
+                                type: string
+                            type: object
+                          type: array
+                        start:
+                          description: |-
+                            Starting time, [0 video duration] in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                            Starting time, [0 video duration] in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                          type: string
+                        timeInterval:
+                          description: |-
+                            Screenshot time interval, (0 3600], in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                            Screenshot time interval, (0 3600], in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                          type: string
+                        width:
+                          description: |-
+                            wide, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video.
+                            wide, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.bucket is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.bucket)
+                || (has(self.initProvider) && has(self.initProvider.bucket))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.snapshot is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.snapshot)
+                || (has(self.initProvider) && has(self.initProvider.snapshot))'
+          status:
+            description: MediaSnapshotTemplateStatus defines the observed state of
+              MediaSnapshotTemplate.
+            properties:
+              atProvider:
+                properties:
+                  bucket:
+                    description: |-
+                      bucket name.
+                      bucket name.
+                    type: string
+                  createTime:
+                    description: |-
+                      creation time.
+                      creation time.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  name:
+                    description: |-
+                      The template name only supports Chinese, English, numbers, _, - and *.
+                      The template name only supports `Chinese`, `English`, `numbers`, `_`, `-` and `*`.
+                    type: string
+                  snapshot:
+                    description: |-
+                      screenshot.
+                      screenshot.
+                    items:
+                      properties:
+                        blackLevel:
+                          description: |-
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, Value reference range [30, 100], indicating the proportion of black pixels, the smaller the value, the smaller the proportion of black pixels, Start>0, the parameter setting is invalid, no filter black screen, Start =0 parameter is valid, the start time of the frame capture is the first frame non-black screen start.
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, Value reference range [30, 100], indicating the proportion of black pixels, the smaller the value, the smaller the proportion of black pixels, Start&gt;0, the parameter setting is invalid, no filter black screen, Start =0 parameter is valid, the start time of the frame capture is the first frame non-black screen start.
+                          type: string
+                        ciParam:
+                          description: |-
+                            Screenshot image processing parameters, for example: imageMogr2/format/png.
+                            Screenshot image processing parameters, for example: imageMogr2/format/png.
+                          type: string
+                        count:
+                          description: |-
+                            Number of screenshots, range (0 10000].
+                            Number of screenshots, range (0 10000].
+                          type: string
+                        height:
+                          description: |-
+                            high, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video.
+                            high, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video.
+                          type: string
+                        isCheckBlack:
+                          description: |-
+                            Whether to enable black screen detection true/false.
+                            Whether to enable black screen detection true/false.
+                          type: string
+                        isCheckCount:
+                          description: |-
+                            Whether to check the number of screenshots forcibly, when using custom interval mode to take screenshots, the video time is not long enough to capture Count screenshots, you can switch to average screenshot mode to capture Count screenshots.
+                            Whether to check the number of screenshots forcibly, when using custom interval mode to take screenshots, the video time is not long enough to capture Count screenshots, you can switch to average screenshot mode to capture Count screenshots.
+                          type: string
+                        mode:
+                          description: |-
+                            Screenshot mode, value range: {Interval, Average, KeyFrame}- Interval means interval mode Average means average mode- KeyFrame represents the key frame mode- Interval mode: Start, TimeInterval, The Count parameter takes effect. When Count is set and TimeInterval is not set, Indicates to capture all frames, a total of Count pictures- Average mode: Start, the Count parameter takes effect. express.
+                            Screenshot mode, value range: {Interval, Average, KeyFrame}- Interval means interval mode Average means average mode- KeyFrame represents the key frame mode- Interval mode: Start, TimeInterval, The Count parameter takes effect. When Count is set and TimeInterval is not set, Indicates to capture all frames, a total of Count pictures- Average mode: Start, the Count parameter takes effect. express.
+                          type: string
+                        pixelBlackThreshold:
+                          description: |-
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, The threshold for judging whether a pixel is a black point, value range: [0, 255].
+                            Screenshot black screen detection parameters, Valid when IsCheckBlack=true, The threshold for judging whether a pixel is a black point, value range: [0, 255].
+                          type: string
+                        snapshotOutMode:
+                          description: |-
+                            Screenshot output mode parameters, Value range: {OnlySnapshot, OnlySprite, SnapshotAndSprite}, OnlySnapshot means output only screenshot mode OnlySprite means only output sprite mode SnapshotAndSprite means output screenshot and sprite mode.
+                            Screenshot output mode parameters, Value range: {OnlySnapshot, OnlySprite, SnapshotAndSprite}, OnlySnapshot means output only screenshot mode OnlySprite means only output sprite mode SnapshotAndSprite means output screenshot and sprite mode.
+                          type: string
+                        spriteSnapshotConfig:
+                          description: |-
+                            Screenshot output configuration.
+                            Screenshot output configuration.
+                          items:
+                            properties:
+                              cellHeight:
+                                description: |-
+                                  Single image height Value range: [8, 4096], Unit: px.
+                                  Single image height Value range: [8, 4096], Unit: px.
+                                type: string
+                              cellWidth:
+                                description: |-
+                                  Single image width Value range: [8, 4096], Unit: px.
+                                  Single image width Value range: [8, 4096], Unit: px.
+                                type: string
+                              color:
+                                description: |-
+                                  See https://www.ffmpeg.org/ffmpeg-utils.html#color-syntax for details on supported colors.
+                                  See `https://www.ffmpeg.org/ffmpeg-utils.html#color-syntax` for details on supported colors.
+                                type: string
+                              columns:
+                                description: |-
+                                  Number of screenshot columns, value range: [1, 10000].
+                                  Number of screenshot columns, value range: [1, 10000].
+                                type: string
+                              lines:
+                                description: |-
+                                  Number of screenshot lines, value range: [1, 10000].
+                                  Number of screenshot lines, value range: [1, 10000].
+                                type: string
+                              margin:
+                                description: |-
+                                  screenshot margin size, Value range: [8, 4096], Unit: px.
+                                  screenshot margin size, Value range: [8, 4096], Unit: px.
+                                type: string
+                              padding:
+                                description: |-
+                                  screenshot padding size, Value range: [8, 4096], Unit: px.
+                                  screenshot padding size, Value range: [8, 4096], Unit: px.
+                                type: string
+                            type: object
+                          type: array
+                        start:
+                          description: |-
+                            Starting time, [0 video duration] in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                            Starting time, [0 video duration] in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                          type: string
+                        timeInterval:
+                          description: |-
+                            Screenshot time interval, (0 3600], in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                            Screenshot time interval, (0 3600], in seconds, Support float format, the execution accuracy is accurate to milliseconds.
+                          type: string
+                        width:
+                          description: |-
+                            wide, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video.
+                            wide, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video.
+                          type: string
+                      type: object
+                    type: array
+                  templateId:
+                    description: |-
+                      Template ID.
+                      Template ID.
+                    type: string
+                  updateTime:
+                    description: |-
+                      update time.
+                      update time.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

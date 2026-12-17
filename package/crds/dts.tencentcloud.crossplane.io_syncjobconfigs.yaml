@@ -1,0 +1,2071 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: syncjobconfigs.dts.tencentcloud.crossplane.io
+spec:
+  group: dts.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: SyncJobConfig
+    listKind: SyncJobConfigList
+    plural: syncjobconfigs
+    singular: syncjobconfig
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: SyncJobConfig is the Schema for the SyncJobConfigs API. Provides
+          a resource to create a DTS sync job config
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: SyncJobConfigSpec defines the desired state of SyncJobConfig
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  dynamicObjects:
+                    description: |-
+                      Modified sync objects, mirrors SDK Objects struct.
+                      Modified sync objects, mirrors SDK Objects struct.
+                    items:
+                      properties:
+                        advancedObjects:
+                          description: |-
+                            For advanced object types, such as function and procedure, when an advanced object needs to be synchronized, the initialization type must include the structure initialization type, that is, the value of the Options.InitType field is Structure or Full. Note: This field may return null, indicating that no valid value can be obtained.
+                            For advanced object types, such as function and procedure, when an advanced object needs to be synchronized, the initialization type must include the structure initialization type, that is, the value of the Options.InitType field is Structure or Full. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        databases:
+                          description: |-
+                            Synchronization object, not null when Mode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                            Synchronization object, not null when Mode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dbMode:
+                                description: |-
+                                  DB selection mode: All (for all objects under the current object), Partial (for some objects), when the Mode is Partial, this item is required. Note that synchronization of advanced objects does not depend on this value. Note: This field may return null, indicating that no valid value can be obtained.
+                                  DB selection mode: All (for all objects under the current object), Partial (for some objects), when the Mode is Partial, this item is required. Note that synchronization of advanced objects does not depend on this value. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              dbName:
+                                description: |-
+                                  Database name that the rule takes effect on.
+                                  The name of the library that needs to be migrated or synchronized. This item is required when the ObjectMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              eventMode:
+                                description: |-
+                                  Event migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Event migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              events:
+                                description: |-
+                                  When EventMode is partial, specify the name of the event to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                  When EventMode is partial, specify the name of the event to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              functionMode:
+                                description: |-
+                                  Select the mode to be synchronized, Partial is a part, all is an entire selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Select the mode to be synchronized, Partial is a part, all is an entire selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              functions:
+                                description: |-
+                                  Required when the FunctionMode value is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Required when the FunctionMode value is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              newDbName:
+                                description: |-
+                                  The name of the library after migration or synchronization, which is the same as the source library by default. Note: This field may return null, indicating that no valid value can be obtained.
+                                  The name of the library after migration or synchronization, which is the same as the source library by default. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              newSchemaName:
+                                description: |-
+                                  Schema name after migration or synchronization. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Schema name after migration or synchronization. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              procedureMode:
+                                description: |-
+                                  Select the mode to be synchronized, Partial is part, All is the whole selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Select the mode to be synchronized, Partial is part, All is the whole selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              procedures:
+                                description: |-
+                                  Required when the value of ProcedureMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Required when the value of ProcedureMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              schemaMode:
+                                description: |-
+                                  Schema selection mode, used by PostgreSQL and SQL Server sync links. Valid values: All (all objects under the current object), Partial (some objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Schema selection mode, used by PostgreSQL and SQL Server sync links. Valid values: `All` (all objects under the current object), `Partial` (some objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              schemaName:
+                                description: |-
+                                  Migrated or synchronized schema. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Migrated or synchronized schema. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              tableMode:
+                                description: |-
+                                  Table selection mode: All (for all objects under the current object), Partial (for some objects), this item is required when the DBMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Table selection mode: All (for all objects under the current object), Partial (for some objects), this item is required when the DBMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              tables:
+                                description: |-
+                                  Table level DDL/DML filter info.
+                                  A collection of table graph objects, when TableMode is Partial, this item needs to be filled in. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    columnMode:
+                                      description: |-
+                                        Whether to synchronize all columns in the table, All: all columns under the current table, Partial: part of the columns under the current table, fill in the detailed column information through the columns field. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Whether to synchronize all columns in the table, All: all columns under the current table, Partial: part of the columns under the current table, fill in the detailed column information through the columns field. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    columns:
+                                      description: |-
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                      items:
+                                        properties:
+                                          columnName:
+                                            description: |-
+                                              Column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                              Column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                          newColumnName:
+                                            description: |-
+                                              New column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                              New column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    filterCondition:
+                                      description: |-
+                                        Filter condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Filter condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    newTableName:
+                                      description: |-
+                                        New table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                        New table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tableEditMode:
+                                      description: |-
+                                        Edit table type, rename (table mapping), pt (synchronize attached tables). Note: This field may return null, indicating that no valid value can be obtained.
+                                        Edit table type, rename (table mapping), pt (synchronize attached tables). Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tmpTables:
+                                      description: |-
+                                        Temporary table generated by pt-osc/gh-ost. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Temporary table generated by pt-osc/gh-ost. Note: This field may return null, indicating that no valid value can be obtained.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              triggerMode:
+                                description: |-
+                                  Trigger migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Trigger migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              triggers:
+                                description: |-
+                                  When TriggerMode is partial, specify the name of the trigger to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                  When TriggerMode is partial, specify the name of the trigger to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              viewMode:
+                                description: |-
+                                  View selection mode: All is all view objects under the current object, Partial is part of the view objects. Note: This field may return null, indicating that no valid value can be obtained.
+                                  View selection mode: All is all view objects under the current object, Partial is part of the view objects. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              views:
+                                description: |-
+                                  View level DDL/DML filter info.
+                                  View object collection, when ViewMode is Partial, this item needs to be filled in. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    newViewName:
+                                      description: |-
+                                        New view name. Note: This field may return null, indicating that no valid value can be obtained.
+                                        New view name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    viewName:
+                                      description: |-
+                                        View name that the rule takes effect on.
+                                        View name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        databasesOpFilter:
+                          description: |-
+                            Library/table/view level DML/DDL white list. Note: This field may return null, indicating that no valid value can be obtained.
+                            Library/table/view level DML/DDL white list. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Database name that the rule takes effect on.
+                                  Database name that the rule takes effect on.
+                                type: string
+                              opFilter:
+                                description: |-
+                                  Database level DDL/DML filter rule.
+                                  Database level DDL/DML filter rule.
+                                items:
+                                  properties:
+                                    ddlOptions:
+                                      description: |-
+                                        DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                        DDL white list.
+                                      items:
+                                        properties:
+                                          ddlObject:
+                                            description: |-
+                                              Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                              Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                          ddlValue:
+                                            description: |-
+                                              The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                              The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    opTypes:
+                                      description: |-
+                                        DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                        DML white list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              tables:
+                                description: |-
+                                  Table level DDL/DML filter info.
+                                  Table level DDL/DML filter info.
+                                items:
+                                  properties:
+                                    opFilter:
+                                      description: |-
+                                        Database level DDL/DML filter rule.
+                                        Table level DDL/DML filter rule.
+                                      items:
+                                        properties:
+                                          ddlOptions:
+                                            description: |-
+                                              DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                              DDL white list.
+                                            items:
+                                              properties:
+                                                ddlObject:
+                                                  description: |-
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  type: string
+                                                ddlValue:
+                                                  description: |-
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                  x-kubernetes-list-type: set
+                                              type: object
+                                            type: array
+                                          opTypes:
+                                            description: |-
+                                              DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                              DML white list.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name that the rule takes effect on.
+                                      type: string
+                                  type: object
+                                type: array
+                              views:
+                                description: |-
+                                  View level DDL/DML filter info.
+                                  View level DDL/DML filter info.
+                                items:
+                                  properties:
+                                    opFilter:
+                                      description: |-
+                                        Database level DDL/DML filter rule.
+                                        View level DDL/DML filter rule.
+                                      items:
+                                        properties:
+                                          ddlOptions:
+                                            description: |-
+                                              DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                              DDL white list.
+                                            items:
+                                              properties:
+                                                ddlObject:
+                                                  description: |-
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  type: string
+                                                ddlValue:
+                                                  description: |-
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                  x-kubernetes-list-type: set
+                                              type: object
+                                            type: array
+                                          opTypes:
+                                            description: |-
+                                              DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                              DML white list.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    viewName:
+                                      description: |-
+                                        View name that the rule takes effect on.
+                                        View name that the rule takes effect on.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        mode:
+                          description: |-
+                            Migration object type Partial (partial object). Note: This field may return null, indicating that no valid value can be obtained.
+                            Migration object type Partial (partial object). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        onlineDdl:
+                          description: |-
+                            It has been deprecated. OnlineDDL type. Note: This field may return null, indicating that no valid value can be obtained.
+                            OnlineDDL type. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              status:
+                                description: |-
+                                  It has been deprecated. Status: ON - Enabled, OFF - Disabled.
+                                  Status: ON - Enabled, OFF - Disabled.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  dynamicOptions:
+                    description: |-
+                      Modified sync task options, mirrors SDK DynamicOptions struct.
+                      Modified sync task options, mirrors SDK DynamicOptions struct.
+                    items:
+                      properties:
+                        conflictHandleOption:
+                          description: |-
+                            Detailed options for conflict handling, such as conditional rows and conditional actions in conditional overrides. Note: This field may return null, indicating that no valid value can be obtained.
+                            Detailed options for conflict handling, such as conditional rows and conditional actions in conditional overrides. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              conditionColumn:
+                                description: |-
+                                  Columns covered by the condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Columns covered by the condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              conditionOperator:
+                                description: |-
+                                  Conditional Override Operation. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Conditional Override Operation. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              conditionOrderInSrcAndDst:
+                                description: |-
+                                  Conditional Override Priority Processing. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Conditional Override Priority Processing. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        conflictHandleType:
+                          description: |-
+                            Conflict handling options, ReportError (error report, the default value), Ignore (ignore), Cover (cover), ConditionCover (condition coverage). Note: This field may return null, indicating that no valid value can be obtained.
+                            Conflict handling options, ReportError (error report, the default value), Ignore (ignore), Cover (cover), ConditionCover (condition coverage). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        ddlOptions:
+                          description: |-
+                            DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                            DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                          items:
+                            properties:
+                              ddlObject:
+                                description: |-
+                                  Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              ddlValue:
+                                description: |-
+                                  The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                  The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        dealOfExistSameTable:
+                          description: |-
+                            The processing of the table with the same name, ReportErrorAfterCheck (pre-check and report error, default), ExecuteAfterIgnore (ignore and continue to execute). Note: This field may return null, indicating that no valid value can be obtained.
+                            The processing of the table with the same name, ReportErrorAfterCheck (pre-check and report error, default), ExecuteAfterIgnore (ignore and continue to execute). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        filterBeginCommit:
+                          description: |-
+                            Whether to filter out begin and commit messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                            Whether to filter out begin and commit messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                          type: boolean
+                        filterCheckpoint:
+                          description: |-
+                            Whether to filter out checkpoint messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                            Whether to filter out checkpoint messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                          type: boolean
+                        kafkaOption:
+                          description: |-
+                            Kafka config for sync to kafka link. Note: This field may return null, indicating that no valid value can be obtained.
+                            Kafka config for sync to kafka link. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dataOption:
+                                description: |-
+                                  Other additional information, for specific data types extra parameters can be set.
+                                  Other additional information, for specific data types extra parameters can be set.
+                                items:
+                                  properties:
+                                    key:
+                                      description: |-
+                                        Option key.
+                                        Option key.
+                                      type: string
+                                    value:
+                                      description: |-
+                                        Option value.
+                                        Option value.
+                                      type: string
+                                  type: object
+                                type: array
+                              dataType:
+                                description: |-
+                                  Data type delivered to kafka, such as Avro, Json, canal-pb, canal-json, debezium.
+                                  Data type delivered to kafka, such as Avro, Json, canal-pb, canal-json, debezium.
+                                type: string
+                              ddlTopicName:
+                                description: |-
+                                  Topic used to store ddl.
+                                  Topic used to store ddl.
+                                type: string
+                              topicRules:
+                                description: |-
+                                  Description of single topic and custom topic.
+                                  Description of single topic and custom topic.
+                                items:
+                                  properties:
+                                    columns:
+                                      description: |-
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Column names for partition by columns, multiple columns can be selected.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    dbMatchMode:
+                                      description: |-
+                                        Database name matching rule, such as Regular, Default.
+                                        Database name matching rule, such as Regular, Default.
+                                      type: string
+                                    dbName:
+                                      description: |-
+                                        Database name that the rule takes effect on.
+                                        Database name, takes effect when DbMatchMode=Regular.
+                                      type: string
+                                    partitionType:
+                                      description: |-
+                                        Topic partition strategy.
+                                        Topic partition strategy.
+                                      type: string
+                                    tableMatchMode:
+                                      description: |-
+                                        Table name matching rule, such as Regular, Default.
+                                        Table name matching rule, such as Regular, Default.
+                                      type: string
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name, only takes effect when TableMatchMode=Regular.
+                                      type: string
+                                    topicName:
+                                      description: |-
+                                        Topic name. When single topic, all TopicName must be the same.
+                                        Topic name. When single topic, all TopicName must be the same.
+                                      type: string
+                                  type: object
+                                type: array
+                              topicType:
+                                description: |-
+                                  Sync topic strategy, such as Single (centralized delivery to single topic), Multi (custom topic name).
+                                  Sync topic strategy, such as Single (centralized delivery to single topic), Multi (custom topic name).
+                                type: string
+                            type: object
+                          type: array
+                        opTypes:
+                          description: |-
+                            DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                            DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        startPosition:
+                          description: |-
+                            Only incremental tasks reset the designated site.
+                            Only incremental tasks reset the designated site.
+                          type: string
+                      type: object
+                    type: array
+                  jobId:
+                    description: |-
+                      Synchronization instance id (i.e. identifies a synchronization job).
+                      Synchronization instance id (i.e. identifies a synchronization job).
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  dynamicObjects:
+                    description: |-
+                      Modified sync objects, mirrors SDK Objects struct.
+                      Modified sync objects, mirrors SDK Objects struct.
+                    items:
+                      properties:
+                        advancedObjects:
+                          description: |-
+                            For advanced object types, such as function and procedure, when an advanced object needs to be synchronized, the initialization type must include the structure initialization type, that is, the value of the Options.InitType field is Structure or Full. Note: This field may return null, indicating that no valid value can be obtained.
+                            For advanced object types, such as function and procedure, when an advanced object needs to be synchronized, the initialization type must include the structure initialization type, that is, the value of the Options.InitType field is Structure or Full. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        databases:
+                          description: |-
+                            Synchronization object, not null when Mode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                            Synchronization object, not null when Mode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dbMode:
+                                description: |-
+                                  DB selection mode: All (for all objects under the current object), Partial (for some objects), when the Mode is Partial, this item is required. Note that synchronization of advanced objects does not depend on this value. Note: This field may return null, indicating that no valid value can be obtained.
+                                  DB selection mode: All (for all objects under the current object), Partial (for some objects), when the Mode is Partial, this item is required. Note that synchronization of advanced objects does not depend on this value. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              dbName:
+                                description: |-
+                                  Database name that the rule takes effect on.
+                                  The name of the library that needs to be migrated or synchronized. This item is required when the ObjectMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              eventMode:
+                                description: |-
+                                  Event migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Event migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              events:
+                                description: |-
+                                  When EventMode is partial, specify the name of the event to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                  When EventMode is partial, specify the name of the event to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              functionMode:
+                                description: |-
+                                  Select the mode to be synchronized, Partial is a part, all is an entire selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Select the mode to be synchronized, Partial is a part, all is an entire selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              functions:
+                                description: |-
+                                  Required when the FunctionMode value is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Required when the FunctionMode value is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              newDbName:
+                                description: |-
+                                  The name of the library after migration or synchronization, which is the same as the source library by default. Note: This field may return null, indicating that no valid value can be obtained.
+                                  The name of the library after migration or synchronization, which is the same as the source library by default. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              newSchemaName:
+                                description: |-
+                                  Schema name after migration or synchronization. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Schema name after migration or synchronization. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              procedureMode:
+                                description: |-
+                                  Select the mode to be synchronized, Partial is part, All is the whole selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Select the mode to be synchronized, Partial is part, All is the whole selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              procedures:
+                                description: |-
+                                  Required when the value of ProcedureMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Required when the value of ProcedureMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              schemaMode:
+                                description: |-
+                                  Schema selection mode, used by PostgreSQL and SQL Server sync links. Valid values: All (all objects under the current object), Partial (some objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Schema selection mode, used by PostgreSQL and SQL Server sync links. Valid values: `All` (all objects under the current object), `Partial` (some objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              schemaName:
+                                description: |-
+                                  Migrated or synchronized schema. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Migrated or synchronized schema. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              tableMode:
+                                description: |-
+                                  Table selection mode: All (for all objects under the current object), Partial (for some objects), this item is required when the DBMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Table selection mode: All (for all objects under the current object), Partial (for some objects), this item is required when the DBMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              tables:
+                                description: |-
+                                  Table level DDL/DML filter info.
+                                  A collection of table graph objects, when TableMode is Partial, this item needs to be filled in. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    columnMode:
+                                      description: |-
+                                        Whether to synchronize all columns in the table, All: all columns under the current table, Partial: part of the columns under the current table, fill in the detailed column information through the columns field. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Whether to synchronize all columns in the table, All: all columns under the current table, Partial: part of the columns under the current table, fill in the detailed column information through the columns field. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    columns:
+                                      description: |-
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                      items:
+                                        properties:
+                                          columnName:
+                                            description: |-
+                                              Column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                              Column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                          newColumnName:
+                                            description: |-
+                                              New column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                              New column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    filterCondition:
+                                      description: |-
+                                        Filter condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Filter condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    newTableName:
+                                      description: |-
+                                        New table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                        New table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tableEditMode:
+                                      description: |-
+                                        Edit table type, rename (table mapping), pt (synchronize attached tables). Note: This field may return null, indicating that no valid value can be obtained.
+                                        Edit table type, rename (table mapping), pt (synchronize attached tables). Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tmpTables:
+                                      description: |-
+                                        Temporary table generated by pt-osc/gh-ost. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Temporary table generated by pt-osc/gh-ost. Note: This field may return null, indicating that no valid value can be obtained.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              triggerMode:
+                                description: |-
+                                  Trigger migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Trigger migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              triggers:
+                                description: |-
+                                  When TriggerMode is partial, specify the name of the trigger to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                  When TriggerMode is partial, specify the name of the trigger to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              viewMode:
+                                description: |-
+                                  View selection mode: All is all view objects under the current object, Partial is part of the view objects. Note: This field may return null, indicating that no valid value can be obtained.
+                                  View selection mode: All is all view objects under the current object, Partial is part of the view objects. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              views:
+                                description: |-
+                                  View level DDL/DML filter info.
+                                  View object collection, when ViewMode is Partial, this item needs to be filled in. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    newViewName:
+                                      description: |-
+                                        New view name. Note: This field may return null, indicating that no valid value can be obtained.
+                                        New view name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    viewName:
+                                      description: |-
+                                        View name that the rule takes effect on.
+                                        View name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        databasesOpFilter:
+                          description: |-
+                            Library/table/view level DML/DDL white list. Note: This field may return null, indicating that no valid value can be obtained.
+                            Library/table/view level DML/DDL white list. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Database name that the rule takes effect on.
+                                  Database name that the rule takes effect on.
+                                type: string
+                              opFilter:
+                                description: |-
+                                  Database level DDL/DML filter rule.
+                                  Database level DDL/DML filter rule.
+                                items:
+                                  properties:
+                                    ddlOptions:
+                                      description: |-
+                                        DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                        DDL white list.
+                                      items:
+                                        properties:
+                                          ddlObject:
+                                            description: |-
+                                              Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                              Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                          ddlValue:
+                                            description: |-
+                                              The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                              The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    opTypes:
+                                      description: |-
+                                        DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                        DML white list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              tables:
+                                description: |-
+                                  Table level DDL/DML filter info.
+                                  Table level DDL/DML filter info.
+                                items:
+                                  properties:
+                                    opFilter:
+                                      description: |-
+                                        Database level DDL/DML filter rule.
+                                        Table level DDL/DML filter rule.
+                                      items:
+                                        properties:
+                                          ddlOptions:
+                                            description: |-
+                                              DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                              DDL white list.
+                                            items:
+                                              properties:
+                                                ddlObject:
+                                                  description: |-
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  type: string
+                                                ddlValue:
+                                                  description: |-
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                  x-kubernetes-list-type: set
+                                              type: object
+                                            type: array
+                                          opTypes:
+                                            description: |-
+                                              DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                              DML white list.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name that the rule takes effect on.
+                                      type: string
+                                  type: object
+                                type: array
+                              views:
+                                description: |-
+                                  View level DDL/DML filter info.
+                                  View level DDL/DML filter info.
+                                items:
+                                  properties:
+                                    opFilter:
+                                      description: |-
+                                        Database level DDL/DML filter rule.
+                                        View level DDL/DML filter rule.
+                                      items:
+                                        properties:
+                                          ddlOptions:
+                                            description: |-
+                                              DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                              DDL white list.
+                                            items:
+                                              properties:
+                                                ddlObject:
+                                                  description: |-
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  type: string
+                                                ddlValue:
+                                                  description: |-
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                  x-kubernetes-list-type: set
+                                              type: object
+                                            type: array
+                                          opTypes:
+                                            description: |-
+                                              DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                              DML white list.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    viewName:
+                                      description: |-
+                                        View name that the rule takes effect on.
+                                        View name that the rule takes effect on.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        mode:
+                          description: |-
+                            Migration object type Partial (partial object). Note: This field may return null, indicating that no valid value can be obtained.
+                            Migration object type Partial (partial object). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        onlineDdl:
+                          description: |-
+                            It has been deprecated. OnlineDDL type. Note: This field may return null, indicating that no valid value can be obtained.
+                            OnlineDDL type. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              status:
+                                description: |-
+                                  It has been deprecated. Status: ON - Enabled, OFF - Disabled.
+                                  Status: ON - Enabled, OFF - Disabled.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  dynamicOptions:
+                    description: |-
+                      Modified sync task options, mirrors SDK DynamicOptions struct.
+                      Modified sync task options, mirrors SDK DynamicOptions struct.
+                    items:
+                      properties:
+                        conflictHandleOption:
+                          description: |-
+                            Detailed options for conflict handling, such as conditional rows and conditional actions in conditional overrides. Note: This field may return null, indicating that no valid value can be obtained.
+                            Detailed options for conflict handling, such as conditional rows and conditional actions in conditional overrides. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              conditionColumn:
+                                description: |-
+                                  Columns covered by the condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Columns covered by the condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              conditionOperator:
+                                description: |-
+                                  Conditional Override Operation. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Conditional Override Operation. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              conditionOrderInSrcAndDst:
+                                description: |-
+                                  Conditional Override Priority Processing. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Conditional Override Priority Processing. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        conflictHandleType:
+                          description: |-
+                            Conflict handling options, ReportError (error report, the default value), Ignore (ignore), Cover (cover), ConditionCover (condition coverage). Note: This field may return null, indicating that no valid value can be obtained.
+                            Conflict handling options, ReportError (error report, the default value), Ignore (ignore), Cover (cover), ConditionCover (condition coverage). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        ddlOptions:
+                          description: |-
+                            DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                            DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                          items:
+                            properties:
+                              ddlObject:
+                                description: |-
+                                  Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              ddlValue:
+                                description: |-
+                                  The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                  The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        dealOfExistSameTable:
+                          description: |-
+                            The processing of the table with the same name, ReportErrorAfterCheck (pre-check and report error, default), ExecuteAfterIgnore (ignore and continue to execute). Note: This field may return null, indicating that no valid value can be obtained.
+                            The processing of the table with the same name, ReportErrorAfterCheck (pre-check and report error, default), ExecuteAfterIgnore (ignore and continue to execute). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        filterBeginCommit:
+                          description: |-
+                            Whether to filter out begin and commit messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                            Whether to filter out begin and commit messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                          type: boolean
+                        filterCheckpoint:
+                          description: |-
+                            Whether to filter out checkpoint messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                            Whether to filter out checkpoint messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                          type: boolean
+                        kafkaOption:
+                          description: |-
+                            Kafka config for sync to kafka link. Note: This field may return null, indicating that no valid value can be obtained.
+                            Kafka config for sync to kafka link. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dataOption:
+                                description: |-
+                                  Other additional information, for specific data types extra parameters can be set.
+                                  Other additional information, for specific data types extra parameters can be set.
+                                items:
+                                  properties:
+                                    key:
+                                      description: |-
+                                        Option key.
+                                        Option key.
+                                      type: string
+                                    value:
+                                      description: |-
+                                        Option value.
+                                        Option value.
+                                      type: string
+                                  type: object
+                                type: array
+                              dataType:
+                                description: |-
+                                  Data type delivered to kafka, such as Avro, Json, canal-pb, canal-json, debezium.
+                                  Data type delivered to kafka, such as Avro, Json, canal-pb, canal-json, debezium.
+                                type: string
+                              ddlTopicName:
+                                description: |-
+                                  Topic used to store ddl.
+                                  Topic used to store ddl.
+                                type: string
+                              topicRules:
+                                description: |-
+                                  Description of single topic and custom topic.
+                                  Description of single topic and custom topic.
+                                items:
+                                  properties:
+                                    columns:
+                                      description: |-
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Column names for partition by columns, multiple columns can be selected.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    dbMatchMode:
+                                      description: |-
+                                        Database name matching rule, such as Regular, Default.
+                                        Database name matching rule, such as Regular, Default.
+                                      type: string
+                                    dbName:
+                                      description: |-
+                                        Database name that the rule takes effect on.
+                                        Database name, takes effect when DbMatchMode=Regular.
+                                      type: string
+                                    partitionType:
+                                      description: |-
+                                        Topic partition strategy.
+                                        Topic partition strategy.
+                                      type: string
+                                    tableMatchMode:
+                                      description: |-
+                                        Table name matching rule, such as Regular, Default.
+                                        Table name matching rule, such as Regular, Default.
+                                      type: string
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name, only takes effect when TableMatchMode=Regular.
+                                      type: string
+                                    topicName:
+                                      description: |-
+                                        Topic name. When single topic, all TopicName must be the same.
+                                        Topic name. When single topic, all TopicName must be the same.
+                                      type: string
+                                  type: object
+                                type: array
+                              topicType:
+                                description: |-
+                                  Sync topic strategy, such as Single (centralized delivery to single topic), Multi (custom topic name).
+                                  Sync topic strategy, such as Single (centralized delivery to single topic), Multi (custom topic name).
+                                type: string
+                            type: object
+                          type: array
+                        opTypes:
+                          description: |-
+                            DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                            DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        startPosition:
+                          description: |-
+                            Only incremental tasks reset the designated site.
+                            Only incremental tasks reset the designated site.
+                          type: string
+                      type: object
+                    type: array
+                  jobId:
+                    description: |-
+                      Synchronization instance id (i.e. identifies a synchronization job).
+                      Synchronization instance id (i.e. identifies a synchronization job).
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.jobId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.jobId)
+                || (has(self.initProvider) && has(self.initProvider.jobId))'
+          status:
+            description: SyncJobConfigStatus defines the observed state of SyncJobConfig.
+            properties:
+              atProvider:
+                properties:
+                  actions:
+                    description: |-
+                      Actions that can be performed in the current state.
+                      Actions that can be performed in the current state.
+                    items:
+                      type: string
+                    type: array
+                  allActions:
+                    description: |-
+                      All supported actions.
+                      All supported actions.
+                    items:
+                      type: string
+                    type: array
+                  autoRenew:
+                    description: |-
+                      Auto renewal flag, 1 (auto renewal), 0 (no auto renewal).
+                      Auto renewal flag, 1 (auto renewal), 0 (no auto renewal).
+                    type: number
+                  autoRetryTimeRangeMinutes:
+                    description: |-
+                      Auto retry time period setting.
+                      Auto retry time period setting.
+                    type: number
+                  createTime:
+                    description: |-
+                      Creation time.
+                      Creation time.
+                    type: string
+                  dstAccessType:
+                    description: |-
+                      Target access type, cdb (cloud database), cvm (cloud host self-built), vpc (private network), etc.
+                      Target access type, cdb (cloud database), cvm (cloud host self-built), vpc (private network), etc.
+                    type: string
+                  dstDatabaseType:
+                    description: |-
+                      Target database type, such as mysql, tdsqlmysql, mariadb, cynosdbmysql, etc.
+                      Target database type, such as mysql, tdsqlmysql, mariadb, cynosdbmysql, etc.
+                    type: string
+                  dstNodeType:
+                    description: |-
+                      Target node type, cluster or single.
+                      Target node type, cluster or single.
+                    type: string
+                  dstRegion:
+                    description: |-
+                      Target region, such as: ap-guangzhou.
+                      Target region, such as: ap-guangzhou.
+                    type: string
+                  dumperResumeCtrl:
+                    description: |-
+                      Full export reentrant flag: enum yes/no.
+                      Full export reentrant flag: enum yes/no.
+                    type: string
+                  dynamicObjects:
+                    description: |-
+                      Modified sync objects, mirrors SDK Objects struct.
+                      Modified sync objects, mirrors SDK Objects struct.
+                    items:
+                      properties:
+                        advancedObjects:
+                          description: |-
+                            For advanced object types, such as function and procedure, when an advanced object needs to be synchronized, the initialization type must include the structure initialization type, that is, the value of the Options.InitType field is Structure or Full. Note: This field may return null, indicating that no valid value can be obtained.
+                            For advanced object types, such as function and procedure, when an advanced object needs to be synchronized, the initialization type must include the structure initialization type, that is, the value of the Options.InitType field is Structure or Full. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        databases:
+                          description: |-
+                            Synchronization object, not null when Mode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                            Synchronization object, not null when Mode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dbMode:
+                                description: |-
+                                  DB selection mode: All (for all objects under the current object), Partial (for some objects), when the Mode is Partial, this item is required. Note that synchronization of advanced objects does not depend on this value. Note: This field may return null, indicating that no valid value can be obtained.
+                                  DB selection mode: All (for all objects under the current object), Partial (for some objects), when the Mode is Partial, this item is required. Note that synchronization of advanced objects does not depend on this value. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              dbName:
+                                description: |-
+                                  Database name that the rule takes effect on.
+                                  The name of the library that needs to be migrated or synchronized. This item is required when the ObjectMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              eventMode:
+                                description: |-
+                                  Event migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Event migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              events:
+                                description: |-
+                                  When EventMode is partial, specify the name of the event to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                  When EventMode is partial, specify the name of the event to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              functionMode:
+                                description: |-
+                                  Select the mode to be synchronized, Partial is a part, all is an entire selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Select the mode to be synchronized, Partial is a part, all is an entire selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              functions:
+                                description: |-
+                                  Required when the FunctionMode value is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Required when the FunctionMode value is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              newDbName:
+                                description: |-
+                                  The name of the library after migration or synchronization, which is the same as the source library by default. Note: This field may return null, indicating that no valid value can be obtained.
+                                  The name of the library after migration or synchronization, which is the same as the source library by default. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              newSchemaName:
+                                description: |-
+                                  Schema name after migration or synchronization. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Schema name after migration or synchronization. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              procedureMode:
+                                description: |-
+                                  Select the mode to be synchronized, Partial is part, All is the whole selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Select the mode to be synchronized, Partial is part, All is the whole selection. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              procedures:
+                                description: |-
+                                  Required when the value of ProcedureMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Required when the value of ProcedureMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              schemaMode:
+                                description: |-
+                                  Schema selection mode, used by PostgreSQL and SQL Server sync links. Valid values: All (all objects under the current object), Partial (some objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Schema selection mode, used by PostgreSQL and SQL Server sync links. Valid values: `All` (all objects under the current object), `Partial` (some objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              schemaName:
+                                description: |-
+                                  Migrated or synchronized schema. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Migrated or synchronized schema. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              tableMode:
+                                description: |-
+                                  Table selection mode: All (for all objects under the current object), Partial (for some objects), this item is required when the DBMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Table selection mode: All (for all objects under the current object), Partial (for some objects), this item is required when the DBMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              tables:
+                                description: |-
+                                  Table level DDL/DML filter info.
+                                  A collection of table graph objects, when TableMode is Partial, this item needs to be filled in. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    columnMode:
+                                      description: |-
+                                        Whether to synchronize all columns in the table, All: all columns under the current table, Partial: part of the columns under the current table, fill in the detailed column information through the columns field. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Whether to synchronize all columns in the table, All: all columns under the current table, Partial: part of the columns under the current table, fill in the detailed column information through the columns field. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    columns:
+                                      description: |-
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                      items:
+                                        properties:
+                                          columnName:
+                                            description: |-
+                                              Column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                              Column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                          newColumnName:
+                                            description: |-
+                                              New column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                              New column name. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    filterCondition:
+                                      description: |-
+                                        Filter condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Filter condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    newTableName:
+                                      description: |-
+                                        New table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                        New table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tableEditMode:
+                                      description: |-
+                                        Edit table type, rename (table mapping), pt (synchronize attached tables). Note: This field may return null, indicating that no valid value can be obtained.
+                                        Edit table type, rename (table mapping), pt (synchronize attached tables). Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    tmpTables:
+                                      description: |-
+                                        Temporary table generated by pt-osc/gh-ost. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Temporary table generated by pt-osc/gh-ost. Note: This field may return null, indicating that no valid value can be obtained.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              triggerMode:
+                                description: |-
+                                  Trigger migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                  Trigger migration mode, all (for all objects under the current object), partial (partial objects). Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              triggers:
+                                description: |-
+                                  When TriggerMode is partial, specify the name of the trigger to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                  When TriggerMode is partial, specify the name of the trigger to be migrated. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              viewMode:
+                                description: |-
+                                  View selection mode: All is all view objects under the current object, Partial is part of the view objects. Note: This field may return null, indicating that no valid value can be obtained.
+                                  View selection mode: All is all view objects under the current object, Partial is part of the view objects. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              views:
+                                description: |-
+                                  View level DDL/DML filter info.
+                                  View object collection, when ViewMode is Partial, this item needs to be filled in. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    newViewName:
+                                      description: |-
+                                        New view name. Note: This field may return null, indicating that no valid value can be obtained.
+                                        New view name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    viewName:
+                                      description: |-
+                                        View name that the rule takes effect on.
+                                        View name. Note: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        databasesOpFilter:
+                          description: |-
+                            Library/table/view level DML/DDL white list. Note: This field may return null, indicating that no valid value can be obtained.
+                            Library/table/view level DML/DDL white list. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dbName:
+                                description: |-
+                                  Database name that the rule takes effect on.
+                                  Database name that the rule takes effect on.
+                                type: string
+                              opFilter:
+                                description: |-
+                                  Database level DDL/DML filter rule.
+                                  Database level DDL/DML filter rule.
+                                items:
+                                  properties:
+                                    ddlOptions:
+                                      description: |-
+                                        DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                        DDL white list.
+                                      items:
+                                        properties:
+                                          ddlObject:
+                                            description: |-
+                                              Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                              Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                            type: string
+                                          ddlValue:
+                                            description: |-
+                                              The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                              The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    opTypes:
+                                      description: |-
+                                        DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                        DML white list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                  type: object
+                                type: array
+                              tables:
+                                description: |-
+                                  Table level DDL/DML filter info.
+                                  Table level DDL/DML filter info.
+                                items:
+                                  properties:
+                                    opFilter:
+                                      description: |-
+                                        Database level DDL/DML filter rule.
+                                        Table level DDL/DML filter rule.
+                                      items:
+                                        properties:
+                                          ddlOptions:
+                                            description: |-
+                                              DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                              DDL white list.
+                                            items:
+                                              properties:
+                                                ddlObject:
+                                                  description: |-
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  type: string
+                                                ddlValue:
+                                                  description: |-
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                  x-kubernetes-list-type: set
+                                              type: object
+                                            type: array
+                                          opTypes:
+                                            description: |-
+                                              DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                              DML white list.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name that the rule takes effect on.
+                                      type: string
+                                  type: object
+                                type: array
+                              views:
+                                description: |-
+                                  View level DDL/DML filter info.
+                                  View level DDL/DML filter info.
+                                items:
+                                  properties:
+                                    opFilter:
+                                      description: |-
+                                        Database level DDL/DML filter rule.
+                                        View level DDL/DML filter rule.
+                                      items:
+                                        properties:
+                                          ddlOptions:
+                                            description: |-
+                                              DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                                              DDL white list.
+                                            items:
+                                              properties:
+                                                ddlObject:
+                                                  description: |-
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  type: string
+                                                ddlValue:
+                                                  description: |-
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                    The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                                  items:
+                                                    type: string
+                                                  type: array
+                                                  x-kubernetes-list-type: set
+                                              type: object
+                                            type: array
+                                          opTypes:
+                                            description: |-
+                                              DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                                              DML white list.
+                                            items:
+                                              type: string
+                                            type: array
+                                            x-kubernetes-list-type: set
+                                        type: object
+                                      type: array
+                                    viewName:
+                                      description: |-
+                                        View name that the rule takes effect on.
+                                        View name that the rule takes effect on.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        mode:
+                          description: |-
+                            Migration object type Partial (partial object). Note: This field may return null, indicating that no valid value can be obtained.
+                            Migration object type Partial (partial object). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        onlineDdl:
+                          description: |-
+                            It has been deprecated. OnlineDDL type. Note: This field may return null, indicating that no valid value can be obtained.
+                            OnlineDDL type. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              status:
+                                description: |-
+                                  It has been deprecated. Status: ON - Enabled, OFF - Disabled.
+                                  Status: ON - Enabled, OFF - Disabled.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  dynamicOptions:
+                    description: |-
+                      Modified sync task options, mirrors SDK DynamicOptions struct.
+                      Modified sync task options, mirrors SDK DynamicOptions struct.
+                    items:
+                      properties:
+                        conflictHandleOption:
+                          description: |-
+                            Detailed options for conflict handling, such as conditional rows and conditional actions in conditional overrides. Note: This field may return null, indicating that no valid value can be obtained.
+                            Detailed options for conflict handling, such as conditional rows and conditional actions in conditional overrides. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              conditionColumn:
+                                description: |-
+                                  Columns covered by the condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Columns covered by the condition. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              conditionOperator:
+                                description: |-
+                                  Conditional Override Operation. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Conditional Override Operation. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              conditionOrderInSrcAndDst:
+                                description: |-
+                                  Conditional Override Priority Processing. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Conditional Override Priority Processing. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        conflictHandleType:
+                          description: |-
+                            Conflict handling options, ReportError (error report, the default value), Ignore (ignore), Cover (cover), ConditionCover (condition coverage). Note: This field may return null, indicating that no valid value can be obtained.
+                            Conflict handling options, ReportError (error report, the default value), Ignore (ignore), Cover (cover), ConditionCover (condition coverage). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        ddlOptions:
+                          description: |-
+                            DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                            DDL synchronization options, specifically describe which DDLs to synchronize. Required field.
+                          items:
+                            properties:
+                              ddlObject:
+                                description: |-
+                                  Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                  Ddl type, such as Database, Table, View, Index, etc. Note: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              ddlValue:
+                                description: |-
+                                  The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                  The specific value of ddl, the possible values for Database [Create,Drop,Alter].The possible values for Table [Create,Drop,Alter,Truncate,Rename].The possible values for View[Create,Drop].For the possible values of Index [Create, Drop]. Note: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        dealOfExistSameTable:
+                          description: |-
+                            The processing of the table with the same name, ReportErrorAfterCheck (pre-check and report error, default), ExecuteAfterIgnore (ignore and continue to execute). Note: This field may return null, indicating that no valid value can be obtained.
+                            The processing of the table with the same name, ReportErrorAfterCheck (pre-check and report error, default), ExecuteAfterIgnore (ignore and continue to execute). Note: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        filterBeginCommit:
+                          description: |-
+                            Whether to filter out begin and commit messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                            Whether to filter out begin and commit messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                          type: boolean
+                        filterCheckpoint:
+                          description: |-
+                            Whether to filter out checkpoint messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                            Whether to filter out checkpoint messages for sync to kafka link. Currently only mysql2kafka link supports it.
+                          type: boolean
+                        kafkaOption:
+                          description: |-
+                            Kafka config for sync to kafka link. Note: This field may return null, indicating that no valid value can be obtained.
+                            Kafka config for sync to kafka link. Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              dataOption:
+                                description: |-
+                                  Other additional information, for specific data types extra parameters can be set.
+                                  Other additional information, for specific data types extra parameters can be set.
+                                items:
+                                  properties:
+                                    key:
+                                      description: |-
+                                        Option key.
+                                        Option key.
+                                      type: string
+                                    value:
+                                      description: |-
+                                        Option value.
+                                        Option value.
+                                      type: string
+                                  type: object
+                                type: array
+                              dataType:
+                                description: |-
+                                  Data type delivered to kafka, such as Avro, Json, canal-pb, canal-json, debezium.
+                                  Data type delivered to kafka, such as Avro, Json, canal-pb, canal-json, debezium.
+                                type: string
+                              ddlTopicName:
+                                description: |-
+                                  Topic used to store ddl.
+                                  Topic used to store ddl.
+                                type: string
+                              topicRules:
+                                description: |-
+                                  Description of single topic and custom topic.
+                                  Description of single topic and custom topic.
+                                items:
+                                  properties:
+                                    columns:
+                                      description: |-
+                                        Synchronized column information, required when ColumnMode is Partial. Note: This field may return null, indicating that no valid value can be obtained.
+                                        Column names for partition by columns, multiple columns can be selected.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    dbMatchMode:
+                                      description: |-
+                                        Database name matching rule, such as Regular, Default.
+                                        Database name matching rule, such as Regular, Default.
+                                      type: string
+                                    dbName:
+                                      description: |-
+                                        Database name that the rule takes effect on.
+                                        Database name, takes effect when DbMatchMode=Regular.
+                                      type: string
+                                    partitionType:
+                                      description: |-
+                                        Topic partition strategy.
+                                        Topic partition strategy.
+                                      type: string
+                                    tableMatchMode:
+                                      description: |-
+                                        Table name matching rule, such as Regular, Default.
+                                        Table name matching rule, such as Regular, Default.
+                                      type: string
+                                    tableName:
+                                      description: |-
+                                        Table name that the rule takes effect on.
+                                        Table name, only takes effect when TableMatchMode=Regular.
+                                      type: string
+                                    topicName:
+                                      description: |-
+                                        Topic name. When single topic, all TopicName must be the same.
+                                        Topic name. When single topic, all TopicName must be the same.
+                                      type: string
+                                  type: object
+                                type: array
+                              topicType:
+                                description: |-
+                                  Sync topic strategy, such as Single (centralized delivery to single topic), Multi (custom topic name).
+                                  Sync topic strategy, such as Single (centralized delivery to single topic), Multi (custom topic name).
+                                type: string
+                            type: object
+                          type: array
+                        opTypes:
+                          description: |-
+                            DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                            DML and DDL options to be synchronized, Insert (insert operation), Update (update operation), Delete (delete operation), DDL (structure synchronization), PartialDDL (custom, work with DdlOptions). Required field.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        startPosition:
+                          description: |-
+                            Only incremental tasks reset the designated site.
+                            Only incremental tasks reset the designated site.
+                          type: string
+                      type: object
+                    type: array
+                  endTime:
+                    description: |-
+                      End time.
+                      End time.
+                    type: string
+                  expectRunTime:
+                    description: |-
+                      Expected start time, when the value of RunMode is Timed, this value is required, such as: 2006-01-02 15:04:05.
+                      Expected start time, when the value of RunMode is Timed, this value is required, such as: 2006-01-02 15:04:05.
+                    type: string
+                  expireTime:
+                    description: |-
+                      Expiration time, format is yyyy-mm-dd hh:mm:ss.
+                      Expiration time, format is yyyy-mm-dd hh:mm:ss.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  instanceClass:
+                    description: |-
+                      Sync link specification, such as micro, small, medium, large.
+                      Sync link specification, such as micro, small, medium, large.
+                    type: string
+                  jobId:
+                    description: |-
+                      Synchronization instance id (i.e. identifies a synchronization job).
+                      Synchronization instance id (i.e. identifies a synchronization job).
+                    type: string
+                  jobName:
+                    description: |-
+                      Sync job name.
+                      Sync job name.
+                    type: string
+                  offlineTime:
+                    description: |-
+                      Offline time, format is yyyy-mm-dd hh:mm:ss.
+                      Offline time, format is yyyy-mm-dd hh:mm:ss.
+                    type: string
+                  optObjStatus:
+                    description: |-
+                      Dynamic modification object status.
+                      Dynamic modification object status.
+                    type: string
+                  payMode:
+                    description: |-
+                      Payment method, PostPay (pay as you go), PrePay (monthly subscription).
+                      Payment method, PostPay (pay as you go), PrePay (monthly subscription).
+                    type: string
+                  runMode:
+                    description: |-
+                      Operation mode, such as: Immediate (indicates immediate operation, the default value is this value), Timed (indicates scheduled operation).
+                      Operation mode, such as: Immediate (indicates immediate operation, the default value is this value), Timed (indicates scheduled operation).
+                    type: string
+                  specification:
+                    description: |-
+                      Task specification.
+                      Task specification.
+                    type: string
+                  srcAccessType:
+                    description: |-
+                      Source access type, cdb (cloud database), cvm (cloud host self-built), vpc (private network), etc.
+                      Source access type, cdb (cloud database), cvm (cloud host self-built), vpc (private network), etc.
+                    type: string
+                  srcDatabaseType:
+                    description: |-
+                      Source database type, such as mysql, tdsqlmysql, mariadb, cynosdbmysql, etc.
+                      Source database type, such as mysql, tdsqlmysql, mariadb, cynosdbmysql, etc.
+                    type: string
+                  srcNodeType:
+                    description: |-
+                      Source node type, cluster or single.
+                      Source node type, cluster or single.
+                    type: string
+                  srcRegion:
+                    description: |-
+                      Source region, such as: ap-guangzhou.
+                      Source region, such as: ap-guangzhou.
+                    type: string
+                  startTime:
+                    description: |-
+                      Start time.
+                      Start time.
+                    type: string
+                  status:
+                    description: |-
+                      It has been deprecated. Status: ON - Enabled, OFF - Disabled.
+                      Task status.
+                    type: string
+                  tradeStatus:
+                    description: |-
+                      Status used for billing.
+                      Status used for billing.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

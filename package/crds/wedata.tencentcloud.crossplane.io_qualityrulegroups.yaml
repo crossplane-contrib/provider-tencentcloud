@@ -1,0 +1,1222 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: qualityrulegroups.wedata.tencentcloud.crossplane.io
+spec:
+  group: wedata.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: QualityRuleGroup
+    listKind: QualityRuleGroupList
+    plural: qualityrulegroups
+    singular: qualityrulegroup
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: QualityRuleGroup is the Schema for the QualityRuleGroups API.
+          Provides a resource to create a wedata quality rule group
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: QualityRuleGroupSpec defines the desired state of QualityRuleGroup
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  projectId:
+                    description: |-
+                      Project ID.
+                      Project ID.
+                    type: string
+                  ruleGroupExecStrategyBoList:
+                    description: |-
+                      Task parameters.
+                      Task parameters.
+                    items:
+                      properties:
+                        catalogName:
+                          description: |-
+                            Data catalog name, defaults to DataLakeCatalog if not filled (this parameter is invalid when updating quality monitoring).
+                            Data catalog name, defaults to DataLakeCatalog if not filled (this parameter is invalid when updating quality monitoring).
+                          type: string
+                        cycleStep:
+                          description: |-
+                            Interval, required when MonitorType=3, indicates the interval time of periodic tasks; Week/Month/Day tasks can choose: 1; Minute tasks can choose: 10, 20, 30; Hour tasks can choose: 1, 2, 3, 4, 6, 8, 12.
+                            Interval, required when MonitorType=3, indicates the interval time of periodic tasks; Week/Month/Day tasks can choose: `1`; Minute tasks can choose: `10`, `20`, `30`; Hour tasks can choose: `1`, `2`, `3`, `4`, `6`, `8`, `12`.
+                          type: number
+                        cycleType:
+                          description: |-
+                            Scheduling cycle type, required when MonitorType=3, specific values: I: Schedule by minute; H: Schedule by hour; D: Schedule by day; W: Schedule by week; M: Schedule by month.
+                            Scheduling cycle type, required when MonitorType=3, specific values: `I`: Schedule by minute; `H`: Schedule by hour; `D`: Schedule by day; `W`: Schedule by week; `M`: Schedule by month.
+                          type: string
+                        databaseName:
+                          description: |-
+                            Database name.
+                            Database name.
+                          type: string
+                        datasourceId:
+                          description: |-
+                            Data source ID.
+                            Data source ID.
+                          type: string
+                        delayTime:
+                          description: |-
+                            Delayed scheduling time, required when MonitorType=3, mainly used for day/week/month tasks, measured in minutes. For example, if a day task needs to be delayed to 02:00, this field value is 120, indicating a delay of 2 hours (120 minutes). For hour/minute tasks, this field is meaningless, fill in fixed value 0, otherwise field validation will fail.
+                            Delayed scheduling time, required when MonitorType=3, mainly used for day/week/month tasks, measured in minutes. For example, if a day task needs to be delayed to 02:00, this field value is 120, indicating a delay of 2 hours (120 minutes). For hour/minute tasks, this field is meaningless, fill in fixed value 0, otherwise field validation will fail.
+                          type: number
+                        description:
+                          description: |-
+                            Task description.
+                            Task description.
+                          type: string
+                        dlcGroupName:
+                          description: |-
+                            When data source is DLC, corresponds to DLC resource group. According to the DLC engine name filled in ExecQueue, select the resource group under the corresponding engine.
+                            When data source is DLC, corresponds to DLC resource group. According to the DLC engine name filled in ExecQueue, select the resource group under the corresponding engine.
+                          type: string
+                        endTime:
+                          description: |-
+                            Cycle end time, required when MonitorType=3.
+                            Cycle end time, required when MonitorType=3.
+                          type: string
+                        engineParam:
+                          description: |-
+                            Engine parameters.
+                            Engine parameters.
+                          type: string
+                        execEngineType:
+                          description: |-
+                            Running execution engine, if not passed, will request the default execution engine under this data source.
+                            Running execution engine, if not passed, will request the default execution engine under this data source.
+                          type: string
+                        execPlan:
+                          description: |-
+                            Execution plan.
+                            Execution plan.
+                          type: string
+                        execQueue:
+                          description: |-
+                            Compute queue, required when data source is HIVE, ICEBERG, DLC. When data source is DLC, this field should be filled with DLC data engine name.
+                            Compute queue, required when data source is HIVE, ICEBERG, DLC. When data source is DLC, this field should be filled with DLC data engine name.
+                          type: string
+                        executorGroupId:
+                          description: |-
+                            Execution resource group ID.
+                            Execution resource group ID.
+                          type: string
+                        executorGroupName:
+                          description: |-
+                            Execution resource group name.
+                            Execution resource group name.
+                          type: string
+                        groupConfig:
+                          description: |-
+                            Task monitoring parameters.
+                            Task monitoring parameters.
+                          items:
+                            properties:
+                              analysisType:
+                                description: |-
+                                  Analysis type, optional values: INFERENCE-inference table; TIME_SERIES-time series table; SNAPSHOT-snapshot table.
+                                  Analysis type, optional values: `INFERENCE`-inference table; `TIME_SERIES`-time series table; `SNAPSHOT`-snapshot table.
+                                type: string
+                              baseDb:
+                                description: |-
+                                  Base database.
+                                  Base database.
+                                type: string
+                              baseTable:
+                                description: |-
+                                  Base table.
+                                  Base table.
+                                type: string
+                              comparisonColumn:
+                                description: |-
+                                  Comparison column.
+                                  Comparison column.
+                                type: string
+                              comparisonColumnType:
+                                description: |-
+                                  Comparison column type.
+                                  Comparison column type.
+                                type: string
+                              featureColumn:
+                                description: |-
+                                  Feature column.
+                                  Feature column.
+                                type: string
+                              granularity:
+                                description: |-
+                                  Metric granularity.
+                                  Metric granularity.
+                                type: number
+                              granularityType:
+                                description: |-
+                                  Metric granularity unit.
+                                  Metric granularity unit.
+                                type: string
+                              labelColumn:
+                                description: |-
+                                  Label column.
+                                  Label column.
+                                type: string
+                              labelColumnType:
+                                description: |-
+                                  Label column type.
+                                  Label column type.
+                                type: string
+                              modelIdColumn:
+                                description: |-
+                                  Model ID column.
+                                  Model ID column.
+                                type: string
+                              modelIdColumnType:
+                                description: |-
+                                  Model ID column type.
+                                  Model ID column type.
+                                type: string
+                              modelMonitorType:
+                                description: |-
+                                  Model detection type, required when analysis type is inference table (INFERENCE), optional values: CLAASSIFICATION-classification; REGRESSION-regression.
+                                  Model detection type, required when analysis type is inference table (INFERENCE), optional values: `CLAASSIFICATION`-classification; `REGRESSION`-regression.
+                                type: string
+                              positiveValue:
+                                description: |-
+                                  Positive class value.
+                                  Positive class value.
+                                type: string
+                              predictColumn:
+                                description: |-
+                                  Prediction column.
+                                  Prediction column.
+                                type: string
+                              predictColumnType:
+                                description: |-
+                                  Prediction column type.
+                                  Prediction column type.
+                                type: string
+                              protectionValue:
+                                description: |-
+                                  Protection group.
+                                  Protection group.
+                                type: string
+                              timestampColumn:
+                                description: |-
+                                  Timestamp column.
+                                  Timestamp column.
+                                type: string
+                              timestampColumnType:
+                                description: |-
+                                  Timestamp column type.
+                                  Timestamp column type.
+                                type: string
+                            type: object
+                          type: array
+                        monitorType:
+                          description: |-
+                            Monitor type 2. Associated production scheduling, 3. Offline periodic detection.
+                            Monitor type `2`. Associated production scheduling, `3`. Offline periodic detection.
+                          type: number
+                        ruleGroupName:
+                          description: |-
+                            Monitor task name.
+                            Monitor task name.
+                          type: string
+                        ruleId:
+                          description: |-
+                            Rule ID.
+                            Rule ID.
+                          type: number
+                        ruleName:
+                          description: |-
+                            Rule name.
+                            Rule name.
+                          type: string
+                        scheduleTimeZone:
+                          description: |-
+                            Time zone, default is UTC+8.
+                            Time zone, default is UTC+8.
+                          type: string
+                        schemaName:
+                          description: |-
+                            Schema name.
+                            Schema name.
+                          type: string
+                        startTime:
+                          description: |-
+                            Cycle start time, required when MonitorType=3.
+                            Cycle start time, required when MonitorType=3.
+                          type: string
+                        tableName:
+                          description: |-
+                            Table name.
+                            Table name.
+                          type: string
+                        taskAction:
+                          description: |-
+                            Time specification, mainly used for week/month scheduling cycle tasks. For week scheduling cycle: means specifying which day of the week to run, multiple options separated by English commas, can fill 1,2...7, representing Sunday, Monday...Saturday respectively, for example fill "1,2", means execute on Sunday and Monday; For month scheduling cycle: means specifying which day of the month to run, multiple options separated by English commas, can fill 1,2,...,31, representing 1st, 2nd...31st respectively, for example fill "1,2", means execute on 1st and 2nd of each month.
+                            Time specification, mainly used for week/month scheduling cycle tasks. For week scheduling cycle: means specifying which day of the week to run, multiple options separated by English commas, can fill 1,2...7, representing Sunday, Monday...Saturday respectively, for example fill "1,2", means execute on Sunday and Monday; For month scheduling cycle: means specifying which day of the month to run, multiple options separated by English commas, can fill 1,2,...,31, representing 1st, 2nd...31st respectively, for example fill "1,2", means execute on 1st and 2nd of each month.
+                          type: string
+                        tasks:
+                          description: |-
+                            Associated production scheduling task list, required when MonitorType=2.
+                            Associated production scheduling task list, required when MonitorType=2.
+                          items:
+                            properties:
+                              cycleType:
+                                description: |-
+                                  Scheduling cycle type, required when MonitorType=3, specific values: I: Schedule by minute; H: Schedule by hour; D: Schedule by day; W: Schedule by week; M: Schedule by month.
+                                  Production scheduling task cycle type.
+                                type: number
+                              inChargeIdList:
+                                description: |-
+                                  Person in charge ID.
+                                  Person in charge ID.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              inChargeNameList:
+                                description: |-
+                                  Person in charge name.
+                                  Person in charge name.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              scheduleTimeZone:
+                                description: |-
+                                  Time zone, default is UTC+8.
+                                  Time zone.
+                                type: string
+                              taskId:
+                                description: |-
+                                  Production scheduling task ID.
+                                  Production scheduling task ID.
+                                type: string
+                              taskName:
+                                description: |-
+                                  Production scheduling task name.
+                                  Production scheduling task name.
+                                type: string
+                              taskType:
+                                description: |-
+                                  Production task type.
+                                  Production task type.
+                                type: string
+                              workflowId:
+                                description: |-
+                                  Production scheduling task workflow ID.
+                                  Production scheduling task workflow ID.
+                                type: string
+                            type: object
+                          type: array
+                        triggerTypes:
+                          description: |-
+                            Trigger type, mainly used for "Associated production scheduling" (MonitorType=2) monitoring tasks, optional values: CYCLE: Periodic scheduling; MAKE_UP: Backfill; RERUN: Rerun.
+                            Trigger type, mainly used for "Associated production scheduling" (MonitorType=2) monitoring tasks, optional values: `CYCLE`: Periodic scheduling; `MAKE_UP`: Backfill; `RERUN`: Rerun.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  projectId:
+                    description: |-
+                      Project ID.
+                      Project ID.
+                    type: string
+                  ruleGroupExecStrategyBoList:
+                    description: |-
+                      Task parameters.
+                      Task parameters.
+                    items:
+                      properties:
+                        catalogName:
+                          description: |-
+                            Data catalog name, defaults to DataLakeCatalog if not filled (this parameter is invalid when updating quality monitoring).
+                            Data catalog name, defaults to DataLakeCatalog if not filled (this parameter is invalid when updating quality monitoring).
+                          type: string
+                        cycleStep:
+                          description: |-
+                            Interval, required when MonitorType=3, indicates the interval time of periodic tasks; Week/Month/Day tasks can choose: 1; Minute tasks can choose: 10, 20, 30; Hour tasks can choose: 1, 2, 3, 4, 6, 8, 12.
+                            Interval, required when MonitorType=3, indicates the interval time of periodic tasks; Week/Month/Day tasks can choose: `1`; Minute tasks can choose: `10`, `20`, `30`; Hour tasks can choose: `1`, `2`, `3`, `4`, `6`, `8`, `12`.
+                          type: number
+                        cycleType:
+                          description: |-
+                            Scheduling cycle type, required when MonitorType=3, specific values: I: Schedule by minute; H: Schedule by hour; D: Schedule by day; W: Schedule by week; M: Schedule by month.
+                            Scheduling cycle type, required when MonitorType=3, specific values: `I`: Schedule by minute; `H`: Schedule by hour; `D`: Schedule by day; `W`: Schedule by week; `M`: Schedule by month.
+                          type: string
+                        databaseName:
+                          description: |-
+                            Database name.
+                            Database name.
+                          type: string
+                        datasourceId:
+                          description: |-
+                            Data source ID.
+                            Data source ID.
+                          type: string
+                        delayTime:
+                          description: |-
+                            Delayed scheduling time, required when MonitorType=3, mainly used for day/week/month tasks, measured in minutes. For example, if a day task needs to be delayed to 02:00, this field value is 120, indicating a delay of 2 hours (120 minutes). For hour/minute tasks, this field is meaningless, fill in fixed value 0, otherwise field validation will fail.
+                            Delayed scheduling time, required when MonitorType=3, mainly used for day/week/month tasks, measured in minutes. For example, if a day task needs to be delayed to 02:00, this field value is 120, indicating a delay of 2 hours (120 minutes). For hour/minute tasks, this field is meaningless, fill in fixed value 0, otherwise field validation will fail.
+                          type: number
+                        description:
+                          description: |-
+                            Task description.
+                            Task description.
+                          type: string
+                        dlcGroupName:
+                          description: |-
+                            When data source is DLC, corresponds to DLC resource group. According to the DLC engine name filled in ExecQueue, select the resource group under the corresponding engine.
+                            When data source is DLC, corresponds to DLC resource group. According to the DLC engine name filled in ExecQueue, select the resource group under the corresponding engine.
+                          type: string
+                        endTime:
+                          description: |-
+                            Cycle end time, required when MonitorType=3.
+                            Cycle end time, required when MonitorType=3.
+                          type: string
+                        engineParam:
+                          description: |-
+                            Engine parameters.
+                            Engine parameters.
+                          type: string
+                        execEngineType:
+                          description: |-
+                            Running execution engine, if not passed, will request the default execution engine under this data source.
+                            Running execution engine, if not passed, will request the default execution engine under this data source.
+                          type: string
+                        execPlan:
+                          description: |-
+                            Execution plan.
+                            Execution plan.
+                          type: string
+                        execQueue:
+                          description: |-
+                            Compute queue, required when data source is HIVE, ICEBERG, DLC. When data source is DLC, this field should be filled with DLC data engine name.
+                            Compute queue, required when data source is HIVE, ICEBERG, DLC. When data source is DLC, this field should be filled with DLC data engine name.
+                          type: string
+                        executorGroupId:
+                          description: |-
+                            Execution resource group ID.
+                            Execution resource group ID.
+                          type: string
+                        executorGroupName:
+                          description: |-
+                            Execution resource group name.
+                            Execution resource group name.
+                          type: string
+                        groupConfig:
+                          description: |-
+                            Task monitoring parameters.
+                            Task monitoring parameters.
+                          items:
+                            properties:
+                              analysisType:
+                                description: |-
+                                  Analysis type, optional values: INFERENCE-inference table; TIME_SERIES-time series table; SNAPSHOT-snapshot table.
+                                  Analysis type, optional values: `INFERENCE`-inference table; `TIME_SERIES`-time series table; `SNAPSHOT`-snapshot table.
+                                type: string
+                              baseDb:
+                                description: |-
+                                  Base database.
+                                  Base database.
+                                type: string
+                              baseTable:
+                                description: |-
+                                  Base table.
+                                  Base table.
+                                type: string
+                              comparisonColumn:
+                                description: |-
+                                  Comparison column.
+                                  Comparison column.
+                                type: string
+                              comparisonColumnType:
+                                description: |-
+                                  Comparison column type.
+                                  Comparison column type.
+                                type: string
+                              featureColumn:
+                                description: |-
+                                  Feature column.
+                                  Feature column.
+                                type: string
+                              granularity:
+                                description: |-
+                                  Metric granularity.
+                                  Metric granularity.
+                                type: number
+                              granularityType:
+                                description: |-
+                                  Metric granularity unit.
+                                  Metric granularity unit.
+                                type: string
+                              labelColumn:
+                                description: |-
+                                  Label column.
+                                  Label column.
+                                type: string
+                              labelColumnType:
+                                description: |-
+                                  Label column type.
+                                  Label column type.
+                                type: string
+                              modelIdColumn:
+                                description: |-
+                                  Model ID column.
+                                  Model ID column.
+                                type: string
+                              modelIdColumnType:
+                                description: |-
+                                  Model ID column type.
+                                  Model ID column type.
+                                type: string
+                              modelMonitorType:
+                                description: |-
+                                  Model detection type, required when analysis type is inference table (INFERENCE), optional values: CLAASSIFICATION-classification; REGRESSION-regression.
+                                  Model detection type, required when analysis type is inference table (INFERENCE), optional values: `CLAASSIFICATION`-classification; `REGRESSION`-regression.
+                                type: string
+                              positiveValue:
+                                description: |-
+                                  Positive class value.
+                                  Positive class value.
+                                type: string
+                              predictColumn:
+                                description: |-
+                                  Prediction column.
+                                  Prediction column.
+                                type: string
+                              predictColumnType:
+                                description: |-
+                                  Prediction column type.
+                                  Prediction column type.
+                                type: string
+                              protectionValue:
+                                description: |-
+                                  Protection group.
+                                  Protection group.
+                                type: string
+                              timestampColumn:
+                                description: |-
+                                  Timestamp column.
+                                  Timestamp column.
+                                type: string
+                              timestampColumnType:
+                                description: |-
+                                  Timestamp column type.
+                                  Timestamp column type.
+                                type: string
+                            type: object
+                          type: array
+                        monitorType:
+                          description: |-
+                            Monitor type 2. Associated production scheduling, 3. Offline periodic detection.
+                            Monitor type `2`. Associated production scheduling, `3`. Offline periodic detection.
+                          type: number
+                        ruleGroupName:
+                          description: |-
+                            Monitor task name.
+                            Monitor task name.
+                          type: string
+                        ruleId:
+                          description: |-
+                            Rule ID.
+                            Rule ID.
+                          type: number
+                        ruleName:
+                          description: |-
+                            Rule name.
+                            Rule name.
+                          type: string
+                        scheduleTimeZone:
+                          description: |-
+                            Time zone, default is UTC+8.
+                            Time zone, default is UTC+8.
+                          type: string
+                        schemaName:
+                          description: |-
+                            Schema name.
+                            Schema name.
+                          type: string
+                        startTime:
+                          description: |-
+                            Cycle start time, required when MonitorType=3.
+                            Cycle start time, required when MonitorType=3.
+                          type: string
+                        tableName:
+                          description: |-
+                            Table name.
+                            Table name.
+                          type: string
+                        taskAction:
+                          description: |-
+                            Time specification, mainly used for week/month scheduling cycle tasks. For week scheduling cycle: means specifying which day of the week to run, multiple options separated by English commas, can fill 1,2...7, representing Sunday, Monday...Saturday respectively, for example fill "1,2", means execute on Sunday and Monday; For month scheduling cycle: means specifying which day of the month to run, multiple options separated by English commas, can fill 1,2,...,31, representing 1st, 2nd...31st respectively, for example fill "1,2", means execute on 1st and 2nd of each month.
+                            Time specification, mainly used for week/month scheduling cycle tasks. For week scheduling cycle: means specifying which day of the week to run, multiple options separated by English commas, can fill 1,2...7, representing Sunday, Monday...Saturday respectively, for example fill "1,2", means execute on Sunday and Monday; For month scheduling cycle: means specifying which day of the month to run, multiple options separated by English commas, can fill 1,2,...,31, representing 1st, 2nd...31st respectively, for example fill "1,2", means execute on 1st and 2nd of each month.
+                          type: string
+                        tasks:
+                          description: |-
+                            Associated production scheduling task list, required when MonitorType=2.
+                            Associated production scheduling task list, required when MonitorType=2.
+                          items:
+                            properties:
+                              cycleType:
+                                description: |-
+                                  Scheduling cycle type, required when MonitorType=3, specific values: I: Schedule by minute; H: Schedule by hour; D: Schedule by day; W: Schedule by week; M: Schedule by month.
+                                  Production scheduling task cycle type.
+                                type: number
+                              inChargeIdList:
+                                description: |-
+                                  Person in charge ID.
+                                  Person in charge ID.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              inChargeNameList:
+                                description: |-
+                                  Person in charge name.
+                                  Person in charge name.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              scheduleTimeZone:
+                                description: |-
+                                  Time zone, default is UTC+8.
+                                  Time zone.
+                                type: string
+                              taskId:
+                                description: |-
+                                  Production scheduling task ID.
+                                  Production scheduling task ID.
+                                type: string
+                              taskName:
+                                description: |-
+                                  Production scheduling task name.
+                                  Production scheduling task name.
+                                type: string
+                              taskType:
+                                description: |-
+                                  Production task type.
+                                  Production task type.
+                                type: string
+                              workflowId:
+                                description: |-
+                                  Production scheduling task workflow ID.
+                                  Production scheduling task workflow ID.
+                                type: string
+                            type: object
+                          type: array
+                        triggerTypes:
+                          description: |-
+                            Trigger type, mainly used for "Associated production scheduling" (MonitorType=2) monitoring tasks, optional values: CYCLE: Periodic scheduling; MAKE_UP: Backfill; RERUN: Rerun.
+                            Trigger type, mainly used for "Associated production scheduling" (MonitorType=2) monitoring tasks, optional values: `CYCLE`: Periodic scheduling; `MAKE_UP`: Backfill; `RERUN`: Rerun.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.projectId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.projectId)
+                || (has(self.initProvider) && has(self.initProvider.projectId))'
+            - message: spec.forProvider.ruleGroupExecStrategyBoList is a required
+                parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.ruleGroupExecStrategyBoList)
+                || (has(self.initProvider) && has(self.initProvider.ruleGroupExecStrategyBoList))'
+          status:
+            description: QualityRuleGroupStatus defines the observed state of QualityRuleGroup.
+            properties:
+              atProvider:
+                properties:
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  projectId:
+                    description: |-
+                      Project ID.
+                      Project ID.
+                    type: string
+                  ruleGroupExecStrategyBoList:
+                    description: |-
+                      Task parameters.
+                      Task parameters.
+                    items:
+                      properties:
+                        catalogName:
+                          description: |-
+                            Data catalog name, defaults to DataLakeCatalog if not filled (this parameter is invalid when updating quality monitoring).
+                            Data catalog name, defaults to DataLakeCatalog if not filled (this parameter is invalid when updating quality monitoring).
+                          type: string
+                        cycleStep:
+                          description: |-
+                            Interval, required when MonitorType=3, indicates the interval time of periodic tasks; Week/Month/Day tasks can choose: 1; Minute tasks can choose: 10, 20, 30; Hour tasks can choose: 1, 2, 3, 4, 6, 8, 12.
+                            Interval, required when MonitorType=3, indicates the interval time of periodic tasks; Week/Month/Day tasks can choose: `1`; Minute tasks can choose: `10`, `20`, `30`; Hour tasks can choose: `1`, `2`, `3`, `4`, `6`, `8`, `12`.
+                          type: number
+                        cycleType:
+                          description: |-
+                            Scheduling cycle type, required when MonitorType=3, specific values: I: Schedule by minute; H: Schedule by hour; D: Schedule by day; W: Schedule by week; M: Schedule by month.
+                            Scheduling cycle type, required when MonitorType=3, specific values: `I`: Schedule by minute; `H`: Schedule by hour; `D`: Schedule by day; `W`: Schedule by week; `M`: Schedule by month.
+                          type: string
+                        databaseName:
+                          description: |-
+                            Database name.
+                            Database name.
+                          type: string
+                        datasourceId:
+                          description: |-
+                            Data source ID.
+                            Data source ID.
+                          type: string
+                        delayTime:
+                          description: |-
+                            Delayed scheduling time, required when MonitorType=3, mainly used for day/week/month tasks, measured in minutes. For example, if a day task needs to be delayed to 02:00, this field value is 120, indicating a delay of 2 hours (120 minutes). For hour/minute tasks, this field is meaningless, fill in fixed value 0, otherwise field validation will fail.
+                            Delayed scheduling time, required when MonitorType=3, mainly used for day/week/month tasks, measured in minutes. For example, if a day task needs to be delayed to 02:00, this field value is 120, indicating a delay of 2 hours (120 minutes). For hour/minute tasks, this field is meaningless, fill in fixed value 0, otherwise field validation will fail.
+                          type: number
+                        description:
+                          description: |-
+                            Task description.
+                            Task description.
+                          type: string
+                        dlcGroupName:
+                          description: |-
+                            When data source is DLC, corresponds to DLC resource group. According to the DLC engine name filled in ExecQueue, select the resource group under the corresponding engine.
+                            When data source is DLC, corresponds to DLC resource group. According to the DLC engine name filled in ExecQueue, select the resource group under the corresponding engine.
+                          type: string
+                        endTime:
+                          description: |-
+                            Cycle end time, required when MonitorType=3.
+                            Cycle end time, required when MonitorType=3.
+                          type: string
+                        engineParam:
+                          description: |-
+                            Engine parameters.
+                            Engine parameters.
+                          type: string
+                        execEngineType:
+                          description: |-
+                            Running execution engine, if not passed, will request the default execution engine under this data source.
+                            Running execution engine, if not passed, will request the default execution engine under this data source.
+                          type: string
+                        execPlan:
+                          description: |-
+                            Execution plan.
+                            Execution plan.
+                          type: string
+                        execQueue:
+                          description: |-
+                            Compute queue, required when data source is HIVE, ICEBERG, DLC. When data source is DLC, this field should be filled with DLC data engine name.
+                            Compute queue, required when data source is HIVE, ICEBERG, DLC. When data source is DLC, this field should be filled with DLC data engine name.
+                          type: string
+                        executorGroupId:
+                          description: |-
+                            Execution resource group ID.
+                            Execution resource group ID.
+                          type: string
+                        executorGroupName:
+                          description: |-
+                            Execution resource group name.
+                            Execution resource group name.
+                          type: string
+                        groupConfig:
+                          description: |-
+                            Task monitoring parameters.
+                            Task monitoring parameters.
+                          items:
+                            properties:
+                              analysisType:
+                                description: |-
+                                  Analysis type, optional values: INFERENCE-inference table; TIME_SERIES-time series table; SNAPSHOT-snapshot table.
+                                  Analysis type, optional values: `INFERENCE`-inference table; `TIME_SERIES`-time series table; `SNAPSHOT`-snapshot table.
+                                type: string
+                              baseDb:
+                                description: |-
+                                  Base database.
+                                  Base database.
+                                type: string
+                              baseTable:
+                                description: |-
+                                  Base table.
+                                  Base table.
+                                type: string
+                              comparisonColumn:
+                                description: |-
+                                  Comparison column.
+                                  Comparison column.
+                                type: string
+                              comparisonColumnType:
+                                description: |-
+                                  Comparison column type.
+                                  Comparison column type.
+                                type: string
+                              featureColumn:
+                                description: |-
+                                  Feature column.
+                                  Feature column.
+                                type: string
+                              granularity:
+                                description: |-
+                                  Metric granularity.
+                                  Metric granularity.
+                                type: number
+                              granularityType:
+                                description: |-
+                                  Metric granularity unit.
+                                  Metric granularity unit.
+                                type: string
+                              labelColumn:
+                                description: |-
+                                  Label column.
+                                  Label column.
+                                type: string
+                              labelColumnType:
+                                description: |-
+                                  Label column type.
+                                  Label column type.
+                                type: string
+                              modelIdColumn:
+                                description: |-
+                                  Model ID column.
+                                  Model ID column.
+                                type: string
+                              modelIdColumnType:
+                                description: |-
+                                  Model ID column type.
+                                  Model ID column type.
+                                type: string
+                              modelMonitorType:
+                                description: |-
+                                  Model detection type, required when analysis type is inference table (INFERENCE), optional values: CLAASSIFICATION-classification; REGRESSION-regression.
+                                  Model detection type, required when analysis type is inference table (INFERENCE), optional values: `CLAASSIFICATION`-classification; `REGRESSION`-regression.
+                                type: string
+                              positiveValue:
+                                description: |-
+                                  Positive class value.
+                                  Positive class value.
+                                type: string
+                              predictColumn:
+                                description: |-
+                                  Prediction column.
+                                  Prediction column.
+                                type: string
+                              predictColumnType:
+                                description: |-
+                                  Prediction column type.
+                                  Prediction column type.
+                                type: string
+                              protectionValue:
+                                description: |-
+                                  Protection group.
+                                  Protection group.
+                                type: string
+                              timestampColumn:
+                                description: |-
+                                  Timestamp column.
+                                  Timestamp column.
+                                type: string
+                              timestampColumnType:
+                                description: |-
+                                  Timestamp column type.
+                                  Timestamp column type.
+                                type: string
+                            type: object
+                          type: array
+                        monitorType:
+                          description: |-
+                            Monitor type 2. Associated production scheduling, 3. Offline periodic detection.
+                            Monitor type `2`. Associated production scheduling, `3`. Offline periodic detection.
+                          type: number
+                        ruleGroupId:
+                          description: |-
+                            Monitor task ID, required when editing monitor tasks.
+                            Monitor task ID, required when editing monitor tasks.
+                          type: number
+                        ruleGroupName:
+                          description: |-
+                            Monitor task name.
+                            Monitor task name.
+                          type: string
+                        ruleId:
+                          description: |-
+                            Rule ID.
+                            Rule ID.
+                          type: number
+                        ruleName:
+                          description: |-
+                            Rule name.
+                            Rule name.
+                          type: string
+                        scheduleTimeZone:
+                          description: |-
+                            Time zone, default is UTC+8.
+                            Time zone, default is UTC+8.
+                          type: string
+                        schemaName:
+                          description: |-
+                            Schema name.
+                            Schema name.
+                          type: string
+                        startTime:
+                          description: |-
+                            Cycle start time, required when MonitorType=3.
+                            Cycle start time, required when MonitorType=3.
+                          type: string
+                        tableName:
+                          description: |-
+                            Table name.
+                            Table name.
+                          type: string
+                        taskAction:
+                          description: |-
+                            Time specification, mainly used for week/month scheduling cycle tasks. For week scheduling cycle: means specifying which day of the week to run, multiple options separated by English commas, can fill 1,2...7, representing Sunday, Monday...Saturday respectively, for example fill "1,2", means execute on Sunday and Monday; For month scheduling cycle: means specifying which day of the month to run, multiple options separated by English commas, can fill 1,2,...,31, representing 1st, 2nd...31st respectively, for example fill "1,2", means execute on 1st and 2nd of each month.
+                            Time specification, mainly used for week/month scheduling cycle tasks. For week scheduling cycle: means specifying which day of the week to run, multiple options separated by English commas, can fill 1,2...7, representing Sunday, Monday...Saturday respectively, for example fill "1,2", means execute on Sunday and Monday; For month scheduling cycle: means specifying which day of the month to run, multiple options separated by English commas, can fill 1,2,...,31, representing 1st, 2nd...31st respectively, for example fill "1,2", means execute on 1st and 2nd of each month.
+                          type: string
+                        tasks:
+                          description: |-
+                            Associated production scheduling task list, required when MonitorType=2.
+                            Associated production scheduling task list, required when MonitorType=2.
+                          items:
+                            properties:
+                              cycleType:
+                                description: |-
+                                  Scheduling cycle type, required when MonitorType=3, specific values: I: Schedule by minute; H: Schedule by hour; D: Schedule by day; W: Schedule by week; M: Schedule by month.
+                                  Production scheduling task cycle type.
+                                type: number
+                              inChargeIdList:
+                                description: |-
+                                  Person in charge ID.
+                                  Person in charge ID.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              inChargeNameList:
+                                description: |-
+                                  Person in charge name.
+                                  Person in charge name.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              scheduleTimeZone:
+                                description: |-
+                                  Time zone, default is UTC+8.
+                                  Time zone.
+                                type: string
+                              taskId:
+                                description: |-
+                                  Production scheduling task ID.
+                                  Production scheduling task ID.
+                                type: string
+                              taskName:
+                                description: |-
+                                  Production scheduling task name.
+                                  Production scheduling task name.
+                                type: string
+                              taskType:
+                                description: |-
+                                  Production task type.
+                                  Production task type.
+                                type: string
+                              workflowId:
+                                description: |-
+                                  Production scheduling task workflow ID.
+                                  Production scheduling task workflow ID.
+                                type: string
+                            type: object
+                          type: array
+                        triggerTypes:
+                          description: |-
+                            Trigger type, mainly used for "Associated production scheduling" (MonitorType=2) monitoring tasks, optional values: CYCLE: Periodic scheduling; MAKE_UP: Backfill; RERUN: Rerun.
+                            Trigger type, mainly used for "Associated production scheduling" (MonitorType=2) monitoring tasks, optional values: `CYCLE`: Periodic scheduling; `MAKE_UP`: Backfill; `RERUN`: Rerun.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
