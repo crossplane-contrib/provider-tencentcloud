@@ -1,8 +1,8 @@
 apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
-kind: TargetGroupAttachments
+kind: TargetGroupAttachmentSet
 metadata:
   annotations:
-    meta.upbound.io/example-id: clb/v1alpha1/targetgroupattachments
+    meta.upbound.io/example-id: clb/v1alpha1/targetgroupattachmentset
   labels:
     testing.upbound.io/example-name: target_group_attachments
   name: target-group-attachments

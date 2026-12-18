@@ -70,7 +70,7 @@ func (tr *TargetGroup) Hub() {}
 func (tr *TargetGroupAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *TargetGroupAttachments) Hub() {}
+func (tr *TargetGroupAttachmentSet) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TargetGroupInstanceAttachment) Hub() {}

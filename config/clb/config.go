@@ -134,6 +134,11 @@ func Configure(p *config.Provider) {
 		}
 	})
 
+	p.AddResourceConfigurator("tencentcloud_clb_target_group_attachments", func(r *config.Resource) {
+		r.ShortGroup = shortGroupClb
+		r.Kind = "TargetGroupAttachmentSet"
+	})
+
 	p.AddResourceConfigurator("tencentcloud_clb_target_group_instance_attachment", func(r *config.Resource) {
 		r.ShortGroup = shortGroupClb
 		r.Kind = "TargetGroupInstanceAttachment"

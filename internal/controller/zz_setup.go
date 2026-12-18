@@ -253,7 +253,7 @@ import (
 	snatip "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/snatip"
 	targetgroup "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroup"
 	targetgroupattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupattachment"
-	targetgroupattachments "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupattachments"
+	targetgroupattachmentset "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupattachmentset"
 	targetgroupinstanceattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupinstanceattachment"
 	account "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clickhouse/account"
 	accountpermission "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clickhouse/accountpermission"
@@ -1670,7 +1670,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		snatip.Setup,
 		targetgroup.Setup,
 		targetgroupattachment.Setup,
-		targetgroupattachments.Setup,
+		targetgroupattachmentset.Setup,
 		targetgroupinstanceattachment.Setup,
 		account.Setup,
 		accountpermission.Setup,

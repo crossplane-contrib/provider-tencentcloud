@@ -74,7 +74,7 @@ type AssociationsParameters struct {
 	TargetGroupID *string `json:"targetGroupId,omitempty" tf:"target_group_id,omitempty"`
 }
 
-type TargetGroupAttachmentsInitParameters struct {
+type TargetGroupAttachmentSetInitParameters struct {
 
 	// Association array, the combination cannot exceed 20.
 	// Association array, the combination cannot exceed 20.
@@ -89,7 +89,7 @@ type TargetGroupAttachmentsInitParameters struct {
 	TargetGroupID *string `json:"targetGroupId,omitempty" tf:"target_group_id,omitempty"`
 }
 
-type TargetGroupAttachmentsObservation struct {
+type TargetGroupAttachmentSetObservation struct {
 
 	// Association array, the combination cannot exceed 20.
 	// Association array, the combination cannot exceed 20.
@@ -107,7 +107,7 @@ type TargetGroupAttachmentsObservation struct {
 	TargetGroupID *string `json:"targetGroupId,omitempty" tf:"target_group_id,omitempty"`
 }
 
-type TargetGroupAttachmentsParameters struct {
+type TargetGroupAttachmentSetParameters struct {
 
 	// Association array, the combination cannot exceed 20.
 	// Association array, the combination cannot exceed 20.
@@ -125,10 +125,10 @@ type TargetGroupAttachmentsParameters struct {
 	TargetGroupID *string `json:"targetGroupId,omitempty" tf:"target_group_id,omitempty"`
 }
 
-// TargetGroupAttachmentsSpec defines the desired state of TargetGroupAttachments
-type TargetGroupAttachmentsSpec struct {
+// TargetGroupAttachmentSetSpec defines the desired state of TargetGroupAttachmentSet
+type TargetGroupAttachmentSetSpec struct {
 	v1.ResourceSpec `json:",inline"`
-	ForProvider     TargetGroupAttachmentsParameters `json:"forProvider"`
+	ForProvider     TargetGroupAttachmentSetParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -139,50 +139,50 @@ type TargetGroupAttachmentsSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider TargetGroupAttachmentsInitParameters `json:"initProvider,omitempty"`
+	InitProvider TargetGroupAttachmentSetInitParameters `json:"initProvider,omitempty"`
 }
 
-// TargetGroupAttachmentsStatus defines the observed state of TargetGroupAttachments.
-type TargetGroupAttachmentsStatus struct {
+// TargetGroupAttachmentSetStatus defines the observed state of TargetGroupAttachmentSet.
+type TargetGroupAttachmentSetStatus struct {
 	v1.ResourceStatus `json:",inline"`
-	AtProvider        TargetGroupAttachmentsObservation `json:"atProvider,omitempty"`
+	AtProvider        TargetGroupAttachmentSetObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TargetGroupAttachments is the Schema for the TargetGroupAttachmentss API. Provides a resource to create a clb target_group_attachments
+// TargetGroupAttachmentSet is the Schema for the TargetGroupAttachmentSets API. Provides a resource to create a clb target_group_attachments
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"
 // +kubebuilder:printcolumn:name="AGE",type="date",JSONPath=".metadata.creationTimestamp"
 // +kubebuilder:resource:scope=Cluster,categories={crossplane,managed,tencentcloud}
-type TargetGroupAttachments struct {
+type TargetGroupAttachmentSet struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.associations) || (has(self.initProvider) && has(self.initProvider.associations))",message="spec.forProvider.associations is a required parameter"
-	Spec   TargetGroupAttachmentsSpec   `json:"spec"`
-	Status TargetGroupAttachmentsStatus `json:"status,omitempty"`
+	Spec   TargetGroupAttachmentSetSpec   `json:"spec"`
+	Status TargetGroupAttachmentSetStatus `json:"status,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 
-// TargetGroupAttachmentsList contains a list of TargetGroupAttachmentss
-type TargetGroupAttachmentsList struct {
+// TargetGroupAttachmentSetList contains a list of TargetGroupAttachmentSets
+type TargetGroupAttachmentSetList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []TargetGroupAttachments `json:"items"`
+	Items           []TargetGroupAttachmentSet `json:"items"`
 }
 
 // Repository type metadata.
 var (
-	TargetGroupAttachments_Kind             = "TargetGroupAttachments"
-	TargetGroupAttachments_GroupKind        = schema.GroupKind{Group: CRDGroup, Kind: TargetGroupAttachments_Kind}.String()
-	TargetGroupAttachments_KindAPIVersion   = TargetGroupAttachments_Kind + "." + CRDGroupVersion.String()
-	TargetGroupAttachments_GroupVersionKind = CRDGroupVersion.WithKind(TargetGroupAttachments_Kind)
+	TargetGroupAttachmentSet_Kind             = "TargetGroupAttachmentSet"
+	TargetGroupAttachmentSet_GroupKind        = schema.GroupKind{Group: CRDGroup, Kind: TargetGroupAttachmentSet_Kind}.String()
+	TargetGroupAttachmentSet_KindAPIVersion   = TargetGroupAttachmentSet_Kind + "." + CRDGroupVersion.String()
+	TargetGroupAttachmentSet_GroupVersionKind = CRDGroupVersion.WithKind(TargetGroupAttachmentSet_Kind)
 )
 
 func init() {
-	SchemeBuilder.Register(&TargetGroupAttachments{}, &TargetGroupAttachmentsList{})
+	SchemeBuilder.Register(&TargetGroupAttachmentSet{}, &TargetGroupAttachmentSetList{})
 }

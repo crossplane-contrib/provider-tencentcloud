@@ -12,10 +12,10 @@ spec:
     - crossplane
     - managed
     - tencentcloud
-    kind: TargetGroupAttachments
-    listKind: TargetGroupAttachmentsList
+    kind: TargetGroupAttachment
+    listKind: TargetGroupAttachmentList
     plural: targetgroupattachments
-    singular: targetgroupattachments
+    singular: targetgroupattachment
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -34,8 +34,9 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: TargetGroupAttachments is the Schema for the TargetGroupAttachmentss
-          API. Provides a resource to create a clb target_group_attachments
+        description: TargetGroupAttachment is the Schema for the TargetGroupAttachments
+          API. Provides a resource to create a CLB target group attachment is bound
+          to the load balancing listener or forwarding rule.
         properties:
           apiVersion:
             description: |-
@@ -55,7 +56,7 @@ spec:
           metadata:
             type: object
           spec:
-            description: TargetGroupAttachmentsSpec defines the desired state of TargetGroupAttachments
+            description: TargetGroupAttachmentSpec defines the desired state of TargetGroupAttachment
             properties:
               deletionPolicy:
                 default: Delete
@@ -73,44 +74,322 @@ spec:
                 type: string
               forProvider:
                 properties:
-                  associations:
+                  clbId:
                     description: |-
-                      Association array, the combination cannot exceed 20.
-                      Association array, the combination cannot exceed 20.
-                    items:
-                      properties:
-                        listenerId:
-                          description: |-
-                            Listener ID.
-                            Listener ID.
-                          type: string
-                        loadBalancerId:
-                          description: |-
-                            CLB instance ID, (load_balancer_id and target_group_id require at least one).
-                            CLB instance ID, when the binding target is target group, load_balancer_id in associations is required.
-                          type: string
-                        locationId:
-                          description: |-
-                            Forwarding rule ID.
-                            Forwarding rule ID.
-                          type: string
-                        targetGroupId:
-                          description: |-
-                            Target group ID, (load_balancer_id and target_group_id require at least one).
-                            Target group ID, when the binding target is clb, the target_group_id in associations is required.
-                          type: string
-                      type: object
-                    type: array
-                  loadBalancerId:
-                    description: |-
-                      CLB instance ID, (load_balancer_id and target_group_id require at least one).
-                      CLB instance ID, (load_balancer_id and target_group_id require at least one).
+                      ID of the CLB.
+                      ID of the CLB.
                     type: string
+                  clbIdRef:
+                    description: Reference to a Instance to populate clbId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  clbIdSelector:
+                    description: Selector for a Instance to populate clbId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  listenerId:
+                    description: |-
+                      ID of the CLB listener.
+                      ID of the CLB listener.
+                    type: string
+                  listenerIdRef:
+                    description: Reference to a Listener to populate listenerId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  listenerIdSelector:
+                    description: Selector for a Listener to populate listenerId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  ruleId:
+                    description: |-
+                      ID of the CLB listener rule.
+                      ID of the CLB listener rule.
+                    type: string
+                  ruleIdRef:
+                    description: Reference to a ListenerRule to populate ruleId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  ruleIdSelector:
+                    description: Selector for a ListenerRule to populate ruleId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
                   targetGroupId:
                     description: |-
-                      Target group ID, (load_balancer_id and target_group_id require at least one).
-                      Target group ID, (load_balancer_id and target_group_id require at least one).
+                      ID of the CLB target group.
+                      ID of the CLB target group.
                     type: string
+                  targetGroupIdRef:
+                    description: Reference to a TargetGroup to populate targetGroupId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  targetGroupIdSelector:
+                    description: Selector for a TargetGroup to populate targetGroupId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
                 type: object
               initProvider:
                 description: |-
@@ -125,44 +404,322 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
-                  associations:
+                  clbId:
                     description: |-
-                      Association array, the combination cannot exceed 20.
-                      Association array, the combination cannot exceed 20.
-                    items:
-                      properties:
-                        listenerId:
-                          description: |-
-                            Listener ID.
-                            Listener ID.
-                          type: string
-                        loadBalancerId:
-                          description: |-
-                            CLB instance ID, (load_balancer_id and target_group_id require at least one).
-                            CLB instance ID, when the binding target is target group, load_balancer_id in associations is required.
-                          type: string
-                        locationId:
-                          description: |-
-                            Forwarding rule ID.
-                            Forwarding rule ID.
-                          type: string
-                        targetGroupId:
-                          description: |-
-                            Target group ID, (load_balancer_id and target_group_id require at least one).
-                            Target group ID, when the binding target is clb, the target_group_id in associations is required.
-                          type: string
-                      type: object
-                    type: array
-                  loadBalancerId:
-                    description: |-
-                      CLB instance ID, (load_balancer_id and target_group_id require at least one).
-                      CLB instance ID, (load_balancer_id and target_group_id require at least one).
+                      ID of the CLB.
+                      ID of the CLB.
                     type: string
+                  clbIdRef:
+                    description: Reference to a Instance to populate clbId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  clbIdSelector:
+                    description: Selector for a Instance to populate clbId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  listenerId:
+                    description: |-
+                      ID of the CLB listener.
+                      ID of the CLB listener.
+                    type: string
+                  listenerIdRef:
+                    description: Reference to a Listener to populate listenerId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  listenerIdSelector:
+                    description: Selector for a Listener to populate listenerId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  ruleId:
+                    description: |-
+                      ID of the CLB listener rule.
+                      ID of the CLB listener rule.
+                    type: string
+                  ruleIdRef:
+                    description: Reference to a ListenerRule to populate ruleId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  ruleIdSelector:
+                    description: Selector for a ListenerRule to populate ruleId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
                   targetGroupId:
                     description: |-
-                      Target group ID, (load_balancer_id and target_group_id require at least one).
-                      Target group ID, (load_balancer_id and target_group_id require at least one).
+                      ID of the CLB target group.
+                      ID of the CLB target group.
                     type: string
+                  targetGroupIdRef:
+                    description: Reference to a TargetGroup to populate targetGroupId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  targetGroupIdSelector:
+                    description: Selector for a TargetGroup to populate targetGroupId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
                 type: object
               managementPolicies:
                 default:
@@ -331,57 +888,34 @@ spec:
             required:
             - forProvider
             type: object
-            x-kubernetes-validations:
-            - message: spec.forProvider.associations is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.associations)
-                || (has(self.initProvider) && has(self.initProvider.associations))'
           status:
-            description: TargetGroupAttachmentsStatus defines the observed state of
-              TargetGroupAttachments.
+            description: TargetGroupAttachmentStatus defines the observed state of
+              TargetGroupAttachment.
             properties:
               atProvider:
                 properties:
-                  associations:
+                  clbId:
                     description: |-
-                      Association array, the combination cannot exceed 20.
-                      Association array, the combination cannot exceed 20.
-                    items:
-                      properties:
-                        listenerId:
-                          description: |-
-                            Listener ID.
-                            Listener ID.
-                          type: string
-                        loadBalancerId:
-                          description: |-
-                            CLB instance ID, (load_balancer_id and target_group_id require at least one).
-                            CLB instance ID, when the binding target is target group, load_balancer_id in associations is required.
-                          type: string
-                        locationId:
-                          description: |-
-                            Forwarding rule ID.
-                            Forwarding rule ID.
-                          type: string
-                        targetGroupId:
-                          description: |-
-                            Target group ID, (load_balancer_id and target_group_id require at least one).
-                            Target group ID, when the binding target is clb, the target_group_id in associations is required.
-                          type: string
-                      type: object
-                    type: array
+                      ID of the CLB.
+                      ID of the CLB.
+                    type: string
                   id:
                     description: ID of the resource.
                     type: string
-                  loadBalancerId:
+                  listenerId:
                     description: |-
-                      CLB instance ID, (load_balancer_id and target_group_id require at least one).
-                      CLB instance ID, (load_balancer_id and target_group_id require at least one).
+                      ID of the CLB listener.
+                      ID of the CLB listener.
+                    type: string
+                  ruleId:
+                    description: |-
+                      ID of the CLB listener rule.
+                      ID of the CLB listener rule.
                     type: string
                   targetGroupId:
                     description: |-
-                      Target group ID, (load_balancer_id and target_group_id require at least one).
-                      Target group ID, (load_balancer_id and target_group_id require at least one).
+                      ID of the CLB target group.
+                      ID of the CLB target group.
                     type: string
                 type: object
               conditions:
