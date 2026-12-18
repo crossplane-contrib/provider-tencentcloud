@@ -13,6 +13,9 @@ func (tr *AppConfig) Hub() {}
 func (tr *Application) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ApplicationService) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Environment) Hub() {}
 
 // Hub marks this type as a conversion hub.

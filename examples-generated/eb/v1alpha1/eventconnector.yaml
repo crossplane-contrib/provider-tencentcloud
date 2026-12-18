@@ -1,0 +1,76 @@
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventConnector
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventconnector
+  labels:
+    testing.upbound.io/example-name: event_connector
+  name: event-connector
+spec:
+  forProvider:
+    connectionDescription:
+    - ckafkaParams:
+      - offset: latest
+        topicName: dasdasd
+      resourceDescription: qcs::ckafka:ap-guangzhou:uin/${local.uin}:ckafkaId/uin/${local.uin}/${local.ckafka_id}
+    connectionName: tf-event-connector
+    description: event connector desc1
+    enable: true
+    eventBusId: ${tencentcloud_eb_event_bus.foo.id}
+    type: ckafka
+
+---
+
+apiVersion: kafka.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventconnector
+  labels:
+    testing.upbound.io/example-name: kafka_instance
+  name: kafka-instance
+spec:
+  forProvider:
+    config:
+    - autoCreateTopicEnable: true
+      defaultNumPartitions: 3
+      defaultReplicationFactor: 3
+    diskSize: 500
+    diskType: CLOUD_BASIC
+    dynamicRetentionConfig:
+    - enable: 1
+    instanceName: ckafka-instance-maz-tf-test
+    kafkaVersion: 1.1.1
+    msgRetentionTime: 1300
+    multiZoneFlag: true
+    period: 1
+    renewFlag: 0
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    zoneId: 100003
+    zoneIds:
+    - 100003
+    - 100006
+
+---
+
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventBus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventconnector
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: event bus desc
+    enableStore: false
+    eventBusName: tf-event_bus
+    saveDays: 1
+    tags:
+      createdBy: terraform

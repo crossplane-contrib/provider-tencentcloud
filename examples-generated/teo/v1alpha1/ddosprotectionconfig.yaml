@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: DdosProtectionConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/ddosprotectionconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ddosProtection:
+    - protectionOption: protect_all_domains
+    zoneId: zone-3edjdliiw3he

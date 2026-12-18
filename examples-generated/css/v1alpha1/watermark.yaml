@@ -1,0 +1,16 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: Watermark
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/watermark
+  labels:
+    testing.upbound.io/example-name: watermark
+  name: watermark
+spec:
+  forProvider:
+    height: 0
+    pictureUrl: picture_url
+    watermarkName: watermark_name
+    width: 0
+    xPosition: 0
+    yPosition: 0

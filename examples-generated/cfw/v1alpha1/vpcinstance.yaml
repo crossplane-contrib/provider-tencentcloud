@@ -1,0 +1,26 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: VPCInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/vpcinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    fwVpcCidr: auto
+    mode: 0
+    name: tf_example
+    switchMode: 1
+    vpcFwInstances:
+    - fwDeploy:
+      - crossAZone: 1
+        deployRegion: ap-guangzhou
+        width: 1024
+        zoneSet:
+        - ap-guangzhou-6
+        - ap-guangzhou-7
+      name: fw_ins_example
+      vpcIds:
+      - vpc-291vnoeu
+      - vpc-39ixq9ci

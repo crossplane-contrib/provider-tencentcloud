@@ -1,0 +1,15 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: ContentIdentifier
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/contentidentifier
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: example
+    planId: edgeone-6bzvsgjkfa9g
+    tags:
+    - tagKey: tagKey
+      tagValue: tagValue

@@ -1,0 +1,14 @@
+apiVersion: tdcpg.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdcpg/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: instance1
+  name: instance1
+spec:
+  forProvider:
+    clusterId: cluster_id
+    cpu: 1
+    instanceName: instance_name
+    memory: 1

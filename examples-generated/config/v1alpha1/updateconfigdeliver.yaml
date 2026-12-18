@@ -1,0 +1,16 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: UpdateConfigDeliver
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/updateconfigdeliver
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deliverContentType: 3
+    deliverName: tf-example-deliver
+    deliverPrefix: config
+    deliverType: COS
+    status: 1
+    targetArn: qcs::cos:ap-guangzhou:uin/100000005287:prefix/1307050748/my-config-bucket

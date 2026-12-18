@@ -7,6 +7,9 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *AccessKey) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Group) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -16,13 +19,34 @@ func (tr *GroupMembership) Hub() {}
 func (tr *GroupPolicyAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *MessageReceiver) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *MfaFlag) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *OidcSSO) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PolicyById) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Policy) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *PolicyVersion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RoleById) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Role) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RolePermissionBoundaryAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RolePolicyAttachmentById) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *RolePolicyAttachment) Hub() {}
@@ -34,7 +58,28 @@ func (tr *RoleSSO) Hub() {}
 func (tr *SAMLProvider) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ServiceLinkedRole) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SetPolicyVersionConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TagRoleAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UpdatePasswordRuleConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *User) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *UserPermissionBoundaryAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *UserPolicyAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UserSAMLConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UserWo) Hub() {}

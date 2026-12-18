@@ -1,0 +1,11 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: RestartKibanaOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/restartkibanaoperation
+  labels:
+    testing.upbound.io/example-name: restart_kibana_operation
+  name: restart-kibana-operation
+spec:
+  forProvider:
+    instanceId: es-xxxxxx

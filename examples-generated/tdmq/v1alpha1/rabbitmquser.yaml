@@ -1,0 +1,82 @@
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RabbitmqUser
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquser
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: desc.
+    instanceId: ${tencentcloud_tdmq_rabbitmq_vip_instance.example.id}
+    maxChannels: 3
+    maxConnections: 3
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    tags:
+    - management
+    - monitoring
+    - example
+    user: tf-example-user
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquser
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ap-guangzhou-6
+    cidrBlock: 10.0.20.0/28
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RabbitmqVipInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquser
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: true
+    clusterName: tf-example-rabbitmq-vip-instance
+    enableCreateDefaultHaMirrorQueue: false
+    nodeNum: 1
+    nodeSpec: rabbit-vip-basic-1
+    storageSize: 200
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    timeSpan: 1
+    vpcId: ${tencentcloud_vpc.vpc.id}
+    zoneIds:
+    - ${data.tencentcloud_availability_zones_by_product.zones.zones.0.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquser
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

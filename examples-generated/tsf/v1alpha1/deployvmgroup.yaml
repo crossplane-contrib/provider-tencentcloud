@@ -1,0 +1,30 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: DeployVMGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/deployvmgroup
+  labels:
+    testing.upbound.io/example-name: deploy_vm_group
+  name: deploy-vm-group
+spec:
+  forProvider:
+    deployDesc: deploy test
+    enableHealthCheck: true
+    forceStart: false
+    groupId: group-vzd97zpy
+    healthCheckSettings:
+    - readinessProbe:
+      - actionType: HTTP
+        failureThreshold: 3
+        initialDelaySeconds: 10
+        path: /
+        periodSeconds: 10
+        port: "80"
+        scheme: HTTP
+        successThreshold: 1
+        timeoutSeconds: 2
+    jdkName: konaJDK
+    jdkVersion: "8"
+    pkgId: pkg-131bc1d3
+    startupParameters: -Xms128m -Xmx512m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=512m
+    updateType: 0

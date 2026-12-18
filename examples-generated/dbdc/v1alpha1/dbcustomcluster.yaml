@@ -1,0 +1,24 @@
+apiVersion: dbdc.tencentcloud.crossplane.io/v1alpha1
+kind: DBCustomCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbdc/v1alpha1/dbcustomcluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiServerNetwork:
+    - subnetId: subnet-cp3juq8r
+      vpcId: vpc-b4zgfr3a
+    clusterDescription: cluster description.
+    clusterName: tf-example
+    containerNetwork:
+    - subnetIds:
+      - subnet-qd4upp83
+      - subnet-g7vmz57f
+      - subnet-hqbm5bwx
+      vpcId: vpc-py7mlxqm
+    deletionProtection: true
+    tags:
+      createBy: Terraform

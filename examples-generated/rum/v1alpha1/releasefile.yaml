@@ -1,0 +1,16 @@
+apiVersion: rum.tencentcloud.crossplane.io/v1alpha1
+kind: ReleaseFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: rum/v1alpha1/releasefile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    fileHash: b148c43fd81d845ba7cc6907928ce430
+    fileKey: 120000-last-1632921299138-index.js.map
+    fileName: index.js.map
+    projectId: 123
+    releaseFileId: 1
+    version: "1.0"

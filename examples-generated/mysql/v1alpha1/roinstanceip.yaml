@@ -1,0 +1,48 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: RoInstanceIP
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/roinstanceip
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: cdbro-bdlvcfpj
+    uniqSubnetId: ${tencentcloud_subnet.subnet.id}
+    uniqVpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/roinstanceip
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
+    cidrBlock: 10.0.0.0/16
+    isMulticast: false
+    name: subnet-mysql
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/roinstanceip
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc-mysql

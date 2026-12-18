@@ -1,0 +1,14 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: AutoDenyRules
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/autodenyrules
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    attackThreshold: 20
+    denyTimeThreshold: 5
+    domain: demo.waf.com
+    timeThreshold: 12

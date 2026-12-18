@@ -48,6 +48,8 @@ spec:
       - TLSv1.3
     ipv6:
     - switch: "off"
+    jitVideoProcess:
+    - switch: "off"
     maxAge:
     - followOrigin: "on"
       maxAgeTime: 0

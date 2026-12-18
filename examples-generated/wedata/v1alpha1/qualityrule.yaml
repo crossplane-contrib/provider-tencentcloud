@@ -1,0 +1,57 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: QualityRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/qualityrule
+  labels:
+    testing.upbound.io/example-name: rule
+  name: rule
+spec:
+  forProvider:
+    alarmLevel: 1
+    compareRule:
+    - computeExpression: 0o1o2
+      cycleStep: 0
+      items:
+      - compareType: 1
+        operator: '>'
+        valueComputeType: 0
+        valueList:
+        - value: 100
+          valueType: 3
+      - compareType: 1
+        operator: <
+        valueComputeType: 0
+        valueList:
+        - value: 201
+          valueType: 3
+      - compareType: 1
+        operator: ==
+        valueComputeType: 0
+        valueList:
+        - value: 102
+          valueType: 3
+    conditionType: 1
+    createRuleScene: 1
+    databaseName: default
+    datasourceId: 65253
+    description: tf test rule1
+    name: at_src_mysql2hive_prod_cq_makeup_09db_1_di_表行数_tf_test
+    projectId: 3016337760439783424
+    qualityDim: 1
+    ruleGroupId: 949
+    ruleTemplateId: 6142
+    sourceEngineTypes:
+    - 2
+    - 4
+    - 16
+    - 64
+    - 128
+    - 256
+    - 512
+    - 1024
+    sourceObjectDataTypeName: table
+    sourceObjectValue: 表
+    tableId: 175
+    tableName: at_src_mysql2hive_prod_cq_makeup_09db_1_di
+    type: 1

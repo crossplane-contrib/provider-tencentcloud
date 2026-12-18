@@ -1,0 +1,34 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroupRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/securitygrouprule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cidrIp: 10.0.0.0/16
+    description: allow access to the web service.
+    ipProtocol: TCP
+    policy: ACCEPT
+    portRange: 80,8080
+    securityGroupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    type: ingress
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/securitygrouprule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: security group example.
+    name: tf-example

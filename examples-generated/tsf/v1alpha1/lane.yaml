@@ -1,0 +1,15 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Lane
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/lane
+  labels:
+    testing.upbound.io/example-name: lane
+  name: lane
+spec:
+  forProvider:
+    laneGroupList:
+    - entrance: true
+      groupId: group-yn7j5l8a
+    laneName: lane-name-1
+    remark: lane desc1

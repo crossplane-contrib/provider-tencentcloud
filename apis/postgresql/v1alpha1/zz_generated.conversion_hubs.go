@@ -7,7 +7,67 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Account) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AccountPrivilegesOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ApplyParameterTemplateOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupDownloadRestrictionConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupPlan) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupPlanConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BaseBackup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *CloneDBInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Database) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DeleteLogBackupOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DisisolateDBInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Instance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstanceHaConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstanceNetworkAccess) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstanceSSLConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IsolateDBInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ModifyAccountRemarkOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ModifySwitchTimePeriodOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ParameterTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ParameterTemplateConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Parameters) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ReadonlyAttachment) Hub() {}
@@ -17,3 +77,24 @@ func (tr *ReadonlyGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ReadonlyInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReadonlyInstanceV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RebalanceReadonlyGroupOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RenewDBInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartDBInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestoreDBInstanceObjectsOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityGroupConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TimeWindow) Hub() {}

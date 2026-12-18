@@ -1,0 +1,12 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: LaunchTemplateDefaultVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/launchtemplatedefaultversion
+  labels:
+    testing.upbound.io/example-name: launch_template_default_version
+  name: launch-template-default-version
+spec:
+  forProvider:
+    defaultVersion: 2
+    launchTemplateId: lt-34vaef8fe

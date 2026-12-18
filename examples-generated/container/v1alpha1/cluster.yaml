@@ -1,0 +1,35 @@
+apiVersion: container.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: container/v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    bandwidth: 1
+    bandwidthType: PayByHour
+    clusterCidr: 10.0.2.0/24
+    clusterDesc: foofoofoo
+    clusterName: terraform-acc-test
+    clusterVersion: 1.7.8
+    cpu: 1
+    cvmType: PayByHour
+    dockerGraphPath: ""
+    goodsNum: 1
+    ignore_cluster_cidr_conflict: 0
+    instanceName: bar-vm
+    instanceType: S2.SMALL1
+    isVpcGateway: 0
+    mem: 1
+    mountTarget: ""
+    osName: ubuntu16.04.1 LTSx86_64
+    password: Admin12345678
+    period: 1
+    requireWanIp: 1
+    rootSize: 50
+    storageSize: 0
+    subnetId: subnet-abcdabc
+    vpcId: vpc-abcdabc
+    zoneId: 100004

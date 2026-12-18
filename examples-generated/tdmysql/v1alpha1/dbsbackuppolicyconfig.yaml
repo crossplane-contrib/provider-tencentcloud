@@ -1,0 +1,21 @@
+apiVersion: tdmysql.tencentcloud.crossplane.io/v1alpha1
+kind: DbsBackupPolicyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmysql/v1alpha1/dbsbackuppolicyconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupPolicy:
+      backupEndTime: "24:00"
+      backupMethod: physical
+      backupStartTime: "16:00"
+      enableFull: 1
+      enableLog: 1
+      fullRetentionPeriod: 7
+      logRetentionPeriod: 7
+      periodTime: 0,1,2,4,5,6
+      storageType: COS
+    instanceId: tdsql3-ibpyogg7tg

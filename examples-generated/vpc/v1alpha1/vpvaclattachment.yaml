@@ -27,7 +27,7 @@ metadata:
   name: subnet
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.zones.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
     cidrBlock: 10.0.0.0/16
     name: subnet-example
     vpcIdSelector:

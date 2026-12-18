@@ -1,0 +1,124 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L7AccRulePriorityOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l7accrulepriorityoperation
+  labels:
+    testing.upbound.io/example-name: teo_l7_acc_rule_priority_operation
+  name: teo-l7-acc-rule-priority-operation
+spec:
+  forProvider:
+    ruleIds:
+    - ${resource.tencentcloud_teo_l7_acc_rule_v2.rule2.rule_id}
+    - ${resource.tencentcloud_teo_l7_acc_rule_v2.rule1.rule_id}
+    zoneId: zone-39quuimqg8r6
+
+---
+
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L7AccRuleV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l7accrulepriorityoperation
+  labels:
+    testing.upbound.io/example-name: rule1
+  name: rule1
+spec:
+  forProvider:
+    branches:
+    - actions:
+      - cacheParameters:
+        - customTime:
+          - cacheTime: 2592000
+            ignoreCacheControl: "off"
+            switch: "on"
+        name: Cache
+      - cacheKeyParameters:
+        - fullUrlCache: "on"
+          ignoreCase: "off"
+          queryString:
+          - switch: "off"
+            values: []
+        name: CacheKey
+      condition: ${http.request.host} in ['aaa.makn.cn']
+      subRules:
+      - branches:
+        - actions:
+          - cacheParameters:
+            - noCache:
+              - switch: "on"
+            name: Cache
+          condition: lower(${http.request.file_extension}) in ['php', 'jsp', 'asp',
+            'aspx']
+        description:
+        - 1-1
+      - branches:
+        - actions:
+          - maxAgeParameters:
+            - cacheTime: 3600
+              followOrigin: "off"
+            name: MaxAge
+          condition: ${http.request.file_extension} in ['jpg', 'png', 'gif', 'bmp',
+            'svg', 'webp']
+        description:
+        - 1-2
+    description:
+    - "1"
+    ruleName: Web Acceleration 1
+    status: enable
+    zoneId: zone-39quuimqg8r6
+
+---
+
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L7AccRuleV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l7accrulepriorityoperation
+  labels:
+    testing.upbound.io/example-name: rule2
+  name: rule2
+spec:
+  forProvider:
+    branches:
+    - actions:
+      - cacheParameters:
+        - customTime:
+          - cacheTime: 2592000
+            ignoreCacheControl: "off"
+            switch: "on"
+        name: Cache
+      - cacheKeyParameters:
+        - fullUrlCache: "on"
+          ignoreCase: "off"
+          queryString:
+          - switch: "off"
+            values: []
+        name: CacheKey
+      condition: ${http.request.host} in ['aaa.makn.cn']
+      subRules:
+      - branches:
+        - actions:
+          - cacheParameters:
+            - noCache:
+              - switch: "on"
+            name: Cache
+          condition: lower(${http.request.file_extension}) in ['php', 'jsp', 'asp',
+            'aspx']
+        description:
+        - 1-1
+      - branches:
+        - actions:
+          - maxAgeParameters:
+            - cacheTime: 3600
+              followOrigin: "off"
+            name: MaxAge
+          condition: ${http.request.file_extension} in ['jpg', 'png', 'gif', 'bmp',
+            'svg', 'webp']
+        description:
+        - 1-2
+    description:
+    - "2"
+    ruleName: Web Acceleration 2
+    status: enable
+    zoneId: zone-39quuimqg8r6

@@ -1,0 +1,16 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ControlPlaneLog
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/controlplanelog
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-rng1h5ei
+    clusterType: tke
+    components:
+    - name: karpenter
+      topicRegion: ap-guangzhou
+    deleteLogSetAndTopic: true

@@ -1,0 +1,12 @@
+apiVersion: vpn.tencentcloud.crossplane.io/v1alpha1
+kind: ConnectionReset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpn/v1alpha1/connectionreset
+  labels:
+    testing.upbound.io/example-name: vpn_connection_reset
+  name: vpn-connection-reset
+spec:
+  forProvider:
+    vpnConnectionId: vpnx-kme2tx8m
+    vpnGatewayId: vpngw-gt8bianl

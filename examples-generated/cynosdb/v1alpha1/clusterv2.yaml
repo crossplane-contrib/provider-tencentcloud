@@ -1,0 +1,55 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/clusterv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availableZone: ap-guangzhou-6
+    clusterName: tf-example
+    dbMode: NORMAL
+    dbType: MYSQL
+    dbVersion: "5.7"
+    forceDelete: true
+    instanceCpuCore: 2
+    instanceMaintainDuration: 7200
+    instanceMaintainStartTime: 10800
+    instanceMaintainWeekdays:
+    - Fri
+    - Mon
+    - Sat
+    - Sun
+    - Thu
+    - Wed
+    - Tue
+    instanceMemorySize: 4
+    openRoGroup: true
+    paramItems:
+    - currentValue: utf8mb4
+      name: character_set_server
+    - currentValue: "0"
+      name: lower_case_table_names
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    port: 3306
+    roGroupSg:
+    - sg-7pnojfur
+    - sg-37tigqat
+    - sg-08cqf7d5
+    rwGroupSg:
+    - sg-7pnojfur
+    - sg-37tigqat
+    singleRoGroupSg:
+    - sg-7pnojfur
+    - sg-37tigqat
+    - sg-08cqf7d5
+    - sg-l1txcqtj
+    subnetId: subnet-hhi88a58
+    tags:
+      createBy: terraform
+    vpcId: vpc-i5yyodl9

@@ -1,0 +1,1426 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: metadatabases.dlc.tencentcloud.crossplane.io
+spec:
+  group: dlc.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: MetaDatabase
+    listKind: MetaDatabaseList
+    plural: metadatabases
+    singular: metadatabase
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: MetaDatabase is the Schema for the MetaDatabases API. Provides
+          a resource to create a DLC meta database
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: MetaDatabaseSpec defines the desired state of MetaDatabase
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  datasourceConnectionName:
+                    description: |-
+                      Datasource connection name, default DataLakeCatalog.
+                      Datasource connection name, default `DataLakeCatalog`.
+                    type: string
+                  governPolicy:
+                    description: |-
+                      Data governance config.
+                      Data governance config.
+                    items:
+                      properties:
+                        governEngine:
+                          description: |-
+                            Govern engine.
+                            Govern engine.
+                          type: string
+                        ruleType:
+                          description: |-
+                            Govern rule type, Customize or Intelligence.
+                            Govern rule type, `Customize` or `Intelligence`.
+                          type: string
+                      type: object
+                    type: array
+                  metaDatabaseInfo:
+                    description: |-
+                      Meta database basic information, which corresponds to the MetaDatabaseInfo structure of the CreateMetaDatabase API.
+                      Meta database basic information, which corresponds to the `MetaDatabaseInfo` structure of the `CreateMetaDatabase` API.
+                    items:
+                      properties:
+                        comment:
+                          description: |-
+                            Description of the DLC meta database, length 0~2048.
+                            Description of the DLC meta database, length 0~2048.
+                          type: string
+                        databaseName:
+                          description: |-
+                            Name of the DLC meta database, length 0~128, digits, letters and underscores are supported, cannot start with a digit, and is converted to lowercase.
+                            Name of the DLC meta database, length 0~128, digits, letters and underscores are supported, cannot start with a digit, and is converted to lowercase.
+                          type: string
+                      type: object
+                    type: array
+                  smartPolicy:
+                    description: |-
+                      Smart data governance config.
+                      Smart data governance config.
+                    items:
+                      properties:
+                        baseInfo:
+                          description: |-
+                            Base info of smart policy.
+                            Base info of smart policy.
+                          items:
+                            properties:
+                              appId:
+                                description: |-
+                                  User AppID.
+                                  User AppID.
+                                type: string
+                              catalog:
+                                description: |-
+                                  Catalog name.
+                                  Catalog name.
+                                type: string
+                              database:
+                                description: |-
+                                  Database name.
+                                  Database name.
+                                type: string
+                              policyType:
+                                description: |-
+                                  Policy type.
+                                  Policy type.
+                                type: string
+                              table:
+                                description: |-
+                                  Table name.
+                                  Table name.
+                                type: string
+                              uin:
+                                description: |-
+                                  User UIN.
+                                  User UIN.
+                                type: string
+                            type: object
+                          type: array
+                        policy:
+                          description: |-
+                            Policy description of smart policy.
+                            Policy description of smart policy.
+                          items:
+                            properties:
+                              changeTable:
+                                description: |-
+                                  Change table policy.
+                                  Change table policy.
+                                items:
+                                  properties:
+                                    dataRetentionTime:
+                                      description: |-
+                                        Data retention time of change table, in days.
+                                        Data retention time of change table, in days.
+                                      type: number
+                                  type: object
+                                type: array
+                              index:
+                                description: |-
+                                  Index policy.
+                                  Index policy.
+                                items:
+                                  properties:
+                                    indexEnable:
+                                      description: |-
+                                        Whether to enable index.
+                                        Whether to enable index.
+                                      type: string
+                                  type: object
+                                type: array
+                              inherit:
+                                description: |-
+                                  Whether to inherit.
+                                  Whether to inherit.
+                                type: string
+                              lifecycle:
+                                description: |-
+                                  Data lifecycle policy.
+                                  Data lifecycle policy.
+                                items:
+                                  properties:
+                                    dropTable:
+                                      description: |-
+                                        Whether to drop table (deprecated, use table_expiration instead).
+                                        Whether to drop table (deprecated, use table_expiration instead).
+                                      type: boolean
+                                    expiration:
+                                      description: |-
+                                        Expiration time.
+                                        Expiration time.
+                                      type: number
+                                    expiredField:
+                                      description: |-
+                                        Expired field.
+                                        Expired field.
+                                      type: string
+                                    expiredFieldFormat:
+                                      description: |-
+                                        Expired field format.
+                                        Expired field format.
+                                      type: string
+                                    lifecycleEnable:
+                                      description: |-
+                                        Whether to enable lifecycle.
+                                        Whether to enable lifecycle.
+                                      type: string
+                                  type: object
+                                type: array
+                              resources:
+                                description: |-
+                                  Data governance resources.
+                                  Data governance resources.
+                                items:
+                                  properties:
+                                    attributionType:
+                                      description: |-
+                                        Attribution type.
+                                        Attribution type.
+                                      type: string
+                                    favor:
+                                      description: |-
+                                        Affinity info.
+                                        Affinity info.
+                                      items:
+                                        properties:
+                                          catalog:
+                                            description: |-
+                                              Catalog name.
+                                              Catalog name.
+                                            type: string
+                                          dataBase:
+                                            description: |-
+                                              Database name.
+                                              Database name.
+                                            type: string
+                                          priority:
+                                            description: |-
+                                              Priority.
+                                              Priority.
+                                            type: number
+                                          table:
+                                            description: |-
+                                              Table name.
+                                              Table name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    instance:
+                                      description: |-
+                                        Instance name.
+                                        Instance name.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Engine name.
+                                        Engine name.
+                                      type: string
+                                    resourceConf:
+                                      description: |-
+                                        Resource config info.
+                                        Resource config info.
+                                      items:
+                                        properties:
+                                          parallelism:
+                                            description: |-
+                                              Parallelism of the optimize task.
+                                              Parallelism of the optimize task.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    resourceGroupName:
+                                      description: |-
+                                        Standard engine resource group name.
+                                        Standard engine resource group name.
+                                      type: string
+                                    resourceType:
+                                      description: |-
+                                        Resource type.
+                                        Resource type.
+                                      type: string
+                                    status:
+                                      description: |-
+                                        Status.
+                                        Status.
+                                      type: number
+                                  type: object
+                                type: array
+                              tableExpiration:
+                                description: |-
+                                  Table expiration policy.
+                                  Table expiration policy.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable the policy.
+                                        Whether to enable the policy.
+                                      type: boolean
+                                    expiration:
+                                      description: |-
+                                        Expiration time.
+                                        Table expiration time, in days.
+                                      type: number
+                                  type: object
+                                type: array
+                              written:
+                                description: |-
+                                  Data rewrite policy.
+                                  Data rewrite policy.
+                                items:
+                                  properties:
+                                    advancePolicy:
+                                      description: |-
+                                        User custom advance params.
+                                        User custom advance params.
+                                      items:
+                                        properties:
+                                          beforeDays:
+                                            description: |-
+                                              Snapshot expire before days.
+                                              Snapshot expire before days.
+                                            type: number
+                                          compactEnable:
+                                            description: |-
+                                              Whether to enable compact.
+                                              Whether to enable compact.
+                                            type: string
+                                          compactStrategy:
+                                            description: |-
+                                              File compact strategy.
+                                              File compact strategy.
+                                            type: string
+                                          cowCompactEnable:
+                                            description: |-
+                                              Whether to enable COW table compact.
+                                              Whether to enable COW table compact.
+                                            type: string
+                                          deleteEnable:
+                                            description: |-
+                                              Whether to enable history data cleanup.
+                                              Whether to enable history data cleanup.
+                                            type: string
+                                          expiredSnapshotsIntervalMin:
+                                            description: |-
+                                              Snapshot expire interval in minutes.
+                                              Snapshot expire interval in minutes.
+                                            type: number
+                                          minInputFiles:
+                                            description: |-
+                                              Min input files to compact.
+                                              Min input files to compact.
+                                            type: number
+                                          removeOrphanIntervalMin:
+                                            description: |-
+                                              Remove orphan files interval in minutes.
+                                              Remove orphan files interval in minutes.
+                                            type: number
+                                          retainLast:
+                                            description: |-
+                                              Retain last snapshot count.
+                                              Retain last snapshot count.
+                                            type: number
+                                          sortOrders:
+                                            description: |-
+                                              Sort compact strategy rules.
+                                              Sort compact strategy rules.
+                                            items:
+                                              properties:
+                                                column:
+                                                  description: |-
+                                                    Sort column name.
+                                                    Sort column name.
+                                                  type: string
+                                                nullOrder:
+                                                  description: |-
+                                                    Null order, first or last.
+                                                    Null order, `first` or `last`.
+                                                  type: string
+                                                sortDirection:
+                                                  description: |-
+                                                    Sort direction, asc or desc.
+                                                    Sort direction, `asc` or `desc`.
+                                                  type: string
+                                              type: object
+                                            type: array
+                                          targetFileSizeBytes:
+                                            description: |-
+                                              Target file size after compact.
+                                              Target file size after compact.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    writtenEnable:
+                                      description: |-
+                                        Whether to enable, none/enable/disable/default.
+                                        Whether to enable, `none`/`enable`/`disable`/`default`.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  datasourceConnectionName:
+                    description: |-
+                      Datasource connection name, default DataLakeCatalog.
+                      Datasource connection name, default `DataLakeCatalog`.
+                    type: string
+                  governPolicy:
+                    description: |-
+                      Data governance config.
+                      Data governance config.
+                    items:
+                      properties:
+                        governEngine:
+                          description: |-
+                            Govern engine.
+                            Govern engine.
+                          type: string
+                        ruleType:
+                          description: |-
+                            Govern rule type, Customize or Intelligence.
+                            Govern rule type, `Customize` or `Intelligence`.
+                          type: string
+                      type: object
+                    type: array
+                  metaDatabaseInfo:
+                    description: |-
+                      Meta database basic information, which corresponds to the MetaDatabaseInfo structure of the CreateMetaDatabase API.
+                      Meta database basic information, which corresponds to the `MetaDatabaseInfo` structure of the `CreateMetaDatabase` API.
+                    items:
+                      properties:
+                        comment:
+                          description: |-
+                            Description of the DLC meta database, length 0~2048.
+                            Description of the DLC meta database, length 0~2048.
+                          type: string
+                        databaseName:
+                          description: |-
+                            Name of the DLC meta database, length 0~128, digits, letters and underscores are supported, cannot start with a digit, and is converted to lowercase.
+                            Name of the DLC meta database, length 0~128, digits, letters and underscores are supported, cannot start with a digit, and is converted to lowercase.
+                          type: string
+                      type: object
+                    type: array
+                  smartPolicy:
+                    description: |-
+                      Smart data governance config.
+                      Smart data governance config.
+                    items:
+                      properties:
+                        baseInfo:
+                          description: |-
+                            Base info of smart policy.
+                            Base info of smart policy.
+                          items:
+                            properties:
+                              appId:
+                                description: |-
+                                  User AppID.
+                                  User AppID.
+                                type: string
+                              catalog:
+                                description: |-
+                                  Catalog name.
+                                  Catalog name.
+                                type: string
+                              database:
+                                description: |-
+                                  Database name.
+                                  Database name.
+                                type: string
+                              policyType:
+                                description: |-
+                                  Policy type.
+                                  Policy type.
+                                type: string
+                              table:
+                                description: |-
+                                  Table name.
+                                  Table name.
+                                type: string
+                              uin:
+                                description: |-
+                                  User UIN.
+                                  User UIN.
+                                type: string
+                            type: object
+                          type: array
+                        policy:
+                          description: |-
+                            Policy description of smart policy.
+                            Policy description of smart policy.
+                          items:
+                            properties:
+                              changeTable:
+                                description: |-
+                                  Change table policy.
+                                  Change table policy.
+                                items:
+                                  properties:
+                                    dataRetentionTime:
+                                      description: |-
+                                        Data retention time of change table, in days.
+                                        Data retention time of change table, in days.
+                                      type: number
+                                  type: object
+                                type: array
+                              index:
+                                description: |-
+                                  Index policy.
+                                  Index policy.
+                                items:
+                                  properties:
+                                    indexEnable:
+                                      description: |-
+                                        Whether to enable index.
+                                        Whether to enable index.
+                                      type: string
+                                  type: object
+                                type: array
+                              inherit:
+                                description: |-
+                                  Whether to inherit.
+                                  Whether to inherit.
+                                type: string
+                              lifecycle:
+                                description: |-
+                                  Data lifecycle policy.
+                                  Data lifecycle policy.
+                                items:
+                                  properties:
+                                    dropTable:
+                                      description: |-
+                                        Whether to drop table (deprecated, use table_expiration instead).
+                                        Whether to drop table (deprecated, use table_expiration instead).
+                                      type: boolean
+                                    expiration:
+                                      description: |-
+                                        Expiration time.
+                                        Expiration time.
+                                      type: number
+                                    expiredField:
+                                      description: |-
+                                        Expired field.
+                                        Expired field.
+                                      type: string
+                                    expiredFieldFormat:
+                                      description: |-
+                                        Expired field format.
+                                        Expired field format.
+                                      type: string
+                                    lifecycleEnable:
+                                      description: |-
+                                        Whether to enable lifecycle.
+                                        Whether to enable lifecycle.
+                                      type: string
+                                  type: object
+                                type: array
+                              resources:
+                                description: |-
+                                  Data governance resources.
+                                  Data governance resources.
+                                items:
+                                  properties:
+                                    attributionType:
+                                      description: |-
+                                        Attribution type.
+                                        Attribution type.
+                                      type: string
+                                    favor:
+                                      description: |-
+                                        Affinity info.
+                                        Affinity info.
+                                      items:
+                                        properties:
+                                          catalog:
+                                            description: |-
+                                              Catalog name.
+                                              Catalog name.
+                                            type: string
+                                          dataBase:
+                                            description: |-
+                                              Database name.
+                                              Database name.
+                                            type: string
+                                          priority:
+                                            description: |-
+                                              Priority.
+                                              Priority.
+                                            type: number
+                                          table:
+                                            description: |-
+                                              Table name.
+                                              Table name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    instance:
+                                      description: |-
+                                        Instance name.
+                                        Instance name.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Engine name.
+                                        Engine name.
+                                      type: string
+                                    resourceConf:
+                                      description: |-
+                                        Resource config info.
+                                        Resource config info.
+                                      items:
+                                        properties:
+                                          parallelism:
+                                            description: |-
+                                              Parallelism of the optimize task.
+                                              Parallelism of the optimize task.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    resourceGroupName:
+                                      description: |-
+                                        Standard engine resource group name.
+                                        Standard engine resource group name.
+                                      type: string
+                                    resourceType:
+                                      description: |-
+                                        Resource type.
+                                        Resource type.
+                                      type: string
+                                    status:
+                                      description: |-
+                                        Status.
+                                        Status.
+                                      type: number
+                                  type: object
+                                type: array
+                              tableExpiration:
+                                description: |-
+                                  Table expiration policy.
+                                  Table expiration policy.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable the policy.
+                                        Whether to enable the policy.
+                                      type: boolean
+                                    expiration:
+                                      description: |-
+                                        Expiration time.
+                                        Table expiration time, in days.
+                                      type: number
+                                  type: object
+                                type: array
+                              written:
+                                description: |-
+                                  Data rewrite policy.
+                                  Data rewrite policy.
+                                items:
+                                  properties:
+                                    advancePolicy:
+                                      description: |-
+                                        User custom advance params.
+                                        User custom advance params.
+                                      items:
+                                        properties:
+                                          beforeDays:
+                                            description: |-
+                                              Snapshot expire before days.
+                                              Snapshot expire before days.
+                                            type: number
+                                          compactEnable:
+                                            description: |-
+                                              Whether to enable compact.
+                                              Whether to enable compact.
+                                            type: string
+                                          compactStrategy:
+                                            description: |-
+                                              File compact strategy.
+                                              File compact strategy.
+                                            type: string
+                                          cowCompactEnable:
+                                            description: |-
+                                              Whether to enable COW table compact.
+                                              Whether to enable COW table compact.
+                                            type: string
+                                          deleteEnable:
+                                            description: |-
+                                              Whether to enable history data cleanup.
+                                              Whether to enable history data cleanup.
+                                            type: string
+                                          expiredSnapshotsIntervalMin:
+                                            description: |-
+                                              Snapshot expire interval in minutes.
+                                              Snapshot expire interval in minutes.
+                                            type: number
+                                          minInputFiles:
+                                            description: |-
+                                              Min input files to compact.
+                                              Min input files to compact.
+                                            type: number
+                                          removeOrphanIntervalMin:
+                                            description: |-
+                                              Remove orphan files interval in minutes.
+                                              Remove orphan files interval in minutes.
+                                            type: number
+                                          retainLast:
+                                            description: |-
+                                              Retain last snapshot count.
+                                              Retain last snapshot count.
+                                            type: number
+                                          sortOrders:
+                                            description: |-
+                                              Sort compact strategy rules.
+                                              Sort compact strategy rules.
+                                            items:
+                                              properties:
+                                                column:
+                                                  description: |-
+                                                    Sort column name.
+                                                    Sort column name.
+                                                  type: string
+                                                nullOrder:
+                                                  description: |-
+                                                    Null order, first or last.
+                                                    Null order, `first` or `last`.
+                                                  type: string
+                                                sortDirection:
+                                                  description: |-
+                                                    Sort direction, asc or desc.
+                                                    Sort direction, `asc` or `desc`.
+                                                  type: string
+                                              type: object
+                                            type: array
+                                          targetFileSizeBytes:
+                                            description: |-
+                                              Target file size after compact.
+                                              Target file size after compact.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    writtenEnable:
+                                      description: |-
+                                        Whether to enable, none/enable/disable/default.
+                                        Whether to enable, `none`/`enable`/`disable`/`default`.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.datasourceConnectionName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.datasourceConnectionName)
+                || (has(self.initProvider) && has(self.initProvider.datasourceConnectionName))'
+            - message: spec.forProvider.metaDatabaseInfo is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.metaDatabaseInfo)
+                || (has(self.initProvider) && has(self.initProvider.metaDatabaseInfo))'
+          status:
+            description: MetaDatabaseStatus defines the observed state of MetaDatabase.
+            properties:
+              atProvider:
+                properties:
+                  catalogName:
+                    description: |-
+                      Catalog name.
+                      Catalog name.
+                    type: string
+                  catalogType:
+                    description: |-
+                      Catalog type.
+                      Catalog type.
+                    type: string
+                  createTime:
+                    description: |-
+                      Database create time, in seconds.
+                      Database create time, in seconds.
+                    type: string
+                  datasourceConnectionName:
+                    description: |-
+                      Datasource connection name, default DataLakeCatalog.
+                      Datasource connection name, default `DataLakeCatalog`.
+                    type: string
+                  governPolicy:
+                    description: |-
+                      Data governance config.
+                      Data governance config.
+                    items:
+                      properties:
+                        governEngine:
+                          description: |-
+                            Govern engine.
+                            Govern engine.
+                          type: string
+                        ruleType:
+                          description: |-
+                            Govern rule type, Customize or Intelligence.
+                            Govern rule type, `Customize` or `Intelligence`.
+                          type: string
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  isInformationSchema:
+                    description: |-
+                      Whether it is InformationSchema.
+                      Whether it is InformationSchema.
+                    type: boolean
+                  location:
+                    description: |-
+                      COS storage path.
+                      COS storage path.
+                    type: string
+                  metaDatabaseInfo:
+                    description: |-
+                      Meta database basic information, which corresponds to the MetaDatabaseInfo structure of the CreateMetaDatabase API.
+                      Meta database basic information, which corresponds to the `MetaDatabaseInfo` structure of the `CreateMetaDatabase` API.
+                    items:
+                      properties:
+                        comment:
+                          description: |-
+                            Description of the DLC meta database, length 0~2048.
+                            Description of the DLC meta database, length 0~2048.
+                          type: string
+                        databaseName:
+                          description: |-
+                            Name of the DLC meta database, length 0~128, digits, letters and underscores are supported, cannot start with a digit, and is converted to lowercase.
+                            Name of the DLC meta database, length 0~128, digits, letters and underscores are supported, cannot start with a digit, and is converted to lowercase.
+                          type: string
+                      type: object
+                    type: array
+                  modifiedTime:
+                    description: |-
+                      Database modified time, in seconds.
+                      Database modified time, in seconds.
+                    type: string
+                  properties:
+                    description: |-
+                      Properties of the database.
+                      Properties of the database.
+                    items:
+                      properties:
+                        key:
+                          description: Property key.
+                          type: string
+                        value:
+                          description: Property value.
+                          type: string
+                      type: object
+                    type: array
+                  smartPolicy:
+                    description: |-
+                      Smart data governance config.
+                      Smart data governance config.
+                    items:
+                      properties:
+                        baseInfo:
+                          description: |-
+                            Base info of smart policy.
+                            Base info of smart policy.
+                          items:
+                            properties:
+                              appId:
+                                description: |-
+                                  User AppID.
+                                  User AppID.
+                                type: string
+                              catalog:
+                                description: |-
+                                  Catalog name.
+                                  Catalog name.
+                                type: string
+                              database:
+                                description: |-
+                                  Database name.
+                                  Database name.
+                                type: string
+                              policyType:
+                                description: |-
+                                  Policy type.
+                                  Policy type.
+                                type: string
+                              table:
+                                description: |-
+                                  Table name.
+                                  Table name.
+                                type: string
+                              uin:
+                                description: |-
+                                  User UIN.
+                                  User UIN.
+                                type: string
+                            type: object
+                          type: array
+                        policy:
+                          description: |-
+                            Policy description of smart policy.
+                            Policy description of smart policy.
+                          items:
+                            properties:
+                              changeTable:
+                                description: |-
+                                  Change table policy.
+                                  Change table policy.
+                                items:
+                                  properties:
+                                    dataRetentionTime:
+                                      description: |-
+                                        Data retention time of change table, in days.
+                                        Data retention time of change table, in days.
+                                      type: number
+                                  type: object
+                                type: array
+                              index:
+                                description: |-
+                                  Index policy.
+                                  Index policy.
+                                items:
+                                  properties:
+                                    indexEnable:
+                                      description: |-
+                                        Whether to enable index.
+                                        Whether to enable index.
+                                      type: string
+                                  type: object
+                                type: array
+                              inherit:
+                                description: |-
+                                  Whether to inherit.
+                                  Whether to inherit.
+                                type: string
+                              lifecycle:
+                                description: |-
+                                  Data lifecycle policy.
+                                  Data lifecycle policy.
+                                items:
+                                  properties:
+                                    dropTable:
+                                      description: |-
+                                        Whether to drop table (deprecated, use table_expiration instead).
+                                        Whether to drop table (deprecated, use table_expiration instead).
+                                      type: boolean
+                                    expiration:
+                                      description: |-
+                                        Expiration time.
+                                        Expiration time.
+                                      type: number
+                                    expiredField:
+                                      description: |-
+                                        Expired field.
+                                        Expired field.
+                                      type: string
+                                    expiredFieldFormat:
+                                      description: |-
+                                        Expired field format.
+                                        Expired field format.
+                                      type: string
+                                    lifecycleEnable:
+                                      description: |-
+                                        Whether to enable lifecycle.
+                                        Whether to enable lifecycle.
+                                      type: string
+                                  type: object
+                                type: array
+                              resources:
+                                description: |-
+                                  Data governance resources.
+                                  Data governance resources.
+                                items:
+                                  properties:
+                                    attributionType:
+                                      description: |-
+                                        Attribution type.
+                                        Attribution type.
+                                      type: string
+                                    favor:
+                                      description: |-
+                                        Affinity info.
+                                        Affinity info.
+                                      items:
+                                        properties:
+                                          catalog:
+                                            description: |-
+                                              Catalog name.
+                                              Catalog name.
+                                            type: string
+                                          dataBase:
+                                            description: |-
+                                              Database name.
+                                              Database name.
+                                            type: string
+                                          priority:
+                                            description: |-
+                                              Priority.
+                                              Priority.
+                                            type: number
+                                          table:
+                                            description: |-
+                                              Table name.
+                                              Table name.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    instance:
+                                      description: |-
+                                        Instance name.
+                                        Instance name.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Engine name.
+                                        Engine name.
+                                      type: string
+                                    resourceConf:
+                                      description: |-
+                                        Resource config info.
+                                        Resource config info.
+                                      items:
+                                        properties:
+                                          parallelism:
+                                            description: |-
+                                              Parallelism of the optimize task.
+                                              Parallelism of the optimize task.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    resourceGroupName:
+                                      description: |-
+                                        Standard engine resource group name.
+                                        Standard engine resource group name.
+                                      type: string
+                                    resourceType:
+                                      description: |-
+                                        Resource type.
+                                        Resource type.
+                                      type: string
+                                    status:
+                                      description: |-
+                                        Status.
+                                        Status.
+                                      type: number
+                                  type: object
+                                type: array
+                              tableExpiration:
+                                description: |-
+                                  Table expiration policy.
+                                  Table expiration policy.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable the policy.
+                                        Whether to enable the policy.
+                                      type: boolean
+                                    expiration:
+                                      description: |-
+                                        Expiration time.
+                                        Table expiration time, in days.
+                                      type: number
+                                  type: object
+                                type: array
+                              written:
+                                description: |-
+                                  Data rewrite policy.
+                                  Data rewrite policy.
+                                items:
+                                  properties:
+                                    advancePolicy:
+                                      description: |-
+                                        User custom advance params.
+                                        User custom advance params.
+                                      items:
+                                        properties:
+                                          beforeDays:
+                                            description: |-
+                                              Snapshot expire before days.
+                                              Snapshot expire before days.
+                                            type: number
+                                          compactEnable:
+                                            description: |-
+                                              Whether to enable compact.
+                                              Whether to enable compact.
+                                            type: string
+                                          compactStrategy:
+                                            description: |-
+                                              File compact strategy.
+                                              File compact strategy.
+                                            type: string
+                                          cowCompactEnable:
+                                            description: |-
+                                              Whether to enable COW table compact.
+                                              Whether to enable COW table compact.
+                                            type: string
+                                          deleteEnable:
+                                            description: |-
+                                              Whether to enable history data cleanup.
+                                              Whether to enable history data cleanup.
+                                            type: string
+                                          expiredSnapshotsIntervalMin:
+                                            description: |-
+                                              Snapshot expire interval in minutes.
+                                              Snapshot expire interval in minutes.
+                                            type: number
+                                          minInputFiles:
+                                            description: |-
+                                              Min input files to compact.
+                                              Min input files to compact.
+                                            type: number
+                                          removeOrphanIntervalMin:
+                                            description: |-
+                                              Remove orphan files interval in minutes.
+                                              Remove orphan files interval in minutes.
+                                            type: number
+                                          retainLast:
+                                            description: |-
+                                              Retain last snapshot count.
+                                              Retain last snapshot count.
+                                            type: number
+                                          sortOrders:
+                                            description: |-
+                                              Sort compact strategy rules.
+                                              Sort compact strategy rules.
+                                            items:
+                                              properties:
+                                                column:
+                                                  description: |-
+                                                    Sort column name.
+                                                    Sort column name.
+                                                  type: string
+                                                nullOrder:
+                                                  description: |-
+                                                    Null order, first or last.
+                                                    Null order, `first` or `last`.
+                                                  type: string
+                                                sortDirection:
+                                                  description: |-
+                                                    Sort direction, asc or desc.
+                                                    Sort direction, `asc` or `desc`.
+                                                  type: string
+                                              type: object
+                                            type: array
+                                          targetFileSizeBytes:
+                                            description: |-
+                                              Target file size after compact.
+                                              Target file size after compact.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    writtenEnable:
+                                      description: |-
+                                        Whether to enable, none/enable/disable/default.
+                                        Whether to enable, `none`/`enable`/`disable`/`default`.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  userAlias:
+                    description: |-
+                      User alias who created the database.
+                      User alias who created the database.
+                    type: string
+                  userSubUin:
+                    description: |-
+                      User sub UIN who created the database.
+                      User sub UIN who created the database.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

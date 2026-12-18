@@ -1,0 +1,12 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: CcAutoStatus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/ccautostatus
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: www.demo.com
+    edition: sparta-waf

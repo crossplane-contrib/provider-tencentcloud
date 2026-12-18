@@ -1,0 +1,12 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceMixIPTargetConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/instancemixiptargetconfig
+  labels:
+    testing.upbound.io/example-name: instance_mix_ip_target_config
+  name: instance-mix-ip-target-config
+spec:
+  forProvider:
+    loadBalancerId: lb-5dnrkgry
+    mixIpTarget: false

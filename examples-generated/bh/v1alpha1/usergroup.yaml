@@ -1,0 +1,11 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: UserGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/usergroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf-example

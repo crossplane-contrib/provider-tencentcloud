@@ -1,0 +1,82 @@
+apiVersion: apm.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: apm/v1alpha1/applicationconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    agentEnable: true
+    agentOperationConfigView:
+    - retentionValid: false
+    disableCpuUsed: 90
+    disableMemoryUsed: 90
+    enableDashboardConfig: false
+    enableLogConfig: false
+    enableSecurityConfig: false
+    enableSnapshot: false
+    eventEnable: false
+    instanceId: ${tencentcloud_apm_instance.example.id}
+    instrumentList:
+    - enable: true
+      name: apm-spring-annotations
+    - enable: true
+      name: dubbo
+    - enable: true
+      name: googlehttpclient
+    - enable: true
+      name: grpc
+    - enable: true
+      name: httpclient3
+    - enable: true
+      name: httpclient4
+    - enable: true
+      name: hystrix
+    - enable: true
+      name: lettuce
+    - enable: true
+      name: mongodb
+    - enable: true
+      name: mybatis
+    - enable: true
+      name: mysql
+    - enable: true
+      name: okhttp
+    - enable: true
+      name: redis
+    - enable: true
+      name: rxjava
+    - enable: true
+      name: spring-webmvc
+    - enable: true
+      name: tomcat
+    isDeleteAnyFileAnalysis: 0
+    isDeserializationAnalysis: 0
+    isDirectoryTraversalAnalysis: 0
+    isExpressionInjectionAnalysis: 0
+    isIncludeAnyFileAnalysis: 0
+    isInstrumentationVulnerabilityScan: 1
+    isJndiInjectionAnalysis: 0
+    isJniInjectionAnalysis: 0
+    isMemoryHijackingAnalysis: 0
+    isReadAnyFileAnalysis: 0
+    isRelatedDashboard: 0
+    isRelatedLog: 0
+    isRemoteCommandExecutionAnalysis: 0
+    isScriptEngineInjectionAnalysis: 0
+    isSqlInjectionAnalysis: 0
+    isTemplateEngineInjectionAnalysis: 0
+    isUploadAnyFileAnalysis: 0
+    isWebshellBackdoorAnalysis: 0
+    logIndexType: 0
+    logSource: CLS
+    serviceName: java-order-serive
+    snapshotTimeout: 2000
+    traceSquash: true
+    urlAutoConvergenceEnable: false
+    urlConvergenceSwitch: 1
+    urlConvergenceThreshold: 1000
+    urlLongSegmentThreshold: 40
+    urlNumberSegmentThreshold: 5

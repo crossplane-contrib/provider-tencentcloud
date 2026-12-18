@@ -1,0 +1,13 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: EnableOptimalSwitching
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/enableoptimalswitching
+  labels:
+    testing.upbound.io/example-name: enable_optimal_switching
+  name: enable-optimal-switching
+spec:
+  forProvider:
+    enableSwitch: 1
+    hostGroupName: test-group
+    streamName: 1308919341_test

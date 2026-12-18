@@ -1,0 +1,13 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: BackupOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/backupoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: ${data.tencentcloud_mysql_instance.example.instance_list[0].mysql_id}
+    remark: manually back
+    storageDays: 7

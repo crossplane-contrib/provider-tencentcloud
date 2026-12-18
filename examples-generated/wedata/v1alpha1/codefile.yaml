@@ -1,0 +1,30 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: CodeFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/codefile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    codeFileContent: Hello Terraform
+    codeFileName: tf_example_code_file
+    parentFolderPath: ${tencentcloud_wedata_code_folder.example.path}
+    projectId: "2983848457986924544"
+
+---
+
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: CodeFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/codefile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    folderName: tf_example
+    parentFolderPath: /
+    projectId: "2983848457986924544"

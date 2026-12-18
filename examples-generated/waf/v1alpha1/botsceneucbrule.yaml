@@ -1,0 +1,44 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: BotSceneUcbRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/botsceneucbrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: examle.com
+    rule:
+    - action: monitor
+      additionArg: none
+      appid: 1276513791
+      desc: rule desc.
+      domain: examle.com
+      jobDateTime:
+      - timeTZone: UTC+8
+        timed:
+        - endDateTime: 0
+          startDateTime: 0
+      jobType: forever
+      label: 疑似BOT
+      name: tf-example
+      onOff: "on"
+      preDefine: true
+      prior: 100
+      rule:
+      - key: ip_scope
+        lang: cn
+        op: belong
+        value:
+        - belongValue:
+          - 1.1.1.1
+      - key: url
+        lang: cn
+        op: rematch
+        value:
+        - multiValue:
+          - /prefix
+          - /startwith
+      ruleType: 0
+    sceneId: "3000000791"

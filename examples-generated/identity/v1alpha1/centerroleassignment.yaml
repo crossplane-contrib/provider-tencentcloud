@@ -1,0 +1,16 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterRoleAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerroleassignment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    principalId: u-lyfm8b7qoi5l
+    principalType: User
+    roleConfigurationId: rc-ihogrs0e6ceg
+    targetType: MemberUin
+    targetUin: "100043911945"
+    zoneId: z-1os7c9znogct

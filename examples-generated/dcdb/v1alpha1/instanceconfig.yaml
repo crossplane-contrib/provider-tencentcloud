@@ -1,0 +1,12 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/instanceconfig
+  labels:
+    testing.upbound.io/example-name: instance_config
+  name: instance-config
+spec:
+  forProvider:
+    instanceId: ${local.dcdb_id}
+    rsAccessStrategy: 0

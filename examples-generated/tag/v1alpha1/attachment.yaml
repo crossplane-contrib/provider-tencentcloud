@@ -1,0 +1,13 @@
+apiVersion: tag.tencentcloud.crossplane.io/v1alpha1
+kind: Attachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tag/v1alpha1/attachment
+  labels:
+    testing.upbound.io/example-name: attachment
+  name: attachment
+spec:
+  forProvider:
+    resource: qcs::cvm:ap-guangzhou:uin/100020512675:instance/ins-kfrlvcp4
+    tagKey: test3
+    tagValue: Terraform3

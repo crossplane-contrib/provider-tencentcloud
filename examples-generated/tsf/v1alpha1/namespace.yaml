@@ -1,0 +1,14 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Namespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/namespace
+  labels:
+    testing.upbound.io/example-name: namespace
+  name: namespace
+spec:
+  forProvider:
+    isHaEnable: "0"
+    namespaceDesc: namespace desc
+    namespaceName: namespace-name
+    namespaceType: DEF

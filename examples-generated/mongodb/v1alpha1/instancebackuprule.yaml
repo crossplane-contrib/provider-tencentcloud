@@ -1,0 +1,15 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceBackupRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instancebackuprule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupMethod: 0
+    backupRetentionPeriod: 7
+    backupTime: 10
+    backupVersion: 1
+    instanceId: cmgo-rnht8d3d

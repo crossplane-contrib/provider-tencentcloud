@@ -1,0 +1,35 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: ProxyAddressConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/proxyaddressconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessMode: nearby
+    autoAddRo: true
+    autoLoadBalance: true
+    connectionPool: true
+    failOver: true
+    instanceId: cdb-o2t7gmjl
+    isKickOut: true
+    maxDelay: 10
+    minCount: 0
+    proxyAddressId: proxyaddr-y8dnlfs0
+    proxyAllocation:
+    - proxyInstance:
+      - instanceId: cdb-o2t7gmjl
+        weight: 0
+      region: ap-guangzhou
+      zone: ap-guangzhou-6
+    - proxyInstance:
+      - instanceId: cdb-o2t7gmjl
+        weight: 0
+      region: ap-guangzhou
+      zone: ap-guangzhou-7
+    proxyGroupId: proxy-ov7dqp8n
+    readOnly: false
+    transSplit: false
+    weightMode: system

@@ -1,0 +1,72 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: EncryptAttributesConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/encryptattributesconfig
+  labels:
+    testing.upbound.io/example-name: config_hourdb
+  name: config-hourdb
+spec:
+  forProvider:
+    encryptEnabled: 1
+    instanceId: ${local.hourdb_dcdb_id}
+
+---
+
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: DBInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/encryptattributesconfig
+  labels:
+    testing.upbound.io/example-name: prepaid_instance
+  name: prepaid-instance
+spec:
+  forProvider:
+    dbVersionId: "8.0"
+    instanceName: test_dcdb_db_post_instance
+    period: 1
+    resourceTags:
+    - tagKey: aaa
+      tagValue: bbb
+    securityGroupIds:
+    - ${local.sg_id}
+    shardCount: "2"
+    shardMemory: "2"
+    shardNodeCount: "2"
+    shardStorage: "10"
+    subnetId: ${local.subnet_id}
+    vpcId: ${local.vpc_id}
+    zones:
+    - ${var.default_az}
+
+---
+
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: HourdbInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/encryptattributesconfig
+  labels:
+    testing.upbound.io/example-name: hourdb_instance
+  name: hourdb-instance
+spec:
+  forProvider:
+    dbVersionId: "8.0"
+    instanceName: test_dcdb_db_hourdb_instance
+    resourceTags:
+    - tagKey: aaa
+      tagValue: bbb
+    securityGroupId: ${local.sg_id}
+    shardCount: "2"
+    shardMemory: "2"
+    shardNodeCount: "2"
+    shardStorage: "10"
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    zones:
+    - ${var.default_az}

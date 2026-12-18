@@ -1,0 +1,15 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroupRuleOrderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/securitygroupruleorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    groupId: fwmrg-8wtdifyt
+    ruleIdList:
+    - 1c7ef53b-0b11-47df-abb3-4ccd5a02dca0
+    - 501c6dbb-0251-4a8c-815e-e248becbbca0
+    - 20842ace-6ff6-4737-9f59-fae0b1137e82

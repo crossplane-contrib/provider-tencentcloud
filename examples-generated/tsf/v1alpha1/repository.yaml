@@ -1,0 +1,16 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Repository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/repository
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bucketName: tf-example-1308919341
+    bucketRegion: ap-guangzhou
+    directory: /
+    repositoryDesc: desc.
+    repositoryName: tf-example
+    repositoryType: default

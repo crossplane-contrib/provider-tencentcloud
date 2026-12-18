@@ -1,0 +1,22 @@
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: ProfessionalCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/professionalcluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: 1
+    clusterName: tf_example
+    instanceVersion: 2.9.2
+    productName: PULSAR.P2.SMALL4
+    storageSize: 600
+    tags:
+      createby: Terrafrom
+    vpc:
+    - subnetId: subnet-hhi88a58
+      vpcId: vpc-i5yyodl9
+    zoneIds:
+    - 100006

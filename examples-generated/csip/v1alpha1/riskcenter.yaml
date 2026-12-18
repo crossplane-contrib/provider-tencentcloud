@@ -1,0 +1,25 @@
+apiVersion: csip.tencentcloud.crossplane.io/v1alpha1
+kind: RiskCenter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: csip/v1alpha1/riskcenter
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    assets:
+    - asset: 49.232.172.248
+      assetName: iac-test
+      assetType: PublicIp
+      instanceType: "1"
+      region: ap-beijing
+    scanAssetType: 2
+    scanItem:
+    - port
+    - poc
+    - weakpass
+    scanPlanContent: 0 0 0 */1 * * *
+    scanPlanType: 0
+    taskMode: 0
+    taskName: tf_example

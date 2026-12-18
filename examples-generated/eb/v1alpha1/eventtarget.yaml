@@ -1,0 +1,65 @@
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventtarget
+  labels:
+    testing.upbound.io/example-name: scf_target
+  name: scf-target
+spec:
+  forProvider:
+    batchEventCount: 2
+    batchTimeout: 2
+    enableBatchDelivery: true
+    eventBusId: ${tencentcloud_eb_event_bus.foo.id}
+    ruleId: ${tencentcloud_eb_event_rule.foo.rule_id}
+    targetDescription:
+    - resourceDescription: qcs::scf:${var.zone}:uin/${data.tencentcloud_cam_users.foo.user_list.0.uin}:namespace/${var.namespace}/function/${var.function}/${var.function_version}
+    type: scf
+
+---
+
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventBus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventtarget
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: event bus desc
+    enableStore: false
+    eventBusName: tf-event_bus
+    saveDays: 1
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventtarget
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: event rule desc
+    enable: true
+    eventBusId: ${tencentcloud_eb_event_bus.foo.id}
+    eventPattern: |-
+      ${jsonencode(
+          {
+            source = "apigw.cloud.tencent"
+            type = [
+              "connector:apigw",
+            ]
+          }
+        )}
+    ruleName: tf-event_rule
+    tags:
+      createdBy: terraform

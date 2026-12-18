@@ -1,0 +1,12 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: RunSQLScriptOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/runsqlscriptoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    projectId: "2983848457986924544"
+    scriptId: 195a5f49-8e43-4e05-8b42-cecdfb6349f8

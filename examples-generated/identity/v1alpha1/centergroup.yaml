@@ -1,0 +1,13 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centergroup
+  labels:
+    testing.upbound.io/example-name: identity_center_group
+  name: identity-center-group
+spec:
+  forProvider:
+    description: test
+    groupName: test-group
+    zoneId: z-xxxxxx

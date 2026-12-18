@@ -1,0 +1,14 @@
+apiVersion: classic.tencentcloud.crossplane.io/v1alpha1
+kind: ElasticPublicIPv6
+metadata:
+  annotations:
+    meta.upbound.io/example-id: classic/v1alpha1/elasticpublicipv6
+  labels:
+    testing.upbound.io/example-name: classic_elastic_public_ipv6
+  name: classic-elastic-public-ipv6
+spec:
+  forProvider:
+    internetMaxBandwidthOut: 2
+    ip6Address: xxxxxx
+    tags:
+      testkey: testvalue

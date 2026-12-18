@@ -1,0 +1,14 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: UpgradeProxyVersionOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/upgradeproxyversionoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    currentProxyVersion: 5.0.0
+    instanceId: crs-c1nl9rpv
+    instanceTypeUpgradeNow: 1
+    upgradeProxyVersion: 5.8.12

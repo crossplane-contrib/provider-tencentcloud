@@ -1,0 +1,117 @@
+apiVersion: ags.tencentcloud.crossplane.io/v1alpha1
+kind: SandboxInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ags/v1alpha1/sandboxinstance
+  labels:
+    testing.upbound.io/example-name: example1
+  name: example1
+spec:
+  forProvider:
+    authMode: DEFAULT
+    customConfiguration:
+      args:
+      - /nix/runtime/nexus/deployment/runtime/start.sh
+      - -H
+      - 0.0.0.0
+      - -p
+      - "8000"
+      - -v
+      - "3.12"
+      command:
+      - /nix/runtime/nix-env/bin/bash
+      image: ccr.ccs.tencentyun.com/finofliu/go-httpbin:2.19-alpine-with-envd
+      imageRegistryType: personal
+      ports:
+      - name: http
+        port: 8000
+        protocol: TCP
+      probe:
+        failureThreshold: 10
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        probePeriodMs: 3000
+        probeTimeoutMs: 1000
+        readyTimeoutMs: 30000
+        successThreshold: 1
+      resources:
+        cpu: "2"
+        memory: 2Gi
+    mountOptions:
+    - mountPath: /nix
+      name: nix-runtime
+    - mountPath: /mnt/same-name-runtime
+      name: runtime
+    timeout: 5m
+    toolName: ${tencentcloud_ags_sandbox_tool.custom1.tool_name}
+
+---
+
+apiVersion: ags.tencentcloud.crossplane.io/v1alpha1
+kind: SandboxTool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ags/v1alpha1/sandboxinstance
+  labels:
+    testing.upbound.io/example-name: custom1
+  name: custom1
+spec:
+  forProvider:
+    customConfiguration:
+      args:
+      - /nix/runtime/nexus/deployment/runtime/start.sh
+      - -H
+      - 0.0.0.0
+      - -p
+      - "8000"
+      - -v
+      - "3.12"
+      command:
+      - /nix/runtime/nix-env/bin/bash
+      dnsConfig: null
+      env: null
+      image: ccr.ccs.tencentyun.com/finofliu/go-httpbin:2.19-alpine-with-envd
+      imageRegistryType: personal
+      ports:
+      - name: http
+        port: 8000
+        protocol: TCP
+      probe:
+        failureThreshold: 10
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        probePeriodMs: 3000
+        probeTimeoutMs: 1000
+        readyTimeoutMs: 30000
+        successThreshold: 1
+      resources:
+        cpu: "2"
+        memory: 2Gi
+    description: image-volume regression baseline
+    networkConfiguration:
+      networkMode: PUBLIC
+    persistent: false
+    roleArn: qcs::cam::uin/3321337994:roleName/cos-tcr-full-ags
+    storageMounts:
+    - mountPath: /nix
+      name: nix-runtime
+      readOnly: true
+      storageSource:
+        image:
+          imageRegistryType: enterprise
+          reference: tencentags-guangzhou-994-test.tencentcloudcr.com/ags-e2e/nexus-runtime:0.2.2
+          subPath: nix
+    - mountPath: /mnt/same-name-runtime
+      name: runtime
+      readOnly: true
+      storageSource:
+        image:
+          imageRegistryType: enterprise
+          reference: tencentags-guangzhou-994-test.tencentcloudcr.com/ags-e2e/nexus-runtime:0.2.2
+          subPath: nix/runtime/nix-env/bin
+    toolName: tf-test
+    toolType: custom

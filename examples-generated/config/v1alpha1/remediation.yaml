@@ -1,0 +1,15 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: Remediation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/remediation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    invokeType: MANUAL_EXECUTION
+    remediationTemplateId: qcs::scf:ap-guangzhou:uin/100000005287:namespace/test/functions/my-remediation-func
+    remediationType: SCF
+    ruleId: cr-Gxt8pzxgCVZJ0C95H1HO
+    sourceType: CUSTOM

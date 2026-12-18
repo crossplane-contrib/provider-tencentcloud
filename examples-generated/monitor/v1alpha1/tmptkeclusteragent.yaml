@@ -126,8 +126,8 @@ spec:
 
 ---
 
-apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
-kind: SecurityGroupLiteRule
+apiVersion: security.tencentcloud.crossplane.io/v1alpha1
+kind: GroupRuleSet
 metadata:
   annotations:
     meta.upbound.io/example-id: monitor/v1alpha1/tmptkeclusteragent
@@ -137,11 +137,21 @@ metadata:
 spec:
   forProvider:
     egress:
-    - ACCEPT#172.16.0.0/22#ALL#ALL
+    - action: ACCEPT
+      cidrBlock: 172.16.0.0/22
+      port: ALL
+      protocol: ALL
     ingress:
-    - ACCEPT#10.0.0.0/16#ALL#ALL
-    - ACCEPT#172.16.0.0/22#ALL#ALL
-    - DROP#0.0.0.0/0#ALL#ALL
-    securityGroupIdSelector:
-      matchLabels:
-        testing.upbound.io/example-name: sg
+    - action: ACCEPT
+      cidrBlock: 10.0.0.0/16
+      port: ALL
+      protocol: ALL
+    - action: ACCEPT
+      cidrBlock: 172.16.0.0/22
+      port: ALL
+      protocol: ALL
+    - action: DROP
+      cidrBlock: 0.0.0.0/0
+      port: ALL
+      protocol: ALL
+    securityGroupId: ${tencentcloud_security_group.sg.id}

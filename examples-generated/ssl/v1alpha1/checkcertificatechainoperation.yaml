@@ -1,0 +1,11 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: CheckCertificateChainOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/checkcertificatechainoperation
+  labels:
+    testing.upbound.io/example-name: check_certificate_chain
+  name: check-certificate-chain
+spec:
+  forProvider:
+    certificateChain: '-----BEGIN CERTIFICATE--·····---END CERTIFICATE-----'

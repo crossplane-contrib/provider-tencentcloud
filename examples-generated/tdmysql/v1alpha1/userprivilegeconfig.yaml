@@ -1,0 +1,19 @@
+apiVersion: tdmysql.tencentcloud.crossplane.io/v1alpha1
+kind: UserPrivilegeConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmysql/v1alpha1/userprivilegeconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    globalPrivileges:
+    - INSERT
+    - SELECT
+    - ALTER
+    - CREATE
+    - DELETE
+    host: 10.0.0.1
+    instanceId: tdsql3-ibpyogg7tg
+    userName: tf-example

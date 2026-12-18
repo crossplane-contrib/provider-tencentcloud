@@ -1,0 +1,40 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: BackupStrategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/backupstrategy
+  labels:
+    testing.upbound.io/example-name: backup_strategy
+  name: backup-strategy
+spec:
+  forProvider:
+    dataBackupStrategy:
+    - backUpTables:
+      - database: iac
+        ips: 10.0.0.35
+        table: my_table
+        totalBytes: 0
+        vCluster: default_cluster
+      executeHour: 1
+      retainDays: 2
+      weekDays: "3"
+    instanceId: cdwch-xxxxxx
+    metaBackupStrategy:
+    - executeHour: 3
+      retainDays: 2
+      weekDays: "1"
+
+---
+
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: Backup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/backupstrategy
+  labels:
+    testing.upbound.io/example-name: backup
+  name: backup
+spec:
+  forProvider:
+    cosBucketName: xxxxxx
+    instanceId: cdwch-xxxxxx

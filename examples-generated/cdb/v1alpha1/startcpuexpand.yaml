@@ -1,0 +1,17 @@
+apiVersion: cdb.tencentcloud.crossplane.io/v1alpha1
+kind: StartCPUExpand
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdb/v1alpha1/startcpuexpand
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoStrategy:
+    - expandSecondPeriod: 300
+      expandThreshold: 80
+      shrinkSecondPeriod: 600
+      shrinkThreshold: 20
+    instanceId: cdb-test1234
+    type: auto

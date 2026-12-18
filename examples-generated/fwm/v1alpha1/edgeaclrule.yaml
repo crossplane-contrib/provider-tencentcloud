@@ -1,0 +1,21 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: EdgeACLRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/edgeaclrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: remark.
+    direction: 1
+    groupId: fwmrg-9z03vakjj8
+    port: -1/-1
+    protocol: TCP
+    ruleAction: accept
+    scope: all
+    sourceContent: 0.0.0.0/0
+    sourceType: net
+    targetContent: 0.0.0.0/0
+    targetType: net

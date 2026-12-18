@@ -1,0 +1,22 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: DataSourceConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/datasourceconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: description
+    displayName: display_name
+    name: tf_example
+    prodConProperties: |-
+      ${jsonencode({
+          "deployType" : "CONNSTR_PUBLICDB",
+          "url" : "jdbc:mysql://1.1.1.1:1111/database",
+          "username" : "root",
+          "password" : "root"
+        })}
+    projectId: "2983848457986924544"
+    type: MYSQL

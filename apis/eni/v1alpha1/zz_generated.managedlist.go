@@ -24,3 +24,30 @@ func (l *EniList) GetItems() []resource.Managed {
 	}
 	return items
 }
+
+// GetItems of this IPv4AddressList.
+func (l *IPv4AddressList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this IPv6AddressList.
+func (l *IPv6AddressList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SgAttachmentList.
+func (l *SgAttachmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}

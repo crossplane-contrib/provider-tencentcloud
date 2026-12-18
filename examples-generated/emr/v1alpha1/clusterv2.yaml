@@ -1,0 +1,296 @@
+apiVersion: emr.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: emr/v1alpha1/clusterv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enableSupportHaFlag: true
+    instanceChargeType: POSTPAID_BY_HOUR
+    instanceName: tf-example
+    loginSettings:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    metaDbInfo:
+    - metaType: EMR_DEFAULT_META
+    needMasterWan: NEED_MASTER_WAN
+    productVersion: EMR-V3.6.0
+    sceneSoftwareConfig:
+    - sceneName: Hadoop-Default
+    securityGroupIds:
+    - sg-37tigqat
+    sgIp: 10.0.0.0/8
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform
+    zoneResourceConfiguration:
+    - allNodeResourceSpec:
+      - commonResourceSpec:
+        - NodeIndex: common_node_1
+          dataDisk:
+          - DiskIndex: common_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - JournalNode
+            services: HDFS-3.2.2
+          - roles:
+            - Zookeeper
+            services: ZOOKEEPER-3.6.3
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        - NodeIndex: common_node_2
+          dataDisk:
+          - DiskIndex: common_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - JournalNode
+            services: HDFS-3.2.2
+          - roles:
+            - Zookeeper
+            services: ZOOKEEPER-3.6.3
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        - NodeIndex: common_node_3
+          dataDisk:
+          - DiskIndex: common_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - JournalNode
+            services: HDFS-3.2.2
+          - roles:
+            - Zookeeper
+            services: ZOOKEEPER-3.6.3
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        coreResourceSpec:
+        - NodeIndex: core_node_1
+          dataDisk:
+          - DiskIndex: core_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: core_disk_2
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - DataNode
+            services: HDFS-3.2.2
+          - roles:
+            - NodeManager
+            services: YARN-3.2.2
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        - NodeIndex: core_node_2
+          dataDisk:
+          - DiskIndex: core_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: core_disk_2
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - DataNode
+            services: HDFS-3.2.2
+          - roles:
+            - NodeManager
+            services: YARN-3.2.2
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        - NodeIndex: core_node_3
+          dataDisk:
+          - DiskIndex: core_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: core_disk_2
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - DataNode
+            services: HDFS-3.2.2
+          - roles:
+            - NodeManager
+            services: YARN-3.2.2
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        masterResourceSpec:
+        - NodeIndex: master_node_1
+          dataDisk:
+          - DiskIndex: master_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: master_disk_2
+            diskSize: 200
+            diskType: CLOUD_SSD
+          instanceType: SA5.2XLARGE16
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - NameNode
+            - ZKFailoverController
+            services: HDFS-3.2.2
+          - roles:
+            - ResourceManager
+            - JobHistoryServer
+            - TimeLineServer
+            services: YARN-3.2.2
+          - roles:
+            - slapd
+            services: OPENLDAP-2.4.44
+          - roles:
+            - gateway
+            - ldap
+            services: KNOX-1.6.1
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        - NodeIndex: master_node_2
+          dataDisk:
+          - DiskIndex: master_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: master_disk_2
+            diskSize: 200
+            diskType: CLOUD_SSD
+          instanceType: SA5.2XLARGE16
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - NameNode
+            - ZKFailoverController
+            services: HDFS-3.2.2
+          - roles:
+            - ResourceManager
+            - JobHistoryServer
+            - TimeLineServer
+            services: YARN-3.2.2
+          - roles:
+            - slapd
+            services: OPENLDAP-2.4.44
+          - roles:
+            - gateway
+            - ldap
+            services: KNOX-1.6.1
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        taskResourceSpec:
+        - NodeIndex: task_node_1
+          dataDisk:
+          - DiskIndex: task_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: task_disk_2
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - NodeManager
+            services: YARN-3.2.2
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+        - NodeIndex: task_node_2
+          dataDisk:
+          - DiskIndex: task_disk_1
+            diskSize: 100
+            diskType: CLOUD_SSD
+          - DiskIndex: task_disk_2
+            diskSize: 100
+            diskType: CLOUD_SSD
+          instanceType: SA5.LARGE8
+          software:
+          - roles:
+            - Sysctl
+            services: RUNTIME-1.0.0
+          - roles:
+            - Filebeat
+            services: FILEBEAT-7.2.0
+          - roles:
+            - NodeManager
+            services: YARN-3.2.2
+          systemDisk:
+          - diskSize: 100
+            diskType: CLOUD_HSSD
+      placement:
+      - zone: ap-guangzhou-6
+      virtualPrivateCloud:
+      - subnetId: subnet-hhi88a58
+        vpcId: vpc-i5yyodl9

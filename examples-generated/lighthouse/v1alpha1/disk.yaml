@@ -1,0 +1,18 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: Disk
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/disk
+  labels:
+    testing.upbound.io/example-name: disk
+  name: disk
+spec:
+  forProvider:
+    diskChargePrepaid:
+    - period: 1
+      renewFlag: NOTIFY_AND_AUTO_RENEW
+      timeUnit: m
+    diskName: test
+    diskSize: 20
+    diskType: CLOUD_SSD
+    zone: ap-hongkong-2

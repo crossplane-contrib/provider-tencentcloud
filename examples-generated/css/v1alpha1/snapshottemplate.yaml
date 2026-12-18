@@ -1,0 +1,19 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: SnapshotTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/snapshottemplate
+  labels:
+    testing.upbound.io/example-name: snapshot_template
+  name: snapshot-template
+spec:
+  forProvider:
+    cosAppId: 1308919341
+    cosBucket: keep-bucket
+    cosRegion: ap-guangzhou
+    description: snapshot template
+    height: 0
+    pornFlag: 0
+    snapshotInterval: 2
+    templateName: tf-snapshot-template
+    width: 0

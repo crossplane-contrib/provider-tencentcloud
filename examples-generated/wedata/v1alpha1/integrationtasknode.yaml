@@ -1,0 +1,47 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: IntegrationTaskNode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/integrationtasknode
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataSourceType: MYSQL
+    name: tf_example1
+    nodeInfo:
+    - config:
+      - name: Type
+        value: MYSQL
+      - name: splitPk
+        value: id
+      - name: PrimaryKey
+        value: id
+      - name: isNew
+        value: "true"
+      - name: PrimaryKey_INPUT_SYMBOL
+        value: input
+      - name: splitPk_INPUT_SYMBOL
+        value: input
+      - name: Database
+        value: demo_mysql
+      - name: TableNames
+        value: users
+      - name: SiblingNodes
+        value: '[]'
+      datasourceId: "5085"
+      schema:
+      - alias: id
+        id: "471331072"
+        name: id
+        type: INT
+      - alias: username
+        id: "422052352"
+        name: username
+        type: VARCHAR(50)
+    nodeType: INPUT
+    projectId: "1612982498218618880"
+    taskId: "20231022181114990"
+    taskMode: 2
+    taskType: 202

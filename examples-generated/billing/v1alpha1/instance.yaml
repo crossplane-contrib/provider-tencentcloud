@@ -1,0 +1,47 @@
+apiVersion: billing.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: billing/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    parameter: |-
+      ${jsonencode({
+          "goodsNum" : 1,
+          "pid" : 1002147,
+          "productCode" : "p_cloudfirewall",
+          "subProductCode" : "sp_cloudfirewall_svv1",
+          "sv_cloudfirewall_basic_aeps" : 1,
+          "sv_cloudfirewall_basic_eeps" : 0,
+          "sv_cloudfirewall_basic_ipsmonth" : 0,
+          "sv_cloudfirewall_basic_mon" : 0,
+          "sv_cloudfirewall_basic_ueps" : 0,
+          "sv_cloudfirewall_extended_ates" : 0,
+          "sv_cloudfirewall_extended_clasps" : 1,
+          "sv_cloudfirewall_extended_clsesps" : 0,
+          "sv_cloudfirewall_extended_ex" : 0,
+          "sv_cloudfirewall_extended_ibtesps" : 0,
+          "sv_cloudfirewall_extended_nats" : 0,
+          "sv_cloudfirewall_extended_ndr" : 0,
+          "sv_cloudfirewall_extended_pcs" : 0,
+          "sv_cloudfirewall_extended_spt" : 0,
+          "sv_cloudfirewall_extended_sra" : 0,
+          "sv_cloudfirewall_extended_srb" : 0,
+          "sv_cloudfirewall_extended_sub" : 0,
+          "sv_cloudfirewall_extended_subs" : 0,
+          "sv_cloudfirewall_extended_vpcbges" : 0,
+          "timeSpan" : 1,
+          "timeUnit" : "m"
+        })}
+    payMode: PrePay
+    period: 1
+    periodUnit: m
+    productCode: p_cloudfirewall
+    projectId: 0
+    regionCode: ap-guangzhou
+    renewFlag: NOTIFY_AND_MANUAL_RENEW
+    subProductCode: sp_cloudfirewall_svv1
+    zoneCode: ap-guangzhou-6

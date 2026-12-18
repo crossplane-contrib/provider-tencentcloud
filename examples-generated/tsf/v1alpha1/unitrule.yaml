@@ -1,0 +1,24 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: UnitRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/unitrule
+  labels:
+    testing.upbound.io/example-name: unit_rule
+  name: unit-rule
+spec:
+  forProvider:
+    description: terraform-desc
+    gatewayInstanceId: gw-ins-rug79a70
+    name: terraform-test
+    unitRuleItemList:
+    - description: rule1-desc
+      destNamespaceId: namespace-y8p88eka
+      destNamespaceName: garden-test_default
+      name: Rule1
+      relationship: AND
+      unitRuleTagList:
+      - tagField: aaa
+        tagOperator: IN
+        tagType: U
+        tagValue: "1"

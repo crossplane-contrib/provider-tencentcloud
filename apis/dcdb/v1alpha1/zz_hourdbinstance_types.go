@@ -45,7 +45,7 @@ type HourdbInstanceInitParameters struct {
 
 	// resource tags.
 	// resource tags.
-	ResourceTags []ResourceTagsInitParameters `json:"resourceTags,omitempty" tf:"resource_tags,omitempty"`
+	ResourceTags []HourdbInstanceResourceTagsInitParameters `json:"resourceTags,omitempty" tf:"resource_tags,omitempty"`
 
 	// security group id.
 	// security group id.
@@ -142,7 +142,7 @@ type HourdbInstanceObservation struct {
 
 	// resource tags.
 	// resource tags.
-	ResourceTags []ResourceTagsObservation `json:"resourceTags,omitempty" tf:"resource_tags,omitempty"`
+	ResourceTags []HourdbInstanceResourceTagsObservation `json:"resourceTags,omitempty" tf:"resource_tags,omitempty"`
 
 	// security group id.
 	// security group id.
@@ -230,7 +230,7 @@ type HourdbInstanceParameters struct {
 	// resource tags.
 	// resource tags.
 	// +kubebuilder:validation:Optional
-	ResourceTags []ResourceTagsParameters `json:"resourceTags,omitempty" tf:"resource_tags,omitempty"`
+	ResourceTags []HourdbInstanceResourceTagsParameters `json:"resourceTags,omitempty" tf:"resource_tags,omitempty"`
 
 	// security group id.
 	// security group id.
@@ -302,7 +302,7 @@ type HourdbInstanceParameters struct {
 	Zones []*string `json:"zones,omitempty" tf:"zones,omitempty"`
 }
 
-type ResourceTagsInitParameters struct {
+type HourdbInstanceResourceTagsInitParameters struct {
 
 	// tag key.
 	// tag key.
@@ -313,7 +313,7 @@ type ResourceTagsInitParameters struct {
 	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
 }
 
-type ResourceTagsObservation struct {
+type HourdbInstanceResourceTagsObservation struct {
 
 	// tag key.
 	// tag key.
@@ -324,7 +324,7 @@ type ResourceTagsObservation struct {
 	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
 }
 
-type ResourceTagsParameters struct {
+type HourdbInstanceResourceTagsParameters struct {
 
 	// tag key.
 	// tag key.

@@ -1,0 +1,27 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ImportImage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/importimage
+  labels:
+    testing.upbound.io/example-name: import_image
+  name: import-image
+spec:
+  forProvider:
+    architecture: x86_64
+    bootMode: Legacy BIOS
+    dryRun: false
+    force: false
+    imageDescription: sampleimage
+    imageName: sample
+    imageUrl: ""
+    licenseType: TencentCloud
+    osType: CentOS
+    osVersion: "7"
+    tagSpecification:
+    - resourceType: image
+      tags:
+      - key: tagKey
+        value: tagValue
+    tags:
+      createdBy: terraform

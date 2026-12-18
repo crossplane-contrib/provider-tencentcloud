@@ -8,4 +8,6 @@ metadata:
   name: example
 spec:
   forProvider:
+    templateContent:
+    - text: example for the ses template
     templateName: tf_example_ses_temp

@@ -1,0 +1,25 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: DataBackfillPlan
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/databackfillplan
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    checkParentType: NONE
+    dataBackfillPlanName: tf-example
+    dataBackfillRangeList:
+    - endDate: "2026-01-14"
+      executionEndTime: "23:59"
+      executionStartTime: "00:01"
+      startDate: "2026-01-14"
+    dataTimeOrder: NORMAL
+    projectId: "2430455587205529600"
+    redefineParallelNum: 2
+    redefineSelfWorkflowDependency: "no"
+    skipEventListening: true
+    taskIds:
+    - "20250625105147756"
+    timeZone: UTC+8

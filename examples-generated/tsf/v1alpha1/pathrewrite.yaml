@@ -1,0 +1,15 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: PathRewrite
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/pathrewrite
+  labels:
+    testing.upbound.io/example-name: path_rewrite
+  name: path-rewrite
+spec:
+  forProvider:
+    blocked: "N"
+    gatewayGroupId: group-a2j9zxpv
+    order: 2
+    regex: /test
+    replacement: /tt

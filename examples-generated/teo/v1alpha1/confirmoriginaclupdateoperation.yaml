@@ -1,0 +1,11 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: ConfirmOriginACLUpdateOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/confirmoriginaclupdateoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    zoneId: zone-3fkff38fyw8s

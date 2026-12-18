@@ -1,0 +1,17 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: ServiceLinkedRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/servicelinkedrole
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    customSuffix: tf-example
+    description: description.
+    qcsServiceName:
+    - cvm.qcloud.com
+    - ekslog.tke.cloud.tencent.com
+    tags:
+      createdBy: Terraform

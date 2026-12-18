@@ -1,0 +1,31 @@
+apiVersion: makers.tencentcloud.crossplane.io/v1alpha1
+kind: ProjectEnvs
+metadata:
+  annotations:
+    meta.upbound.io/example-id: makers/v1alpha1/projectenvs
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    envVars:
+    - comment: production api key
+      env:
+      - Production
+      key: API_KEY
+      value: secret-value
+    - comment: preview api key
+      env:
+      - Preview
+      key: API_KEY
+      value: preview-key
+    - comment: debug switch
+      env:
+      - Production
+      - Preview
+      key: DEBUG
+      value: "1"
+    - key: DEBUG1
+      value: "1"
+    projectId: makers-jw7jha6dktob
+    zoneId: zone-3hzk0ndvnnyp

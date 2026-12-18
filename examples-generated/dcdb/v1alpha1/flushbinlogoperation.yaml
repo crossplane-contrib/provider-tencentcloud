@@ -1,0 +1,11 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: FlushBinlogOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/flushbinlogoperation
+  labels:
+    testing.upbound.io/example-name: flush_operation
+  name: flush-operation
+spec:
+  forProvider:
+    instanceId: ${local.dcdb_id}

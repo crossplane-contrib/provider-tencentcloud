@@ -1,0 +1,13 @@
+apiVersion: chdfs.tencentcloud.crossplane.io/v1alpha1
+kind: MountPoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: chdfs/v1alpha1/mountpoint
+  labels:
+    testing.upbound.io/example-name: mount_point
+  name: mount-point
+spec:
+  forProvider:
+    fileSystemId: f14mpfy5lh4e
+    mountPointName: terraform-test
+    mountPointStatus: 1

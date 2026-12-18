@@ -1,0 +1,29 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: TranscodeTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/transcodetemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    audioTemplate:
+    - audioChannel: 2
+      bitrate: 27
+      codec: libfdk_aac
+      sampleRate: 32000
+    container: mp4
+    name: tf-example
+    removeAudio: 0
+    removeVideo: 0
+    videoTemplate:
+    - bitrate: 130
+      codec: libx264
+      fillType: black
+      fps: 20
+      gop: 0
+      height: 4096
+      resolutionAdaptive: close
+      vcrf: 0
+      width: 128

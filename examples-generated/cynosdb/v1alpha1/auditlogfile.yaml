@@ -1,0 +1,13 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: AuditLogFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: audit_log_file
+  name: audit-log-file
+spec:
+  forProvider:
+    endTime: "2022-08-12 10:29:20"
+    instanceId: cynosdbmysql-ins-afqx1hy0
+    startTime: "2022-07-12 10:29:20"

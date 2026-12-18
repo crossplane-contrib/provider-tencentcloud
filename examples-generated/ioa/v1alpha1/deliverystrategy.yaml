@@ -1,0 +1,28 @@
+apiVersion: ioa.tencentcloud.crossplane.io/v1alpha1
+kind: DeliveryStrategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ioa/v1alpha1/deliverystrategy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    configId: 944
+    description: delivery strategy for IOA logs
+    enabled: true
+    logTypes:
+    - "040201000000"
+    - "040205000000"
+    - "040209000000"
+    - "320500000000"
+    - "340600000000"
+    - "340100000000"
+    - "040206000000"
+    - "040203000000"
+    - "040202000000"
+    - "040207000000"
+    - "320300000000"
+    - "340200000000"
+    name: tf-example
+    type: 2

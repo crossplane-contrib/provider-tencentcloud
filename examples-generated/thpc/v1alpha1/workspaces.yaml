@@ -1,0 +1,103 @@
+apiVersion: thpc.tencentcloud.crossplane.io/v1alpha1
+kind: Workspaces
+metadata:
+  annotations:
+    meta.upbound.io/example-id: thpc/v1alpha1/workspaces
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataDisks:
+    - diskSize: 200
+      diskType: CLOUD_HSSD
+      encrypt: false
+    enhancedService:
+    - automationService:
+      - enabled: true
+      monitorService:
+      - enabled: true
+      securityService:
+      - enabled: true
+    hpcClusterId: hpc-l9anqcbl
+    imageId: ${data.tencentcloud_images.images.images.0.image_id}
+    internetAccessible:
+    - internetChargeType: TRAFFIC_POSTPAID_BY_HOUR
+      internetMaxBandwidthOut: 200
+      publicIpAssigned: true
+    loginSettings:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    placement:
+    - projectId: 0
+      zone: ${var.availability_zone}
+    securityGroupIds:
+    - ${tencentcloud_security_group.example.id}
+    spaceChargePrepaid:
+    - period: 1
+      renewFlag: NOTIFY_AND_AUTO_RENEW
+    spaceChargeType: PREPAID
+    spaceName: tf-example
+    spaceType: 96A.96XLARGE2304
+    systemDisk:
+    - diskSize: 100
+      diskType: CLOUD_HSSD
+    virtualPrivateCloud:
+    - asVpcGateway: false
+      ipv6AddressCount: 0
+      subnetId: ${tencentcloud_subnet.subnet.id}
+      vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: thpc/v1alpha1/workspaces
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: security group desc.
+    name: tf-example
+    tags:
+      createBy: Terraform
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: thpc/v1alpha1/workspaces
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 172.16.0.0/24
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: thpc/v1alpha1/workspaces
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 172.16.0.0/16
+    name: vpc

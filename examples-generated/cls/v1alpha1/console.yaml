@@ -1,0 +1,81 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Console
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/console
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessControlRules:
+    - accessMode: public
+      action: DENY
+      cidrBlocks:
+      - 1.1.1.1
+      - 2.2.2.2
+      - 3.3.3.3
+    - accessMode: internal
+      action: DENY
+      cidrBlocks:
+      - 4.4.4.4
+      - 5.5.5.5
+    accessMode:
+    - public
+    - internal
+    accounts:
+    - email: demo@example.com
+      passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      secretIdSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      secretKeySecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      userName: your_username1
+    - email: demo@example.com
+      passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      secretIdSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      secretKeySecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      userName: your_username2
+    - email: demo@example.com
+      passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      secretIdSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      secretKeySecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      userName: your_username3
+    domainPrefix: datasight
+    intranetRegion: ap-chongqing
+    intranetType: 1
+    loginMode: 0
+    menus:
+    - /cls/search
+    - /cls/dashboard
+    - /cls/alarm
+    - /cls/process
+    remarks: remarks.
+    tags:
+    - key: createdBy
+      value: Terraform

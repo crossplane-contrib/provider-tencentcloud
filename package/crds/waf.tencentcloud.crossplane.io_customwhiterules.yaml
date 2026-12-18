@@ -1,0 +1,991 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: customwhiterules.waf.tencentcloud.crossplane.io
+spec:
+  group: waf.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: CustomWhiteRule
+    listKind: CustomWhiteRuleList
+    plural: customwhiterules
+    singular: customwhiterule
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: CustomWhiteRule is the Schema for the CustomWhiteRules API. Provides
+          a resource to create a WAF custom white rule
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CustomWhiteRuleSpec defines the desired state of CustomWhiteRule
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  bypass:
+                    description: |-
+                      The bypass modules are connected by commas between multiple modules. Supported modules ACL (Custom Rules), OWASP (Rule Engine), Webshell (Malicious File Detection), GeoIP (Geographic Block), BWIP (IP Black and White List), CC, BotRPC (BOT Protection), AntiLeakage (Information Leakage Prevention), API (API Security), AI (AI Engine), ip_outo_deny (IP Block), Applet (Mini Program Traffic Risk Control).
+                      The bypass modules are connected by commas between multiple modules. Supported modules ACL (Custom Rules), OWASP (Rule Engine), Webshell (Malicious File Detection), GeoIP (Geographic Block), BWIP (IP Black and White List), CC, BotRPC (BOT Protection), AntiLeakage (Information Leakage Prevention), API (API Security), AI (AI Engine), ip_outo_deny (IP Block), Applet (Mini Program Traffic Risk Control).
+                    type: string
+                  domain:
+                    description: |-
+                      Domain name that needs to add policy.
+                      Domain name that needs to add policy.
+                    type: string
+                  expireTime:
+                    description: |-
+                      Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
+                      Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
+                    type: string
+                  jobDateTime:
+                    description: |-
+                      Rule execution time.
+                      Rule execution time.
+                    items:
+                      properties:
+                        cron:
+                          description: |-
+                            Time parameters for periodic execution. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time parameters for periodic execution. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              days:
+                                description: |-
+                                  Days in each month for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Days in each month for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              endTime:
+                                description: |-
+                                  End time. Note: This field may return null, indicating that no valid values can be obtained.
+                                  End time. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Start time. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              wDays:
+                                description: |-
+                                  Days of each week for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Days of each week for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timeTZone:
+                          description: |-
+                            Time zone. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time zone. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        timed:
+                          description: |-
+                            Time parameters for scheduled execution. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time parameters for scheduled execution. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              endDateTime:
+                                description: |-
+                                  End timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                  End timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              startDateTime:
+                                description: |-
+                                  Start timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Start timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  jobType:
+                    description: |-
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                    type: string
+                  logicalOp:
+                    description: |-
+                      Logical operator of configuration mode, and/or.
+                      Logical operator of configuration mode, and/or.
+                    type: string
+                  name:
+                    description: |-
+                      Rule Name.
+                      Rule Name.
+                    type: string
+                  sortId:
+                    description: |-
+                      Priority, value range 1-100, The smaller the number, the higher the execution priority of this rule.
+                      Priority, value range 1-100, The smaller the number, the higher the execution priority of this rule.
+                    type: string
+                  status:
+                    description: |-
+                      The status of the switch, 1 is on, 0 is off, default 1.
+                      The status of the switch, 1 is on, 0 is off, default 1.
+                    type: string
+                  strategies:
+                    description: |-
+                      Strategies detail.
+                      Strategies detail.
+                    items:
+                      properties:
+                        arg:
+                          description: |-
+                            Matching parameter
+                            There are two types of configuration parameters: unsupported parameters and supported parameters.
+                            The matching parameter can be entered only when the matching field is one of the following four. Otherwise, the parameter is not supported.
+                            GET (GET parameter value)
+                            POST (POST parameter value)
+                            ARGS_COOKIE (Cookie parameter value)
+                            ARGS_HEADER (Header parameter value)
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching parameter
+                            There are two types of configuration parameters: unsupported parameters and supported parameters.
+                            The matching parameter can be entered only when the matching field is one of the following four. Otherwise, the parameter is not supported.
+                            GET (GET parameter value)
+                            POST (POST parameter value)
+                            ARGS_COOKIE (Cookie parameter value)
+                            ARGS_HEADER (Header parameter value)
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        caseNotSensitive:
+                          description: |-
+                            0: case-sensitive, 1: case-insensitive. Note: This field may return null, indicating that no valid values can be obtained.
+                            0: case-sensitive, 1: case-insensitive. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        compareFunc:
+                          description: |-
+                            Logic symbol
+                            Logical symbols are divided into the following types:
+                            empty (content is empty)
+                            null (do not exist)
+                            eq (equal to)
+                            neq (not equal to)
+                            contains (contain)
+                            ncontains (do not contain)
+                            strprefix (prefix matching)
+                            strsuffix (suffix matching)
+                            len_eq (length equals to)
+                            len_gt (length is greater than)
+                            len_lt (length is less than)
+                            ipmatch (belong to)
+                            ipnmatch (do not belong to)
+                            geo_in (IP geo belongs to)
+                            geo_not_in (IP geo not belongs to)
+                            rematch (regex match)
+                            numgt (numerically greater than)
+                            numlt (numerically less than)
+                            numeq (numerically equal to)
+                            numneq (numerically not equal to)
+                            numle (numerically less than or equal to)
+                            numge (numerically greater than or equal to)
+                            belong_to (belong to)
+                            not_belong_to (do not belong to)
+                            Different matching fields correspond to different logical operators. For details, see the matching field table above.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Logic symbol
+                            Logical symbols are divided into the following types:
+                            empty (content is empty)
+                            null (do not exist)
+                            eq (equal to)
+                            neq (not equal to)
+                            contains (contain)
+                            ncontains (do not contain)
+                            strprefix (prefix matching)
+                            strsuffix (suffix matching)
+                            len_eq (length equals to)
+                            len_gt (length is greater than)
+                            len_lt (length is less than)
+                            ipmatch (belong to)
+                            ipnmatch (do not belong to)
+                            geo_in (IP geo belongs to)
+                            geo_not_in (IP geo not belongs to)
+                            rematch (regex match)
+                            numgt (numerically greater than)
+                            numlt (numerically less than)
+                            numeq (numerically equal to)
+                            numneq (numerically not equal to)
+                            numle (numerically less than or equal to)
+                            numge (numerically greater than or equal to)
+                            belong_to (belong to)
+                            not_belong_to (do not belong to)
+                            Different matching fields correspond to different logical operators. For details, see the matching field table above.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        content:
+                          description: |-
+                            Matching content
+                            Currently, when the matching field is COOKIE (cookie), the matching content is not required. In other scenes, the matching content is required.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching content
+                            Currently, when the matching field is COOKIE (cookie), the matching content is not required. In other scenes, the matching content is required.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        field:
+                          description: |-
+                            Matching field
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. The details are as follows:
+                            Matching FieldMatching ParameterLogical SymbolMatching ContentIP (source IP)Parameters are not supported.ipmatch (match)ipnmatch (mismatch)Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.IPV6 (source IPv6)Parameters are not supported.ipmatch (match)ipnmatch (mismatch)A single IPv6 address is supported.Referer (referer)Parameters are not supported.empty (Content is empty.)null (do not exist)eq (equal to)neq (not equal to)contains (contain)ncontains (do not contain)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content, with a maximum of 512 characters.URL (request path)Parameters are not supported.eq (equal to)neq (not equal to)contains (contain)ncontains (do not contain)len_eq (length equals to)belong_to (belong to)not_belong_to (do not belong to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content starting with /, with a maximum of 512 characters.UserAgent (UserAgent)Parameters are not supported.Same logical symbols as the matching field RefererEnter the content with a maximum of 512 characters.HTTP_METHOD (HTTP request method)Parameters are not supported.eq (equal to)neq (not equal to)belong_to (belong to)not_belong_to (do not belong to)Enter the method name. The uppercase is recommended.QUERY_STRING (request string)Parameters are not supported.Same logical symbol as the matching field Request PathEnter the content with a maximum of 512 characters.GET (GET parameter value)Parameter entry is supported.contains (contain)ncontains (do not contain)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)Enter the content with a maximum of 512 characters.GET_PARAMS_NAMES (GET parameter name)Parameters are not supported.exist (Parameter exists.)nexist (Parameter does not exist.)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)Enter the content with a maximum of 512 characters.POST (POST parameter value)Parameter entry is supported.Same logical symbol as the matching field GET Parameter ValueEnter the content with a maximum of 512 characters.GET_POST_NAMES (POST parameter name)Parameters are not supported.Same logical symbol as the matching field GET Parameter NameEnter the content with a maximum of 512 characters.POST_BODY (complete body)Parameters are not supported.Same logical symbol as the matching field Request PathEnter the body content with a maximum of 512 characters.COOKIE (cookie)Parameters are not supported.empty (Content is empty.)null (do not exist)rematch (regular expression matching)Unsupported currentlyGET_COOKIES_NAMES (cookie parameter name)Parameters are not supported.Same logical symbol as the matching field GET Parameter NameEnter the content with a maximum of 512 characters.ARGS_COOKIE (cookie parameter value)Parameter entry is supported.Same logical symbol as the matching field GET Parameter ValueEnter the contentwith a maximum of 512 characters.GET_HEADERS_NAMES (header parameter name)Parameters are not supported.exist (Parameter exists.)nexist (Parameter does not exist.)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content with a maximum of 512 characters. The lowercase is recommended.ARGS_HEADER (header parameter value)Parameter entry is supported.contains (contain)ncontains (do not contain)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content with a maximum of 512 characters.CONTENT_LENGTH (Content-Length)Parameter entry is supported.numgt (numerically greater than)numlt (numerically less than)numeq (numerically equal to)Enter an integer between 0 and 9999999999999.IP_GEO (source IP geolocation)Parameter entry is supported.geo_in (belong to)geo_not_in (do not belong to)Enter the content with a maximum of 10240 characters. The value is a serialized JSON array, for example: [{"Country":"China","Region":"Guangdong","City":"Shenzhen"}].CAPTCHA_RISK (CAPTCHA risk)Parameters are not supported.eq (equal to)neq (not equal to)belong (belongs to)not_belong (does not belong to)null (does not exist)exist (exists)Enter risk level value, supporting numerical range 0-255CAPTCHA_DEVICE_RISK (CAPTCHA device risk)Parameters are not supported.eq (equal to)neq (not equal to)belong (belongs to)not_belong (does not belong to)null (does not exist)exist (exists)Enter device risk code, supporting values: 101, 201, 301, 401, 501, 601, 701CAPTCHAR_SCORE (CAPTCHA risk assessment score)Parameters are not supported.numeq (numerically equal to)numgt (numerically greater than)numlt (numerically less than)numle (numerically less than or equal to)numge (numerically greater than or equal to)null (does not exist)exist (exists)Enter assessment score, supporting numerical range 0-100
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching field
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. The details are as follows:
+                            <table><thead><tr><th>Matching Field</th><th>Matching Parameter</th><th>Logical Symbol</th><th>Matching Content</th></tr></thead><tbody><tr><td>IP (source IP)</td><td>Parameters are not supported.</td><td>ipmatch (match)<br>ipnmatch (mismatch)</td><td>Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.</td></tr><tr><td>IPV6 (source IPv6)</td><td>Parameters are not supported.</td><td>ipmatch (match)<br>ipnmatch (mismatch)</td><td>A single IPv6 address is supported.</td></tr><tr><td>Referer (referer)</td><td>Parameters are not supported.</td><td>empty (Content is empty.)<br>null (do not exist)<br>eq (equal to)<br>neq (not equal to)<br>contains (contain)<br>ncontains (do not contain)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content, with a maximum of 512 characters.</td></tr><tr><td>URL (request path)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>contains (contain)<br>ncontains (do not contain)<br>len_eq (length equals to)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content starting with /, with a maximum of 512 characters.</td></tr><tr><td>UserAgent (UserAgent)</td><td>Parameters are not supported.</td><td>Same logical symbols as the matching field <font color="Red">Referer</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>HTTP_METHOD (HTTP request method)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong_to (belong to)<br>not_belong_to (do not belong to)</td><td>Enter the method name. The uppercase is recommended.</td></tr><tr><td>QUERY_STRING (request string)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET (GET parameter value)</td><td>Parameter entry is supported.</td><td>contains (contain)<br>ncontains (do not contain)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET_PARAMS_NAMES (GET parameter name)</td><td>Parameters are not supported.</td><td>exist (Parameter exists.)<br>nexist (Parameter does not exist.)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>POST (POST parameter value)</td><td>Parameter entry is supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET_POST_NAMES (POST parameter name)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>POST_BODY (complete body)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the body content with a maximum of 512 characters.</td></tr><tr><td>COOKIE (cookie)</td><td>Parameters are not supported.</td><td>empty (Content is empty.)<br>null (do not exist)<br>rematch (regular expression matching)</td><td><font color="Red">Unsupported currently</font></td></tr><tr><td>GET_COOKIES_NAMES (cookie parameter name)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>ARGS_COOKIE (cookie parameter value)</td><td>Parameter entry is supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td><td>Enter the contentwith a maximum of 512 characters.</td></tr><tr><td>GET_HEADERS_NAMES (header parameter name)</td><td>Parameters are not supported.</td><td>exist (Parameter exists.)<br>nexist (Parameter does not exist.)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content with a maximum of 512 characters. The lowercase is recommended.</td></tr><tr><td>ARGS_HEADER (header parameter value)</td><td>Parameter entry is supported.</td><td>contains (contain)<br>ncontains (do not contain)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>CONTENT_LENGTH (Content-Length)</td><td>Parameter entry is supported.</td><td>numgt (numerically greater than)<br>numlt (numerically less than)<br>numeq (numerically equal to)</td><td>Enter an integer between 0 and 9999999999999.</td></tr><tr><td>IP_GEO (source IP geolocation)</td><td>Parameter entry is supported.</td><td>geo_in (belong to)<br>geo_not_in (do not belong to)</td><td>Enter the content with a maximum of 10240 characters. The value is a serialized JSON array, for example: [{"Country":"China","Region":"Guangdong","City":"Shenzhen"}].</td></tr><tr><td>CAPTCHA_RISK (CAPTCHA risk)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong (belongs to)<br>not_belong (does not belong to)<br>null (does not exist)<br>exist (exists)</td><td>Enter risk level value, supporting numerical range 0-255</td></tr><tr><td>CAPTCHA_DEVICE_RISK (CAPTCHA device risk)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong (belongs to)<br>not_belong (does not belong to)<br>null (does not exist)<br>exist (exists)</td><td>Enter device risk code, supporting values: 101, 201, 301, 401, 501, 601, 701</td></tr><tr><td>CAPTCHAR_SCORE (CAPTCHA risk assessment score)</td><td>Parameters are not supported.</td><td>numeq (numerically equal to)<br>numgt (numerically greater than)<br>numlt (numerically less than)<br>numle (numerically less than or equal to)<br>numge (numerically greater than or equal to)<br>null (does not exist)<br>exist (exists)</td><td>Enter assessment score, supporting numerical range 0-100</td></tr></tbody></table>
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  bypass:
+                    description: |-
+                      The bypass modules are connected by commas between multiple modules. Supported modules ACL (Custom Rules), OWASP (Rule Engine), Webshell (Malicious File Detection), GeoIP (Geographic Block), BWIP (IP Black and White List), CC, BotRPC (BOT Protection), AntiLeakage (Information Leakage Prevention), API (API Security), AI (AI Engine), ip_outo_deny (IP Block), Applet (Mini Program Traffic Risk Control).
+                      The bypass modules are connected by commas between multiple modules. Supported modules ACL (Custom Rules), OWASP (Rule Engine), Webshell (Malicious File Detection), GeoIP (Geographic Block), BWIP (IP Black and White List), CC, BotRPC (BOT Protection), AntiLeakage (Information Leakage Prevention), API (API Security), AI (AI Engine), ip_outo_deny (IP Block), Applet (Mini Program Traffic Risk Control).
+                    type: string
+                  domain:
+                    description: |-
+                      Domain name that needs to add policy.
+                      Domain name that needs to add policy.
+                    type: string
+                  expireTime:
+                    description: |-
+                      Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
+                      Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
+                    type: string
+                  jobDateTime:
+                    description: |-
+                      Rule execution time.
+                      Rule execution time.
+                    items:
+                      properties:
+                        cron:
+                          description: |-
+                            Time parameters for periodic execution. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time parameters for periodic execution. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              days:
+                                description: |-
+                                  Days in each month for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Days in each month for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              endTime:
+                                description: |-
+                                  End time. Note: This field may return null, indicating that no valid values can be obtained.
+                                  End time. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Start time. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              wDays:
+                                description: |-
+                                  Days of each week for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Days of each week for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timeTZone:
+                          description: |-
+                            Time zone. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time zone. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        timed:
+                          description: |-
+                            Time parameters for scheduled execution. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time parameters for scheduled execution. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              endDateTime:
+                                description: |-
+                                  End timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                  End timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              startDateTime:
+                                description: |-
+                                  Start timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Start timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  jobType:
+                    description: |-
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                    type: string
+                  logicalOp:
+                    description: |-
+                      Logical operator of configuration mode, and/or.
+                      Logical operator of configuration mode, and/or.
+                    type: string
+                  name:
+                    description: |-
+                      Rule Name.
+                      Rule Name.
+                    type: string
+                  sortId:
+                    description: |-
+                      Priority, value range 1-100, The smaller the number, the higher the execution priority of this rule.
+                      Priority, value range 1-100, The smaller the number, the higher the execution priority of this rule.
+                    type: string
+                  status:
+                    description: |-
+                      The status of the switch, 1 is on, 0 is off, default 1.
+                      The status of the switch, 1 is on, 0 is off, default 1.
+                    type: string
+                  strategies:
+                    description: |-
+                      Strategies detail.
+                      Strategies detail.
+                    items:
+                      properties:
+                        arg:
+                          description: |-
+                            Matching parameter
+                            There are two types of configuration parameters: unsupported parameters and supported parameters.
+                            The matching parameter can be entered only when the matching field is one of the following four. Otherwise, the parameter is not supported.
+                            GET (GET parameter value)
+                            POST (POST parameter value)
+                            ARGS_COOKIE (Cookie parameter value)
+                            ARGS_HEADER (Header parameter value)
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching parameter
+                            There are two types of configuration parameters: unsupported parameters and supported parameters.
+                            The matching parameter can be entered only when the matching field is one of the following four. Otherwise, the parameter is not supported.
+                            GET (GET parameter value)
+                            POST (POST parameter value)
+                            ARGS_COOKIE (Cookie parameter value)
+                            ARGS_HEADER (Header parameter value)
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        caseNotSensitive:
+                          description: |-
+                            0: case-sensitive, 1: case-insensitive. Note: This field may return null, indicating that no valid values can be obtained.
+                            0: case-sensitive, 1: case-insensitive. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        compareFunc:
+                          description: |-
+                            Logic symbol
+                            Logical symbols are divided into the following types:
+                            empty (content is empty)
+                            null (do not exist)
+                            eq (equal to)
+                            neq (not equal to)
+                            contains (contain)
+                            ncontains (do not contain)
+                            strprefix (prefix matching)
+                            strsuffix (suffix matching)
+                            len_eq (length equals to)
+                            len_gt (length is greater than)
+                            len_lt (length is less than)
+                            ipmatch (belong to)
+                            ipnmatch (do not belong to)
+                            geo_in (IP geo belongs to)
+                            geo_not_in (IP geo not belongs to)
+                            rematch (regex match)
+                            numgt (numerically greater than)
+                            numlt (numerically less than)
+                            numeq (numerically equal to)
+                            numneq (numerically not equal to)
+                            numle (numerically less than or equal to)
+                            numge (numerically greater than or equal to)
+                            belong_to (belong to)
+                            not_belong_to (do not belong to)
+                            Different matching fields correspond to different logical operators. For details, see the matching field table above.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Logic symbol
+                            Logical symbols are divided into the following types:
+                            empty (content is empty)
+                            null (do not exist)
+                            eq (equal to)
+                            neq (not equal to)
+                            contains (contain)
+                            ncontains (do not contain)
+                            strprefix (prefix matching)
+                            strsuffix (suffix matching)
+                            len_eq (length equals to)
+                            len_gt (length is greater than)
+                            len_lt (length is less than)
+                            ipmatch (belong to)
+                            ipnmatch (do not belong to)
+                            geo_in (IP geo belongs to)
+                            geo_not_in (IP geo not belongs to)
+                            rematch (regex match)
+                            numgt (numerically greater than)
+                            numlt (numerically less than)
+                            numeq (numerically equal to)
+                            numneq (numerically not equal to)
+                            numle (numerically less than or equal to)
+                            numge (numerically greater than or equal to)
+                            belong_to (belong to)
+                            not_belong_to (do not belong to)
+                            Different matching fields correspond to different logical operators. For details, see the matching field table above.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        content:
+                          description: |-
+                            Matching content
+                            Currently, when the matching field is COOKIE (cookie), the matching content is not required. In other scenes, the matching content is required.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching content
+                            Currently, when the matching field is COOKIE (cookie), the matching content is not required. In other scenes, the matching content is required.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        field:
+                          description: |-
+                            Matching field
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. The details are as follows:
+                            Matching FieldMatching ParameterLogical SymbolMatching ContentIP (source IP)Parameters are not supported.ipmatch (match)ipnmatch (mismatch)Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.IPV6 (source IPv6)Parameters are not supported.ipmatch (match)ipnmatch (mismatch)A single IPv6 address is supported.Referer (referer)Parameters are not supported.empty (Content is empty.)null (do not exist)eq (equal to)neq (not equal to)contains (contain)ncontains (do not contain)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content, with a maximum of 512 characters.URL (request path)Parameters are not supported.eq (equal to)neq (not equal to)contains (contain)ncontains (do not contain)len_eq (length equals to)belong_to (belong to)not_belong_to (do not belong to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content starting with /, with a maximum of 512 characters.UserAgent (UserAgent)Parameters are not supported.Same logical symbols as the matching field RefererEnter the content with a maximum of 512 characters.HTTP_METHOD (HTTP request method)Parameters are not supported.eq (equal to)neq (not equal to)belong_to (belong to)not_belong_to (do not belong to)Enter the method name. The uppercase is recommended.QUERY_STRING (request string)Parameters are not supported.Same logical symbol as the matching field Request PathEnter the content with a maximum of 512 characters.GET (GET parameter value)Parameter entry is supported.contains (contain)ncontains (do not contain)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)Enter the content with a maximum of 512 characters.GET_PARAMS_NAMES (GET parameter name)Parameters are not supported.exist (Parameter exists.)nexist (Parameter does not exist.)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)Enter the content with a maximum of 512 characters.POST (POST parameter value)Parameter entry is supported.Same logical symbol as the matching field GET Parameter ValueEnter the content with a maximum of 512 characters.GET_POST_NAMES (POST parameter name)Parameters are not supported.Same logical symbol as the matching field GET Parameter NameEnter the content with a maximum of 512 characters.POST_BODY (complete body)Parameters are not supported.Same logical symbol as the matching field Request PathEnter the body content with a maximum of 512 characters.COOKIE (cookie)Parameters are not supported.empty (Content is empty.)null (do not exist)rematch (regular expression matching)Unsupported currentlyGET_COOKIES_NAMES (cookie parameter name)Parameters are not supported.Same logical symbol as the matching field GET Parameter NameEnter the content with a maximum of 512 characters.ARGS_COOKIE (cookie parameter value)Parameter entry is supported.Same logical symbol as the matching field GET Parameter ValueEnter the contentwith a maximum of 512 characters.GET_HEADERS_NAMES (header parameter name)Parameters are not supported.exist (Parameter exists.)nexist (Parameter does not exist.)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content with a maximum of 512 characters. The lowercase is recommended.ARGS_HEADER (header parameter value)Parameter entry is supported.contains (contain)ncontains (do not contain)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content with a maximum of 512 characters.CONTENT_LENGTH (Content-Length)Parameter entry is supported.numgt (numerically greater than)numlt (numerically less than)numeq (numerically equal to)Enter an integer between 0 and 9999999999999.IP_GEO (source IP geolocation)Parameter entry is supported.geo_in (belong to)geo_not_in (do not belong to)Enter the content with a maximum of 10240 characters. The value is a serialized JSON array, for example: [{"Country":"China","Region":"Guangdong","City":"Shenzhen"}].CAPTCHA_RISK (CAPTCHA risk)Parameters are not supported.eq (equal to)neq (not equal to)belong (belongs to)not_belong (does not belong to)null (does not exist)exist (exists)Enter risk level value, supporting numerical range 0-255CAPTCHA_DEVICE_RISK (CAPTCHA device risk)Parameters are not supported.eq (equal to)neq (not equal to)belong (belongs to)not_belong (does not belong to)null (does not exist)exist (exists)Enter device risk code, supporting values: 101, 201, 301, 401, 501, 601, 701CAPTCHAR_SCORE (CAPTCHA risk assessment score)Parameters are not supported.numeq (numerically equal to)numgt (numerically greater than)numlt (numerically less than)numle (numerically less than or equal to)numge (numerically greater than or equal to)null (does not exist)exist (exists)Enter assessment score, supporting numerical range 0-100
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching field
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. The details are as follows:
+                            <table><thead><tr><th>Matching Field</th><th>Matching Parameter</th><th>Logical Symbol</th><th>Matching Content</th></tr></thead><tbody><tr><td>IP (source IP)</td><td>Parameters are not supported.</td><td>ipmatch (match)<br>ipnmatch (mismatch)</td><td>Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.</td></tr><tr><td>IPV6 (source IPv6)</td><td>Parameters are not supported.</td><td>ipmatch (match)<br>ipnmatch (mismatch)</td><td>A single IPv6 address is supported.</td></tr><tr><td>Referer (referer)</td><td>Parameters are not supported.</td><td>empty (Content is empty.)<br>null (do not exist)<br>eq (equal to)<br>neq (not equal to)<br>contains (contain)<br>ncontains (do not contain)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content, with a maximum of 512 characters.</td></tr><tr><td>URL (request path)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>contains (contain)<br>ncontains (do not contain)<br>len_eq (length equals to)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content starting with /, with a maximum of 512 characters.</td></tr><tr><td>UserAgent (UserAgent)</td><td>Parameters are not supported.</td><td>Same logical symbols as the matching field <font color="Red">Referer</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>HTTP_METHOD (HTTP request method)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong_to (belong to)<br>not_belong_to (do not belong to)</td><td>Enter the method name. The uppercase is recommended.</td></tr><tr><td>QUERY_STRING (request string)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET (GET parameter value)</td><td>Parameter entry is supported.</td><td>contains (contain)<br>ncontains (do not contain)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET_PARAMS_NAMES (GET parameter name)</td><td>Parameters are not supported.</td><td>exist (Parameter exists.)<br>nexist (Parameter does not exist.)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>POST (POST parameter value)</td><td>Parameter entry is supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET_POST_NAMES (POST parameter name)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>POST_BODY (complete body)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the body content with a maximum of 512 characters.</td></tr><tr><td>COOKIE (cookie)</td><td>Parameters are not supported.</td><td>empty (Content is empty.)<br>null (do not exist)<br>rematch (regular expression matching)</td><td><font color="Red">Unsupported currently</font></td></tr><tr><td>GET_COOKIES_NAMES (cookie parameter name)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>ARGS_COOKIE (cookie parameter value)</td><td>Parameter entry is supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td><td>Enter the contentwith a maximum of 512 characters.</td></tr><tr><td>GET_HEADERS_NAMES (header parameter name)</td><td>Parameters are not supported.</td><td>exist (Parameter exists.)<br>nexist (Parameter does not exist.)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content with a maximum of 512 characters. The lowercase is recommended.</td></tr><tr><td>ARGS_HEADER (header parameter value)</td><td>Parameter entry is supported.</td><td>contains (contain)<br>ncontains (do not contain)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>CONTENT_LENGTH (Content-Length)</td><td>Parameter entry is supported.</td><td>numgt (numerically greater than)<br>numlt (numerically less than)<br>numeq (numerically equal to)</td><td>Enter an integer between 0 and 9999999999999.</td></tr><tr><td>IP_GEO (source IP geolocation)</td><td>Parameter entry is supported.</td><td>geo_in (belong to)<br>geo_not_in (do not belong to)</td><td>Enter the content with a maximum of 10240 characters. The value is a serialized JSON array, for example: [{"Country":"China","Region":"Guangdong","City":"Shenzhen"}].</td></tr><tr><td>CAPTCHA_RISK (CAPTCHA risk)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong (belongs to)<br>not_belong (does not belong to)<br>null (does not exist)<br>exist (exists)</td><td>Enter risk level value, supporting numerical range 0-255</td></tr><tr><td>CAPTCHA_DEVICE_RISK (CAPTCHA device risk)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong (belongs to)<br>not_belong (does not belong to)<br>null (does not exist)<br>exist (exists)</td><td>Enter device risk code, supporting values: 101, 201, 301, 401, 501, 601, 701</td></tr><tr><td>CAPTCHAR_SCORE (CAPTCHA risk assessment score)</td><td>Parameters are not supported.</td><td>numeq (numerically equal to)<br>numgt (numerically greater than)<br>numlt (numerically less than)<br>numle (numerically less than or equal to)<br>numge (numerically greater than or equal to)<br>null (does not exist)<br>exist (exists)</td><td>Enter assessment score, supporting numerical range 0-100</td></tr></tbody></table>
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.bypass is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.bypass)
+                || (has(self.initProvider) && has(self.initProvider.bypass))'
+            - message: spec.forProvider.domain is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.domain)
+                || (has(self.initProvider) && has(self.initProvider.domain))'
+            - message: spec.forProvider.expireTime is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.expireTime)
+                || (has(self.initProvider) && has(self.initProvider.expireTime))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.sortId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.sortId)
+                || (has(self.initProvider) && has(self.initProvider.sortId))'
+            - message: spec.forProvider.strategies is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.strategies)
+                || (has(self.initProvider) && has(self.initProvider.strategies))'
+          status:
+            description: CustomWhiteRuleStatus defines the observed state of CustomWhiteRule.
+            properties:
+              atProvider:
+                properties:
+                  bypass:
+                    description: |-
+                      The bypass modules are connected by commas between multiple modules. Supported modules ACL (Custom Rules), OWASP (Rule Engine), Webshell (Malicious File Detection), GeoIP (Geographic Block), BWIP (IP Black and White List), CC, BotRPC (BOT Protection), AntiLeakage (Information Leakage Prevention), API (API Security), AI (AI Engine), ip_outo_deny (IP Block), Applet (Mini Program Traffic Risk Control).
+                      The bypass modules are connected by commas between multiple modules. Supported modules ACL (Custom Rules), OWASP (Rule Engine), Webshell (Malicious File Detection), GeoIP (Geographic Block), BWIP (IP Black and White List), CC, BotRPC (BOT Protection), AntiLeakage (Information Leakage Prevention), API (API Security), AI (AI Engine), ip_outo_deny (IP Block), Applet (Mini Program Traffic Risk Control).
+                    type: string
+                  domain:
+                    description: |-
+                      Domain name that needs to add policy.
+                      Domain name that needs to add policy.
+                    type: string
+                  expireTime:
+                    description: |-
+                      Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
+                      Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  jobDateTime:
+                    description: |-
+                      Rule execution time.
+                      Rule execution time.
+                    items:
+                      properties:
+                        cron:
+                          description: |-
+                            Time parameters for periodic execution. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time parameters for periodic execution. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              days:
+                                description: |-
+                                  Days in each month for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Days in each month for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              endTime:
+                                description: |-
+                                  End time. Note: This field may return null, indicating that no valid values can be obtained.
+                                  End time. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Start time. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              wDays:
+                                description: |-
+                                  Days of each week for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Days of each week for execution. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timeTZone:
+                          description: |-
+                            Time zone. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time zone. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        timed:
+                          description: |-
+                            Time parameters for scheduled execution. Note: This field may return null, indicating that no valid values can be obtained.
+                            Time parameters for scheduled execution. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              endDateTime:
+                                description: |-
+                                  End timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                  End timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              startDateTime:
+                                description: |-
+                                  Start timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Start timestamp, in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  jobType:
+                    description: |-
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                    type: string
+                  logicalOp:
+                    description: |-
+                      Logical operator of configuration mode, and/or.
+                      Logical operator of configuration mode, and/or.
+                    type: string
+                  name:
+                    description: |-
+                      Rule Name.
+                      Rule Name.
+                    type: string
+                  ruleId:
+                    description: |-
+                      rule ID.
+                      rule ID.
+                    type: string
+                  sortId:
+                    description: |-
+                      Priority, value range 1-100, The smaller the number, the higher the execution priority of this rule.
+                      Priority, value range 1-100, The smaller the number, the higher the execution priority of this rule.
+                    type: string
+                  status:
+                    description: |-
+                      The status of the switch, 1 is on, 0 is off, default 1.
+                      The status of the switch, 1 is on, 0 is off, default 1.
+                    type: string
+                  strategies:
+                    description: |-
+                      Strategies detail.
+                      Strategies detail.
+                    items:
+                      properties:
+                        arg:
+                          description: |-
+                            Matching parameter
+                            There are two types of configuration parameters: unsupported parameters and supported parameters.
+                            The matching parameter can be entered only when the matching field is one of the following four. Otherwise, the parameter is not supported.
+                            GET (GET parameter value)
+                            POST (POST parameter value)
+                            ARGS_COOKIE (Cookie parameter value)
+                            ARGS_HEADER (Header parameter value)
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching parameter
+                            There are two types of configuration parameters: unsupported parameters and supported parameters.
+                            The matching parameter can be entered only when the matching field is one of the following four. Otherwise, the parameter is not supported.
+                            GET (GET parameter value)
+                            POST (POST parameter value)
+                            ARGS_COOKIE (Cookie parameter value)
+                            ARGS_HEADER (Header parameter value)
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        caseNotSensitive:
+                          description: |-
+                            0: case-sensitive, 1: case-insensitive. Note: This field may return null, indicating that no valid values can be obtained.
+                            0: case-sensitive, 1: case-insensitive. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        compareFunc:
+                          description: |-
+                            Logic symbol
+                            Logical symbols are divided into the following types:
+                            empty (content is empty)
+                            null (do not exist)
+                            eq (equal to)
+                            neq (not equal to)
+                            contains (contain)
+                            ncontains (do not contain)
+                            strprefix (prefix matching)
+                            strsuffix (suffix matching)
+                            len_eq (length equals to)
+                            len_gt (length is greater than)
+                            len_lt (length is less than)
+                            ipmatch (belong to)
+                            ipnmatch (do not belong to)
+                            geo_in (IP geo belongs to)
+                            geo_not_in (IP geo not belongs to)
+                            rematch (regex match)
+                            numgt (numerically greater than)
+                            numlt (numerically less than)
+                            numeq (numerically equal to)
+                            numneq (numerically not equal to)
+                            numle (numerically less than or equal to)
+                            numge (numerically greater than or equal to)
+                            belong_to (belong to)
+                            not_belong_to (do not belong to)
+                            Different matching fields correspond to different logical operators. For details, see the matching field table above.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Logic symbol
+                            Logical symbols are divided into the following types:
+                            empty (content is empty)
+                            null (do not exist)
+                            eq (equal to)
+                            neq (not equal to)
+                            contains (contain)
+                            ncontains (do not contain)
+                            strprefix (prefix matching)
+                            strsuffix (suffix matching)
+                            len_eq (length equals to)
+                            len_gt (length is greater than)
+                            len_lt (length is less than)
+                            ipmatch (belong to)
+                            ipnmatch (do not belong to)
+                            geo_in (IP geo belongs to)
+                            geo_not_in (IP geo not belongs to)
+                            rematch (regex match)
+                            numgt (numerically greater than)
+                            numlt (numerically less than)
+                            numeq (numerically equal to)
+                            numneq (numerically not equal to)
+                            numle (numerically less than or equal to)
+                            numge (numerically greater than or equal to)
+                            belong_to (belong to)
+                            not_belong_to (do not belong to)
+                            Different matching fields correspond to different logical operators. For details, see the matching field table above.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        content:
+                          description: |-
+                            Matching content
+                            Currently, when the matching field is COOKIE (cookie), the matching content is not required. In other scenes, the matching content is required.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching content
+                            Currently, when the matching field is COOKIE (cookie), the matching content is not required. In other scenes, the matching content is required.
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        field:
+                          description: |-
+                            Matching field
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. The details are as follows:
+                            Matching FieldMatching ParameterLogical SymbolMatching ContentIP (source IP)Parameters are not supported.ipmatch (match)ipnmatch (mismatch)Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.IPV6 (source IPv6)Parameters are not supported.ipmatch (match)ipnmatch (mismatch)A single IPv6 address is supported.Referer (referer)Parameters are not supported.empty (Content is empty.)null (do not exist)eq (equal to)neq (not equal to)contains (contain)ncontains (do not contain)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content, with a maximum of 512 characters.URL (request path)Parameters are not supported.eq (equal to)neq (not equal to)contains (contain)ncontains (do not contain)len_eq (length equals to)belong_to (belong to)not_belong_to (do not belong to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content starting with /, with a maximum of 512 characters.UserAgent (UserAgent)Parameters are not supported.Same logical symbols as the matching field RefererEnter the content with a maximum of 512 characters.HTTP_METHOD (HTTP request method)Parameters are not supported.eq (equal to)neq (not equal to)belong_to (belong to)not_belong_to (do not belong to)Enter the method name. The uppercase is recommended.QUERY_STRING (request string)Parameters are not supported.Same logical symbol as the matching field Request PathEnter the content with a maximum of 512 characters.GET (GET parameter value)Parameter entry is supported.contains (contain)ncontains (do not contain)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)Enter the content with a maximum of 512 characters.GET_PARAMS_NAMES (GET parameter name)Parameters are not supported.exist (Parameter exists.)nexist (Parameter does not exist.)belong_to (belong to)not_belong_to (do not belong to)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)Enter the content with a maximum of 512 characters.POST (POST parameter value)Parameter entry is supported.Same logical symbol as the matching field GET Parameter ValueEnter the content with a maximum of 512 characters.GET_POST_NAMES (POST parameter name)Parameters are not supported.Same logical symbol as the matching field GET Parameter NameEnter the content with a maximum of 512 characters.POST_BODY (complete body)Parameters are not supported.Same logical symbol as the matching field Request PathEnter the body content with a maximum of 512 characters.COOKIE (cookie)Parameters are not supported.empty (Content is empty.)null (do not exist)rematch (regular expression matching)Unsupported currentlyGET_COOKIES_NAMES (cookie parameter name)Parameters are not supported.Same logical symbol as the matching field GET Parameter NameEnter the content with a maximum of 512 characters.ARGS_COOKIE (cookie parameter value)Parameter entry is supported.Same logical symbol as the matching field GET Parameter ValueEnter the contentwith a maximum of 512 characters.GET_HEADERS_NAMES (header parameter name)Parameters are not supported.exist (Parameter exists.)nexist (Parameter does not exist.)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content with a maximum of 512 characters. The lowercase is recommended.ARGS_HEADER (header parameter value)Parameter entry is supported.contains (contain)ncontains (do not contain)len_eq (length equals to)len_gt (length is greater than)len_lt (length is less than)strprefix (prefix matching)strsuffix (suffix matching)rematch (regular expression matching)Enter the content with a maximum of 512 characters.CONTENT_LENGTH (Content-Length)Parameter entry is supported.numgt (numerically greater than)numlt (numerically less than)numeq (numerically equal to)Enter an integer between 0 and 9999999999999.IP_GEO (source IP geolocation)Parameter entry is supported.geo_in (belong to)geo_not_in (do not belong to)Enter the content with a maximum of 10240 characters. The value is a serialized JSON array, for example: [{"Country":"China","Region":"Guangdong","City":"Shenzhen"}].CAPTCHA_RISK (CAPTCHA risk)Parameters are not supported.eq (equal to)neq (not equal to)belong (belongs to)not_belong (does not belong to)null (does not exist)exist (exists)Enter risk level value, supporting numerical range 0-255CAPTCHA_DEVICE_RISK (CAPTCHA device risk)Parameters are not supported.eq (equal to)neq (not equal to)belong (belongs to)not_belong (does not belong to)null (does not exist)exist (exists)Enter device risk code, supporting values: 101, 201, 301, 401, 501, 601, 701CAPTCHAR_SCORE (CAPTCHA risk assessment score)Parameters are not supported.numeq (numerically equal to)numgt (numerically greater than)numlt (numerically less than)numle (numerically less than or equal to)numge (numerically greater than or equal to)null (does not exist)exist (exists)Enter assessment score, supporting numerical range 0-100
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                            Matching field
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. The details are as follows:
+                            <table><thead><tr><th>Matching Field</th><th>Matching Parameter</th><th>Logical Symbol</th><th>Matching Content</th></tr></thead><tbody><tr><td>IP (source IP)</td><td>Parameters are not supported.</td><td>ipmatch (match)<br>ipnmatch (mismatch)</td><td>Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.</td></tr><tr><td>IPV6 (source IPv6)</td><td>Parameters are not supported.</td><td>ipmatch (match)<br>ipnmatch (mismatch)</td><td>A single IPv6 address is supported.</td></tr><tr><td>Referer (referer)</td><td>Parameters are not supported.</td><td>empty (Content is empty.)<br>null (do not exist)<br>eq (equal to)<br>neq (not equal to)<br>contains (contain)<br>ncontains (do not contain)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content, with a maximum of 512 characters.</td></tr><tr><td>URL (request path)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>contains (contain)<br>ncontains (do not contain)<br>len_eq (length equals to)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content starting with /, with a maximum of 512 characters.</td></tr><tr><td>UserAgent (UserAgent)</td><td>Parameters are not supported.</td><td>Same logical symbols as the matching field <font color="Red">Referer</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>HTTP_METHOD (HTTP request method)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong_to (belong to)<br>not_belong_to (do not belong to)</td><td>Enter the method name. The uppercase is recommended.</td></tr><tr><td>QUERY_STRING (request string)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET (GET parameter value)</td><td>Parameter entry is supported.</td><td>contains (contain)<br>ncontains (do not contain)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET_PARAMS_NAMES (GET parameter name)</td><td>Parameters are not supported.</td><td>exist (Parameter exists.)<br>nexist (Parameter does not exist.)<br>belong_to (belong to)<br>not_belong_to (do not belong to)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>POST (POST parameter value)</td><td>Parameter entry is supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>GET_POST_NAMES (POST parameter name)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>POST_BODY (complete body)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the body content with a maximum of 512 characters.</td></tr><tr><td>COOKIE (cookie)</td><td>Parameters are not supported.</td><td>empty (Content is empty.)<br>null (do not exist)<br>rematch (regular expression matching)</td><td><font color="Red">Unsupported currently</font></td></tr><tr><td>GET_COOKIES_NAMES (cookie parameter name)</td><td>Parameters are not supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>ARGS_COOKIE (cookie parameter value)</td><td>Parameter entry is supported.</td><td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td><td>Enter the contentwith a maximum of 512 characters.</td></tr><tr><td>GET_HEADERS_NAMES (header parameter name)</td><td>Parameters are not supported.</td><td>exist (Parameter exists.)<br>nexist (Parameter does not exist.)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content with a maximum of 512 characters. The lowercase is recommended.</td></tr><tr><td>ARGS_HEADER (header parameter value)</td><td>Parameter entry is supported.</td><td>contains (contain)<br>ncontains (do not contain)<br>len_eq (length equals to)<br>len_gt (length is greater than)<br>len_lt (length is less than)<br>strprefix (prefix matching)<br>strsuffix (suffix matching)<br>rematch (regular expression matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr><tr><td>CONTENT_LENGTH (Content-Length)</td><td>Parameter entry is supported.</td><td>numgt (numerically greater than)<br>numlt (numerically less than)<br>numeq (numerically equal to)</td><td>Enter an integer between 0 and 9999999999999.</td></tr><tr><td>IP_GEO (source IP geolocation)</td><td>Parameter entry is supported.</td><td>geo_in (belong to)<br>geo_not_in (do not belong to)</td><td>Enter the content with a maximum of 10240 characters. The value is a serialized JSON array, for example: [{"Country":"China","Region":"Guangdong","City":"Shenzhen"}].</td></tr><tr><td>CAPTCHA_RISK (CAPTCHA risk)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong (belongs to)<br>not_belong (does not belong to)<br>null (does not exist)<br>exist (exists)</td><td>Enter risk level value, supporting numerical range 0-255</td></tr><tr><td>CAPTCHA_DEVICE_RISK (CAPTCHA device risk)</td><td>Parameters are not supported.</td><td>eq (equal to)<br>neq (not equal to)<br>belong (belongs to)<br>not_belong (does not belong to)<br>null (does not exist)<br>exist (exists)</td><td>Enter device risk code, supporting values: 101, 201, 301, 401, 501, 601, 701</td></tr><tr><td>CAPTCHAR_SCORE (CAPTCHA risk assessment score)</td><td>Parameters are not supported.</td><td>numeq (numerically equal to)<br>numgt (numerically greater than)<br>numlt (numerically less than)<br>numle (numerically less than or equal to)<br>numge (numerically greater than or equal to)<br>null (does not exist)<br>exist (exists)</td><td>Enter assessment score, supporting numerical range 0-100</td></tr></tbody></table>
+                            Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

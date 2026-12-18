@@ -343,6 +343,21 @@ spec:
                           type: string
                       type: object
                     type: array
+                  jitVideoProcess:
+                    description: |-
+                      JIT video process configuration.
+                      JIT video process configuration.
+                    items:
+                      properties:
+                        switch:
+                          description: |-
+                            Specifies whether to enable cache prefresh.
+                            Whether to enable JIT video process.
+                            - `on`: Enable.
+                            - `off`: Disable.
+                          type: string
+                      type: object
+                    type: array
                   maxAge:
                     description: |-
                       Browser cache configuration.
@@ -852,6 +867,21 @@ spec:
                         switch:
                           description: |-
                             Specifies whether to enable cache prefresh.
+                            - `on`: Enable.
+                            - `off`: Disable.
+                          type: string
+                      type: object
+                    type: array
+                  jitVideoProcess:
+                    description: |-
+                      JIT video process configuration.
+                      JIT video process configuration.
+                    items:
+                      properties:
+                        switch:
+                          description: |-
+                            Specifies whether to enable cache prefresh.
+                            Whether to enable JIT video process.
                             - `on`: Enable.
                             - `off`: Disable.
                           type: string
@@ -1538,6 +1568,21 @@ spec:
                           type: string
                       type: object
                     type: array
+                  jitVideoProcess:
+                    description: |-
+                      JIT video process configuration.
+                      JIT video process configuration.
+                    items:
+                      properties:
+                        switch:
+                          description: |-
+                            Specifies whether to enable cache prefresh.
+                            Whether to enable JIT video process.
+                            - `on`: Enable.
+                            - `off`: Disable.
+                          type: string
+                      type: object
+                    type: array
                   maxAge:
                     description: |-
                       Browser cache configuration.
@@ -1693,6 +1738,11 @@ spec:
                     description: |-
                       Site ID.
                       Site ID.
+                    type: string
+                  zoneName:
+                    description: |-
+                      Zone name.
+                      Zone name.
                     type: string
                 type: object
               conditions:

@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: Plan
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/plan
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    planType: personal
+    prepaidPlanParam:
+    - period: 1
+      renewFlag: "off"

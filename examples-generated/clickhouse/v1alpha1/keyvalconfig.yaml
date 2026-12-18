@@ -1,0 +1,14 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: KeyvalConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/keyvalconfig
+  labels:
+    testing.upbound.io/example-name: keyval_config
+  name: keyval-config
+spec:
+  forProvider:
+    instanceId: cdwch-datuhk3z
+    items:
+    - confKey: max_open_files
+      confValue: "50000"

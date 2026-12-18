@@ -1,0 +1,12 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: DeleteBackupData
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/deletebackupdata
+  labels:
+    testing.upbound.io/example-name: delete_back_up_data
+  name: delete-back-up-data
+spec:
+  forProvider:
+    backUpJobId: 1234
+    instanceId: cdwch-xxxxxx

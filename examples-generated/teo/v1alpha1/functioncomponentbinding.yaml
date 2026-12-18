@@ -1,0 +1,18 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionComponentBinding
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/functioncomponentbinding
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    functionComponentBindings:
+    - kvNamespaceParameters:
+      - namespace: my-namespace
+        zoneId: zone-2qtuhspy7cr6
+      type: kv_namespace
+      variableName: MY_KV
+    functionId: ef-txx7fnua
+    zoneId: zone-2qtuhspy7cr6

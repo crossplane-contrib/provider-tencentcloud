@@ -1,0 +1,21 @@
+apiVersion: chdfs.tencentcloud.crossplane.io/v1alpha1
+kind: FileSystem
+metadata:
+  annotations:
+    meta.upbound.io/example-id: chdfs/v1alpha1/filesystem
+  labels:
+    testing.upbound.io/example-name: file_system
+  name: file-system
+spec:
+  forProvider:
+    capacityQuota: 10995116277760
+    description: file system for terraform test
+    enableRanger: true
+    fileSystemName: terraform-test
+    posixAcl: false
+    rangerServiceAddresses:
+    - 127.0.0.1:80
+    - 127.0.0.1:8000
+    superUsers:
+    - terraform
+    - iac

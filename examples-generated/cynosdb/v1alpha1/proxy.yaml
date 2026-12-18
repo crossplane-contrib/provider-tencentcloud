@@ -1,0 +1,24 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: Proxy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/proxy
+  labels:
+    testing.upbound.io/example-name: proxy
+  name: proxy
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-bws8h88b
+    connectionPoolTimeOut: 30
+    connectionPoolType: SessionConnectionPool
+    cpu: 2
+    description: desc sample
+    mem: 4000
+    openConnectionPool: "yes"
+    proxyZones:
+    - proxyNodeCount: 2
+      proxyNodeZone: ap-guangzhou-7
+    securityGroupIds:
+    - sg-baxfiao5
+    uniqueSubnetId: subnet-jdi5xn22
+    uniqueVpcId: vpc-k1t8ickr

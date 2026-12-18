@@ -1,0 +1,11 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: IdentifyZoneOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/identifyzoneoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    zoneName: example.com

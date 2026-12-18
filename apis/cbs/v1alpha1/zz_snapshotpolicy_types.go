@@ -15,9 +15,25 @@ import (
 
 type SnapshotPolicyInitParameters struct {
 
+	// Specifies the interval in days for creating scheduled snapshots. Valid value ranges: [1, 365]. For example, setting it to 5 means a scheduled snapshot is created every 5 days. Note: when backing up by days, theoretically the first backup is on the day the policy is created; if the policy creation time is later than the configured backup time on that day, the first backup will be in the next backup cycle.
+	// Specifies the interval in days for creating scheduled snapshots. Valid value ranges: [1, 365]. For example, setting it to 5 means a scheduled snapshot is created every 5 days. Note: when backing up by days, theoretically the first backup is on the day the policy is created; if the policy creation time is later than the configured backup time on that day, the first backup will be in the next backup cycle.
+	IntervalDays *float64 `json:"intervalDays,omitempty" tf:"interval_days,omitempty"`
+
+	// Whether the snapshot policy is activated. Default is true.
+	// Whether the snapshot policy is activated. Default is true.
+	IsActivated *bool `json:"isActivated,omitempty" tf:"is_activated,omitempty"`
+
+	// Whether snapshots created by this policy are retained permanently. Default is false. Note: if this parameter is set to true, retention_days must not be specified, otherwise a conflict error will be returned by the API.
+	// Whether snapshots created by this policy are retained permanently. Default is false. Note: if this parameter is set to true, retention_days must not be specified, otherwise a conflict error will be returned by the API.
+	IsPermanent *bool `json:"isPermanent,omitempty" tf:"is_permanent,omitempty"`
+
 	// Trigger times of periodic snapshot. Valid value ranges: (0~23). The 0 means 00:00, and so on.
 	// Trigger times of periodic snapshot. Valid value ranges: (0~23). The 0 means 00:00, and so on.
 	RepeatHours []*float64 `json:"repeatHours,omitempty" tf:"repeat_hours,omitempty"`
+
+	// Specifies the days of the month on which scheduled snapshots are triggered. Valid value ranges: [1, 31]. For example, 5 means triggering snapshots on the 5th day of each month. Note: if a date such as 29, 30 or 31 does not exist in some months, those months will be skipped.
+	// Specifies the days of the month on which scheduled snapshots are triggered. Valid value ranges: [1, 31]. For example, 5 means triggering snapshots on the 5th day of each month. Note: if a date such as 29, 30 or 31 does not exist in some months, those months will be skipped.
+	RepeatMonths []*float64 `json:"repeatMonths,omitempty" tf:"repeat_months,omitempty"`
 
 	// Periodic snapshot is enabled. Valid values: [0, 1, 2, 3, 4, 5, 6]. 0 means Sunday, 1-6 means Monday to Saturday.
 	// Periodic snapshot is enabled. Valid values: [0, 1, 2, 3, 4, 5, 6]. 0 means Sunday, 1-6 means Monday to Saturday.
@@ -37,9 +53,25 @@ type SnapshotPolicyObservation struct {
 	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// Specifies the interval in days for creating scheduled snapshots. Valid value ranges: [1, 365]. For example, setting it to 5 means a scheduled snapshot is created every 5 days. Note: when backing up by days, theoretically the first backup is on the day the policy is created; if the policy creation time is later than the configured backup time on that day, the first backup will be in the next backup cycle.
+	// Specifies the interval in days for creating scheduled snapshots. Valid value ranges: [1, 365]. For example, setting it to 5 means a scheduled snapshot is created every 5 days. Note: when backing up by days, theoretically the first backup is on the day the policy is created; if the policy creation time is later than the configured backup time on that day, the first backup will be in the next backup cycle.
+	IntervalDays *float64 `json:"intervalDays,omitempty" tf:"interval_days,omitempty"`
+
+	// Whether the snapshot policy is activated. Default is true.
+	// Whether the snapshot policy is activated. Default is true.
+	IsActivated *bool `json:"isActivated,omitempty" tf:"is_activated,omitempty"`
+
+	// Whether snapshots created by this policy are retained permanently. Default is false. Note: if this parameter is set to true, retention_days must not be specified, otherwise a conflict error will be returned by the API.
+	// Whether snapshots created by this policy are retained permanently. Default is false. Note: if this parameter is set to true, retention_days must not be specified, otherwise a conflict error will be returned by the API.
+	IsPermanent *bool `json:"isPermanent,omitempty" tf:"is_permanent,omitempty"`
+
 	// Trigger times of periodic snapshot. Valid value ranges: (0~23). The 0 means 00:00, and so on.
 	// Trigger times of periodic snapshot. Valid value ranges: (0~23). The 0 means 00:00, and so on.
 	RepeatHours []*float64 `json:"repeatHours,omitempty" tf:"repeat_hours,omitempty"`
+
+	// Specifies the days of the month on which scheduled snapshots are triggered. Valid value ranges: [1, 31]. For example, 5 means triggering snapshots on the 5th day of each month. Note: if a date such as 29, 30 or 31 does not exist in some months, those months will be skipped.
+	// Specifies the days of the month on which scheduled snapshots are triggered. Valid value ranges: [1, 31]. For example, 5 means triggering snapshots on the 5th day of each month. Note: if a date such as 29, 30 or 31 does not exist in some months, those months will be skipped.
+	RepeatMonths []*float64 `json:"repeatMonths,omitempty" tf:"repeat_months,omitempty"`
 
 	// Periodic snapshot is enabled. Valid values: [0, 1, 2, 3, 4, 5, 6]. 0 means Sunday, 1-6 means Monday to Saturday.
 	// Periodic snapshot is enabled. Valid values: [0, 1, 2, 3, 4, 5, 6]. 0 means Sunday, 1-6 means Monday to Saturday.
@@ -56,10 +88,30 @@ type SnapshotPolicyObservation struct {
 
 type SnapshotPolicyParameters struct {
 
+	// Specifies the interval in days for creating scheduled snapshots. Valid value ranges: [1, 365]. For example, setting it to 5 means a scheduled snapshot is created every 5 days. Note: when backing up by days, theoretically the first backup is on the day the policy is created; if the policy creation time is later than the configured backup time on that day, the first backup will be in the next backup cycle.
+	// Specifies the interval in days for creating scheduled snapshots. Valid value ranges: [1, 365]. For example, setting it to 5 means a scheduled snapshot is created every 5 days. Note: when backing up by days, theoretically the first backup is on the day the policy is created; if the policy creation time is later than the configured backup time on that day, the first backup will be in the next backup cycle.
+	// +kubebuilder:validation:Optional
+	IntervalDays *float64 `json:"intervalDays,omitempty" tf:"interval_days,omitempty"`
+
+	// Whether the snapshot policy is activated. Default is true.
+	// Whether the snapshot policy is activated. Default is true.
+	// +kubebuilder:validation:Optional
+	IsActivated *bool `json:"isActivated,omitempty" tf:"is_activated,omitempty"`
+
+	// Whether snapshots created by this policy are retained permanently. Default is false. Note: if this parameter is set to true, retention_days must not be specified, otherwise a conflict error will be returned by the API.
+	// Whether snapshots created by this policy are retained permanently. Default is false. Note: if this parameter is set to true, retention_days must not be specified, otherwise a conflict error will be returned by the API.
+	// +kubebuilder:validation:Optional
+	IsPermanent *bool `json:"isPermanent,omitempty" tf:"is_permanent,omitempty"`
+
 	// Trigger times of periodic snapshot. Valid value ranges: (0~23). The 0 means 00:00, and so on.
 	// Trigger times of periodic snapshot. Valid value ranges: (0~23). The 0 means 00:00, and so on.
 	// +kubebuilder:validation:Optional
 	RepeatHours []*float64 `json:"repeatHours,omitempty" tf:"repeat_hours,omitempty"`
+
+	// Specifies the days of the month on which scheduled snapshots are triggered. Valid value ranges: [1, 31]. For example, 5 means triggering snapshots on the 5th day of each month. Note: if a date such as 29, 30 or 31 does not exist in some months, those months will be skipped.
+	// Specifies the days of the month on which scheduled snapshots are triggered. Valid value ranges: [1, 31]. For example, 5 means triggering snapshots on the 5th day of each month. Note: if a date such as 29, 30 or 31 does not exist in some months, those months will be skipped.
+	// +kubebuilder:validation:Optional
+	RepeatMonths []*float64 `json:"repeatMonths,omitempty" tf:"repeat_months,omitempty"`
 
 	// Periodic snapshot is enabled. Valid values: [0, 1, 2, 3, 4, 5, 6]. 0 means Sunday, 1-6 means Monday to Saturday.
 	// Periodic snapshot is enabled. Valid values: [0, 1, 2, 3, 4, 5, 6]. 0 means Sunday, 1-6 means Monday to Saturday.
@@ -104,7 +156,7 @@ type SnapshotPolicyStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// SnapshotPolicy is the Schema for the SnapshotPolicys API. Provides a snapshot policy resource.
+// SnapshotPolicy is the Schema for the SnapshotPolicys API. Provides a CBS snapshot policy resource.
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"
@@ -114,7 +166,6 @@ type SnapshotPolicy struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.repeatHours) || (has(self.initProvider) && has(self.initProvider.repeatHours))",message="spec.forProvider.repeatHours is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.repeatWeekdays) || (has(self.initProvider) && has(self.initProvider.repeatWeekdays))",message="spec.forProvider.repeatWeekdays is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.snapshotPolicyName) || (has(self.initProvider) && has(self.initProvider.snapshotPolicyName))",message="spec.forProvider.snapshotPolicyName is a required parameter"
 	Spec   SnapshotPolicySpec   `json:"spec"`
 	Status SnapshotPolicyStatus `json:"status,omitempty"`

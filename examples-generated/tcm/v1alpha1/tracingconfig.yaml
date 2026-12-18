@@ -1,0 +1,19 @@
+apiVersion: tcm.tencentcloud.crossplane.io/v1alpha1
+kind: TracingConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcm/v1alpha1/tracingconfig
+  labels:
+    testing.upbound.io/example-name: tracing_config
+  name: tracing-config
+spec:
+  forProvider:
+    apm:
+    - enable: true
+      instanceId: apm-xxx
+      region: ap-guangzhou
+    enable: true
+    meshId: mesh-xxxxxxxx
+    sampling: 1
+    zipkin:
+    - address: 10.10.10.10:9411

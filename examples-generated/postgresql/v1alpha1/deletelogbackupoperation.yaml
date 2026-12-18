@@ -1,0 +1,12 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: DeleteLogBackupOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/deletelogbackupoperation
+  labels:
+    testing.upbound.io/example-name: delete_log_backup_operation
+  name: delete-log-backup-operation
+spec:
+  forProvider:
+    dbInstanceId: local.pg_id
+    logBackupId: local.pg_log_backup_id

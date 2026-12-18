@@ -1,0 +1,29 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterMaintenanceWindowAndExclusion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/clustermaintenancewindowandexclusion
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-d2cit6no
+    dayOfWeek:
+    - MO
+    - TU
+    - WE
+    - TH
+    - FR
+    duration: 4
+    exclusions:
+    - endAt: "2026-03-07 23:59:59"
+      name: name1
+      startAt: "2026-03-01 23:59:59"
+    - endAt: "2026-03-07 23:59:59"
+      name: name2
+      startAt: "2026-03-01 23:59:59"
+    - endAt: "2026-03-07 23:59:59"
+      name: name3
+      startAt: "2026-03-01 23:59:59"
+    maintenanceTime: "01:00:00"

@@ -1,0 +1,20 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: ImageSpriteTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/imagespritetemplate
+  labels:
+    testing.upbound.io/example-name: image_sprite_template
+  name: image-sprite-template
+spec:
+  forProvider:
+    columnCount: 10
+    fillType: stretch
+    format: jpg
+    height: 143
+    name: terraform-test
+    resolutionAdaptive: open
+    rowCount: 10
+    sampleInterval: 10
+    sampleType: Time
+    width: 182

@@ -1,0 +1,37 @@
+apiVersion: trocket.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqrole
+  labels:
+    testing.upbound.io/example-name: rocketmq_role
+  name: rocketmq-role
+spec:
+  forProvider:
+    instanceId: ${tencentcloud_trocket_rocketmq_instance.rocketmq_instance.id}
+    permRead: true
+    permWrite: false
+    remark: test for terraform
+    role: test_role
+
+---
+
+apiVersion: trocket.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqrole
+  labels:
+    testing.upbound.io/example-name: rocketmq_instance
+  name: rocketmq-instance
+spec:
+  forProvider:
+    instanceType: EXPERIMENT
+    name: test_role
+    remark: test
+    skuCode: experiment_500
+    subnetId: subnet-xxxxx
+    tags:
+      tag_key: rocketmq
+      tag_value: 5.x
+    vpcId: vpc-xxxxx

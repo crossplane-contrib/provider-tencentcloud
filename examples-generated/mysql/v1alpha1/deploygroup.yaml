@@ -1,0 +1,15 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: DeployGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/deploygroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deployGroupName: tf-example
+    description: desc.
+    devClass:
+    - TS85
+    limitNum: 1

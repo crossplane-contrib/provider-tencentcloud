@@ -1,0 +1,16 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityJsInjectionRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securityjsinjectionrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    jsInjectionRules:
+    - condition: ${http.request.host} in ['www.demo.com']
+      injectJs: inject-sdk-only
+      name: tf-example
+      priority: 50
+    zoneId: zone-3fkff38fyw8s

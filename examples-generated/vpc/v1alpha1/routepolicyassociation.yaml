@@ -1,0 +1,13 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: RoutePolicyAssociation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/routepolicyassociation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    priority: 10
+    routePolicyId: rrp-7dnu4yoi
+    routeTableId: rtb-389phpuq

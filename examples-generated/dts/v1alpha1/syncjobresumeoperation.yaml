@@ -1,0 +1,11 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobResumeOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobresumeoperation
+  labels:
+    testing.upbound.io/example-name: sync_job_resume_operation
+  name: sync-job-resume-operation
+spec:
+  forProvider:
+    jobId: sync-werwfs23

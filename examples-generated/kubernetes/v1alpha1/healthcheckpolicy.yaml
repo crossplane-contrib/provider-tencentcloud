@@ -1,0 +1,19 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: HealthCheckPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/healthcheckpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-fdy7hm1q
+    name: tf-example
+    rules:
+    - autoRepairEnabled: true
+      enabled: true
+      name: OOMKilling
+    - autoRepairEnabled: true
+      enabled: true
+      name: KubeletUnhealthy

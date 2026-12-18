@@ -85,8 +85,8 @@ spec:
                     type: string
                   instancePrivateIpAddr:
                     description: |-
-                      Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE.
-                      Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE.
+                      Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE or USERDEFINED.
+                      Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE or USERDEFINED.
                     type: string
                   natGatewayId:
                     description: |-
@@ -102,8 +102,8 @@ spec:
                     type: array
                   resourceType:
                     description: |-
-                      Resource type. Valid values: SUBNET, NETWORKINTERFACE.
-                      Resource type. Valid values: SUBNET, NETWORKINTERFACE.
+                      Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
+                      Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
                     type: string
                   subnetCidrBlock:
                     description: |-
@@ -215,8 +215,8 @@ spec:
                     type: string
                   instancePrivateIpAddr:
                     description: |-
-                      Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE.
-                      Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE.
+                      Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE or USERDEFINED.
+                      Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE or USERDEFINED.
                     type: string
                   natGatewayId:
                     description: |-
@@ -232,8 +232,8 @@ spec:
                     type: array
                   resourceType:
                     description: |-
-                      Resource type. Valid values: SUBNET, NETWORKINTERFACE.
-                      Resource type. Valid values: SUBNET, NETWORKINTERFACE.
+                      Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
+                      Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
                     type: string
                   subnetCidrBlock:
                     description: |-
@@ -529,8 +529,8 @@ spec:
                     type: string
                   instancePrivateIpAddr:
                     description: |-
-                      Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE.
-                      Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE.
+                      Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE or USERDEFINED.
+                      Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE or USERDEFINED.
                     type: string
                   natGatewayId:
                     description: |-
@@ -546,8 +546,8 @@ spec:
                     type: array
                   resourceType:
                     description: |-
-                      Resource type. Valid values: SUBNET, NETWORKINTERFACE.
-                      Resource type. Valid values: SUBNET, NETWORKINTERFACE.
+                      Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
+                      Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
                     type: string
                   snatId:
                     description: |-

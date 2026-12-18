@@ -1,0 +1,14 @@
+apiVersion: provision.tencentcloud.crossplane.io/v1alpha1
+kind: RoleConfigurationOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: provision/v1alpha1/roleconfigurationoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    roleConfigurationId: rc-ihogrs0e6ceg
+    targetType: MemberUin
+    targetUin: 100043000045
+    zoneId: z-1os7c9znogct

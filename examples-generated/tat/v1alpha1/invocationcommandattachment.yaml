@@ -1,0 +1,22 @@
+apiVersion: tat.tencentcloud.crossplane.io/v1alpha1
+kind: InvocationCommandAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tat/v1alpha1/invocationcommandattachment
+  labels:
+    testing.upbound.io/example-name: invocation_command_attachment
+  name: invocation-command-attachment
+spec:
+  forProvider:
+    commandName: terraform-test
+    commandType: SHELL
+    content: ${base64encode("pwd")}
+    description: shell test
+    enableParameter: false
+    instanceId: ins-881b1c8w
+    outputCosBucketUrl: https://BucketName-123454321.cos.ap-beijing.myqcloud.com
+    outputCosKeyPrefix: log
+    saveCommand: false
+    timeout: 100
+    username: root
+    workingDirectory: /root

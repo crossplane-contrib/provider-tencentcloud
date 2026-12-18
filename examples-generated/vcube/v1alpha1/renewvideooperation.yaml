@@ -1,0 +1,11 @@
+apiVersion: vcube.tencentcloud.crossplane.io/v1alpha1
+kind: RenewVideoOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vcube/v1alpha1/renewvideooperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    licenseId: 1513

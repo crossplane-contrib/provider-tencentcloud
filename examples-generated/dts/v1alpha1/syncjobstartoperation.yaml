@@ -1,0 +1,11 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobStartOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobstartoperation
+  labels:
+    testing.upbound.io/example-name: sync_job_start_operation
+  name: sync-job-start-operation
+spec:
+  forProvider:
+    jobId: sync-werwfs23

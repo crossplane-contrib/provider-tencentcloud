@@ -1,0 +1,12 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: ClbInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/clbinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    goodsCategory: premium_clb
+    instanceName: tf-example-clb-waf

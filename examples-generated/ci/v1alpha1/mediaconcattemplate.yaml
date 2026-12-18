@@ -1,0 +1,45 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaConcatTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediaconcattemplate
+  labels:
+    testing.upbound.io/example-name: media_concat_template
+  name: media-concat-template
+spec:
+  forProvider:
+    bucket: terraform-ci-xxxxxx
+    concatTemplate:
+    - audio:
+      - bitrate: ""
+        channels: ""
+        codec: mp3
+        samplerate: ""
+      audioMix:
+      - audioSource: https://terraform-ci-xxxxxx.cos.ap-guangzhou.myqcloud.com/mp3%2Fnizhan-test.mp3
+        effectConfig:
+        - bgmFadeTime: "1.7"
+          enableBgmFade: "true"
+          enableEndFadeout: "false"
+          enableStartFadein: "true"
+          endFadeoutTime: "0.1"
+          startFadeinTime: "3"
+        mixMode: Once
+        replace: "true"
+      concatFragment:
+      - mode: Start
+        url: https://terraform-ci-xxxxxx.cos.ap-guangzhou.myqcloud.com/mp4%2Fmp4-test.mp4
+      - mode: End
+        url: https://terraform-ci-xxxxxx.cos.ap-guangzhou.myqcloud.com/mp4%2Fmp4-test.mp4
+      container:
+      - format: mp4
+      video:
+      - bitrate: "1000"
+        codec: H.264
+        crf: ""
+        fps: "25"
+        height: ""
+        remove: ""
+        rotate: ""
+        width: "1280"
+    name: concat_templates

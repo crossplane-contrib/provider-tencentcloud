@@ -1,0 +1,19 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: Job
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/job
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cluster-1kcd524h
+    clusterType: 2
+    cuMem: 4
+    flinkVersion: Flink-1.16
+    folderId: folder-7ctl246z
+    jobType: 1
+    name: tf_example_job
+    remark: remark.
+    workSpaceId: space-2idq8wbr

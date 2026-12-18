@@ -1,0 +1,14 @@
+apiVersion: mdl.tencentcloud.crossplane.io/v1alpha1
+kind: StreamLiveInput
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mdl/v1alpha1/streamliveinput
+  labels:
+    testing.upbound.io/example-name: stream_live_input
+  name: stream-live-input
+spec:
+  forProvider:
+    name: terraform_test
+    securityGroupIds:
+    - 6405DF9D000007DFB4EC
+    type: RTP_PUSH

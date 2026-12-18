@@ -1,0 +1,14 @@
+apiVersion: cfs.tencentcloud.crossplane.io/v1alpha1
+kind: AutoSnapshotPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfs/v1alpha1/autosnapshotpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    aliveDays: 7
+    dayOfWeek: 1,2
+    hour: 2,3
+    policyName: tf-example

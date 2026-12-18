@@ -1,0 +1,15 @@
+apiVersion: tat.tencentcloud.crossplane.io/v1alpha1
+kind: InvocationInvokeAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tat/v1alpha1/invocationinvokeattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    commandId: cmd-l7otm4cn
+    instanceId: ins-hoek7x44
+    timeout: 60
+    username: root
+    workingDirectory: /root/

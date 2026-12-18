@@ -1,0 +1,13 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: BindingObject
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/bindingobject
+  labels:
+    testing.upbound.io/example-name: binding
+  name: binding
+spec:
+  forProvider:
+    dimensions:
+    - dimensionsJson: '{"unInstanceId":"${data.tencentcloud_instances.instances.instance_list[0].instance_id}"}'
+    groupId: ${tencentcloud_monitor_policy_group.group.id}

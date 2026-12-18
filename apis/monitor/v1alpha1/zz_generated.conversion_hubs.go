@@ -13,7 +13,25 @@ func (tr *AlarmNotice) Hub() {}
 func (tr *AlarmPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AlarmPolicySetDefault) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BindingObject) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *BindingReceiver) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DispenseExternalRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExternalCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GrafanaDNSConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GrafanaEnvConfig) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *GrafanaInstance) Hub() {}
@@ -31,10 +49,28 @@ func (tr *GrafanaPlugin) Hub() {}
 func (tr *GrafanaSSOAccount) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *GrafanaSsoCamConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GrafanaSsoConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GrafanaVersionUpgrade) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *GrafanaWhitelistConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *NoticeContentTmpl) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *PolicyBindingObject) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *PolicyGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TmpAlertGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TmpAlertRule) Hub() {}
@@ -46,7 +82,22 @@ func (tr *TmpCvmAgent) Hub() {}
 func (tr *TmpExporterIntegration) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *TmpExporterIntegrationV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TmpGrafanaConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *TmpInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TmpManageGrafanaAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TmpMultipleWrites) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TmpMultipleWritesListConfig) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TmpRecordingRule) Hub() {}
@@ -56,6 +107,9 @@ func (tr *TmpScrapeJob) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TmpTkeAlertPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TmpTkeBasicConfig) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TmpTkeClusterAgent) Hub() {}

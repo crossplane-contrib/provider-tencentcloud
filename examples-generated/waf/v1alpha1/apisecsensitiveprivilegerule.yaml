@@ -1,0 +1,24 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: APISecSensitivePrivilegeRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/apisecsensitiveprivilegerule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiName:
+    - /api/user/info
+    apiNameOp:
+    - op: belong
+      value:
+      - /api/user/info
+    domain: www.example.com
+    option: 1
+    parameterList:
+    - parameter
+    position: QUERY
+    ruleName: tf-example
+    source: custom
+    status: 1

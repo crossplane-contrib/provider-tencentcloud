@@ -78,6 +78,11 @@ spec:
                       Whether to automatically use vouchers.
                       Whether to automatically use vouchers.
                     type: boolean
+                  dockerImage:
+                    description: |-
+                      Custom docker image of the Grafana instance. The value should be obtained from the Version field in the response of the monitor:DescribeGrafanaVersions API.
+                      Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+                    type: string
                   enableInternet:
                     description: |-
                       Control whether grafana could be accessed by internet.
@@ -217,6 +222,11 @@ spec:
                       Whether to automatically use vouchers.
                       Whether to automatically use vouchers.
                     type: boolean
+                  dockerImage:
+                    description: |-
+                      Custom docker image of the Grafana instance. The value should be obtained from the Version field in the response of the monitor:DescribeGrafanaVersions API.
+                      Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+                    type: string
                   enableInternet:
                     description: |-
                       Control whether grafana could be accessed by internet.
@@ -520,6 +530,11 @@ spec:
                       Whether to automatically use vouchers.
                       Whether to automatically use vouchers.
                     type: boolean
+                  dockerImage:
+                    description: |-
+                      Custom docker image of the Grafana instance. The value should be obtained from the Version field in the response of the monitor:DescribeGrafanaVersions API.
+                      Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+                    type: string
                   enableInternet:
                     description: |-
                       Control whether grafana could be accessed by internet.

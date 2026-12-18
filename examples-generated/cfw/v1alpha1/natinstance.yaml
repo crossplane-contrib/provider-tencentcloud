@@ -1,0 +1,22 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: NATInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/natinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    crossAZone: 1
+    mode: 0
+    name: tf_example
+    newModeItems:
+    - eips:
+      - 119.29.107.37
+      vpcList:
+      - vpc-40hif9or
+    width: 20
+    zoneSet:
+    - ap-guangzhou-6
+    - ap-guangzhou-7

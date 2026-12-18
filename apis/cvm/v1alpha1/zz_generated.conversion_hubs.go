@@ -7,6 +7,60 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *ActionTimer) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ChcConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExportImages) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *HpcCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ImageSharePermission) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ImportImage) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LaunchTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LaunchTemplateDefaultVersion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LaunchTemplateVersion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ModifyInstanceDiskType) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ProgramFpgaImage) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RebootInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RenewHost) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RenewInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RepairTaskControlOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ResourcePoolPack) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityGroupAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SyncImage) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Image) Hub() {}
 
 // Hub marks this type as a conversion hub.

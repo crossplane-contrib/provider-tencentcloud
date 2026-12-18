@@ -1,0 +1,67 @@
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: WebhookTrigger
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/webhooktrigger
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    namespace: example
+    registryId: ${tencentcloud_tcr_instance.example.id}
+    tags:
+      createdBy: terraform
+    trigger:
+    - condition: .*
+      description: example for trigger description
+      enabled: true
+      eventTypes:
+      - pushImage
+      name: trigger-example
+      namespaceId: ${local.ns_id}
+      targets:
+      - address: http://example.org/post
+        headers:
+        - key: X-Custom-Header
+          values:
+          - a
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/webhooktrigger
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deleteBucket: true
+    instanceType: basic
+    name: tf-example-tcr
+    tags:
+      test: test
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: TcrNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/webhooktrigger
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cveWhitelistItems:
+    - cveId: cve-xxxxx
+    instanceId: ${tencentcloud_tcr_instance.example.id}
+    isAutoScan: true
+    isPreventVul: true
+    isPublic: true
+    name: tf_example_ns_retention
+    severity: medium

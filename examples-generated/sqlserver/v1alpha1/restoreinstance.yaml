@@ -1,0 +1,15 @@
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: RestoreInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/restoreinstance
+  labels:
+    testing.upbound.io/example-name: restore_instance
+  name: restore-instance
+spec:
+  forProvider:
+    backupId: 3482091273
+    instanceId: mssql-qelbzgwf
+    renameRestore:
+    - newName: restore_keep_pubsub_db2
+      oldName: keep_pubsub_db2

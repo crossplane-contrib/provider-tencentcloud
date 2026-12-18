@@ -1,0 +1,14 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: GrafanaEnvConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/grafanaenvconfig
+  labels:
+    testing.upbound.io/example-name: grafana_env_config
+  name: grafana-env-config
+spec:
+  forProvider:
+    envs:
+      aaa: ccc
+      bbb: ccc
+    instanceId: grafana-dp2hnnfa

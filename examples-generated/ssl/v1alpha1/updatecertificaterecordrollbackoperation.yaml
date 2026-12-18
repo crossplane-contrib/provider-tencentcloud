@@ -1,0 +1,11 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: UpdateCertificateRecordRollbackOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/updatecertificaterecordrollbackoperation
+  labels:
+    testing.upbound.io/example-name: update_certificate_record_rollback
+  name: update-certificate-record-rollback
+spec:
+  forProvider:
+    deployRecordId: "1603"

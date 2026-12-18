@@ -19,6 +19,10 @@ type GrafanaInstanceInitParameters struct {
 	// Whether to automatically use vouchers.
 	AutoVoucher *bool `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
 
+	// Custom docker image of the Grafana instance. The value should be obtained from the Version field in the response of the monitor:DescribeGrafanaVersions API.
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage *string `json:"dockerImage,omitempty" tf:"docker_image,omitempty"`
+
 	// Control whether grafana could be accessed by internet.
 	// Control whether grafana could be accessed by internet.
 	EnableInternet *bool `json:"enableInternet,omitempty" tf:"enable_internet,omitempty"`
@@ -68,6 +72,10 @@ type GrafanaInstanceObservation struct {
 	// Whether to automatically use vouchers.
 	// Whether to automatically use vouchers.
 	AutoVoucher *bool `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
+
+	// Custom docker image of the Grafana instance. The value should be obtained from the Version field in the response of the monitor:DescribeGrafanaVersions API.
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage *string `json:"dockerImage,omitempty" tf:"docker_image,omitempty"`
 
 	// Control whether grafana could be accessed by internet.
 	// Control whether grafana could be accessed by internet.
@@ -133,6 +141,11 @@ type GrafanaInstanceParameters struct {
 	// Whether to automatically use vouchers.
 	// +kubebuilder:validation:Optional
 	AutoVoucher *bool `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
+
+	// Custom docker image of the Grafana instance. The value should be obtained from the Version field in the response of the monitor:DescribeGrafanaVersions API.
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	// +kubebuilder:validation:Optional
+	DockerImage *string `json:"dockerImage,omitempty" tf:"docker_image,omitempty"`
 
 	// Control whether grafana could be accessed by internet.
 	// Control whether grafana could be accessed by internet.

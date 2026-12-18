@@ -1,0 +1,18 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityClientAttester
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securityclientattester
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clientAttesters:
+    - attesterDuration: 300s
+      attesterSource: TC-RCE
+      name: tf-example
+      tcRceOption:
+      - channel: "12399223"
+        region: ap-beijing
+    zoneId: zone-3fkff38fyw8s

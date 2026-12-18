@@ -1,0 +1,48 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: ProcessMediaOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/processmediaoperation
+  labels:
+    testing.upbound.io/example-name: operation
+  name: operation
+spec:
+  forProvider:
+    aiContentReviewTask:
+    - definition: 10
+    aiRecognitionTask:
+    - definition: 10
+    inputInfo:
+    - cosInputInfo:
+      - bucket: ${data.tencentcloud_cos_bucket_object.object.bucket}
+        object: ${data.tencentcloud_cos_bucket_object.object.key}
+        region: '%s'
+      type: COS
+    outputDir: output/
+    outputStorage:
+    - cosOutputStorage:
+      - bucket: private-bucket-${local.app_id}
+        region: '%s'
+      type: COS
+    taskNotifyConfig:
+    - cmqModel: Queue
+      cmqRegion: gz
+      notifyType: CMQ
+      queueName: test
+      topicName: test
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/processmediaoperation
+  labels:
+    testing.upbound.io/example-name: output
+  name: output
+spec:
+  forProvider:
+    acl: public-read
+    bucket: tf-bucket-mps-edit-media-output-${local.app_id}
+    forceClean: true

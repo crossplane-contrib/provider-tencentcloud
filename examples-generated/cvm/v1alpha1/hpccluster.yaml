@@ -1,0 +1,13 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: HpcCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/hpccluster
+  labels:
+    testing.upbound.io/example-name: hpc_cluster
+  name: hpc-cluster
+spec:
+  forProvider:
+    name: terraform-test
+    remark: create for test
+    zone: ap-beijing-6

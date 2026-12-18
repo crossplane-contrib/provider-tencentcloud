@@ -1,0 +1,31 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Datasource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/datasource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    category: DB
+    cosBucket: wedata-agent-sh-1257305158
+    cosRegion: ap-shanghai
+    description: description.
+    display: tf_example_demo
+    name: tf_example
+    ownerProjectId: "1612982498218618880"
+    ownerProjectIdent: 体验项目
+    ownerProjectName: project_demo
+    params: |-
+      ${jsonencode({
+          "connectType" : "public",
+          "authorityType" : "true",
+          "deployType" : "CONNSTR_PUBLICDB",
+          "url" : "jdbc:mysql://1.1.1.1:8080/database",
+          "username" : "root",
+          "password" : "password",
+          "type" : "MYSQL"
+        })}
+    status: 1
+    type: MYSQL

@@ -1,0 +1,16 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: ParamTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/paramtemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: This is an example redis param template.
+    name: tf_example
+    paramsOverride:
+    - key: timeout
+      value: "7200"
+    productType: 6

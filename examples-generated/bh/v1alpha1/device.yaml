@@ -1,0 +1,15 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: Device
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/device
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deviceSet:
+    - ip: 1.1.1.1
+      name: tf-example
+      osName: Linux
+      port: 22

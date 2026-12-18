@@ -1,0 +1,31 @@
+apiVersion: cdn.tencentcloud.crossplane.io/v1alpha1
+kind: Domain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdn/v1alpha1/domain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: mainland
+    domain: example.com
+    fullUrlCache: false
+    httpsConfig:
+    - forceRedirect:
+      - redirectStatusCode: 302
+        redirectType: http
+        switch: "on"
+      http2Switch: "off"
+      httpsSwitch: "off"
+      ocspStaplingSwitch: "off"
+      spdySwitch: "off"
+      verifyClient: "off"
+    origin:
+    - originList:
+      - 127.0.0.1
+      originPullProtocol: follow
+      originType: ip
+    serviceType: web
+    tags:
+      hello: world

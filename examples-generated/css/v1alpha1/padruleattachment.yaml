@@ -1,0 +1,14 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PadRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/padruleattachment
+  labels:
+    testing.upbound.io/example-name: pad_rule_attachment
+  name: pad-rule-attachment
+spec:
+  forProvider:
+    appName: qqq
+    domainName: 177154.push.tlivecloud.com
+    streamName: ppp
+    templateId: 17067

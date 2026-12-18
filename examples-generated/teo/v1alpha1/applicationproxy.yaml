@@ -1,0 +1,20 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationProxy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/applicationproxy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accelerateType: 0
+    ipv6:
+    - switch: "off"
+    platType: domain
+    proxyName: test
+    proxyType: instance
+    securityType: 1
+    sessionPersistTime: 0
+    status: online
+    zoneId: zone-2o0l8g7zisgt

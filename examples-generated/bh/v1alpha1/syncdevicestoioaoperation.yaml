@@ -1,0 +1,14 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: SyncDevicesToIoaOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/syncdevicestoioaoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deviceIdSet:
+    - 1934
+    - 1964
+    - 1895

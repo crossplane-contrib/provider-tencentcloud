@@ -1,0 +1,23 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: RuleTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/ruletemplate
+  labels:
+    testing.upbound.io/example-name: rule_template
+  name: rule-template
+spec:
+  forProvider:
+    description: for tf test
+    multiSourceFlag: false
+    name: tf-test
+    projectId: "1840731346428280832"
+    qualityDim: 3
+    sourceEngineTypes:
+    - 2
+    - 4
+    - 16
+    sourceObjectType: 2
+    sqlExpression: ${base64encode("select * from db")}
+    type: 2
+    whereFlag: false

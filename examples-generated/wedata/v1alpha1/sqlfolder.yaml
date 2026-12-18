@@ -1,0 +1,14 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: SQLFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/sqlfolder
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessScope: SHARED
+    folderName: tf_example
+    parentFolderPath: /
+    projectId: "2983848457986924544"

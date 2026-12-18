@@ -1,0 +1,13 @@
+apiVersion: dc.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dc/v1alpha1/gatewayattachment
+  labels:
+    testing.upbound.io/example-name: dc_gateway_attachment
+  name: dc-gateway-attachment
+spec:
+  forProvider:
+    directConnectGatewayId: dcg-dmbhf7jf
+    natGatewayId: nat-7kanjc6y
+    vpcId: vpc-4h9v4mo3

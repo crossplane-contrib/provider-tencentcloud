@@ -61,158 +61,6 @@ type RecordRulesParameters struct {
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
 }
 
-type TemplateInitParameters struct {
-
-	// Template description.
-	// Template description.
-	Describe *string `json:"describe,omitempty" tf:"describe,omitempty"`
-
-	// Whether the system-supplied default template is used for outgoing references.
-	// Whether the system-supplied default template is used for outgoing references.
-	IsDefault *bool `json:"isDefault,omitempty" tf:"is_default,omitempty"`
-
-	// Template dimensions, the following types are supported instance instance level, cluster cluster level.
-	// Template dimensions, the following types are supported `instance` instance level, `cluster` cluster level.
-	Level *string `json:"level,omitempty" tf:"level,omitempty"`
-
-	// Name.
-	// Template name.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
-	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
-	PodMonitors []TemplatePodMonitorsInitParameters `json:"podMonitors,omitempty" tf:"pod_monitors,omitempty"`
-
-	// Effective when Level is a cluster, A list of RawJobs rules in the template.
-	// Effective when Level is a cluster, A list of RawJobs rules in the template.
-	RawJobs []TemplateRawJobsInitParameters `json:"rawJobs,omitempty" tf:"raw_jobs,omitempty"`
-
-	// Effective when Level is instance, A list of aggregation rules in the template.
-	// Effective when Level is instance, A list of aggregation rules in the template.
-	RecordRules []RecordRulesInitParameters `json:"recordRules,omitempty" tf:"record_rules,omitempty"`
-
-	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
-	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
-	ServiceMonitors []TemplateServiceMonitorsInitParameters `json:"serviceMonitors,omitempty" tf:"service_monitors,omitempty"`
-
-	// Used for the argument, if the configuration comes to the template, the template id.
-	// The ID of the template, which is used for the outgoing reference.
-	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
-
-	// Last updated, for outgoing references.
-	// Last updated, for outgoing references.
-	UpdateTime *string `json:"updateTime,omitempty" tf:"update_time,omitempty"`
-
-	// Whether the system-supplied default template is used for outgoing references.
-	// Whether the system-supplied default template is used for outgoing references.
-	Version *string `json:"version,omitempty" tf:"version,omitempty"`
-}
-
-type TemplateObservation struct {
-
-	// Template description.
-	// Template description.
-	Describe *string `json:"describe,omitempty" tf:"describe,omitempty"`
-
-	// Whether the system-supplied default template is used for outgoing references.
-	// Whether the system-supplied default template is used for outgoing references.
-	IsDefault *bool `json:"isDefault,omitempty" tf:"is_default,omitempty"`
-
-	// Template dimensions, the following types are supported instance instance level, cluster cluster level.
-	// Template dimensions, the following types are supported `instance` instance level, `cluster` cluster level.
-	Level *string `json:"level,omitempty" tf:"level,omitempty"`
-
-	// Name.
-	// Template name.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
-	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
-	PodMonitors []TemplatePodMonitorsObservation `json:"podMonitors,omitempty" tf:"pod_monitors,omitempty"`
-
-	// Effective when Level is a cluster, A list of RawJobs rules in the template.
-	// Effective when Level is a cluster, A list of RawJobs rules in the template.
-	RawJobs []TemplateRawJobsObservation `json:"rawJobs,omitempty" tf:"raw_jobs,omitempty"`
-
-	// Effective when Level is instance, A list of aggregation rules in the template.
-	// Effective when Level is instance, A list of aggregation rules in the template.
-	RecordRules []RecordRulesObservation `json:"recordRules,omitempty" tf:"record_rules,omitempty"`
-
-	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
-	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
-	ServiceMonitors []TemplateServiceMonitorsObservation `json:"serviceMonitors,omitempty" tf:"service_monitors,omitempty"`
-
-	// Used for the argument, if the configuration comes to the template, the template id.
-	// The ID of the template, which is used for the outgoing reference.
-	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
-
-	// Last updated, for outgoing references.
-	// Last updated, for outgoing references.
-	UpdateTime *string `json:"updateTime,omitempty" tf:"update_time,omitempty"`
-
-	// Whether the system-supplied default template is used for outgoing references.
-	// Whether the system-supplied default template is used for outgoing references.
-	Version *string `json:"version,omitempty" tf:"version,omitempty"`
-}
-
-type TemplateParameters struct {
-
-	// Template description.
-	// Template description.
-	// +kubebuilder:validation:Optional
-	Describe *string `json:"describe,omitempty" tf:"describe,omitempty"`
-
-	// Whether the system-supplied default template is used for outgoing references.
-	// Whether the system-supplied default template is used for outgoing references.
-	// +kubebuilder:validation:Optional
-	IsDefault *bool `json:"isDefault,omitempty" tf:"is_default,omitempty"`
-
-	// Template dimensions, the following types are supported instance instance level, cluster cluster level.
-	// Template dimensions, the following types are supported `instance` instance level, `cluster` cluster level.
-	// +kubebuilder:validation:Optional
-	Level *string `json:"level" tf:"level,omitempty"`
-
-	// Name.
-	// Template name.
-	// +kubebuilder:validation:Optional
-	Name *string `json:"name" tf:"name,omitempty"`
-
-	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
-	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
-	// +kubebuilder:validation:Optional
-	PodMonitors []TemplatePodMonitorsParameters `json:"podMonitors,omitempty" tf:"pod_monitors,omitempty"`
-
-	// Effective when Level is a cluster, A list of RawJobs rules in the template.
-	// Effective when Level is a cluster, A list of RawJobs rules in the template.
-	// +kubebuilder:validation:Optional
-	RawJobs []TemplateRawJobsParameters `json:"rawJobs,omitempty" tf:"raw_jobs,omitempty"`
-
-	// Effective when Level is instance, A list of aggregation rules in the template.
-	// Effective when Level is instance, A list of aggregation rules in the template.
-	// +kubebuilder:validation:Optional
-	RecordRules []RecordRulesParameters `json:"recordRules,omitempty" tf:"record_rules,omitempty"`
-
-	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
-	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
-	// +kubebuilder:validation:Optional
-	ServiceMonitors []TemplateServiceMonitorsParameters `json:"serviceMonitors,omitempty" tf:"service_monitors,omitempty"`
-
-	// Used for the argument, if the configuration comes to the template, the template id.
-	// The ID of the template, which is used for the outgoing reference.
-	// +kubebuilder:validation:Optional
-	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
-
-	// Last updated, for outgoing references.
-	// Last updated, for outgoing references.
-	// +kubebuilder:validation:Optional
-	UpdateTime *string `json:"updateTime,omitempty" tf:"update_time,omitempty"`
-
-	// Whether the system-supplied default template is used for outgoing references.
-	// Whether the system-supplied default template is used for outgoing references.
-	// +kubebuilder:validation:Optional
-	Version *string `json:"version,omitempty" tf:"version,omitempty"`
-}
-
 type TemplatePodMonitorsInitParameters struct {
 
 	// Config.
@@ -361,7 +209,7 @@ type TmpTkeTemplateInitParameters struct {
 
 	// Template settings.
 	// Template settings.
-	Template []TemplateInitParameters `json:"template,omitempty" tf:"template,omitempty"`
+	Template []TmpTkeTemplateTemplateInitParameters `json:"template,omitempty" tf:"template,omitempty"`
 }
 
 type TmpTkeTemplateObservation struct {
@@ -371,7 +219,7 @@ type TmpTkeTemplateObservation struct {
 
 	// Template settings.
 	// Template settings.
-	Template []TemplateObservation `json:"template,omitempty" tf:"template,omitempty"`
+	Template []TmpTkeTemplateTemplateObservation `json:"template,omitempty" tf:"template,omitempty"`
 }
 
 type TmpTkeTemplateParameters struct {
@@ -379,7 +227,159 @@ type TmpTkeTemplateParameters struct {
 	// Template settings.
 	// Template settings.
 	// +kubebuilder:validation:Optional
-	Template []TemplateParameters `json:"template,omitempty" tf:"template,omitempty"`
+	Template []TmpTkeTemplateTemplateParameters `json:"template,omitempty" tf:"template,omitempty"`
+}
+
+type TmpTkeTemplateTemplateInitParameters struct {
+
+	// Template description.
+	// Template description.
+	Describe *string `json:"describe,omitempty" tf:"describe,omitempty"`
+
+	// Whether the system-supplied default template is used for outgoing references.
+	// Whether the system-supplied default template is used for outgoing references.
+	IsDefault *bool `json:"isDefault,omitempty" tf:"is_default,omitempty"`
+
+	// Template dimensions, the following types are supported instance instance level, cluster cluster level.
+	// Template dimensions, the following types are supported `instance` instance level, `cluster` cluster level.
+	Level *string `json:"level,omitempty" tf:"level,omitempty"`
+
+	// Name.
+	// Template name.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
+	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
+	PodMonitors []TemplatePodMonitorsInitParameters `json:"podMonitors,omitempty" tf:"pod_monitors,omitempty"`
+
+	// Effective when Level is a cluster, A list of RawJobs rules in the template.
+	// Effective when Level is a cluster, A list of RawJobs rules in the template.
+	RawJobs []TemplateRawJobsInitParameters `json:"rawJobs,omitempty" tf:"raw_jobs,omitempty"`
+
+	// Effective when Level is instance, A list of aggregation rules in the template.
+	// Effective when Level is instance, A list of aggregation rules in the template.
+	RecordRules []RecordRulesInitParameters `json:"recordRules,omitempty" tf:"record_rules,omitempty"`
+
+	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
+	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
+	ServiceMonitors []TemplateServiceMonitorsInitParameters `json:"serviceMonitors,omitempty" tf:"service_monitors,omitempty"`
+
+	// Used for the argument, if the configuration comes to the template, the template id.
+	// The ID of the template, which is used for the outgoing reference.
+	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
+
+	// Last updated, for outgoing references.
+	// Last updated, for outgoing references.
+	UpdateTime *string `json:"updateTime,omitempty" tf:"update_time,omitempty"`
+
+	// Whether the system-supplied default template is used for outgoing references.
+	// Whether the system-supplied default template is used for outgoing references.
+	Version *string `json:"version,omitempty" tf:"version,omitempty"`
+}
+
+type TmpTkeTemplateTemplateObservation struct {
+
+	// Template description.
+	// Template description.
+	Describe *string `json:"describe,omitempty" tf:"describe,omitempty"`
+
+	// Whether the system-supplied default template is used for outgoing references.
+	// Whether the system-supplied default template is used for outgoing references.
+	IsDefault *bool `json:"isDefault,omitempty" tf:"is_default,omitempty"`
+
+	// Template dimensions, the following types are supported instance instance level, cluster cluster level.
+	// Template dimensions, the following types are supported `instance` instance level, `cluster` cluster level.
+	Level *string `json:"level,omitempty" tf:"level,omitempty"`
+
+	// Name.
+	// Template name.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
+	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
+	PodMonitors []TemplatePodMonitorsObservation `json:"podMonitors,omitempty" tf:"pod_monitors,omitempty"`
+
+	// Effective when Level is a cluster, A list of RawJobs rules in the template.
+	// Effective when Level is a cluster, A list of RawJobs rules in the template.
+	RawJobs []TemplateRawJobsObservation `json:"rawJobs,omitempty" tf:"raw_jobs,omitempty"`
+
+	// Effective when Level is instance, A list of aggregation rules in the template.
+	// Effective when Level is instance, A list of aggregation rules in the template.
+	RecordRules []RecordRulesObservation `json:"recordRules,omitempty" tf:"record_rules,omitempty"`
+
+	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
+	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
+	ServiceMonitors []TemplateServiceMonitorsObservation `json:"serviceMonitors,omitempty" tf:"service_monitors,omitempty"`
+
+	// Used for the argument, if the configuration comes to the template, the template id.
+	// The ID of the template, which is used for the outgoing reference.
+	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
+
+	// Last updated, for outgoing references.
+	// Last updated, for outgoing references.
+	UpdateTime *string `json:"updateTime,omitempty" tf:"update_time,omitempty"`
+
+	// Whether the system-supplied default template is used for outgoing references.
+	// Whether the system-supplied default template is used for outgoing references.
+	Version *string `json:"version,omitempty" tf:"version,omitempty"`
+}
+
+type TmpTkeTemplateTemplateParameters struct {
+
+	// Template description.
+	// Template description.
+	// +kubebuilder:validation:Optional
+	Describe *string `json:"describe,omitempty" tf:"describe,omitempty"`
+
+	// Whether the system-supplied default template is used for outgoing references.
+	// Whether the system-supplied default template is used for outgoing references.
+	// +kubebuilder:validation:Optional
+	IsDefault *bool `json:"isDefault,omitempty" tf:"is_default,omitempty"`
+
+	// Template dimensions, the following types are supported instance instance level, cluster cluster level.
+	// Template dimensions, the following types are supported `instance` instance level, `cluster` cluster level.
+	// +kubebuilder:validation:Optional
+	Level *string `json:"level" tf:"level,omitempty"`
+
+	// Name.
+	// Template name.
+	// +kubebuilder:validation:Optional
+	Name *string `json:"name" tf:"name,omitempty"`
+
+	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
+	// Effective when Level is a cluster, A list of PodMonitors rules in the template.
+	// +kubebuilder:validation:Optional
+	PodMonitors []TemplatePodMonitorsParameters `json:"podMonitors,omitempty" tf:"pod_monitors,omitempty"`
+
+	// Effective when Level is a cluster, A list of RawJobs rules in the template.
+	// Effective when Level is a cluster, A list of RawJobs rules in the template.
+	// +kubebuilder:validation:Optional
+	RawJobs []TemplateRawJobsParameters `json:"rawJobs,omitempty" tf:"raw_jobs,omitempty"`
+
+	// Effective when Level is instance, A list of aggregation rules in the template.
+	// Effective when Level is instance, A list of aggregation rules in the template.
+	// +kubebuilder:validation:Optional
+	RecordRules []RecordRulesParameters `json:"recordRules,omitempty" tf:"record_rules,omitempty"`
+
+	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
+	// Effective when Level is a cluster, A list of ServiceMonitor rules in the template.
+	// +kubebuilder:validation:Optional
+	ServiceMonitors []TemplateServiceMonitorsParameters `json:"serviceMonitors,omitempty" tf:"service_monitors,omitempty"`
+
+	// Used for the argument, if the configuration comes to the template, the template id.
+	// The ID of the template, which is used for the outgoing reference.
+	// +kubebuilder:validation:Optional
+	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
+
+	// Last updated, for outgoing references.
+	// Last updated, for outgoing references.
+	// +kubebuilder:validation:Optional
+	UpdateTime *string `json:"updateTime,omitempty" tf:"update_time,omitempty"`
+
+	// Whether the system-supplied default template is used for outgoing references.
+	// Whether the system-supplied default template is used for outgoing references.
+	// +kubebuilder:validation:Optional
+	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 // TmpTkeTemplateSpec defines the desired state of TmpTkeTemplate

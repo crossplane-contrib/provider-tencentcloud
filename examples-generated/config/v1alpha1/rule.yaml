@@ -1,0 +1,21 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: Rule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/rule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: 帐号访问管理中用户至少关联一个用户组，则符合规则。
+    identifier: cam-user-group-bound
+    identifierType: SYSTEM
+    resourceType:
+    - QCS::CAM::User
+    riskLevel: 3
+    ruleName: CAM访问管理子用户必须关联用户组
+    status: ACTIVE
+    triggerType:
+    - maximumExecutionFrequency: TwentyFour_Hours
+      messageType: ScheduledNotification

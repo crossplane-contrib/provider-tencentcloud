@@ -1,0 +1,66 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: VectorBucketPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/vectorbucketpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    policy: |-
+      ${jsonencode({
+          Version = "2.0"
+          Statement = [
+            {
+              Sid    = "tf-example1"
+              Effect = "Allow"
+              Action = [
+                "name/cos:DeleteVectorBucket",
+                "name/cos:GetVectorBucket",
+                "name/cos:ListVectorIndexes",
+              ]
+              Resource = [
+                "qcs::cosvector:ap-guangzhou:uid/1309118522:bucket/tf-example-1309118522/*",
+              ]
+              Principal = {
+                qcs = [
+                  "qcs::cam::uin/100023201586:uin/100023201586",
+                ]
+              }
+            },
+            {
+              Sid    = "tf-example2"
+              Effect = "Deny"
+              Action = [
+                "name/cos:PutVectorIndex",
+                "name/cos:ListVectorIndexes",
+              ]
+              Resource = [
+                "qcs::cosvector:ap-guangzhou:uid/1309118522:bucket/tf-example-1309118522/*",
+              ]
+              Principal = {
+                qcs = [
+                  "qcs::cam::uin/100019282779:uin/100019282779",
+                ]
+              }
+            }
+          ]
+        })}
+    vectorBucketName: ${tencentcloud_cos_vector_bucket.example.id}
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: VectorBucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/vectorbucketpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    encryptionConfiguration:
+      sseType: AES256
+    vectorBucketName: tf-example-${local.app_id}

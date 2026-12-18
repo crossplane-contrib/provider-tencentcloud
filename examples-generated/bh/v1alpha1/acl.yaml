@@ -1,0 +1,26 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: ACL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    allowAccessCredential: true
+    allowAnyAccount: false
+    allowClipFileDown: false
+    allowClipFileUp: true
+    allowClipTextDown: true
+    allowClipTextUp: false
+    allowDiskFileDown: false
+    allowDiskFileUp: true
+    allowDiskRedirect: true
+    allowFileDel: false
+    allowFileDown: true
+    allowFileUp: false
+    allowKeyboardLogger: false
+    allowShellFileDown: false
+    allowShellFileUp: false
+    name: tf-example

@@ -1,0 +1,14 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: TimeshiftRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/timeshiftruleattachment
+  labels:
+    testing.upbound.io/example-name: timeshift_rule_attachment
+  name: timeshift-rule-attachment
+spec:
+  forProvider:
+    appName: qqq
+    domainName: 177154.push.tlivecloud.com
+    streamName: ppp
+    templateId: 252586

@@ -1,0 +1,21 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: ACLRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/aclrule
+  labels:
+    testing.upbound.io/example-name: acl_rule
+  name: acl-rule
+spec:
+  forProvider:
+    instanceId: ckafka-xxx
+    isApplied: 1
+    pattern: prefix
+    patternType: PREFIXED
+    resourceType: Topic
+    ruleList:
+    - host: '*'
+      operation: All
+      permissionType: Deny
+      principal: User:*
+    ruleName: RuleName

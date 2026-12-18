@@ -35,7 +35,7 @@ spec:
     schema:
       openAPIV3Schema:
         description: SecurityGroupRule is the Schema for the SecurityGroupRules API.
-          <no value>
+          Provides a resource to create security group rule.
         properties:
           apiVersion:
             description: |-
@@ -74,58 +74,75 @@ spec:
               forProvider:
                 properties:
                   addressTemplate:
-                    description: ID of the address template, and confilicts with `source_sgid`
-                      and `cidr_ip`.
+                    description: |-
+                      ID of the address template, and confilicts with source_sgid and cidr_ip.
+                      ID of the address template, and confilicts with `source_sgid` and `cidr_ip`.
                     items:
                       properties:
                         groupId:
-                          description: Address template group ID, conflicts with `template_id`.
+                          description: |-
+                            Address template group ID, conflicts with template_id.
+                            Address template group ID, conflicts with `template_id`.
                           type: string
                         templateId:
-                          description: Address template ID, conflicts with `group_id`.
+                          description: |-
+                            Address template ID, conflicts with group_id.
+                            Address template ID, conflicts with `group_id`.
                           type: string
                       type: object
                     type: array
                   cidrIp:
-                    description: An IP address network or segment, and conflict with
-                      `source_sgid` and `address_template`.
+                    description: |-
+                      An IP address network or segment, and conflict with source_sgid and address_template.
+                      An IP address network or segment, and conflict with `source_sgid` and `address_template`.
                     type: string
                   description:
-                    description: Description of the security group rule.
+                    description: |-
+                      Description of the security group rule.
+                      Description of the security group rule.
                     type: string
                   ipProtocol:
-                    description: 'Type of IP protocol. Valid values: `TCP`, `UDP`,
-                      `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and
-                      conflicts with `protocol_template`.'
+                    description: |-
+                      Type of IP protocol. Valid values: TCP, UDP, ICMP, ICMPv6 and ALL. Default to all types protocol, and conflicts with protocol_template.
+                      Type of IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and conflicts with `protocol_template`.
                     type: string
                   policy:
-                    description: 'Rule policy of security group. Valid values: `ACCEPT`
-                      and `DROP`.'
+                    description: |-
+                      Rule policy of security group. Valid values: ACCEPT and DROP.
+                      Rule policy of security group. Valid values: `ACCEPT` and `DROP`.
                     type: string
                   policyIndex:
-                    description: The security group rule index number, the value of
-                      which dynamically changes as the security group rule changes.
+                    description: |-
+                      The security group rule index number, the value of which dynamically changes as the security group rule changes.
+                      The security group rule index number, the value of which dynamically changes as the security group rule changes.
                     type: number
                   portRange:
-                    description: Range of the port. The available value can be one,
-                      multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default
-                      to all ports, and confilicts with `protocol_template`.
+                    description: |-
+                      Range of the port. The available value can be one, multiple or one segment. E.g. 80, 80,90 and 80-90. Default to all ports, and confilicts with protocol_template.
+                      Range of the port. The available value can be one, multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default to all ports, and confilicts with `protocol_template`.
                     type: string
                   protocolTemplate:
-                    description: ID of the address template, and conflict with `ip_protocol`,
-                      `port_range`.
+                    description: |-
+                      ID of the address template, and conflict with ip_protocol, port_range.
+                      ID of the address template, and conflict with `ip_protocol`, `port_range`.
                     items:
                       properties:
                         groupId:
-                          description: Address template group ID, conflicts with `template_id`.
+                          description: |-
+                            Address template group ID, conflicts with template_id.
+                            Address template group ID, conflicts with `template_id`.
                           type: string
                         templateId:
-                          description: Address template ID, conflicts with `group_id`.
+                          description: |-
+                            Address template ID, conflicts with group_id.
+                            Address template ID, conflicts with `group_id`.
                           type: string
                       type: object
                     type: array
                   securityGroupId:
-                    description: ID of the security group to be queried.
+                    description: |-
+                      ID of the security group to be queried.
+                      ID of the security group to be queried.
                     type: string
                   securityGroupIdRef:
                     description: Reference to a SecurityGroup to populate securityGroupId.
@@ -202,12 +219,14 @@ spec:
                         type: object
                     type: object
                   sourceSgid:
-                    description: ID of the nested security group, and conflicts with
-                      `cidr_ip` and `address_template`.
+                    description: |-
+                      ID of the nested security group, and conflicts with cidr_ip and address_template.
+                      ID of the nested security group, and conflicts with `cidr_ip` and `address_template`.
                     type: string
                   type:
-                    description: 'Type of the security group rule. Valid values: `ingress`
-                      and `egress`.'
+                    description: |-
+                      Type of the security group rule. Valid values: ingress and egress.
+                      Type of the security group rule. Valid values: `ingress` and `egress`.
                     type: string
                 type: object
               initProvider:
@@ -224,58 +243,75 @@ spec:
                   autoscaler.
                 properties:
                   addressTemplate:
-                    description: ID of the address template, and confilicts with `source_sgid`
-                      and `cidr_ip`.
+                    description: |-
+                      ID of the address template, and confilicts with source_sgid and cidr_ip.
+                      ID of the address template, and confilicts with `source_sgid` and `cidr_ip`.
                     items:
                       properties:
                         groupId:
-                          description: Address template group ID, conflicts with `template_id`.
+                          description: |-
+                            Address template group ID, conflicts with template_id.
+                            Address template group ID, conflicts with `template_id`.
                           type: string
                         templateId:
-                          description: Address template ID, conflicts with `group_id`.
+                          description: |-
+                            Address template ID, conflicts with group_id.
+                            Address template ID, conflicts with `group_id`.
                           type: string
                       type: object
                     type: array
                   cidrIp:
-                    description: An IP address network or segment, and conflict with
-                      `source_sgid` and `address_template`.
+                    description: |-
+                      An IP address network or segment, and conflict with source_sgid and address_template.
+                      An IP address network or segment, and conflict with `source_sgid` and `address_template`.
                     type: string
                   description:
-                    description: Description of the security group rule.
+                    description: |-
+                      Description of the security group rule.
+                      Description of the security group rule.
                     type: string
                   ipProtocol:
-                    description: 'Type of IP protocol. Valid values: `TCP`, `UDP`,
-                      `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and
-                      conflicts with `protocol_template`.'
+                    description: |-
+                      Type of IP protocol. Valid values: TCP, UDP, ICMP, ICMPv6 and ALL. Default to all types protocol, and conflicts with protocol_template.
+                      Type of IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and conflicts with `protocol_template`.
                     type: string
                   policy:
-                    description: 'Rule policy of security group. Valid values: `ACCEPT`
-                      and `DROP`.'
+                    description: |-
+                      Rule policy of security group. Valid values: ACCEPT and DROP.
+                      Rule policy of security group. Valid values: `ACCEPT` and `DROP`.
                     type: string
                   policyIndex:
-                    description: The security group rule index number, the value of
-                      which dynamically changes as the security group rule changes.
+                    description: |-
+                      The security group rule index number, the value of which dynamically changes as the security group rule changes.
+                      The security group rule index number, the value of which dynamically changes as the security group rule changes.
                     type: number
                   portRange:
-                    description: Range of the port. The available value can be one,
-                      multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default
-                      to all ports, and confilicts with `protocol_template`.
+                    description: |-
+                      Range of the port. The available value can be one, multiple or one segment. E.g. 80, 80,90 and 80-90. Default to all ports, and confilicts with protocol_template.
+                      Range of the port. The available value can be one, multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default to all ports, and confilicts with `protocol_template`.
                     type: string
                   protocolTemplate:
-                    description: ID of the address template, and conflict with `ip_protocol`,
-                      `port_range`.
+                    description: |-
+                      ID of the address template, and conflict with ip_protocol, port_range.
+                      ID of the address template, and conflict with `ip_protocol`, `port_range`.
                     items:
                       properties:
                         groupId:
-                          description: Address template group ID, conflicts with `template_id`.
+                          description: |-
+                            Address template group ID, conflicts with template_id.
+                            Address template group ID, conflicts with `template_id`.
                           type: string
                         templateId:
-                          description: Address template ID, conflicts with `group_id`.
+                          description: |-
+                            Address template ID, conflicts with group_id.
+                            Address template ID, conflicts with `group_id`.
                           type: string
                       type: object
                     type: array
                   securityGroupId:
-                    description: ID of the security group to be queried.
+                    description: |-
+                      ID of the security group to be queried.
+                      ID of the security group to be queried.
                     type: string
                   securityGroupIdRef:
                     description: Reference to a SecurityGroup to populate securityGroupId.
@@ -352,12 +388,14 @@ spec:
                         type: object
                     type: object
                   sourceSgid:
-                    description: ID of the nested security group, and conflicts with
-                      `cidr_ip` and `address_template`.
+                    description: |-
+                      ID of the nested security group, and conflicts with cidr_ip and address_template.
+                      ID of the nested security group, and conflicts with `cidr_ip` and `address_template`.
                     type: string
                   type:
-                    description: 'Type of the security group rule. Valid values: `ingress`
-                      and `egress`.'
+                    description: |-
+                      Type of the security group rule. Valid values: ingress and egress.
+                      Type of the security group rule. Valid values: `ingress` and `egress`.
                     type: string
                 type: object
               managementPolicies:
@@ -542,68 +580,88 @@ spec:
               atProvider:
                 properties:
                   addressTemplate:
-                    description: ID of the address template, and confilicts with `source_sgid`
-                      and `cidr_ip`.
+                    description: |-
+                      ID of the address template, and confilicts with source_sgid and cidr_ip.
+                      ID of the address template, and confilicts with `source_sgid` and `cidr_ip`.
                     items:
                       properties:
                         groupId:
-                          description: Address template group ID, conflicts with `template_id`.
+                          description: |-
+                            Address template group ID, conflicts with template_id.
+                            Address template group ID, conflicts with `template_id`.
                           type: string
                         templateId:
-                          description: Address template ID, conflicts with `group_id`.
+                          description: |-
+                            Address template ID, conflicts with group_id.
+                            Address template ID, conflicts with `group_id`.
                           type: string
                       type: object
                     type: array
                   cidrIp:
-                    description: An IP address network or segment, and conflict with
-                      `source_sgid` and `address_template`.
+                    description: |-
+                      An IP address network or segment, and conflict with source_sgid and address_template.
+                      An IP address network or segment, and conflict with `source_sgid` and `address_template`.
                     type: string
                   description:
-                    description: Description of the security group rule.
+                    description: |-
+                      Description of the security group rule.
+                      Description of the security group rule.
                     type: string
                   id:
+                    description: ID of the resource.
                     type: string
                   ipProtocol:
-                    description: 'Type of IP protocol. Valid values: `TCP`, `UDP`,
-                      `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and
-                      conflicts with `protocol_template`.'
+                    description: |-
+                      Type of IP protocol. Valid values: TCP, UDP, ICMP, ICMPv6 and ALL. Default to all types protocol, and conflicts with protocol_template.
+                      Type of IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and conflicts with `protocol_template`.
                     type: string
                   policy:
-                    description: 'Rule policy of security group. Valid values: `ACCEPT`
-                      and `DROP`.'
+                    description: |-
+                      Rule policy of security group. Valid values: ACCEPT and DROP.
+                      Rule policy of security group. Valid values: `ACCEPT` and `DROP`.
                     type: string
                   policyIndex:
-                    description: The security group rule index number, the value of
-                      which dynamically changes as the security group rule changes.
+                    description: |-
+                      The security group rule index number, the value of which dynamically changes as the security group rule changes.
+                      The security group rule index number, the value of which dynamically changes as the security group rule changes.
                     type: number
                   portRange:
-                    description: Range of the port. The available value can be one,
-                      multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default
-                      to all ports, and confilicts with `protocol_template`.
+                    description: |-
+                      Range of the port. The available value can be one, multiple or one segment. E.g. 80, 80,90 and 80-90. Default to all ports, and confilicts with protocol_template.
+                      Range of the port. The available value can be one, multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default to all ports, and confilicts with `protocol_template`.
                     type: string
                   protocolTemplate:
-                    description: ID of the address template, and conflict with `ip_protocol`,
-                      `port_range`.
+                    description: |-
+                      ID of the address template, and conflict with ip_protocol, port_range.
+                      ID of the address template, and conflict with `ip_protocol`, `port_range`.
                     items:
                       properties:
                         groupId:
-                          description: Address template group ID, conflicts with `template_id`.
+                          description: |-
+                            Address template group ID, conflicts with template_id.
+                            Address template group ID, conflicts with `template_id`.
                           type: string
                         templateId:
-                          description: Address template ID, conflicts with `group_id`.
+                          description: |-
+                            Address template ID, conflicts with group_id.
+                            Address template ID, conflicts with `group_id`.
                           type: string
                       type: object
                     type: array
                   securityGroupId:
-                    description: ID of the security group to be queried.
+                    description: |-
+                      ID of the security group to be queried.
+                      ID of the security group to be queried.
                     type: string
                   sourceSgid:
-                    description: ID of the nested security group, and conflicts with
-                      `cidr_ip` and `address_template`.
+                    description: |-
+                      ID of the nested security group, and conflicts with cidr_ip and address_template.
+                      ID of the nested security group, and conflicts with `cidr_ip` and `address_template`.
                     type: string
                   type:
-                    description: 'Type of the security group rule. Valid values: `ingress`
-                      and `egress`.'
+                    description: |-
+                      Type of the security group rule. Valid values: ingress and egress.
+                      Type of the security group rule. Valid values: `ingress` and `egress`.
                     type: string
                 type: object
               conditions:

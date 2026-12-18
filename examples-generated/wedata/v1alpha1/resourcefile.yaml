@@ -1,0 +1,32 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: ResourceFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/resourcefile
+  labels:
+    testing.upbound.io/example-name: wedata_resource_file
+  name: wedata-resource-file
+spec:
+  forProvider:
+    bucketName: data-manage-fsi-1315051789
+    cosRegion: ap-beijing-fsi
+    parentFolderPath: ${tencentcloud_wedata_resource_folder.wedata_resource_folder.parent_folder_path}${tencentcloud_wedata_resource_folder.wedata_resource_folder.folder_name}
+    projectId: 2905622749543821312
+    resourceFile: /datastudio/resource/2905622749543821312/${tencentcloud_wedata_resource_folder.wedata_resource_folder.parent_folder_path}${tencentcloud_wedata_resource_folder.wedata_resource_folder.folder_name}/test
+    resourceName: tftest.txt
+
+---
+
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: ResourceFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/resourcefile
+  labels:
+    testing.upbound.io/example-name: wedata_resource_folder
+  name: wedata-resource-folder
+spec:
+  forProvider:
+    folderName: folder
+    parentFolderPath: /
+    projectId: 2905622749543821300

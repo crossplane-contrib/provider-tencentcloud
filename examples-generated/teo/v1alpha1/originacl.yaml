@@ -1,0 +1,25 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: OriginACL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/originacl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    l4ProxyIds:
+    - sid-3dwf5252ravl
+    - sid-3dwfxzt8ed3l
+    - sid-3dwfy5mpwnk4
+    - sid-3dwfyaj6qeys
+    l7Hosts:
+    - example1.com
+    - example2.com
+    - example3.com
+    originAclFamily: gaz
+    timeouts:
+    - create: 30m
+      delete: 30m
+      update: 30m
+    zoneId: zone-3fkff38fyw8s

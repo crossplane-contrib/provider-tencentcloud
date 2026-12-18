@@ -1,0 +1,55 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: CreateClsIndexOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/createclsindexoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    taskId: ${tencentcloud_teo_realtime_log_delivery.example.task_id}
+    zoneId: ${tencentcloud_teo_realtime_log_delivery.example.zone_id}
+
+---
+
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: RealtimeLogDelivery
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/createclsindexoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: overseas
+    cls:
+    - enable_timestamp: true
+      logSetId: xxxxxxxxxx
+      region: ap-guangzhou
+      topicId: xxxxxxxxxx
+    deliveryStatus: enabled
+    entityList:
+    - sid-2yvhjw98uaco
+    fields:
+    - ServiceID
+    - ConnectTimeStamp
+    - DisconnetTimeStamp
+    - DisconnetReason
+    - ClientRealIP
+    - ClientRegion
+    - EdgeIP
+    - ForwardProtocol
+    - ForwardPort
+    - SentBytes
+    - ReceivedBytes
+    - LogTimeStamp
+    logFormat:
+    - delimiter: ""
+      type: json
+    logType: application
+    sample: 0
+    taskName: test-task
+    taskType: cls
+    zoneId: zone-2qtuhspy7cr6

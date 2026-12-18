@@ -1,0 +1,18 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: SampleSnapshotTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/samplesnapshottemplate
+  labels:
+    testing.upbound.io/example-name: sample_snapshot_template
+  name: sample-snapshot-template
+spec:
+  forProvider:
+    fillType: stretch
+    format: jpg
+    height: 128
+    name: terraform-test-for
+    resolutionAdaptive: open
+    sampleInterval: 10
+    sampleType: Percent
+    width: 140

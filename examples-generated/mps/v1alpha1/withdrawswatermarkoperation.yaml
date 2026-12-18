@@ -1,0 +1,50 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: WithdrawsWatermarkOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/withdrawswatermarkoperation
+  labels:
+    testing.upbound.io/example-name: operation
+  name: operation
+spec:
+  forProvider:
+    inputInfo:
+    - cosInputInfo:
+      - bucket: ${tencentcloud_cos_bucket_object.example.bucket}
+        object: new_object_key
+        region: '%s'
+      type: COS
+    sessionContext: this is a example session context
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/withdrawswatermarkoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    acl: public-read
+    bucket: tf-test-mps-wm-${local.app_id}
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: BucketObject
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/withdrawswatermarkoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bucketSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    key: /test-file/test.mov
+    source: /Users/luoyin/Downloads/file_example_MOV_480_700kB.mov

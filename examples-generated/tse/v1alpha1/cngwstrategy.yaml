@@ -1,0 +1,40 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwStrategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwstrategy
+  labels:
+    testing.upbound.io/example-name: cngw_strategy
+  name: cngw-strategy
+spec:
+  forProvider:
+    config:
+    - behavior:
+      - scaleDown:
+        - policies:
+          - periodSeconds: 9
+            type: Pods
+            value: 1
+          selectPolicy: Max
+          stabilizationWindowSeconds: 301
+        scaleUp:
+        - policies:
+          - periodSeconds: 10
+            type: Pods
+            value: 1
+          selectPolicy: Max
+          stabilizationWindowSeconds: 31
+      maxReplicas: 2
+      metrics:
+      - resourceName: cpu
+        targetValue: 1
+        type: Resource
+    cronConfig:
+    - params:
+      - crontab: 0 00 00 * * *
+        period: '* * *'
+        startAt: "00:00"
+        targetReplicas: 2
+    description: aaaaa
+    gatewayId: gateway-cf8c99c3
+    strategyName: test-cron

@@ -1,0 +1,20 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: OriginStreamInfo
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/originstreaminfo
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cdnStreamPlayType:
+    - rtmp
+    domainName: www.demo.com
+    originAddress:
+    - 1.1.1.1:8080
+    originAddressType: 1
+    originRetryTimes: 10
+    originStreamPlayType: rtmp
+    originStreamType: 1
+    originTimeout: 10000

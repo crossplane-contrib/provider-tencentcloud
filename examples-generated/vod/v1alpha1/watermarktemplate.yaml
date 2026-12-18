@@ -1,0 +1,37 @@
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: WatermarkTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/watermarktemplate
+  labels:
+    testing.upbound.io/example-name: watermark_template
+  name: watermark-template
+spec:
+  forProvider:
+    comment: a png watermark
+    coordinateOrigin: TopLeft
+    imageTemplate:
+    - height: 10px
+      imageContent: ${filebase64("xxx.png")}
+      width: 10%
+    name: myImageWatermark
+    subAppId: ${tonumber(split("#", tencentcloud_vod_sub_application.sub_application.id)[1])}
+    type: image
+    xPos: 10%
+    yPos: 10%
+
+---
+
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SubApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/watermarktemplate
+  labels:
+    testing.upbound.io/example-name: sub_application
+  name: sub-application
+spec:
+  forProvider:
+    description: this is sub application
+    name: watermarkTemplateSubApplication
+    status: "On"

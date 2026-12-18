@@ -1,0 +1,44 @@
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: CancelDcnJobOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/canceldcnjoboperation
+  labels:
+    testing.upbound.io/example-name: cancel_operation
+  name: cancel-operation
+spec:
+  forProvider:
+    instanceId: ${local.dcn_dcdb_id}
+
+---
+
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: HourdbInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/canceldcnjoboperation
+  labels:
+    testing.upbound.io/example-name: hourdb_instance_dcn
+  name: hourdb-instance-dcn
+spec:
+  forProvider:
+    dbVersionId: "8.0"
+    dcnInstanceId: ${local.dcdb_id}
+    dcnRegion: ap-guangzhou
+    instanceName: test_dcdb_db_hourdb_instance_dcn
+    resourceTags:
+    - tagKey: aaa
+      tagValue: bbb
+    securityGroupId: ${local.sg_id}
+    shardCount: "2"
+    shardMemory: "2"
+    shardNodeCount: "2"
+    shardStorage: "10"
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    zones:
+    - ${var.default_az}

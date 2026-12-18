@@ -1,0 +1,31 @@
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: EventConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/eventconfig
+  labels:
+    testing.upbound.io/example-name: event_config
+  name: event-config
+spec:
+  forProvider:
+    deleteMediaCompleteEventSwitch: "ON"
+    mode: PUSH
+    notificationUrl: http://mydemo.com/receiveevent
+    subAppId: ${tonumber(split("#", tencentcloud_vod_sub_application.sub_application.id)[1])}
+    uploadMediaCompleteEventSwitch: "ON"
+
+---
+
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SubApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/eventconfig
+  labels:
+    testing.upbound.io/example-name: sub_application
+  name: sub-application
+spec:
+  forProvider:
+    description: this is sub application
+    name: eventconfig-subapplication
+    status: "On"

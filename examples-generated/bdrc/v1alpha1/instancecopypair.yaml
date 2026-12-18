@@ -1,0 +1,102 @@
+apiVersion: bdrc.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceCopyPair
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bdrc/v1alpha1/instancecopypair
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    createTargetInstanceParameters:
+    - imageId: img-9qrfy1xt
+      instanceChargeType: POSTPAID_BY_HOUR
+      instanceName: tf-example-instance
+      instanceType: S5.MEDIUM2
+      placement:
+      - zone: ap-shanghai-4
+      sourceInstanceId: ins-0ryh0vvn
+      systemDisk:
+      - diskSize: 50
+        diskType: CLOUD_BSSD
+      virtualPrivateCloud:
+      - subnetId: subnet-jdzuvvvb
+        vpcId: vpc-jktad5e6
+    instanceCopyPairName: tf-example
+    protectGroupId: ${tencentcloud_bdrc_disaster_recovery_protect_group.example.protect_group_id}
+    recoveryPointObjective: 15
+
+---
+
+apiVersion: bdrc.tencentcloud.crossplane.io/v1alpha1
+kind: DisasterRecoveryProtectGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bdrc/v1alpha1/instancecopypair
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataDirection: POSITIVE
+    protectGroupName: tf-example
+    protectGroupType: INSTANCE
+    recoveryPointObjective: 15
+    sitePairId: ${tencentcloud_bdrc_disaster_recovery_site_pair.example.site_pair_id}
+
+---
+
+apiVersion: bdrc.tencentcloud.crossplane.io/v1alpha1
+kind: DisasterRecoverySitePair
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bdrc/v1alpha1/instancecopypair
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    copyType: ASY
+    disasterRecoveryType: CROSS_ZONE
+    sitePairName: tf-example
+    sitePairProductType: INSTANCE
+    sourceRegion: ap-shanghai
+    sourceVpc: vpc-lx6q09ji
+    sourceZone: ap-shanghai-3
+    targetRegion: ap-shanghai
+    targetVpc: vpc-jktad5e6
+    targetZone: ap-shanghai-4
+
+---
+
+apiVersion: bdrc.tencentcloud.crossplane.io/v1alpha1
+kind: DisasterRecoveryVPCMapping
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bdrc/v1alpha1/instancecopypair
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    sitePairId: ${tencentcloud_bdrc_disaster_recovery_site_pair.example.site_pair_id}
+    sourceSubnetId: subnet-nyrg9pkl
+    sourceVpcId: vpc-lx6q09ji
+    targetSubnetId: subnet-jdzuvvvb
+    targetVpcId: vpc-jktad5e6
+
+---
+
+apiVersion: bdrc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroupMapping
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bdrc/v1alpha1/instancecopypair
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    sitePairId: ${tencentcloud_bdrc_disaster_recovery_site_pair.example.site_pair_id}
+    srcSecurityGroupId: sg-ool7tmf8
+    targetSecurityGroupId: sg-jfy3gi92

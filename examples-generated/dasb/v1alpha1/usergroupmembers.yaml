@@ -1,0 +1,45 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: UserGroupMembers
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/usergroupmembers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    memberIdSet:
+    - ${tencentcloud_dasb_user.example.id}
+    userGroupId: ${tencentcloud_dasb_user_group.example.id}
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/usergroupmembers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authType: 0
+    email: demo@tencent.com
+    phone: +86|18345678782
+    realName: terraform
+    userName: tf_example
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: UserGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/usergroupmembers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf_example

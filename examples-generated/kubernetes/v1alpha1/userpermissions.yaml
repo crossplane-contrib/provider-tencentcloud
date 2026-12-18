@@ -1,0 +1,21 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: UserPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/userpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    permissions:
+    - clusterId: cls-62ch3v24
+      isCustom: false
+      roleName: tke:admin
+      roleType: cluster
+    - clusterId: cls-62ch3v24
+      isCustom: false
+      namespace: default
+      roleName: tke:admin
+      roleType: namespace
+    targetUin: "100056451191"

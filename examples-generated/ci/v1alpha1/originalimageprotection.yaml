@@ -1,0 +1,12 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: OriginalImageProtection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/originalimageprotection
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    bucket: examplebucket-1250000000
+    status: "on"

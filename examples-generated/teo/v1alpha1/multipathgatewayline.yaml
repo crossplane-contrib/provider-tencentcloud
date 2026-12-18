@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: MultiPathGatewayLine
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/multipathgatewayline
+  labels:
+    testing.upbound.io/example-name: custom
+  name: custom
+spec:
+  forProvider:
+    gatewayId: mpgw-g3176ppeye
+    lineAddress: 1.2.3.4:81
+    lineType: custom
+    zoneId: zone-359h792djt7h

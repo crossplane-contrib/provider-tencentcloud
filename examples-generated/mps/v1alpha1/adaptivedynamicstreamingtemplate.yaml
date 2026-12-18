@@ -1,0 +1,52 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: AdaptiveDynamicStreamingTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/adaptivedynamicstreamingtemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    comment: terrraform test
+    disableHigherVideoBitrate: 0
+    disableHigherVideoResolution: 1
+    format: HLS
+    name: tf-example
+    pureAudio: 0
+    segmentType: ts-segment
+    streamInfos:
+    - audio:
+      - audioChannel: 1
+        bitrate: 55
+        codec: libmp3lame
+        sampleRate: 32000
+      removeAudio: 0
+      removeVideo: 0
+      video:
+      - bitrate: 245
+        codec: libx264
+        fillType: black
+        fps: 30
+        gop: 0
+        height: 135
+        resolutionAdaptive: open
+        vcrf: 0
+        width: 145
+    - audio:
+      - audioChannel: 2
+        bitrate: 60
+        codec: libfdk_aac
+        sampleRate: 32000
+      removeAudio: 0
+      removeVideo: 0
+      video:
+      - bitrate: 400
+        codec: libx264
+        fillType: black
+        fps: 40
+        gop: 0
+        height: 150
+        resolutionAdaptive: open
+        vcrf: 0
+        width: 160

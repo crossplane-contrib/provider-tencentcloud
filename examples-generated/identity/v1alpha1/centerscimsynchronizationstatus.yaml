@@ -1,0 +1,12 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterScimSynchronizationStatus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerscimsynchronizationstatus
+  labels:
+    testing.upbound.io/example-name: identity_center_scim_synchronization_status
+  name: identity-center-scim-synchronization-status
+spec:
+  forProvider:
+    scimSynchronizationStatus: Enabled
+    zoneId: z-xxxxxx

@@ -1,0 +1,28 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: Addon
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/addon
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addonName: tcr
+    clusterId: cls-k2o1ws9g
+    rawValues: |-
+      ${jsonencode({
+          global = {
+            imagePullSecretsCrs = [
+              {
+                name            = "tcr-h3ff76s9"
+                namespaces      = "*"
+                serviceAccounts = "*"
+                type            = "docker"
+                dockerUsername  = "100038911322"
+                dockerPassword  = "eyJhbGciOiJSUzI1NiIsImtpZCI6************"
+                dockerServer    = "testcd.tencentcloudcr.com"
+              }
+            ]
+          }
+        })}

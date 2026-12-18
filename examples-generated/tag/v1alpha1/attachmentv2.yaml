@@ -1,0 +1,13 @@
+apiVersion: tag.tencentcloud.crossplane.io/v1alpha1
+kind: AttachmentV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tag/v1alpha1/attachmentv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    resource: qcs::cvm:ap-guangzhou:uin/100020512675:instance/ins-kfrlvcp4
+    tagKey: env
+    tagValue: prod

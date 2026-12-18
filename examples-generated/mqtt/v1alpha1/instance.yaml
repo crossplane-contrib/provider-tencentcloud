@@ -1,0 +1,59 @@
+apiVersion: mqtt.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deviceCertificateProvisionType: JITP
+    instanceType: PRO
+    messageRate: 100
+    name: tf-example
+    payMode: 0
+    remark: remarks.
+    skuCode: pro_6k_1
+    tags:
+      createBy: Terraform
+    useDefaultServerCert: true
+    vpcList:
+    - subnetId: ${tencentcloud_subnet.subnet.id}
+      vpcId: ${tencentcloud_vpc.vpc.id}
+    x509Mode: BYOC
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 10.0.1.0/24
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

@@ -7,7 +7,19 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *ProductSecret) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RotateProductSecret) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Secret) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *SecretVersion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecretVersionV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SSHKeyPairSecret) Hub() {}

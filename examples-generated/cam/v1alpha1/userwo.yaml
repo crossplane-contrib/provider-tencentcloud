@@ -1,0 +1,21 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: UserWo
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/userwo
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    consoleLogin: true
+    countryCode: "86"
+    email: example@qq.com
+    forceDelete: true
+    name: tf-example
+    needResetPassword: true
+    phoneNum: 189********
+    remark: Remark.
+    tags:
+      createBy: Terraform
+    useApi: true

@@ -1,0 +1,38 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaTranscodeProTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediatranscodeprotemplate
+  labels:
+    testing.upbound.io/example-name: media_transcode_pro_template
+  name: media-transcode-pro-template
+spec:
+  forProvider:
+    audio:
+    - codec: pcm_s24le
+      remove: "true"
+    bucket: terraform-ci-xxxxxx
+    container:
+    - format: mxf
+    name: transcode_pro_template
+    timeInterval:
+    - duration: ""
+      start: ""
+    transConfig:
+    - adjDarMethod: scale
+      audioBitrateAdjMethod: "0"
+      deleteMetadata: "false"
+      isCheckAudioBitrate: "false"
+      isCheckReso: "false"
+      isCheckVideoBitrate: "false"
+      isHdr2Sdr: "false"
+      resoAdjMethod: "1"
+      videoBitrateAdjMethod: "0"
+    video:
+    - bitrate: "50000"
+      codec: xavc
+      fps: 30000/1001
+      height: "1080"
+      interlaced: "true"
+      profile: XAVC-HD_422_10bit
+      width: "1920"

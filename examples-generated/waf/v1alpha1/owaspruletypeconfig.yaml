@@ -1,0 +1,15 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: OwaspRuleTypeConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/owaspruletypeconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: demo.com
+    ruleTypeAction: 1
+    ruleTypeLevel: 200
+    ruleTypeStatus: 1
+    typeId: "30000000"

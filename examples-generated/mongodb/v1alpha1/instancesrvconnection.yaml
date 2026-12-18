@@ -1,0 +1,11 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceSrvConnection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instancesrvconnection
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: cmgo-p8vnipr5

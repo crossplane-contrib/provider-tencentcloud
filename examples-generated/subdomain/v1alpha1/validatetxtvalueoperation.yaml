@@ -1,0 +1,11 @@
+apiVersion: subdomain.tencentcloud.crossplane.io/v1alpha1
+kind: ValidateTxtValueOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: subdomain/v1alpha1/validatetxtvalueoperation
+  labels:
+    testing.upbound.io/example-name: subdomain_validate_txt_value_operation
+  name: subdomain-validate-txt-value-operation
+spec:
+  forProvider:
+    domainZone: www.iac-tf.cloud

@@ -1,0 +1,15 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Microservice
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/microservice
+  labels:
+    testing.upbound.io/example-name: microservice
+  name: microservice
+spec:
+  forProvider:
+    microserviceDesc: desc-microservice
+    microserviceName: test-microservice
+    namespaceId: namespace-vjlkzkgy
+    tags:
+      createdBy: terraform

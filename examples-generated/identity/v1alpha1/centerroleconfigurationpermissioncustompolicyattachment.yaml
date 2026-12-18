@@ -1,0 +1,28 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterRoleConfigurationPermissionCustomPolicyAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerroleconfigurationpermissioncustompolicyattachment
+  labels:
+    testing.upbound.io/example-name: identity_center_role_configuration_permission_custom_policy_attachment
+  name: identity-center-role-configuration-permission-custom-policy-attachment
+spec:
+  forProvider:
+    roleConfigurationId: rc-xxxxxx
+    rolePolicyDocument: |
+      {
+          "version": "2.0",
+          "statement": [
+              {
+                  "effect": "allow",
+                  "action": [
+                      "vpc:AcceptAttachCcnInstances"
+                  ],
+                  "resource": [
+                      "*"
+                  ]
+              }
+          ]
+      }
+    rolePolicyName: CustomPolicy
+    zoneId: z-xxxxxx

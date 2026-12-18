@@ -1,0 +1,14 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/securitygroup
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-bws8h88b
+    instanceGroupType: RO
+    securityGroupIds:
+    - sg-baxfiao5

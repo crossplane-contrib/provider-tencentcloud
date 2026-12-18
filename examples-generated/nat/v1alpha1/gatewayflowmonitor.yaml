@@ -1,0 +1,12 @@
+apiVersion: nat.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayFlowMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nat/v1alpha1/gatewayflowmonitor
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: true
+    gatewayId: nat-e6u6axsm

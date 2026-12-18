@@ -1,0 +1,17 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: AnimatedGraphicsTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/animatedgraphicstemplate
+  labels:
+    testing.upbound.io/example-name: animated_graphics_template
+  name: animated-graphics-template
+spec:
+  forProvider:
+    format: gif
+    fps: 20
+    height: 130
+    name: terraform-test
+    quality: 75
+    resolutionAdaptive: open
+    width: 140

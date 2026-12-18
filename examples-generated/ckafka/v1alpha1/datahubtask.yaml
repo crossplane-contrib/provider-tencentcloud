@@ -1,0 +1,29 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: DatahubTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/datahubtask
+  labels:
+    testing.upbound.io/example-name: datahub_task
+  name: datahub-task
+spec:
+  forProvider:
+    sourceResource:
+    - postgreSqlParam:
+      - database: postgres
+        isTableRegular: false
+        keyColumns: ""
+        pluginName: decoderbufs
+        recordWithSchema: false
+        resource: resource-y9nxnw46
+        snapshotMode: never
+        table: '*'
+      type: POSTGRESQL
+    targetResource:
+    - topicParam:
+      - compressionType: none
+        resource: 1308726196-keep-topic
+        useAutoCreateTopic: false
+      type: TOPIC
+    taskName: test-task123321
+    taskType: SOURCE

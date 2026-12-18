@@ -10,4 +10,19 @@ package v1alpha1
 func (tr *Gateway) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *GatewayAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *GatewayCcnRoute) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Instance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InternetAddress) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InternetAddressConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ShareDcxConfig) Hub() {}

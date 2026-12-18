@@ -1,0 +1,13 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: RollbackDataEngineImageOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/rollbackdataengineimageoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataEngineId: DataEngine-cgkvbas6
+    fromRecordId: ${data.tencentcloud_dlc_check_data_engine_image_can_be_rollback.example.from_record_id}
+    toRecordId: ${data.tencentcloud_dlc_check_data_engine_image_can_be_rollback.example.to_record_id}

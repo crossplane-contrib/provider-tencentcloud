@@ -1,0 +1,18 @@
+apiVersion: cwp.tencentcloud.crossplane.io/v1alpha1
+kind: AutoOpenProversionConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cwp/v1alpha1/autoopenproversionconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoBindRaspSwitch: 1
+    autoDowngradeSwitch: 0
+    autoOpenRaspSwitch: 1
+    autoRepurchaseRenewSwitch: 1
+    autoRepurchaseSwitch: 1
+    protectType: FLAGSHIP_PREPAY
+    repurchaseRenewSwitch: 0
+    status: OPEN

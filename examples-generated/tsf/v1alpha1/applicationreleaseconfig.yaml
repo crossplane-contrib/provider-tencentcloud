@@ -1,0 +1,13 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationReleaseConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/applicationreleaseconfig
+  labels:
+    testing.upbound.io/example-name: application_release_config
+  name: application-release-config
+spec:
+  forProvider:
+    configId: dcfg-nalqbqwv
+    groupId: group-yxmz72gv
+    releaseDesc: terraform-test

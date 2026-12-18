@@ -1,0 +1,12 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: RestartLogstashInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/restartlogstashinstanceoperation
+  labels:
+    testing.upbound.io/example-name: restart_logstash_instance_operation
+  name: restart-logstash-instance-operation
+spec:
+  forProvider:
+    instanceId: ls-xxxxxx
+    type: 0

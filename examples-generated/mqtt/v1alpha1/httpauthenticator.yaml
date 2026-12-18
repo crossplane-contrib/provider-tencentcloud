@@ -1,0 +1,24 @@
+apiVersion: mqtt.tencentcloud.crossplane.io/v1alpha1
+kind: HTTPAuthenticator
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/httpauthenticator
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    body:
+    - key: bodyKey
+      value: bodyValue
+    concurrency: 8
+    connectTimeout: 10
+    endpoint: https://example.com
+    header:
+    - key: Content-type
+      value: application/json
+    instanceId: mqtt-zxjwkr98
+    method: POST
+    readTimeout: 10
+    remark: Remark.
+    status: open

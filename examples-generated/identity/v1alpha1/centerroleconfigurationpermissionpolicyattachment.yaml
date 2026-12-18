@@ -1,0 +1,13 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterRoleConfigurationPermissionPolicyAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerroleconfigurationpermissionpolicyattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    roleConfigurationId: rc-xxxxxx
+    rolePolicyId: 12345
+    zoneId: z-xxxxxx

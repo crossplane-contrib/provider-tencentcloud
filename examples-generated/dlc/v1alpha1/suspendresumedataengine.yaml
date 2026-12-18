@@ -1,0 +1,12 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: SuspendResumeDataEngine
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/suspendresumedataengine
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataEngineName: tf-example
+    operate: suspend

@@ -1,0 +1,15 @@
+apiVersion: ccn.tencentcloud.crossplane.io/v1alpha1
+kind: InstancesRejectAttach
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ccn/v1alpha1/instancesrejectattach
+  labels:
+    testing.upbound.io/example-name: ccn_instances_reject_attach
+  name: ccn-instances-reject-attach
+spec:
+  forProvider:
+    ccnId: ccn-39lqkygf
+    instances:
+    - instanceId: vpc-j9yhbzpn
+      instanceRegion: ap-guangzhou
+      instanceType: VPC

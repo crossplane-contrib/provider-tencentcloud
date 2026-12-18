@@ -1,0 +1,16 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L4Proxy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l4proxy
+  labels:
+    testing.upbound.io/example-name: proxy
+  name: proxy
+spec:
+  forProvider:
+    accelerateMainland: "off"
+    area: overseas
+    ipv6: "off"
+    proxyName: proxy-test
+    staticIp: "off"
+    zoneId: zone-2qtuhspy6cr7

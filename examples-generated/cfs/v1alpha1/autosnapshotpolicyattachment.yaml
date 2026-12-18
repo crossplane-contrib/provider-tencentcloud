@@ -1,0 +1,12 @@
+apiVersion: cfs.tencentcloud.crossplane.io/v1alpha1
+kind: AutoSnapshotPolicyAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfs/v1alpha1/autosnapshotpolicyattachment
+  labels:
+    testing.upbound.io/example-name: auto_snapshot_policy_attachment
+  name: auto-snapshot-policy-attachment
+spec:
+  forProvider:
+    autoSnapshotPolicyId: asp-basic
+    fileSystemIds: cfs-4xzkct19,cfs-iobiaxtj

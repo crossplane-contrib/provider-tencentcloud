@@ -1,0 +1,12 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: CmdTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/cmdtemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cmdList: rm -rf*
+    name: tf_example

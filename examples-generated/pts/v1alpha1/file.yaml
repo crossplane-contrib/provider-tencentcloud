@@ -1,0 +1,18 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: File
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/file
+  labels:
+    testing.upbound.io/example-name: file
+  name: file
+spec:
+  forProvider:
+    fileId: file-de2dbaf8
+    headerInFile: false
+    kind: 3
+    lineCount: 0
+    name: iac.txt
+    projectId: project-45vw7v82
+    size: 10799
+    type: text/plain

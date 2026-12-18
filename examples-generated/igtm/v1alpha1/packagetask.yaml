@@ -1,0 +1,14 @@
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: PackageTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/packagetask
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenew: 2
+    autoVoucher: 1
+    taskDetectionQuantity: 100
+    timeSpan: 1

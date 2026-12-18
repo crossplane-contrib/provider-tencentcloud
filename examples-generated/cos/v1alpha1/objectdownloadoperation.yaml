@@ -1,0 +1,15 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: ObjectDownloadOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/objectdownloadoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bucket: private-bucket-1309116523
+    downloadPath: /tmp/demo.txt
+    key: demo.txt
+    timeouts:
+    - create: 10m

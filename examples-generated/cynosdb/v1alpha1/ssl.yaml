@@ -1,0 +1,13 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: SSL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/ssl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-1e0nzayx
+    instanceId: cynosdbmysql-ins-pfsv6q1e
+    status: "ON"

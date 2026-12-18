@@ -1,0 +1,43 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: ProjectMember
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/projectmember
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    projectId: ${tencentcloud_wedata_project.example.id}
+    roleIds:
+    - "308335260274237440"
+    - "308335260844662784"
+    userUin: "100044238258"
+
+---
+
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/projectmember
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dlcInfo:
+    - accessAccount: OWNER
+      computeResources:
+      - svmgao_stability
+      defaultDatabase: db_name
+      region: ap-guangzhou
+      standardModeEnvTag: Dev
+    project:
+    - displayName: display_name
+      projectModel: SIMPLE
+      projectName: tf_example
+    resourceIds:
+    - "20250909193110713075"
+    - "20250820215449817917"
+    status: 1

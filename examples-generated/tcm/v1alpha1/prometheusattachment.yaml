@@ -1,0 +1,16 @@
+apiVersion: tcm.tencentcloud.crossplane.io/v1alpha1
+kind: PrometheusAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcm/v1alpha1/prometheusattachment
+  labels:
+    testing.upbound.io/example-name: prometheus_attachment
+  name: prometheus-attachment
+spec:
+  forProvider:
+    meshId: mesh-rofjmxxx
+    prometheus:
+    - instanceId: ""
+      region: ap-guangzhou
+      subnetId: subnet-driddxxx
+      vpcId: vpc-pewdpxxx

@@ -1,0 +1,11 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: AccessKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/accesskey
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    targetUin: ${data.tencentcloud_user_info.info.uin}

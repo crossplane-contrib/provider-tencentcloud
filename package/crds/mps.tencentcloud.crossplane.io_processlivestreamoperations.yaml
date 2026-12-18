@@ -1,0 +1,876 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: processlivestreamoperations.mps.tencentcloud.crossplane.io
+spec:
+  group: mps.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: ProcessLiveStreamOperation
+    listKind: ProcessLiveStreamOperationList
+    plural: processlivestreamoperations
+    singular: processlivestreamoperation
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ProcessLiveStreamOperation is the Schema for the ProcessLiveStreamOperations
+          API. Provides a resource to create a mps process_live_stream_operation
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ProcessLiveStreamOperationSpec defines the desired state
+              of ProcessLiveStreamOperation
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  aiAnalysisTask:
+                    description: |-
+                      AI video intelligent analysis input parameter types.
+                      AI video intelligent analysis input parameter types.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Video content analysis template ID.
+                          type: number
+                        extendedParameter:
+                          description: |-
+                            An extended parameter, whose value is a stringfied JSON.Note: This parameter is for customers with special requirements. It needs to be customized offline.Note: This field may return null, indicating that no valid values can be obtained.
+                            An extended parameter, whose value is a stringfied JSON.Note: This parameter is for customers with special requirements. It needs to be customized offline.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  aiContentReviewTask:
+                    description: |-
+                      Type parameter of a video content audit task.
+                      Type parameter of a video content audit task.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Video content audit template ID.
+                          type: number
+                      type: object
+                    type: array
+                  aiQualityControlTask:
+                    description: |-
+                      The parameters for a video quality control task.
+                      The parameters for a video quality control task.
+                    items:
+                      properties:
+                        channelExtPara:
+                          description: |-
+                            The channel extension parameter, which is a serialized JSON string.Note: This field may return null, indicating that no valid values can be obtained.
+                            The channel extension parameter, which is a serialized JSON string.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            The ID of the quality control template.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                      type: object
+                    type: array
+                  aiRecognitionTask:
+                    description: |-
+                      Type parameter of video content recognition task.
+                      Type parameter of video content recognition task.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Intelligent video recognition template ID.
+                          type: number
+                      type: object
+                    type: array
+                  outputDir:
+                    description: |-
+                      Target directory of a live stream processing output file, such as /movie/201909/. If this parameter is left empty, the / directory will be used.
+                      Target directory of a live stream processing output file, such as `/movie/201909/`. If this parameter is left empty, the `/` directory will be used.
+                    type: string
+                  outputStorage:
+                    description: |-
+                      Target bucket of a live stream processing output file. This parameter is required if a file will be output.
+                      Target bucket of a live stream processing output file. This parameter is required if a file will be output.
+                    items:
+                      properties:
+                        cosOutputStorage:
+                          description: |-
+                            The location to save the output object in COS. This parameter is valid and required when Type is COS.Note: This field may return null, indicating that no valid value can be obtained.
+                            The location to save the output object in COS. This parameter is valid and required when `Type` is COS.Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              bucket:
+                                description: |-
+                                  The bucket to which the output file of media processing is saved, such as TopRankVideo-125xxx88. If this parameter is left empty, the value of the upper layer will be inherited.
+                                  The bucket to which the output file of media processing is saved, such as `TopRankVideo-125xxx88`. If this parameter is left empty, the value of the upper layer will be inherited.
+                                type: string
+                              region:
+                                description: |-
+                                  The region of the output bucket, such as ap-chongqing. If this parameter is left empty, the value of the upper layer will be inherited.
+                                  The region of the output bucket, such as `ap-chongqing`. If this parameter is left empty, the value of the upper layer will be inherited.
+                                type: string
+                            type: object
+                          type: array
+                        s3OutputStorage:
+                          description: |-
+                            The AWS S3 bucket to save the output file. This parameter is required if Type is AWS-S3.Note: This field may return null, indicating that no valid value can be obtained.
+                            The AWS S3 bucket to save the output file. This parameter is required if `Type` is `AWS-S3`.Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              s3Bucket:
+                                description: |-
+                                  The AWS S3 bucket.
+                                  The AWS S3 bucket.
+                                type: string
+                              s3Region:
+                                description: |-
+                                  The region of the AWS S3 bucket.
+                                  The region of the AWS S3 bucket.
+                                type: string
+                              s3SecretId:
+                                description: |-
+                                  The key ID required to upload files to the AWS S3 object.
+                                  The key ID required to upload files to the AWS S3 object.
+                                type: string
+                              s3SecretKey:
+                                description: |-
+                                  The key required to upload files to the AWS S3 object.
+                                  The key required to upload files to the AWS S3 object.
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            The storage type for a media processing output file. Valid values:COS: Tencent Cloud COS.AWS-S3: AWS S3. This type is only supported for AWS tasks, and the output bucket must be in the same region as the bucket of the source file.
+                            The storage type for a media processing output file. Valid values:`COS`: Tencent Cloud COS.`AWS-S3`: AWS S3. This type is only supported for AWS tasks, and the output bucket must be in the same region as the bucket of the source file.
+                          type: string
+                      type: object
+                    type: array
+                  scheduleId:
+                    description: |-
+                      The scheme ID.Note 1: About OutputStorage and OutputDir:If an output storage and directory are specified for a subtask of the scheme, those output settings will be applied.If an output storage and directory are not specified for the subtasks of a scheme, the output parameters passed in the ProcessMedia API will be applied.Note 2: If TaskNotifyConfig is specified, the specified settings will be used instead of the default callback settings of the scheme.
+                      The scheme ID.Note 1: About `OutputStorage` and `OutputDir`:If an output storage and directory are specified for a subtask of the scheme, those output settings will be applied.If an output storage and directory are not specified for the subtasks of a scheme, the output parameters passed in the `ProcessMedia` API will be applied.Note 2: If `TaskNotifyConfig` is specified, the specified settings will be used instead of the default callback settings of the scheme.
+                    type: number
+                  sessionContext:
+                    description: |-
+                      The source context which is used to pass through the user request information. The task flow status change callback will return the value of this field. It can contain up to 1,000 characters.
+                      The source context which is used to pass through the user request information. The task flow status change callback will return the value of this field. It can contain up to 1,000 characters.
+                    type: string
+                  sessionId:
+                    description: |-
+                      The ID used for deduplication. If there was a request with the same ID in the last seven days, the current request will return an error. The ID can contain up to 50 characters. If this parameter is left empty or an empty string is entered, no deduplication will be performed.
+                      The ID used for deduplication. If there was a request with the same ID in the last seven days, the current request will return an error. The ID can contain up to 50 characters. If this parameter is left empty or an empty string is entered, no deduplication will be performed.
+                    type: string
+                  taskNotifyConfig:
+                    description: |-
+                      Event notification information of a task, which is used to specify the live stream processing result.
+                      Event notification information of a task, which is used to specify the live stream processing result.
+                    items:
+                      properties:
+                        cmqModel:
+                          description: |-
+                            CMQ model. There are two types: Queue and Topic. Currently, only Queue is supported.
+                            CMQ model. There are two types: `Queue` and `Topic`. Currently, only `Queue` is supported.
+                          type: string
+                        cmqRegion:
+                          description: |-
+                            CMQ region, such as sh and bj.
+                            CMQ region, such as `sh` and `bj`.
+                          type: string
+                        notifyType:
+                          description: |-
+                            The notification type, CMQ by default. If this parameter is set to URL, HTTP callbacks are sent to the URL specified by NotifyUrl.Note: If you do not pass this parameter or pass in an empty string, CMQ will be used. To use a different notification type, specify this parameter accordingly.
+                            The notification type, `CMQ` by default. If this parameter is set to `URL`, HTTP callbacks are sent to the URL specified by `NotifyUrl`.Note: If you do not pass this parameter or pass in an empty string, `CMQ` will be used. To use a different notification type, specify this parameter accordingly.
+                          type: string
+                        notifyUrl:
+                          description: |-
+                            HTTP callback URL, required if NotifyType is set to URL.
+                            HTTP callback URL, required if `NotifyType` is set to `URL`.
+                          type: string
+                        queueName:
+                          description: |-
+                            This parameter is valid when the model is Queue, indicating the name of the CMQ queue for receiving event notifications.
+                            This parameter is valid when the model is `Queue`, indicating the name of the CMQ queue for receiving event notifications.
+                          type: string
+                        topicName:
+                          description: |-
+                            This parameter is valid when the model is Topic, indicating the name of the CMQ topic for receiving event notifications.
+                            This parameter is valid when the model is `Topic`, indicating the name of the CMQ topic for receiving event notifications.
+                          type: string
+                      type: object
+                    type: array
+                  url:
+                    description: |-
+                      Live stream URL, which must be a live stream file address. RTMP, HLS, and FLV are supported.
+                      Live stream URL, which must be a live stream file address. RTMP, HLS, and FLV are supported.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  aiAnalysisTask:
+                    description: |-
+                      AI video intelligent analysis input parameter types.
+                      AI video intelligent analysis input parameter types.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Video content analysis template ID.
+                          type: number
+                        extendedParameter:
+                          description: |-
+                            An extended parameter, whose value is a stringfied JSON.Note: This parameter is for customers with special requirements. It needs to be customized offline.Note: This field may return null, indicating that no valid values can be obtained.
+                            An extended parameter, whose value is a stringfied JSON.Note: This parameter is for customers with special requirements. It needs to be customized offline.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  aiContentReviewTask:
+                    description: |-
+                      Type parameter of a video content audit task.
+                      Type parameter of a video content audit task.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Video content audit template ID.
+                          type: number
+                      type: object
+                    type: array
+                  aiQualityControlTask:
+                    description: |-
+                      The parameters for a video quality control task.
+                      The parameters for a video quality control task.
+                    items:
+                      properties:
+                        channelExtPara:
+                          description: |-
+                            The channel extension parameter, which is a serialized JSON string.Note: This field may return null, indicating that no valid values can be obtained.
+                            The channel extension parameter, which is a serialized JSON string.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            The ID of the quality control template.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                      type: object
+                    type: array
+                  aiRecognitionTask:
+                    description: |-
+                      Type parameter of video content recognition task.
+                      Type parameter of video content recognition task.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Intelligent video recognition template ID.
+                          type: number
+                      type: object
+                    type: array
+                  outputDir:
+                    description: |-
+                      Target directory of a live stream processing output file, such as /movie/201909/. If this parameter is left empty, the / directory will be used.
+                      Target directory of a live stream processing output file, such as `/movie/201909/`. If this parameter is left empty, the `/` directory will be used.
+                    type: string
+                  outputStorage:
+                    description: |-
+                      Target bucket of a live stream processing output file. This parameter is required if a file will be output.
+                      Target bucket of a live stream processing output file. This parameter is required if a file will be output.
+                    items:
+                      properties:
+                        cosOutputStorage:
+                          description: |-
+                            The location to save the output object in COS. This parameter is valid and required when Type is COS.Note: This field may return null, indicating that no valid value can be obtained.
+                            The location to save the output object in COS. This parameter is valid and required when `Type` is COS.Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              bucket:
+                                description: |-
+                                  The bucket to which the output file of media processing is saved, such as TopRankVideo-125xxx88. If this parameter is left empty, the value of the upper layer will be inherited.
+                                  The bucket to which the output file of media processing is saved, such as `TopRankVideo-125xxx88`. If this parameter is left empty, the value of the upper layer will be inherited.
+                                type: string
+                              region:
+                                description: |-
+                                  The region of the output bucket, such as ap-chongqing. If this parameter is left empty, the value of the upper layer will be inherited.
+                                  The region of the output bucket, such as `ap-chongqing`. If this parameter is left empty, the value of the upper layer will be inherited.
+                                type: string
+                            type: object
+                          type: array
+                        s3OutputStorage:
+                          description: |-
+                            The AWS S3 bucket to save the output file. This parameter is required if Type is AWS-S3.Note: This field may return null, indicating that no valid value can be obtained.
+                            The AWS S3 bucket to save the output file. This parameter is required if `Type` is `AWS-S3`.Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              s3Bucket:
+                                description: |-
+                                  The AWS S3 bucket.
+                                  The AWS S3 bucket.
+                                type: string
+                              s3Region:
+                                description: |-
+                                  The region of the AWS S3 bucket.
+                                  The region of the AWS S3 bucket.
+                                type: string
+                              s3SecretId:
+                                description: |-
+                                  The key ID required to upload files to the AWS S3 object.
+                                  The key ID required to upload files to the AWS S3 object.
+                                type: string
+                              s3SecretKey:
+                                description: |-
+                                  The key required to upload files to the AWS S3 object.
+                                  The key required to upload files to the AWS S3 object.
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            The storage type for a media processing output file. Valid values:COS: Tencent Cloud COS.AWS-S3: AWS S3. This type is only supported for AWS tasks, and the output bucket must be in the same region as the bucket of the source file.
+                            The storage type for a media processing output file. Valid values:`COS`: Tencent Cloud COS.`AWS-S3`: AWS S3. This type is only supported for AWS tasks, and the output bucket must be in the same region as the bucket of the source file.
+                          type: string
+                      type: object
+                    type: array
+                  scheduleId:
+                    description: |-
+                      The scheme ID.Note 1: About OutputStorage and OutputDir:If an output storage and directory are specified for a subtask of the scheme, those output settings will be applied.If an output storage and directory are not specified for the subtasks of a scheme, the output parameters passed in the ProcessMedia API will be applied.Note 2: If TaskNotifyConfig is specified, the specified settings will be used instead of the default callback settings of the scheme.
+                      The scheme ID.Note 1: About `OutputStorage` and `OutputDir`:If an output storage and directory are specified for a subtask of the scheme, those output settings will be applied.If an output storage and directory are not specified for the subtasks of a scheme, the output parameters passed in the `ProcessMedia` API will be applied.Note 2: If `TaskNotifyConfig` is specified, the specified settings will be used instead of the default callback settings of the scheme.
+                    type: number
+                  sessionContext:
+                    description: |-
+                      The source context which is used to pass through the user request information. The task flow status change callback will return the value of this field. It can contain up to 1,000 characters.
+                      The source context which is used to pass through the user request information. The task flow status change callback will return the value of this field. It can contain up to 1,000 characters.
+                    type: string
+                  sessionId:
+                    description: |-
+                      The ID used for deduplication. If there was a request with the same ID in the last seven days, the current request will return an error. The ID can contain up to 50 characters. If this parameter is left empty or an empty string is entered, no deduplication will be performed.
+                      The ID used for deduplication. If there was a request with the same ID in the last seven days, the current request will return an error. The ID can contain up to 50 characters. If this parameter is left empty or an empty string is entered, no deduplication will be performed.
+                    type: string
+                  taskNotifyConfig:
+                    description: |-
+                      Event notification information of a task, which is used to specify the live stream processing result.
+                      Event notification information of a task, which is used to specify the live stream processing result.
+                    items:
+                      properties:
+                        cmqModel:
+                          description: |-
+                            CMQ model. There are two types: Queue and Topic. Currently, only Queue is supported.
+                            CMQ model. There are two types: `Queue` and `Topic`. Currently, only `Queue` is supported.
+                          type: string
+                        cmqRegion:
+                          description: |-
+                            CMQ region, such as sh and bj.
+                            CMQ region, such as `sh` and `bj`.
+                          type: string
+                        notifyType:
+                          description: |-
+                            The notification type, CMQ by default. If this parameter is set to URL, HTTP callbacks are sent to the URL specified by NotifyUrl.Note: If you do not pass this parameter or pass in an empty string, CMQ will be used. To use a different notification type, specify this parameter accordingly.
+                            The notification type, `CMQ` by default. If this parameter is set to `URL`, HTTP callbacks are sent to the URL specified by `NotifyUrl`.Note: If you do not pass this parameter or pass in an empty string, `CMQ` will be used. To use a different notification type, specify this parameter accordingly.
+                          type: string
+                        notifyUrl:
+                          description: |-
+                            HTTP callback URL, required if NotifyType is set to URL.
+                            HTTP callback URL, required if `NotifyType` is set to `URL`.
+                          type: string
+                        queueName:
+                          description: |-
+                            This parameter is valid when the model is Queue, indicating the name of the CMQ queue for receiving event notifications.
+                            This parameter is valid when the model is `Queue`, indicating the name of the CMQ queue for receiving event notifications.
+                          type: string
+                        topicName:
+                          description: |-
+                            This parameter is valid when the model is Topic, indicating the name of the CMQ topic for receiving event notifications.
+                            This parameter is valid when the model is `Topic`, indicating the name of the CMQ topic for receiving event notifications.
+                          type: string
+                      type: object
+                    type: array
+                  url:
+                    description: |-
+                      Live stream URL, which must be a live stream file address. RTMP, HLS, and FLV are supported.
+                      Live stream URL, which must be a live stream file address. RTMP, HLS, and FLV are supported.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.taskNotifyConfig is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.taskNotifyConfig)
+                || (has(self.initProvider) && has(self.initProvider.taskNotifyConfig))'
+            - message: spec.forProvider.url is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.url)
+                || (has(self.initProvider) && has(self.initProvider.url))'
+          status:
+            description: ProcessLiveStreamOperationStatus defines the observed state
+              of ProcessLiveStreamOperation.
+            properties:
+              atProvider:
+                properties:
+                  aiAnalysisTask:
+                    description: |-
+                      AI video intelligent analysis input parameter types.
+                      AI video intelligent analysis input parameter types.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Video content analysis template ID.
+                          type: number
+                        extendedParameter:
+                          description: |-
+                            An extended parameter, whose value is a stringfied JSON.Note: This parameter is for customers with special requirements. It needs to be customized offline.Note: This field may return null, indicating that no valid values can be obtained.
+                            An extended parameter, whose value is a stringfied JSON.Note: This parameter is for customers with special requirements. It needs to be customized offline.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  aiContentReviewTask:
+                    description: |-
+                      Type parameter of a video content audit task.
+                      Type parameter of a video content audit task.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Video content audit template ID.
+                          type: number
+                      type: object
+                    type: array
+                  aiQualityControlTask:
+                    description: |-
+                      The parameters for a video quality control task.
+                      The parameters for a video quality control task.
+                    items:
+                      properties:
+                        channelExtPara:
+                          description: |-
+                            The channel extension parameter, which is a serialized JSON string.Note: This field may return null, indicating that no valid values can be obtained.
+                            The channel extension parameter, which is a serialized JSON string.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            The ID of the quality control template.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                      type: object
+                    type: array
+                  aiRecognitionTask:
+                    description: |-
+                      Type parameter of video content recognition task.
+                      Type parameter of video content recognition task.
+                    items:
+                      properties:
+                        definition:
+                          description: |-
+                            Video content analysis template ID.
+                            Intelligent video recognition template ID.
+                          type: number
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  outputDir:
+                    description: |-
+                      Target directory of a live stream processing output file, such as /movie/201909/. If this parameter is left empty, the / directory will be used.
+                      Target directory of a live stream processing output file, such as `/movie/201909/`. If this parameter is left empty, the `/` directory will be used.
+                    type: string
+                  outputStorage:
+                    description: |-
+                      Target bucket of a live stream processing output file. This parameter is required if a file will be output.
+                      Target bucket of a live stream processing output file. This parameter is required if a file will be output.
+                    items:
+                      properties:
+                        cosOutputStorage:
+                          description: |-
+                            The location to save the output object in COS. This parameter is valid and required when Type is COS.Note: This field may return null, indicating that no valid value can be obtained.
+                            The location to save the output object in COS. This parameter is valid and required when `Type` is COS.Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              bucket:
+                                description: |-
+                                  The bucket to which the output file of media processing is saved, such as TopRankVideo-125xxx88. If this parameter is left empty, the value of the upper layer will be inherited.
+                                  The bucket to which the output file of media processing is saved, such as `TopRankVideo-125xxx88`. If this parameter is left empty, the value of the upper layer will be inherited.
+                                type: string
+                              region:
+                                description: |-
+                                  The region of the output bucket, such as ap-chongqing. If this parameter is left empty, the value of the upper layer will be inherited.
+                                  The region of the output bucket, such as `ap-chongqing`. If this parameter is left empty, the value of the upper layer will be inherited.
+                                type: string
+                            type: object
+                          type: array
+                        s3OutputStorage:
+                          description: |-
+                            The AWS S3 bucket to save the output file. This parameter is required if Type is AWS-S3.Note: This field may return null, indicating that no valid value can be obtained.
+                            The AWS S3 bucket to save the output file. This parameter is required if `Type` is `AWS-S3`.Note: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              s3Bucket:
+                                description: |-
+                                  The AWS S3 bucket.
+                                  The AWS S3 bucket.
+                                type: string
+                              s3Region:
+                                description: |-
+                                  The region of the AWS S3 bucket.
+                                  The region of the AWS S3 bucket.
+                                type: string
+                              s3SecretId:
+                                description: |-
+                                  The key ID required to upload files to the AWS S3 object.
+                                  The key ID required to upload files to the AWS S3 object.
+                                type: string
+                              s3SecretKey:
+                                description: |-
+                                  The key required to upload files to the AWS S3 object.
+                                  The key required to upload files to the AWS S3 object.
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            The storage type for a media processing output file. Valid values:COS: Tencent Cloud COS.AWS-S3: AWS S3. This type is only supported for AWS tasks, and the output bucket must be in the same region as the bucket of the source file.
+                            The storage type for a media processing output file. Valid values:`COS`: Tencent Cloud COS.`AWS-S3`: AWS S3. This type is only supported for AWS tasks, and the output bucket must be in the same region as the bucket of the source file.
+                          type: string
+                      type: object
+                    type: array
+                  scheduleId:
+                    description: |-
+                      The scheme ID.Note 1: About OutputStorage and OutputDir:If an output storage and directory are specified for a subtask of the scheme, those output settings will be applied.If an output storage and directory are not specified for the subtasks of a scheme, the output parameters passed in the ProcessMedia API will be applied.Note 2: If TaskNotifyConfig is specified, the specified settings will be used instead of the default callback settings of the scheme.
+                      The scheme ID.Note 1: About `OutputStorage` and `OutputDir`:If an output storage and directory are specified for a subtask of the scheme, those output settings will be applied.If an output storage and directory are not specified for the subtasks of a scheme, the output parameters passed in the `ProcessMedia` API will be applied.Note 2: If `TaskNotifyConfig` is specified, the specified settings will be used instead of the default callback settings of the scheme.
+                    type: number
+                  sessionContext:
+                    description: |-
+                      The source context which is used to pass through the user request information. The task flow status change callback will return the value of this field. It can contain up to 1,000 characters.
+                      The source context which is used to pass through the user request information. The task flow status change callback will return the value of this field. It can contain up to 1,000 characters.
+                    type: string
+                  sessionId:
+                    description: |-
+                      The ID used for deduplication. If there was a request with the same ID in the last seven days, the current request will return an error. The ID can contain up to 50 characters. If this parameter is left empty or an empty string is entered, no deduplication will be performed.
+                      The ID used for deduplication. If there was a request with the same ID in the last seven days, the current request will return an error. The ID can contain up to 50 characters. If this parameter is left empty or an empty string is entered, no deduplication will be performed.
+                    type: string
+                  taskNotifyConfig:
+                    description: |-
+                      Event notification information of a task, which is used to specify the live stream processing result.
+                      Event notification information of a task, which is used to specify the live stream processing result.
+                    items:
+                      properties:
+                        cmqModel:
+                          description: |-
+                            CMQ model. There are two types: Queue and Topic. Currently, only Queue is supported.
+                            CMQ model. There are two types: `Queue` and `Topic`. Currently, only `Queue` is supported.
+                          type: string
+                        cmqRegion:
+                          description: |-
+                            CMQ region, such as sh and bj.
+                            CMQ region, such as `sh` and `bj`.
+                          type: string
+                        notifyType:
+                          description: |-
+                            The notification type, CMQ by default. If this parameter is set to URL, HTTP callbacks are sent to the URL specified by NotifyUrl.Note: If you do not pass this parameter or pass in an empty string, CMQ will be used. To use a different notification type, specify this parameter accordingly.
+                            The notification type, `CMQ` by default. If this parameter is set to `URL`, HTTP callbacks are sent to the URL specified by `NotifyUrl`.Note: If you do not pass this parameter or pass in an empty string, `CMQ` will be used. To use a different notification type, specify this parameter accordingly.
+                          type: string
+                        notifyUrl:
+                          description: |-
+                            HTTP callback URL, required if NotifyType is set to URL.
+                            HTTP callback URL, required if `NotifyType` is set to `URL`.
+                          type: string
+                        queueName:
+                          description: |-
+                            This parameter is valid when the model is Queue, indicating the name of the CMQ queue for receiving event notifications.
+                            This parameter is valid when the model is `Queue`, indicating the name of the CMQ queue for receiving event notifications.
+                          type: string
+                        topicName:
+                          description: |-
+                            This parameter is valid when the model is Topic, indicating the name of the CMQ topic for receiving event notifications.
+                            This parameter is valid when the model is `Topic`, indicating the name of the CMQ topic for receiving event notifications.
+                          type: string
+                      type: object
+                    type: array
+                  url:
+                    description: |-
+                      Live stream URL, which must be a live stream file address. RTMP, HLS, and FLV are supported.
+                      Live stream URL, which must be a live stream file address. RTMP, HLS, and FLV are supported.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

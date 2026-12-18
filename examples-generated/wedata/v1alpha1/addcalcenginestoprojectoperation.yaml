@@ -1,0 +1,16 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: AddCalcEnginesToProjectOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/addcalcenginestoprojectoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dlcInfo:
+    - computeResources:
+      - dlc_linau6d4bu8bd5u52ffu52a8
+      defaultDatabase: default_db
+      region: ap-guangzhou
+    projectId: "20241107221758402"

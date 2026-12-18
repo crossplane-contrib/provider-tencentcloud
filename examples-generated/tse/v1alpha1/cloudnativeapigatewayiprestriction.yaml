@@ -1,0 +1,18 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CloudNativeAPIGatewayIPRestriction
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cloudnativeapigatewayiprestriction
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addressList:
+    - 10.0.0.0/8
+    - 192.168.1.1
+    enabled: true
+    gatewayId: gateway-ddbb709b
+    restrictionType: whiteList
+    sourceId: route-xxxx
+    sourceType: route

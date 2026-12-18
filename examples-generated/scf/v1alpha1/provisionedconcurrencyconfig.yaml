@@ -1,0 +1,23 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: ProvisionedConcurrencyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/provisionedconcurrencyconfig
+  labels:
+    testing.upbound.io/example-name: provisioned_concurrency_config
+  name: provisioned-concurrency-config
+spec:
+  forProvider:
+    functionName: keep-1676351130
+    maxCapacity: 2
+    minCapacity: 1
+    namespace: default
+    provisionedType: Default
+    qualifier: "2"
+    trackingTarget: 0.5
+    triggerActions:
+    - provisionedType: Default
+      triggerCronConfig: 29 45 12 29 05 * 2023
+      triggerName: test
+      triggerProvisionedConcurrencyNum: 2
+    versionProvisionedConcurrencyNum: 2

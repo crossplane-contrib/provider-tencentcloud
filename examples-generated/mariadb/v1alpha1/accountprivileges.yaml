@@ -1,0 +1,21 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: AccountPrivileges
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/accountprivileges
+  labels:
+    testing.upbound.io/example-name: account_privileges
+  name: account-privileges
+spec:
+  forProvider:
+    accounts:
+    - host: 127.0.0.1
+      user: keep-modify-privileges
+    globalPrivileges:
+    - ALTER
+    - CREATE
+    - DELETE
+    - SELECT
+    - UPDATE
+    - DROP
+    instanceId: tdsql-9vqvls95

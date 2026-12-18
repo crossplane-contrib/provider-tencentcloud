@@ -1,0 +1,21 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: cluster
+  name: cluster
+spec:
+  forProvider:
+    clusterCidr: 9.165.120.0/24
+    clusterDesc: test
+    clusterName: terraform-test
+    clusterType: C
+    clusterVersion: 1.18.4
+    maxClusterServiceNum: 128
+    maxNodePodNum: 32
+    tags:
+      createdBy: terraform
+    tsfRegionId: ap-guangzhou
+    vpcId: vpc-xxxxxx

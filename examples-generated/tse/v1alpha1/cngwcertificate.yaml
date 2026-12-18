@@ -1,0 +1,15 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwCertificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwcertificate
+  labels:
+    testing.upbound.io/example-name: cngw_certificate
+  name: cngw-certificate
+spec:
+  forProvider:
+    bindDomains:
+    - example1.com
+    certId: vYSQkJ3K
+    gatewayId: gateway-ddbb709b
+    name: xxx1

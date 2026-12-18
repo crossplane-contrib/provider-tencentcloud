@@ -1,0 +1,21 @@
+apiVersion: tdmysql.tencentcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmysql/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: created by terraform
+    host: 10.0.0.1
+    instanceId: tdsql3-ibpyogg7tg
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    timeouts:
+    - create: 3m
+      delete: 3m
+    userName: tf-example

@@ -1,0 +1,11 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: RestartInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/restartinstance
+  labels:
+    testing.upbound.io/example-name: restart_instance
+  name: restart-instance
+spec:
+  forProvider:
+    instanceId: cynosdbmysql-ins-afqx1hy0

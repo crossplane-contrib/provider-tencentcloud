@@ -1,0 +1,20 @@
+apiVersion: ses.tencentcloud.crossplane.io/v1alpha1
+kind: SendEmail
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ses/v1alpha1/sendemail
+  labels:
+    testing.upbound.io/example-name: send_email
+  name: send-email
+spec:
+  forProvider:
+    destination:
+    - 1055482519@qq.com
+    fromEmailAddress: aaa@iac-tf.cloud
+    replyToAddresses: aaa@iac-tf.cloud
+    subject: test subject
+    template:
+    - templateData: '{"name":"xxx","age":"xx"}'
+      templateId: 99629
+    triggerType: 1
+    unsubscribe: "1"

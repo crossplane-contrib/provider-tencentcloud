@@ -1,0 +1,27 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: CosRecharge
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/cosrecharge
+  labels:
+    testing.upbound.io/example-name: cos_recharge
+  name: cos-recharge
+spec:
+  forProvider:
+    bucket: cos-lock-1308919341
+    bucketRegion: ap-guangzhou
+    extractRuleInfo:
+    - backtracking: 0
+      filterKeyRegex:
+      - key: __CONTENT__
+        regex: dasd
+      isGbk: 0
+      jsonStandard: 0
+      keys: []
+      metadataType: 0
+      unMatchUpLoadSwitch: false
+    logType: minimalist_log
+    logsetId: dd426d1a-95bc-4bca-b8c2-baa169261812
+    name: cos_recharge_for_test
+    prefix: test
+    topicId: 7e34a3a7-635e-4da8-9005-88106c1fde69

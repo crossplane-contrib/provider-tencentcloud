@@ -1,0 +1,38 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: RebalanceReadonlyGroupOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/rebalancereadonlygroupoperation
+  labels:
+    testing.upbound.io/example-name: rebalance_readonly_group_operation
+  name: rebalance-readonly-group-operation
+spec:
+  forProvider:
+    readOnlyGroupId: ${tencentcloud_postgresql_readonly_group.group_rebalance.id}
+
+---
+
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: ReadonlyGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/rebalancereadonlygroupoperation
+  labels:
+    testing.upbound.io/example-name: group_rebalance
+  name: group-rebalance
+spec:
+  forProvider:
+    masterDbInstanceId: ${local.pgsql_id}
+    maxReplayLag: 100
+    maxReplayLatency: 512
+    minDelayEliminateReserve: 1
+    name: test-pg-readonly-group-rebalance
+    projectId: 0
+    replayLagEliminate: 1
+    replayLatencyEliminate: 1
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

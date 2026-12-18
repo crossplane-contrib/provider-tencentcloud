@@ -43,6 +43,15 @@ func (l *DayuEipList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this DdosIPAttachmentV2List.
+func (l *DdosIPAttachmentV2List) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this DdosPolicyAttachmentList.
 func (l *DdosPolicyAttachmentList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

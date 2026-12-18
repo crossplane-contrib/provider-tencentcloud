@@ -1,0 +1,27 @@
+apiVersion: container.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: container/v1alpha1/clusterinstance
+  labels:
+    testing.upbound.io/example-name: bar_instance
+  name: bar-instance
+spec:
+  forProvider:
+    bandwidth: 1
+    bandwidthType: PayByHour
+    clusterId: cls-abcdef
+    cpu: 1
+    cvmType: PayByMonth
+    dockerGraphPath: ""
+    instanceType: CVM.S2
+    isVpcGateway: 0
+    mem: 1
+    mountTarget: /data
+    password: Admin12345678
+    period: 1
+    requireWanIp: 1
+    rootSize: 50
+    storageSize: 10
+    subnetId: subnet-abcdedf
+    zoneId: 100004

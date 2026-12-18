@@ -1,0 +1,18 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaSmartCoverTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediasmartcovertemplate
+  labels:
+    testing.upbound.io/example-name: media_smart_cover_template
+  name: media-smart-cover-template
+spec:
+  forProvider:
+    bucket: terraform-ci-xxxxxx
+    name: smart_cover_template
+    smartCover:
+    - count: "10"
+      deleteDuplicates: "true"
+      format: jpg
+      height: "960"
+      width: "1280"

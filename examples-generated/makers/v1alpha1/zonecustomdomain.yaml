@@ -1,0 +1,18 @@
+apiVersion: makers.tencentcloud.crossplane.io/v1alpha1
+kind: ZoneCustomDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: makers/v1alpha1/zonecustomdomain
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: tf.example.cn
+    env: Production
+    projectId: makers-jw7jha6dktob
+    timeouts:
+    - create: 30m
+      delete: 30m
+      update: 30m
+    zoneId: zone-3hzk0ndvnnyp

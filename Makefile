@@ -8,9 +8,9 @@ export TERRAFORM_VERSION ?= 1.2.1
 
 export TERRAFORM_PROVIDER_SOURCE ?= tencentcloudstack/tencentcloud
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/tencentcloudstack/terraform-provider-tencentcloud
-export TERRAFORM_PROVIDER_VERSION ?= 1.81.185
+export TERRAFORM_PROVIDER_VERSION ?= 1.83.50
 export TERRAFORM_PROVIDER_DOWNLOAD_NAME ?= terraform-provider-tencentcloud
-export TERRAFORM_PROVIDER_DOWNLOAD_URL_PREFIX ?= https://releases.hashicorp.com/$(TERRAFORM_PROVIDER_DOWNLOAD_NAME)/$(TERRAFORM_PROVIDER_VERSION)
+export TERRAFORM_PROVIDER_DOWNLOAD_URL_PREFIX ?= $(TERRAFORM_PROVIDER_REPO)/releases/download/v$(TERRAFORM_PROVIDER_VERSION)
 export TERRAFORM_NATIVE_PROVIDER_BINARY ?= $(TERRAFORM_PROVIDER_DOWNLOAD_NAME)_v$(TERRAFORM_PROVIDER_VERSION)
 export TERRAFORM_DOCS_PATH ?= website/docs/r
 
@@ -46,6 +46,10 @@ GO_STATIC_PACKAGES = $(GO_PROJECT)/cmd/provider $(GO_PROJECT)/cmd/generator
 GO_LDFLAGS += -X $(GO_PROJECT)/internal/version.Version=$(VERSION)
 GO_SUBDIRS += cmd internal apis
 -include build/makelib/golang.mk
+
+# Generated API/controller packages are huge after exposing all provider resources;
+# lint only hand-written packages to avoid golangci-lint timeouts.
+GO_LINT_ARGS += ./apis/v1alpha1/... ./apis/v1beta1/... ./cmd/generator/... ./config/... ./internal/clients/... ./internal/controller/providerconfig/... ./internal/features/...
 
 # ====================================================================================
 # Setup Kubernetes tools

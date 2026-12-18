@@ -1,0 +1,22 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: PrivateNATGatewayTranslationNATRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/privatenatgatewaytranslationnatrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    localNetworkLayerRules:
+    - description: LOCAL three-layer rule.
+      originalIp: 1.1.1.1
+      translationIp: 2.2.2.2
+    localTransportLayerRules:
+    - description: LOCAL four-layer rule.
+      translationIp: 3.3.3.3
+    natGatewayId: intranat-r46f6pxl
+    peerNetworkLayerRules:
+    - description: PEER three-layer rule.
+      originalIp: 4.4.4.4
+      translationIp: 5.5.5.5

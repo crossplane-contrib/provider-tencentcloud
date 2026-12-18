@@ -1,0 +1,13 @@
+apiVersion: ciam.tencentcloud.crossplane.io/v1alpha1
+kind: UserStore
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ciam/v1alpha1/userstore
+  labels:
+    testing.upbound.io/example-name: user_store
+  name: user-store
+spec:
+  forProvider:
+    userPoolDesc: for terraform test 123
+    userPoolLogo: https://ciam-prd-1302490086.cos.ap-guangzhou.myqcloud.com/temporary/92630252a2c5422d9663db5feafd619b.png
+    userPoolName: tf_user_store

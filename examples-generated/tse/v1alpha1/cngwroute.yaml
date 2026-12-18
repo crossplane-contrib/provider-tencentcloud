@@ -1,0 +1,118 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwRoute
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwroute
+  labels:
+    testing.upbound.io/example-name: cngw_route
+  name: cngw-route
+spec:
+  forProvider:
+    destinationPorts: []
+    gatewayId: ${tencentcloud_tse_cngw_gateway.cngw_gateway.id}
+    headers:
+    - key: req
+      value: terraform
+    hosts:
+    - 192.168.0.1:9090
+    httpsRedirectStatusCode: 426
+    paths:
+    - /user
+    preserveHost: false
+    protocols:
+    - http
+    - https
+    routeName: terraform-route
+    serviceId: ${tencentcloud_tse_cngw_service.cngw_service.service_id}
+    stripPath: true
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwroute
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 10.0.1.0/24
+    name: tf_tse_subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwGateway
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwroute
+  labels:
+    testing.upbound.io/example-name: cngw_gateway
+  name: cngw-gateway
+spec:
+  forProvider:
+    description: terraform test1
+    enableCls: true
+    engineRegion: ap-guangzhou
+    featureVersion: STANDARD
+    gatewayVersion: 2.5.1
+    ingressClassName: tse-nginx-ingress
+    internetMaxBandwidthOut: 0
+    name: terraform-gateway1
+    nodeConfig:
+    - number: 2
+      specification: 1c2g
+    tags:
+      createdBy: terraform
+    tradeType: 0
+    type: kong
+    vpcConfig:
+    - subnetId: ${tencentcloud_subnet.subnet.id}
+      vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwroute
+  labels:
+    testing.upbound.io/example-name: cngw_service
+  name: cngw-service
+spec:
+  forProvider:
+    gatewayId: ${tencentcloud_tse_cngw_gateway.cngw_gateway.id}
+    name: terraform-test
+    path: /test
+    protocol: http
+    retries: 5
+    timeout: 60000
+    upstreamInfo:
+    - algorithm: round-robin
+      autoScalingCvmPort: 0
+      host: arunma.cn
+      port: 8012
+      slowStart: 0
+    upstreamType: HostIP
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwroute
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: tf_tse_vpc

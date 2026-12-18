@@ -1,0 +1,19 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: StrategyOrderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/strategyorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    postStrategyIdList:
+    - fwms-2ttmpdph
+    - fwms-y237pdvs
+    - fwms-z3gdrn8i
+    preStrategyIdList:
+    - fwms-mdluv6r9
+    - fwms-3ri6oky4
+    - fwms-5uyi6dlv
+    product: cfw_edge_acl

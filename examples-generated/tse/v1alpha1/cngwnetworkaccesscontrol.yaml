@@ -1,0 +1,17 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwNetworkAccessControl
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwnetworkaccesscontrol
+  labels:
+    testing.upbound.io/example-name: cngw_network_access_control
+  name: cngw-network-access-control
+spec:
+  forProvider:
+    accessControl:
+    - cidrWhiteList:
+      - 1.1.1.0
+      mode: Whitelist
+    gatewayId: gateway-cf8c99c3
+    groupId: group-a160d123
+    networkId: network-372b1e84

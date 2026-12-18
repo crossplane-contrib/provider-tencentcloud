@@ -1,0 +1,19 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migrateservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dstDatabaseType: cynosdbmysql
+    dstRegion: ap-guangzhou
+    instanceClass: small
+    jobName: tf-example
+    srcDatabaseType: mysql
+    srcRegion: ap-guangzhou
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform

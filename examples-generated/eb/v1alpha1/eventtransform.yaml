@@ -1,0 +1,92 @@
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventTransform
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventtransform
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    eventBusId: ${tencentcloud_eb_event_bus.foo.id}
+    ruleId: ${tencentcloud_eb_event_rule.foo.rule_id}
+    transformations:
+    - extraction:
+      - extractionInputPath: $
+        format: JSON
+      transform:
+      - outputStructs:
+        - key: type
+          value: connector:ckafka
+          valueType: STRING
+        - key: source
+          value: ckafka.cloud.tencent
+          valueType: STRING
+        - key: region
+          value: ap-guangzhou
+          valueType: STRING
+        - key: datacontenttype
+          value: application/json;charset=utf-8
+          valueType: STRING
+        - key: status
+          value: '-'
+          valueType: STRING
+        - key: data
+          value: |-
+            ${jsonencode(
+                      {
+                        Partition = 1
+                        msgBody   = "Hello from Ckafka again!"
+                        msgKey    = "test"
+                        offset    = 37
+                        topic     = "test-topic"
+                      }
+                    )}
+          valueType: STRING
+
+---
+
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventBus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventtransform
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: event bus desc
+    enableStore: false
+    eventBusName: tf-event_bus
+    saveDays: 1
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/eventtransform
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: event rule desc
+    enable: true
+    eventBusId: ${tencentcloud_eb_event_bus.foo.id}
+    eventPattern: |-
+      ${jsonencode(
+          {
+            source = "apigw.cloud.tencent"
+            type = [
+              "connector:apigw",
+            ]
+          }
+        )}
+    ruleName: tf-event_rule
+    tags:
+      createdBy: terraform

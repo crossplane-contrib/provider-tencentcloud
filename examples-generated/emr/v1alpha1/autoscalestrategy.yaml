@@ -1,0 +1,38 @@
+apiVersion: emr.tencentcloud.crossplane.io/v1alpha1
+kind: AutoScaleStrategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: emr/v1alpha1/autoscalestrategy
+  labels:
+    testing.upbound.io/example-name: emr_auto_scale_strategy
+  name: emr-auto-scale-strategy
+spec:
+  forProvider:
+    instanceId: emr-rzrochgp
+    strategyType: 2
+    timeAutoScaleStrategy:
+    - configGroupAssigned: '{"HDFS-2.8.5":-1,"YARN-2.8.5":-1}'
+      graceDownFlag: false
+      intervalTime: 100
+      measureMethod: INSTANCE
+      priority: 1
+      repeatStrategy:
+      - dayRepeat:
+        - executeAtTimeOfDay: "16:30:00"
+          step: 1
+        expire: "2026-02-20 23:59:59"
+        repeatType: DAY
+      retryValidTime: 60
+      scaleAction: 1
+      scaleNum: 1
+      serviceNodeInfo:
+      - 7
+      softDeployInfo:
+      - 1
+      - 2
+      strategyName: tf-test1
+      strategyStatus: 1
+      tags:
+      - tagKey: createBy
+        tagValue: terraform
+      terminatePolicy: DEFAULT

@@ -1,0 +1,42 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: TriggerWorkflow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/triggerworkflow
+  labels:
+    testing.upbound.io/example-name: workflow
+  name: workflow
+spec:
+  forProvider:
+    bundleId: null
+    bundleInfo: null
+    generalTaskParams:
+    - type: SPARK_SQL
+      value: |-
+        a=b
+        b=c
+        c=d
+        d=e
+    ownerUin: 100044349576
+    parentFolderPath: /默认文件夹
+    projectId: 3108707295180644352
+    triggerWorkflowSchedulerConfigurations:
+    - configMode: COMMON
+      crontabExpression: 0 0 * * * ? *
+      cycleType: DAY_CYCLE
+      endTime: "2099-12-31 23:59:59"
+      extraInfo: null
+      fileArrivalPath: null
+      scheduleTimeZone: UTC+8
+      schedulerStatus: ACTIVE
+      startTime: "2026-01-09 00:00:00"
+      triggerMinimumIntervalSecond: 0
+      triggerMode: TIME_TRIGGER
+      triggerWaitTimeSecond: 0
+    workflowDesc: null
+    workflowName: tf-test1
+    workflowParams:
+    - paramKey: aaa
+      paramValue: bbb
+    - paramKey: bbb
+      paramValue: ccc

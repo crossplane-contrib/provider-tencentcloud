@@ -1,0 +1,36 @@
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SampleSnapshotTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/samplesnapshottemplate
+  labels:
+    testing.upbound.io/example-name: sample_snapshot_template
+  name: sample-snapshot-template
+spec:
+  forProvider:
+    comment: test sample snopshot
+    fillType: black
+    format: jpg
+    height: 400
+    name: testSampleSnapshot
+    resolutionAdaptive: open
+    sampleInterval: 10
+    sampleType: Percent
+    subAppId: ${tonumber(split("#", tencentcloud_vod_sub_application.sub_application.id)[1])}
+    width: 500
+
+---
+
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SubApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/samplesnapshottemplate
+  labels:
+    testing.upbound.io/example-name: sub_application
+  name: sub-application
+spec:
+  forProvider:
+    description: this is sub application
+    name: snapshotTemplateSubApplication
+    status: "On"

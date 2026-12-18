@@ -1,0 +1,12 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgManagePolicyConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgmanagepolicyconfig
+  labels:
+    testing.upbound.io/example-name: org_manage_policy_config
+  name: org-manage-policy-config
+spec:
+  forProvider:
+    organizationId: 80001
+    policyType: SERVICE_CONTROL_POLICY

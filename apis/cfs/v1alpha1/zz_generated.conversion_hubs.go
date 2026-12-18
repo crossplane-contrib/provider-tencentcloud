@@ -13,4 +13,19 @@ func (tr *AccessGroup) Hub() {}
 func (tr *AccessRule) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AutoSnapshotPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AutoSnapshotPolicyAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *FileSystem) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SignUpCfsService) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Snapshot) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UserQuota) Hub() {}

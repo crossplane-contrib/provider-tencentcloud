@@ -16,7 +16,10 @@ limitations under the License.
 
 package teo
 
-import "github.com/crossplane/upjet/pkg/config"
+import (
+	"github.com/crossplane/upjet/pkg/config"
+	tfschema "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+)
 
 const shortGroupTeo = "teo"
 
@@ -63,4 +66,41 @@ func Configure(p *config.Provider) {
 			Type: "Zone",
 		}
 	})
+
+	// These two resources have very large schemas whose descriptions make
+	// their CRDs exceed the etcd/Kubernetes object size limit.
+	stripDescriptionsConfigurator(p, "tencentcloud_teo_l7_acc_rule", "L7AccRule")
+	stripDescriptionsConfigurator(p, "tencentcloud_teo_l7_acc_rule_v2", "L7AccRuleV2")
+}
+
+func stripDescriptionsConfigurator(p *config.Provider, name, kind string) {
+	p.AddResourceConfigurator(name, func(r *config.Resource) {
+		r.ExternalName = config.IdentifierFromProvider
+		r.ShortGroup = shortGroupTeo
+		r.Kind = kind
+		if r.MetaResource != nil {
+			r.MetaResource.Description = ""
+			r.MetaResource.ArgumentDocs = nil
+		}
+		for _, s := range r.TerraformResource.Schema {
+			stripSchemaDescription(s)
+		}
+	})
+}
+
+func stripSchemaDescription(s *tfschema.Schema) {
+	if s == nil {
+		return
+	}
+	s.Description = ""
+	switch e := s.Elem.(type) {
+	case *tfschema.Schema:
+		stripSchemaDescription(e)
+	case *tfschema.Resource:
+		if e != nil {
+			for _, child := range e.Schema {
+				stripSchemaDescription(child)
+			}
+		}
+	}
 }

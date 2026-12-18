@@ -1,0 +1,15 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: BindDeviceResource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/binddeviceresource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deviceIdSet:
+    - 4173
+    - 4175
+    domainId: net-telc7g8p
+    resourceId: bh-saas-4ikvobas

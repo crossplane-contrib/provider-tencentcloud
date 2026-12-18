@@ -1,0 +1,12 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PullStreamTaskRestart
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/pullstreamtaskrestart
+  labels:
+    testing.upbound.io/example-name: restart_push_task
+  name: restart-push-task
+spec:
+  forProvider:
+    operator: tf-test
+    taskId: "3573"

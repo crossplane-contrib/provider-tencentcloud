@@ -1,0 +1,23 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: RollBackCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/rollbackcluster
+  labels:
+    testing.upbound.io/example-name: roll_back_cluster
+  name: roll-back-cluster
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-bws8h88b
+    expectTimeThresh: 0
+    rollbackDatabases:
+    - newDatabase: users_bak_1
+      oldDatabase: users
+    rollbackId: 732725
+    rollbackMode: full
+    rollbackStrategy: snapRollback
+    rollbackTables:
+    - database: tf_ci_test
+      tables:
+      - newTable: test_bak_111
+        oldTable: test

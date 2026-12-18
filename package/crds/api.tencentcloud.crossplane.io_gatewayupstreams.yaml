@@ -1,0 +1,1010 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: gatewayupstreams.api.tencentcloud.crossplane.io
+spec:
+  group: api.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: GatewayUpstream
+    listKind: GatewayUpstreamList
+    plural: gatewayupstreams
+    singular: gatewayupstream
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: GatewayUpstream is the Schema for the GatewayUpstreams API. Provides
+          a resource to create a apigateway upstream
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: GatewayUpstreamSpec defines the desired state of GatewayUpstream
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  algorithm:
+                    description: |-
+                      Load balancing algorithm, value range: ROUND-ROBIN.
+                      Load balancing algorithm, value range: ROUND-ROBIN.
+                    type: string
+                  healthChecker:
+                    description: |-
+                      Health check configuration, currently only supports VPC channels.
+                      Health check configuration, currently only supports VPC channels.
+                    items:
+                      properties:
+                        activeCheckHttpPath:
+                          description: |-
+                            Detect the requested path during active health checks. The default is'/'.
+                            Detect the requested path during active health checks. The default is&#39;/&#39;.
+                          type: string
+                        activeCheckInterval:
+                          description: |-
+                            The time interval for active health checks is 5 seconds by default.
+                            The time interval for active health checks is 5 seconds by default.
+                          type: number
+                        activeCheckTimeout:
+                          description: |-
+                            The detection request for active health check timed out in seconds. The default is 5 seconds.
+                            The detection request for active health check timed out in seconds. The default is 5 seconds.
+                          type: number
+                        enableActiveCheck:
+                          description: |-
+                            Identify whether active health checks are enabled.
+                            Identify whether active health checks are enabled.
+                          type: boolean
+                        enablePassiveCheck:
+                          description: |-
+                            Identify whether passive health checks are enabled.
+                            Identify whether passive health checks are enabled.
+                          type: boolean
+                        healthyHttpStatus:
+                          description: |-
+                            The HTTP status code that determines a successful request during a health check.
+                            The HTTP status code that determines a successful request during a health check.
+                          type: string
+                        httpFailureThreshold:
+                          description: |-
+                            HTTP continuous error threshold. 0 means HTTP checking is disabled. Value range: [0, 254].
+                            HTTP continuous error threshold. 0 means HTTP checking is disabled. Value range: [0, 254].
+                          type: number
+                        tcpFailureThreshold:
+                          description: |-
+                            TCP continuous error threshold. 0 indicates disabling TCP checking. Value range: [0, 254].
+                            TCP continuous error threshold. 0 indicates disabling TCP checking. Value range: [0, 254].
+                          type: number
+                        timeoutThreshold:
+                          description: |-
+                            Continuous timeout threshold. 0 indicates disabling timeout checking. Value range: [0, 254].
+                            Continuous timeout threshold. 0 indicates disabling timeout checking. Value range: [0, 254].
+                          type: number
+                        unhealthyHttpStatus:
+                          description: |-
+                            The HTTP status code that determines a failed request during a health check.
+                            The HTTP status code that determines a failed request during a health check.
+                          type: string
+                        unhealthyTimeout:
+                          description: |-
+                            The automatic recovery time of abnormal node status, in seconds. When only passive checking is enabled, it must be set to a value>0, otherwise the passive exception node will not be able to recover. The default is 30 seconds.
+                            The automatic recovery time of abnormal node status, in seconds. When only passive checking is enabled, it must be set to a value&gt;0, otherwise the passive exception node will not be able to recover. The default is 30 seconds.
+                          type: number
+                      type: object
+                    type: array
+                  k8sService:
+                    description: |-
+                      Configuration of K8S container service.
+                      Configuration of K8S container service.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            K8s cluster ID.
+                            K8s cluster ID.
+                          type: string
+                        extraLabels:
+                          description: |-
+                            Additional Selected Pod Label.
+                            Additional Selected Pod Label.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of Label.
+                                  Key of Label.
+                                type: string
+                              value:
+                                description: |-
+                                  Value of Label.
+                                  Value of Label.
+                                type: string
+                            type: object
+                          type: array
+                        name:
+                          description: |-
+                            Customized service name, optional.
+                            Customized service name, optional.
+                          type: string
+                        namespace:
+                          description: |-
+                            Container namespace.
+                            Container namespace.
+                          type: string
+                        port:
+                          description: |-
+                            Port of service.
+                            Port of service.
+                          type: number
+                        serviceName:
+                          description: |-
+                            The name of the container service.
+                            The name of the container service.
+                          type: string
+                        weight:
+                          description: |-
+                            weight.
+                            weight.
+                          type: number
+                      type: object
+                    type: array
+                  nodes:
+                    description: |-
+                      Backend nodes.
+                      Backend nodes.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            K8s cluster ID.
+                            The ID of the TKE clusterNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        host:
+                          description: |-
+                            IP or domain name.
+                            IP or domain name.
+                          type: string
+                        nameSpace:
+                          description: |-
+                            K8S namespaceNote: This field may return null, indicating that a valid value cannot be obtained.
+                            K8S namespaceNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        port:
+                          description: |-
+                            Port of service.
+                            Port [0, 65535].
+                          type: number
+                        serviceName:
+                          description: |-
+                            The name of the container service.
+                            K8S container service nameNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        source:
+                          description: |-
+                            Source of Node, value range: K8SNote: This field may return null, indicating that a valid value cannot be obtained.
+                            Source of Node, value range: K8SNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        tags:
+                          description: |-
+                            Tag description list.
+                            Dye labelNote: This field may return null, indicating that a valid value cannot be obtained.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        uniqueServiceName:
+                          description: |-
+                            Unique service name recorded internally by API gatewayNote: This field may return null, indicating that a valid value cannot be obtained.
+                            Unique service name recorded internally by API gatewayNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        vmInstanceId:
+                          description: |-
+                            CVM instance IDNote: This field may return null, indicating that a valid value cannot be obtained.
+                            CVM instance IDNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        weight:
+                          description: |-
+                            weight.
+                            Weight [0, 100], 0 is disabled.
+                          type: number
+                      type: object
+                    type: array
+                  retries:
+                    description: |-
+                      Request retry count, default to 3 times.
+                      Request retry count, default to 3 times.
+                    type: number
+                  scheme:
+                    description: |-
+                      Backend protocol, value range: HTTP, HTTPS, gRPC, gRPCs.
+                      Backend protocol, value range: HTTP, HTTPS, gRPC, gRPCs.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  uniqVpcId:
+                    description: |-
+                      VPC Unique ID.
+                      VPC Unique ID.
+                    type: string
+                  upstreamDescription:
+                    description: |-
+                      Backend channel description.
+                      Backend channel description.
+                    type: string
+                  upstreamHost:
+                    description: |-
+                      Host request header forwarded by gateway to backend.
+                      Host request header forwarded by gateway to backend.
+                    type: string
+                  upstreamName:
+                    description: |-
+                      Backend channel name.
+                      Backend channel name.
+                    type: string
+                  upstreamType:
+                    description: |-
+                      Backend access type, value range: IP_PORT, K8S.
+                      Backend access type, value range: IP_PORT, K8S.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  algorithm:
+                    description: |-
+                      Load balancing algorithm, value range: ROUND-ROBIN.
+                      Load balancing algorithm, value range: ROUND-ROBIN.
+                    type: string
+                  healthChecker:
+                    description: |-
+                      Health check configuration, currently only supports VPC channels.
+                      Health check configuration, currently only supports VPC channels.
+                    items:
+                      properties:
+                        activeCheckHttpPath:
+                          description: |-
+                            Detect the requested path during active health checks. The default is'/'.
+                            Detect the requested path during active health checks. The default is&#39;/&#39;.
+                          type: string
+                        activeCheckInterval:
+                          description: |-
+                            The time interval for active health checks is 5 seconds by default.
+                            The time interval for active health checks is 5 seconds by default.
+                          type: number
+                        activeCheckTimeout:
+                          description: |-
+                            The detection request for active health check timed out in seconds. The default is 5 seconds.
+                            The detection request for active health check timed out in seconds. The default is 5 seconds.
+                          type: number
+                        enableActiveCheck:
+                          description: |-
+                            Identify whether active health checks are enabled.
+                            Identify whether active health checks are enabled.
+                          type: boolean
+                        enablePassiveCheck:
+                          description: |-
+                            Identify whether passive health checks are enabled.
+                            Identify whether passive health checks are enabled.
+                          type: boolean
+                        healthyHttpStatus:
+                          description: |-
+                            The HTTP status code that determines a successful request during a health check.
+                            The HTTP status code that determines a successful request during a health check.
+                          type: string
+                        httpFailureThreshold:
+                          description: |-
+                            HTTP continuous error threshold. 0 means HTTP checking is disabled. Value range: [0, 254].
+                            HTTP continuous error threshold. 0 means HTTP checking is disabled. Value range: [0, 254].
+                          type: number
+                        tcpFailureThreshold:
+                          description: |-
+                            TCP continuous error threshold. 0 indicates disabling TCP checking. Value range: [0, 254].
+                            TCP continuous error threshold. 0 indicates disabling TCP checking. Value range: [0, 254].
+                          type: number
+                        timeoutThreshold:
+                          description: |-
+                            Continuous timeout threshold. 0 indicates disabling timeout checking. Value range: [0, 254].
+                            Continuous timeout threshold. 0 indicates disabling timeout checking. Value range: [0, 254].
+                          type: number
+                        unhealthyHttpStatus:
+                          description: |-
+                            The HTTP status code that determines a failed request during a health check.
+                            The HTTP status code that determines a failed request during a health check.
+                          type: string
+                        unhealthyTimeout:
+                          description: |-
+                            The automatic recovery time of abnormal node status, in seconds. When only passive checking is enabled, it must be set to a value>0, otherwise the passive exception node will not be able to recover. The default is 30 seconds.
+                            The automatic recovery time of abnormal node status, in seconds. When only passive checking is enabled, it must be set to a value&gt;0, otherwise the passive exception node will not be able to recover. The default is 30 seconds.
+                          type: number
+                      type: object
+                    type: array
+                  k8sService:
+                    description: |-
+                      Configuration of K8S container service.
+                      Configuration of K8S container service.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            K8s cluster ID.
+                            K8s cluster ID.
+                          type: string
+                        extraLabels:
+                          description: |-
+                            Additional Selected Pod Label.
+                            Additional Selected Pod Label.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of Label.
+                                  Key of Label.
+                                type: string
+                              value:
+                                description: |-
+                                  Value of Label.
+                                  Value of Label.
+                                type: string
+                            type: object
+                          type: array
+                        name:
+                          description: |-
+                            Customized service name, optional.
+                            Customized service name, optional.
+                          type: string
+                        namespace:
+                          description: |-
+                            Container namespace.
+                            Container namespace.
+                          type: string
+                        port:
+                          description: |-
+                            Port of service.
+                            Port of service.
+                          type: number
+                        serviceName:
+                          description: |-
+                            The name of the container service.
+                            The name of the container service.
+                          type: string
+                        weight:
+                          description: |-
+                            weight.
+                            weight.
+                          type: number
+                      type: object
+                    type: array
+                  nodes:
+                    description: |-
+                      Backend nodes.
+                      Backend nodes.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            K8s cluster ID.
+                            The ID of the TKE clusterNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        host:
+                          description: |-
+                            IP or domain name.
+                            IP or domain name.
+                          type: string
+                        nameSpace:
+                          description: |-
+                            K8S namespaceNote: This field may return null, indicating that a valid value cannot be obtained.
+                            K8S namespaceNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        port:
+                          description: |-
+                            Port of service.
+                            Port [0, 65535].
+                          type: number
+                        serviceName:
+                          description: |-
+                            The name of the container service.
+                            K8S container service nameNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        source:
+                          description: |-
+                            Source of Node, value range: K8SNote: This field may return null, indicating that a valid value cannot be obtained.
+                            Source of Node, value range: K8SNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        tags:
+                          description: |-
+                            Tag description list.
+                            Dye labelNote: This field may return null, indicating that a valid value cannot be obtained.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        uniqueServiceName:
+                          description: |-
+                            Unique service name recorded internally by API gatewayNote: This field may return null, indicating that a valid value cannot be obtained.
+                            Unique service name recorded internally by API gatewayNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        vmInstanceId:
+                          description: |-
+                            CVM instance IDNote: This field may return null, indicating that a valid value cannot be obtained.
+                            CVM instance IDNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        weight:
+                          description: |-
+                            weight.
+                            Weight [0, 100], 0 is disabled.
+                          type: number
+                      type: object
+                    type: array
+                  retries:
+                    description: |-
+                      Request retry count, default to 3 times.
+                      Request retry count, default to 3 times.
+                    type: number
+                  scheme:
+                    description: |-
+                      Backend protocol, value range: HTTP, HTTPS, gRPC, gRPCs.
+                      Backend protocol, value range: HTTP, HTTPS, gRPC, gRPCs.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  uniqVpcId:
+                    description: |-
+                      VPC Unique ID.
+                      VPC Unique ID.
+                    type: string
+                  upstreamDescription:
+                    description: |-
+                      Backend channel description.
+                      Backend channel description.
+                    type: string
+                  upstreamHost:
+                    description: |-
+                      Host request header forwarded by gateway to backend.
+                      Host request header forwarded by gateway to backend.
+                    type: string
+                  upstreamName:
+                    description: |-
+                      Backend channel name.
+                      Backend channel name.
+                    type: string
+                  upstreamType:
+                    description: |-
+                      Backend access type, value range: IP_PORT, K8S.
+                      Backend access type, value range: IP_PORT, K8S.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.algorithm is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.algorithm)
+                || (has(self.initProvider) && has(self.initProvider.algorithm))'
+            - message: spec.forProvider.scheme is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.scheme)
+                || (has(self.initProvider) && has(self.initProvider.scheme))'
+            - message: spec.forProvider.uniqVpcId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.uniqVpcId)
+                || (has(self.initProvider) && has(self.initProvider.uniqVpcId))'
+          status:
+            description: GatewayUpstreamStatus defines the observed state of GatewayUpstream.
+            properties:
+              atProvider:
+                properties:
+                  algorithm:
+                    description: |-
+                      Load balancing algorithm, value range: ROUND-ROBIN.
+                      Load balancing algorithm, value range: ROUND-ROBIN.
+                    type: string
+                  healthChecker:
+                    description: |-
+                      Health check configuration, currently only supports VPC channels.
+                      Health check configuration, currently only supports VPC channels.
+                    items:
+                      properties:
+                        activeCheckHttpPath:
+                          description: |-
+                            Detect the requested path during active health checks. The default is'/'.
+                            Detect the requested path during active health checks. The default is&#39;/&#39;.
+                          type: string
+                        activeCheckInterval:
+                          description: |-
+                            The time interval for active health checks is 5 seconds by default.
+                            The time interval for active health checks is 5 seconds by default.
+                          type: number
+                        activeCheckTimeout:
+                          description: |-
+                            The detection request for active health check timed out in seconds. The default is 5 seconds.
+                            The detection request for active health check timed out in seconds. The default is 5 seconds.
+                          type: number
+                        enableActiveCheck:
+                          description: |-
+                            Identify whether active health checks are enabled.
+                            Identify whether active health checks are enabled.
+                          type: boolean
+                        enablePassiveCheck:
+                          description: |-
+                            Identify whether passive health checks are enabled.
+                            Identify whether passive health checks are enabled.
+                          type: boolean
+                        healthyHttpStatus:
+                          description: |-
+                            The HTTP status code that determines a successful request during a health check.
+                            The HTTP status code that determines a successful request during a health check.
+                          type: string
+                        httpFailureThreshold:
+                          description: |-
+                            HTTP continuous error threshold. 0 means HTTP checking is disabled. Value range: [0, 254].
+                            HTTP continuous error threshold. 0 means HTTP checking is disabled. Value range: [0, 254].
+                          type: number
+                        tcpFailureThreshold:
+                          description: |-
+                            TCP continuous error threshold. 0 indicates disabling TCP checking. Value range: [0, 254].
+                            TCP continuous error threshold. 0 indicates disabling TCP checking. Value range: [0, 254].
+                          type: number
+                        timeoutThreshold:
+                          description: |-
+                            Continuous timeout threshold. 0 indicates disabling timeout checking. Value range: [0, 254].
+                            Continuous timeout threshold. 0 indicates disabling timeout checking. Value range: [0, 254].
+                          type: number
+                        unhealthyHttpStatus:
+                          description: |-
+                            The HTTP status code that determines a failed request during a health check.
+                            The HTTP status code that determines a failed request during a health check.
+                          type: string
+                        unhealthyTimeout:
+                          description: |-
+                            The automatic recovery time of abnormal node status, in seconds. When only passive checking is enabled, it must be set to a value>0, otherwise the passive exception node will not be able to recover. The default is 30 seconds.
+                            The automatic recovery time of abnormal node status, in seconds. When only passive checking is enabled, it must be set to a value&gt;0, otherwise the passive exception node will not be able to recover. The default is 30 seconds.
+                          type: number
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  k8sService:
+                    description: |-
+                      Configuration of K8S container service.
+                      Configuration of K8S container service.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            K8s cluster ID.
+                            K8s cluster ID.
+                          type: string
+                        extraLabels:
+                          description: |-
+                            Additional Selected Pod Label.
+                            Additional Selected Pod Label.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of Label.
+                                  Key of Label.
+                                type: string
+                              value:
+                                description: |-
+                                  Value of Label.
+                                  Value of Label.
+                                type: string
+                            type: object
+                          type: array
+                        name:
+                          description: |-
+                            Customized service name, optional.
+                            Customized service name, optional.
+                          type: string
+                        namespace:
+                          description: |-
+                            Container namespace.
+                            Container namespace.
+                          type: string
+                        port:
+                          description: |-
+                            Port of service.
+                            Port of service.
+                          type: number
+                        serviceName:
+                          description: |-
+                            The name of the container service.
+                            The name of the container service.
+                          type: string
+                        weight:
+                          description: |-
+                            weight.
+                            weight.
+                          type: number
+                      type: object
+                    type: array
+                  nodes:
+                    description: |-
+                      Backend nodes.
+                      Backend nodes.
+                    items:
+                      properties:
+                        clusterId:
+                          description: |-
+                            K8s cluster ID.
+                            The ID of the TKE clusterNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        host:
+                          description: |-
+                            IP or domain name.
+                            IP or domain name.
+                          type: string
+                        nameSpace:
+                          description: |-
+                            K8S namespaceNote: This field may return null, indicating that a valid value cannot be obtained.
+                            K8S namespaceNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        port:
+                          description: |-
+                            Port of service.
+                            Port [0, 65535].
+                          type: number
+                        serviceName:
+                          description: |-
+                            The name of the container service.
+                            K8S container service nameNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        source:
+                          description: |-
+                            Source of Node, value range: K8SNote: This field may return null, indicating that a valid value cannot be obtained.
+                            Source of Node, value range: K8SNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        tags:
+                          description: |-
+                            Tag description list.
+                            Dye labelNote: This field may return null, indicating that a valid value cannot be obtained.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        uniqueServiceName:
+                          description: |-
+                            Unique service name recorded internally by API gatewayNote: This field may return null, indicating that a valid value cannot be obtained.
+                            Unique service name recorded internally by API gatewayNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        vmInstanceId:
+                          description: |-
+                            CVM instance IDNote: This field may return null, indicating that a valid value cannot be obtained.
+                            CVM instance IDNote: This field may return null, indicating that a valid value cannot be obtained.
+                          type: string
+                        weight:
+                          description: |-
+                            weight.
+                            Weight [0, 100], 0 is disabled.
+                          type: number
+                      type: object
+                    type: array
+                  retries:
+                    description: |-
+                      Request retry count, default to 3 times.
+                      Request retry count, default to 3 times.
+                    type: number
+                  scheme:
+                    description: |-
+                      Backend protocol, value range: HTTP, HTTPS, gRPC, gRPCs.
+                      Backend protocol, value range: HTTP, HTTPS, gRPC, gRPCs.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  uniqVpcId:
+                    description: |-
+                      VPC Unique ID.
+                      VPC Unique ID.
+                    type: string
+                  upstreamDescription:
+                    description: |-
+                      Backend channel description.
+                      Backend channel description.
+                    type: string
+                  upstreamHost:
+                    description: |-
+                      Host request header forwarded by gateway to backend.
+                      Host request header forwarded by gateway to backend.
+                    type: string
+                  upstreamName:
+                    description: |-
+                      Backend channel name.
+                      Backend channel name.
+                    type: string
+                  upstreamType:
+                    description: |-
+                      Backend access type, value range: IP_PORT, K8S.
+                      Backend access type, value range: IP_PORT, K8S.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

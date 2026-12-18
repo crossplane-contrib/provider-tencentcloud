@@ -1,0 +1,931 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: workflows.wedata.tencentcloud.crossplane.io
+spec:
+  group: wedata.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Workflow
+    listKind: WorkflowList
+    plural: workflows
+    singular: workflow
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Workflow is the Schema for the Workflows API. Provides a resource
+          to create a wedata wedata_workflow
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: WorkflowSpec defines the desired state of Workflow
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  bundleId:
+                    description: |-
+                      Bundle Id.
+                      Bundle Id.
+                    type: string
+                  bundleInfo:
+                    description: |-
+                      Bundle Information.
+                      Bundle Information.
+                    type: string
+                  ownerUin:
+                    description: |-
+                      Workflow Owner ID.
+                      Workflow Owner ID.
+                    type: string
+                  parentFolderPath:
+                    description: |-
+                      Parent folder path.
+                      Parent folder path.
+                    type: string
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                  workflowDesc:
+                    description: |-
+                      Workflow description.
+                      Workflow description.
+                    type: string
+                  workflowName:
+                    description: |-
+                      Workflow name.
+                      Workflow name.
+                    type: string
+                  workflowParams:
+                    description: |-
+                      workflow parameter.
+                      workflow parameter.
+                    items:
+                      properties:
+                        paramKey:
+                          description: |-
+                            Parameter name.
+                            Parameter name.
+                          type: string
+                        paramValue:
+                          description: |-
+                            Parameter value.
+                            Parameter value.
+                          type: string
+                      type: object
+                    type: array
+                  workflowSchedulerConfiguration:
+                    description: |-
+                      Unified dispatch information.
+                      Unified dispatch information.
+                    items:
+                      properties:
+                        calendarId:
+                          description: |-
+                            calendar id.
+                            calendar id.
+                          type: string
+                        calendarOpen:
+                          description: |-
+                            Do you want to turn on calendar scheduling 1 on 0 off.
+                            Do you want to turn on calendar scheduling 1 on 0 off.
+                          type: string
+                        clearLink:
+                          description: |-
+                            Workflows have cross-workflow dependencies and are scheduled using cron expressions. If you save unified scheduling, unsupported dependencies will be broken.
+                            Workflows have cross-workflow dependencies and are scheduled using cron expressions. If you save unified scheduling, unsupported dependencies will be broken.
+                          type: boolean
+                        crontabExpression:
+                          description: |-
+                            Crontab expression.
+                            Crontab expression.
+                          type: string
+                        cycleType:
+                          description: |-
+                            Cycle type: Supported types are
+                            ONEOFF_CYCLE: One-time
+                            YEAR_CYCLE: Year
+                            MONTH_CYCLE: Month
+                            WEEK_CYCLE: Week
+                            DAY_CYCLE: Day
+                            HOUR_CYCLE: Hour
+                            MINUTE_CYCLE: Minute
+                            CRONTAB_CYCLE: crontab expression type.
+                            Cycle type: Supported types are
+                            ONEOFF_CYCLE: One-time
+                            YEAR_CYCLE: Year
+                            MONTH_CYCLE: Month
+                            WEEK_CYCLE: Week
+                            DAY_CYCLE: Day
+                            HOUR_CYCLE: Hour
+                            MINUTE_CYCLE: Minute
+                            CRONTAB_CYCLE: crontab expression type.
+                          type: string
+                        dependencyWorkflow:
+                          description: |-
+                            Workflow dependence, yes or no.
+                            Workflow dependence, yes or no.
+                          type: string
+                        endTime:
+                          description: |-
+                            End time.
+                            End time.
+                          type: string
+                        executionEndTime:
+                          description: |-
+                            Execution time right-closed interval, example: 23:59, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                            Execution time right-closed interval, example: 23:59, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                          type: string
+                        executionStartTime:
+                          description: |-
+                            Execution time left-closed interval, example: 00:00, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                            Execution time left-closed interval, example: 00:00, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                          type: string
+                        mainCyclicConfig:
+                          description: |-
+                            Effective when ModifyCycleValue is 1, indicating the default modified upstream dependence-time dimension. The value is:
+                            Effective when ModifyCycleValue is 1, indicating the default modified upstream dependence-time dimension. The value is:
+                            * CRONTAB
+                            * DAY
+                            * HOUR
+                            * LIST_DAY
+                            * LIST_HOUR
+                            * LIST_MINUTE
+                            * MONTH
+                            * RANGE_DAY
+                            * RANGE_HOUR
+                            * RANGE_MINUTE
+                            * WEEK
+                            * YEAR
+
+
+                            https://capi.woa.com/object/detail? product=wedata&env=api_dev&version=2025-08-06&name=WorkflowSchedulerConfigurationInfo.
+                          type: string
+                        modifyCycleValue:
+                          description: |-
+                            0: Do not modify 1: Change the upstream dependency configuration of the task to the default value.
+                            0: Do not modify 1: Change the upstream dependency configuration of the task to the default value.
+                          type: string
+                        scheduleTimeZone:
+                          description: |-
+                            time zone.
+                            time zone.
+                          type: string
+                        selfDepend:
+                          description: |-
+                            Self-dependence, default value serial, values are: parallel, serial, orderly.
+                            Self-dependence, default value serial, values are: parallel, serial, orderly.
+                          type: string
+                        startTime:
+                          description: |-
+                            Start time.
+                            Start time.
+                          type: string
+                        subordinateCyclicConfig:
+                          description: |-
+                            Effective when ModifyCycleValue is 1, which means that the default modified upstream dependency-instance range
+                            value is:
+                            Effective when ModifyCycleValue is 1, which means that the default modified upstream dependency-instance range
+                            value is:
+                            * ALL_DAY_OF_YEAR
+                            * ALL_MONTH_OF_YEAR
+                            * CURRENT
+                            * CURRENT_DAY
+                            * CURRENT_HOUR
+                            * CURRENT_MINUTE
+                            * CURRENT_MONTH
+                            * CURRENT_WEEK
+                            * CURRENT_YEAR
+                            * PREVIOUS_BEGIN_OF_MONTH
+                            * PREVIOUS_DAY
+                            * PREVIOUS_DAY_LATER_OFFSET_HOUR
+                            * PREVIOUS_DAY_LATER_OFFSET_MINUTE
+                            * PREVIOUS_END_OF_MONTH
+                            * PREVIOUS_FRIDAY
+                            * PREVIOUS_HOUR
+                            * PREVIOUS_HOUR_CYCLE
+                            * PREVIOUS_HOUR_LATER_OFFSET_MINUTE
+                            * PREVIOUS_MINUTE_CYCLE
+                            * PREVIOUS_MONTH
+                            * PREVIOUS_WEEK
+                            * PREVIOUS_WEEKEND
+                            * RECENT_DATE
+
+
+                            https://capi.woa.com/object/detail? product=wedata&env=api_dev&version=2025-08-06&name=WorkflowSchedulerConfigurationInfo.
+                          type: string
+                      type: object
+                    type: array
+                  workflowType:
+                    description: |-
+                      Workflow type, value example: cycle cycle workflow;manual manual workflow, passed in cycle by default.
+                      Workflow type, value example: cycle cycle workflow;manual manual workflow, passed in cycle by default.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  bundleId:
+                    description: |-
+                      Bundle Id.
+                      Bundle Id.
+                    type: string
+                  bundleInfo:
+                    description: |-
+                      Bundle Information.
+                      Bundle Information.
+                    type: string
+                  ownerUin:
+                    description: |-
+                      Workflow Owner ID.
+                      Workflow Owner ID.
+                    type: string
+                  parentFolderPath:
+                    description: |-
+                      Parent folder path.
+                      Parent folder path.
+                    type: string
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                  workflowDesc:
+                    description: |-
+                      Workflow description.
+                      Workflow description.
+                    type: string
+                  workflowName:
+                    description: |-
+                      Workflow name.
+                      Workflow name.
+                    type: string
+                  workflowParams:
+                    description: |-
+                      workflow parameter.
+                      workflow parameter.
+                    items:
+                      properties:
+                        paramKey:
+                          description: |-
+                            Parameter name.
+                            Parameter name.
+                          type: string
+                        paramValue:
+                          description: |-
+                            Parameter value.
+                            Parameter value.
+                          type: string
+                      type: object
+                    type: array
+                  workflowSchedulerConfiguration:
+                    description: |-
+                      Unified dispatch information.
+                      Unified dispatch information.
+                    items:
+                      properties:
+                        calendarId:
+                          description: |-
+                            calendar id.
+                            calendar id.
+                          type: string
+                        calendarOpen:
+                          description: |-
+                            Do you want to turn on calendar scheduling 1 on 0 off.
+                            Do you want to turn on calendar scheduling 1 on 0 off.
+                          type: string
+                        clearLink:
+                          description: |-
+                            Workflows have cross-workflow dependencies and are scheduled using cron expressions. If you save unified scheduling, unsupported dependencies will be broken.
+                            Workflows have cross-workflow dependencies and are scheduled using cron expressions. If you save unified scheduling, unsupported dependencies will be broken.
+                          type: boolean
+                        crontabExpression:
+                          description: |-
+                            Crontab expression.
+                            Crontab expression.
+                          type: string
+                        cycleType:
+                          description: |-
+                            Cycle type: Supported types are
+                            ONEOFF_CYCLE: One-time
+                            YEAR_CYCLE: Year
+                            MONTH_CYCLE: Month
+                            WEEK_CYCLE: Week
+                            DAY_CYCLE: Day
+                            HOUR_CYCLE: Hour
+                            MINUTE_CYCLE: Minute
+                            CRONTAB_CYCLE: crontab expression type.
+                            Cycle type: Supported types are
+                            ONEOFF_CYCLE: One-time
+                            YEAR_CYCLE: Year
+                            MONTH_CYCLE: Month
+                            WEEK_CYCLE: Week
+                            DAY_CYCLE: Day
+                            HOUR_CYCLE: Hour
+                            MINUTE_CYCLE: Minute
+                            CRONTAB_CYCLE: crontab expression type.
+                          type: string
+                        dependencyWorkflow:
+                          description: |-
+                            Workflow dependence, yes or no.
+                            Workflow dependence, yes or no.
+                          type: string
+                        endTime:
+                          description: |-
+                            End time.
+                            End time.
+                          type: string
+                        executionEndTime:
+                          description: |-
+                            Execution time right-closed interval, example: 23:59, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                            Execution time right-closed interval, example: 23:59, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                          type: string
+                        executionStartTime:
+                          description: |-
+                            Execution time left-closed interval, example: 00:00, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                            Execution time left-closed interval, example: 00:00, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                          type: string
+                        mainCyclicConfig:
+                          description: |-
+                            Effective when ModifyCycleValue is 1, indicating the default modified upstream dependence-time dimension. The value is:
+                            Effective when ModifyCycleValue is 1, indicating the default modified upstream dependence-time dimension. The value is:
+                            * CRONTAB
+                            * DAY
+                            * HOUR
+                            * LIST_DAY
+                            * LIST_HOUR
+                            * LIST_MINUTE
+                            * MONTH
+                            * RANGE_DAY
+                            * RANGE_HOUR
+                            * RANGE_MINUTE
+                            * WEEK
+                            * YEAR
+
+
+                            https://capi.woa.com/object/detail? product=wedata&env=api_dev&version=2025-08-06&name=WorkflowSchedulerConfigurationInfo.
+                          type: string
+                        modifyCycleValue:
+                          description: |-
+                            0: Do not modify 1: Change the upstream dependency configuration of the task to the default value.
+                            0: Do not modify 1: Change the upstream dependency configuration of the task to the default value.
+                          type: string
+                        scheduleTimeZone:
+                          description: |-
+                            time zone.
+                            time zone.
+                          type: string
+                        selfDepend:
+                          description: |-
+                            Self-dependence, default value serial, values are: parallel, serial, orderly.
+                            Self-dependence, default value serial, values are: parallel, serial, orderly.
+                          type: string
+                        startTime:
+                          description: |-
+                            Start time.
+                            Start time.
+                          type: string
+                        subordinateCyclicConfig:
+                          description: |-
+                            Effective when ModifyCycleValue is 1, which means that the default modified upstream dependency-instance range
+                            value is:
+                            Effective when ModifyCycleValue is 1, which means that the default modified upstream dependency-instance range
+                            value is:
+                            * ALL_DAY_OF_YEAR
+                            * ALL_MONTH_OF_YEAR
+                            * CURRENT
+                            * CURRENT_DAY
+                            * CURRENT_HOUR
+                            * CURRENT_MINUTE
+                            * CURRENT_MONTH
+                            * CURRENT_WEEK
+                            * CURRENT_YEAR
+                            * PREVIOUS_BEGIN_OF_MONTH
+                            * PREVIOUS_DAY
+                            * PREVIOUS_DAY_LATER_OFFSET_HOUR
+                            * PREVIOUS_DAY_LATER_OFFSET_MINUTE
+                            * PREVIOUS_END_OF_MONTH
+                            * PREVIOUS_FRIDAY
+                            * PREVIOUS_HOUR
+                            * PREVIOUS_HOUR_CYCLE
+                            * PREVIOUS_HOUR_LATER_OFFSET_MINUTE
+                            * PREVIOUS_MINUTE_CYCLE
+                            * PREVIOUS_MONTH
+                            * PREVIOUS_WEEK
+                            * PREVIOUS_WEEKEND
+                            * RECENT_DATE
+
+
+                            https://capi.woa.com/object/detail? product=wedata&env=api_dev&version=2025-08-06&name=WorkflowSchedulerConfigurationInfo.
+                          type: string
+                      type: object
+                    type: array
+                  workflowType:
+                    description: |-
+                      Workflow type, value example: cycle cycle workflow;manual manual workflow, passed in cycle by default.
+                      Workflow type, value example: cycle cycle workflow;manual manual workflow, passed in cycle by default.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.parentFolderPath is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.parentFolderPath)
+                || (has(self.initProvider) && has(self.initProvider.parentFolderPath))'
+            - message: spec.forProvider.projectId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.projectId)
+                || (has(self.initProvider) && has(self.initProvider.projectId))'
+            - message: spec.forProvider.workflowName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.workflowName)
+                || (has(self.initProvider) && has(self.initProvider.workflowName))'
+          status:
+            description: WorkflowStatus defines the observed state of Workflow.
+            properties:
+              atProvider:
+                properties:
+                  bundleId:
+                    description: |-
+                      Bundle Id.
+                      Bundle Id.
+                    type: string
+                  bundleInfo:
+                    description: |-
+                      Bundle Information.
+                      Bundle Information.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  ownerUin:
+                    description: |-
+                      Workflow Owner ID.
+                      Workflow Owner ID.
+                    type: string
+                  parentFolderPath:
+                    description: |-
+                      Parent folder path.
+                      Parent folder path.
+                    type: string
+                  projectId:
+                    description: |-
+                      Project id.
+                      Project id.
+                    type: string
+                  workflowDesc:
+                    description: |-
+                      Workflow description.
+                      Workflow description.
+                    type: string
+                  workflowId:
+                    description: |-
+                      Workflow id.
+                      Workflow id.
+                    type: string
+                  workflowName:
+                    description: |-
+                      Workflow name.
+                      Workflow name.
+                    type: string
+                  workflowParams:
+                    description: |-
+                      workflow parameter.
+                      workflow parameter.
+                    items:
+                      properties:
+                        paramKey:
+                          description: |-
+                            Parameter name.
+                            Parameter name.
+                          type: string
+                        paramValue:
+                          description: |-
+                            Parameter value.
+                            Parameter value.
+                          type: string
+                      type: object
+                    type: array
+                  workflowSchedulerConfiguration:
+                    description: |-
+                      Unified dispatch information.
+                      Unified dispatch information.
+                    items:
+                      properties:
+                        calendarId:
+                          description: |-
+                            calendar id.
+                            calendar id.
+                          type: string
+                        calendarOpen:
+                          description: |-
+                            Do you want to turn on calendar scheduling 1 on 0 off.
+                            Do you want to turn on calendar scheduling 1 on 0 off.
+                          type: string
+                        clearLink:
+                          description: |-
+                            Workflows have cross-workflow dependencies and are scheduled using cron expressions. If you save unified scheduling, unsupported dependencies will be broken.
+                            Workflows have cross-workflow dependencies and are scheduled using cron expressions. If you save unified scheduling, unsupported dependencies will be broken.
+                          type: boolean
+                        crontabExpression:
+                          description: |-
+                            Crontab expression.
+                            Crontab expression.
+                          type: string
+                        cycleType:
+                          description: |-
+                            Cycle type: Supported types are
+                            ONEOFF_CYCLE: One-time
+                            YEAR_CYCLE: Year
+                            MONTH_CYCLE: Month
+                            WEEK_CYCLE: Week
+                            DAY_CYCLE: Day
+                            HOUR_CYCLE: Hour
+                            MINUTE_CYCLE: Minute
+                            CRONTAB_CYCLE: crontab expression type.
+                            Cycle type: Supported types are
+                            ONEOFF_CYCLE: One-time
+                            YEAR_CYCLE: Year
+                            MONTH_CYCLE: Month
+                            WEEK_CYCLE: Week
+                            DAY_CYCLE: Day
+                            HOUR_CYCLE: Hour
+                            MINUTE_CYCLE: Minute
+                            CRONTAB_CYCLE: crontab expression type.
+                          type: string
+                        dependencyWorkflow:
+                          description: |-
+                            Workflow dependence, yes or no.
+                            Workflow dependence, yes or no.
+                          type: string
+                        endTime:
+                          description: |-
+                            End time.
+                            End time.
+                          type: string
+                        executionEndTime:
+                          description: |-
+                            Execution time right-closed interval, example: 23:59, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                            Execution time right-closed interval, example: 23:59, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                          type: string
+                        executionStartTime:
+                          description: |-
+                            Execution time left-closed interval, example: 00:00, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                            Execution time left-closed interval, example: 00:00, only if the cycle type is MINUTE_CYCLE needs to be filled in.
+                          type: string
+                        mainCyclicConfig:
+                          description: |-
+                            Effective when ModifyCycleValue is 1, indicating the default modified upstream dependence-time dimension. The value is:
+                            Effective when ModifyCycleValue is 1, indicating the default modified upstream dependence-time dimension. The value is:
+                            * CRONTAB
+                            * DAY
+                            * HOUR
+                            * LIST_DAY
+                            * LIST_HOUR
+                            * LIST_MINUTE
+                            * MONTH
+                            * RANGE_DAY
+                            * RANGE_HOUR
+                            * RANGE_MINUTE
+                            * WEEK
+                            * YEAR
+
+
+                            https://capi.woa.com/object/detail? product=wedata&env=api_dev&version=2025-08-06&name=WorkflowSchedulerConfigurationInfo.
+                          type: string
+                        modifyCycleValue:
+                          description: |-
+                            0: Do not modify 1: Change the upstream dependency configuration of the task to the default value.
+                            0: Do not modify 1: Change the upstream dependency configuration of the task to the default value.
+                          type: string
+                        scheduleTimeZone:
+                          description: |-
+                            time zone.
+                            time zone.
+                          type: string
+                        selfDepend:
+                          description: |-
+                            Self-dependence, default value serial, values are: parallel, serial, orderly.
+                            Self-dependence, default value serial, values are: parallel, serial, orderly.
+                          type: string
+                        startTime:
+                          description: |-
+                            Start time.
+                            Start time.
+                          type: string
+                        subordinateCyclicConfig:
+                          description: |-
+                            Effective when ModifyCycleValue is 1, which means that the default modified upstream dependency-instance range
+                            value is:
+                            Effective when ModifyCycleValue is 1, which means that the default modified upstream dependency-instance range
+                            value is:
+                            * ALL_DAY_OF_YEAR
+                            * ALL_MONTH_OF_YEAR
+                            * CURRENT
+                            * CURRENT_DAY
+                            * CURRENT_HOUR
+                            * CURRENT_MINUTE
+                            * CURRENT_MONTH
+                            * CURRENT_WEEK
+                            * CURRENT_YEAR
+                            * PREVIOUS_BEGIN_OF_MONTH
+                            * PREVIOUS_DAY
+                            * PREVIOUS_DAY_LATER_OFFSET_HOUR
+                            * PREVIOUS_DAY_LATER_OFFSET_MINUTE
+                            * PREVIOUS_END_OF_MONTH
+                            * PREVIOUS_FRIDAY
+                            * PREVIOUS_HOUR
+                            * PREVIOUS_HOUR_CYCLE
+                            * PREVIOUS_HOUR_LATER_OFFSET_MINUTE
+                            * PREVIOUS_MINUTE_CYCLE
+                            * PREVIOUS_MONTH
+                            * PREVIOUS_WEEK
+                            * PREVIOUS_WEEKEND
+                            * RECENT_DATE
+
+
+                            https://capi.woa.com/object/detail? product=wedata&env=api_dev&version=2025-08-06&name=WorkflowSchedulerConfigurationInfo.
+                          type: string
+                      type: object
+                    type: array
+                  workflowType:
+                    description: |-
+                      Workflow type, value example: cycle cycle workflow;manual manual workflow, passed in cycle by default.
+                      Workflow type, value example: cycle cycle workflow;manual manual workflow, passed in cycle by default.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

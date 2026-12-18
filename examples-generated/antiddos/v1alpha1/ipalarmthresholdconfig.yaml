@@ -1,0 +1,14 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: IPAlarmThresholdConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/ipalarmthresholdconfig
+  labels:
+    testing.upbound.io/example-name: ip_alarm_threshold_config
+  name: ip-alarm-threshold-config
+spec:
+  forProvider:
+    alarmThreshold: 2
+    alarmType: 1
+    instanceId: bgp-xxxxxx
+    instanceIp: xxx.xxx.xxx.xxx

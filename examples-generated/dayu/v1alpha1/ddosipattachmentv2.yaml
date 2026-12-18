@@ -1,0 +1,15 @@
+apiVersion: dayu.tencentcloud.crossplane.io/v1alpha1
+kind: DdosIPAttachmentV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dayu/v1alpha1/ddosipattachmentv2
+  labels:
+    testing.upbound.io/example-name: boundip
+  name: boundip
+spec:
+  forProvider:
+    boundIpList:
+    - bizType: public
+      deviceType: cvm
+      instanceId: ins-xxx
+      ip: 1.1.1.1

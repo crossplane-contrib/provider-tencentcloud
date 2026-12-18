@@ -1,0 +1,16 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: Domain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/domain
+  labels:
+    testing.upbound.io/example-name: domain
+  name: domain
+spec:
+  forProvider:
+    domainName: iac-tf.cloud
+    domainType: 0
+    isDelayLive: 0
+    isMiniProgramLive: 0
+    playType: 1
+    verifyOwnerType: dbCheck

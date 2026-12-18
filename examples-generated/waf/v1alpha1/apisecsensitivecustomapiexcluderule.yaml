@@ -1,0 +1,15 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: APISecSensitiveCustomAPIExcludeRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/apisecsensitivecustomapiexcluderule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    content: /static
+    domain: www.example.com
+    matchType: regex
+    ruleName: tf-example
+    status: 1

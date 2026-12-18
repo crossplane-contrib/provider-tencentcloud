@@ -1,0 +1,28 @@
+apiVersion: ioa.tencentcloud.crossplane.io/v1alpha1
+kind: CompanyDirectoryConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ioa/v1alpha1/companydirectoryconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    configSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    createAuthConfig: true
+    description: tf example description
+    displayOnLoginPage: true
+    name: tf-example
+    nameI18N:
+    - lang: zh-CN
+      value: 示例目录
+    - lang: en-US
+      value: Example Directory
+    scene: API
+    syncEnable: true
+    syncPolicy: daily
+    syncPolicyParams: ${jsonencode({ "hour" = 2 })}
+    type: WeCom

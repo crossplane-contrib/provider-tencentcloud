@@ -1,0 +1,15 @@
+apiVersion: cfs.tencentcloud.crossplane.io/v1alpha1
+kind: UserQuota
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfs/v1alpha1/userquota
+  labels:
+    testing.upbound.io/example-name: user_quota
+  name: user-quota
+spec:
+  forProvider:
+    capacityHardLimit: 10
+    fileHardLimit: 10000
+    fileSystemId: cfs-4636029bc
+    userId: "2159973417"
+    userType: Uid

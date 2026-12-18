@@ -1,0 +1,36 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: VectorIndex
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/vectorindex
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataType: float32
+    dimension: 1
+    distanceMetric: euclidean
+    indexName: tf-example
+    metadataConfiguration:
+      nonFilterableMetadataKeys:
+      - key1
+      - key2
+      - key3
+    vectorBucketName: ${tencentcloud_cos_vector_bucket.example.id}
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: VectorBucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/vectorindex
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    encryptionConfiguration:
+      sseType: AES256
+    vectorBucketName: tf-example-${local.app_id}

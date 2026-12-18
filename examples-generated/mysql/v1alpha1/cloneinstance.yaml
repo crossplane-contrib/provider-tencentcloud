@@ -1,0 +1,25 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: CloneInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/cloneinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cpu: 2
+    deployMode: 0
+    deviceType: UNIVERSAL
+    instanceId: cdb-c1nl9rpv
+    instanceName: tf-clone-example
+    memory: 4000
+    payType: USED_PAID
+    projectId: 0
+    protectMode: 0
+    slaveZone: ap-guangzhou-3
+    specifiedRollbackTime: "2024-01-01 12:00:00"
+    uniqSubnetId: subnet-hhi88a58
+    uniqVpcId: vpc-i5yyodl9
+    volume: 200
+    zone: ap-guangzhou-3

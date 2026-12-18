@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: TaskKillInstanceAsync
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/taskkillinstanceasync
+  labels:
+    testing.upbound.io/example-name: wedata_task_kill_instance_async
+  name: wedata-task-kill-instance-async
+spec:
+  forProvider:
+    instanceKeyList:
+    - 20250324192240178_2025-10-13 17:00:00
+    projectId: "1859317240494305280"

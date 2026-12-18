@@ -1,0 +1,16 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ClsDelivery
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/clsdelivery
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clsInfoList:
+    - groupName: tf-example
+      region: ap-guangzhou
+      topicName: tf-example
+    instanceId: cynosdbmysql-ins-m2903cxq
+    runningStatus: true

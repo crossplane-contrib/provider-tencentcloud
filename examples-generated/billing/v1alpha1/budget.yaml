@@ -1,0 +1,43 @@
+apiVersion: billing.tencentcloud.crossplane.io/v1alpha1
+kind: Budget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: billing/v1alpha1/budget
+  labels:
+    testing.upbound.io/example-name: billing_budget
+  name: billing-budget
+spec:
+  forProvider:
+    billType: BILL
+    budgetName: tf-test
+    budgetNote: budget_note
+    budgetQuota: "10000.00"
+    cycleType: MONTH
+    dimensionsRange:
+    - actionTypes:
+      - prepay_purchase
+      business:
+      - p_cvm
+      payMode:
+      - prePay
+      productCodes:
+      - sp_cvm_s6
+      projectIds:
+      - "0"
+      regionIds:
+      - "1"
+      zoneIds:
+      - "100006"
+    feeType: REAL_COST
+    periodBegin: 2025-09
+    periodEnd: 2026-09
+    planType: FIX
+    warnJson:
+    - calType: PERCENTAGE
+      thresholdValue: "60"
+      warnType: ACTUAL
+    waveThresholdJson:
+    - metaType: chain
+      periodType: day
+      threshold: "20"
+      warnType: ACTUAL

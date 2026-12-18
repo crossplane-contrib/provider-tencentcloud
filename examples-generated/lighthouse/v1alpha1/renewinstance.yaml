@@ -1,0 +1,16 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: RenewInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/renewinstance
+  labels:
+    testing.upbound.io/example-name: renew_instance
+  name: renew-instance
+spec:
+  forProvider:
+    autoVoucher: false
+    instanceChargePrepaid:
+    - period: 1
+      renewFlag: NOTIFY_AND_MANUAL_RENEW
+    instanceId: lhins-xxxxxxx
+    renewDataDisk: true

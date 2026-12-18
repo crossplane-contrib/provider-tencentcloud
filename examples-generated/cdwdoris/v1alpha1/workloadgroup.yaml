@@ -1,0 +1,91 @@
+apiVersion: cdwdoris.tencentcloud.crossplane.io/v1alpha1
+kind: WorkloadGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/workloadgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: ${tencentcloud_cdwdoris_instance.example.id}
+    workloadGroup:
+    - cpuHardLimit: 30%
+      cpuShare: 1024
+      enableMemoryOverCommit: true
+      memoryLimit: 20
+      workloadGroupName: example
+
+---
+
+apiVersion: cdwdoris.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/workloadgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    beSpec:
+    - count: 3
+      diskSize: 200
+      specName: S_4_16_P
+    caseSensitive: 0
+    chargeProperties:
+    - chargeType: POSTPAID_BY_HOUR
+    dorisUserPwdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    enableMultiZones: false
+    feSpec:
+    - count: 3
+      diskSize: 200
+      specName: S_4_16_P
+    haFlag: false
+    instanceName: tf-example
+    productVersion: "2.1"
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform
+    userSubnetId: ${tencentcloud_subnet.subnet.id}
+    userVpcId: ${tencentcloud_vpc.vpc.id}
+    workloadGroupStatus: open
+    zone: ${var.availability_zone}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/workloadgroup
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 172.16.0.0/24
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/workloadgroup
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 172.16.0.0/16
+    name: vpc

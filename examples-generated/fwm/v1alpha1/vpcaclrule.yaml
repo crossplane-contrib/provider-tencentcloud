@@ -1,0 +1,21 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: VPCACLRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/vpcaclrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: remark.
+    destContent: 0.0.0.0/0
+    destType: net
+    edgeId: ALL
+    fwGroupId: ALL
+    groupId: fwmrg-y53zyyg7da
+    port: -1/-1
+    protocol: ANY
+    ruleAction: accept
+    sourceContent: 0.0.0.0/0
+    sourceType: net

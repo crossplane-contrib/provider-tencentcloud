@@ -1,0 +1,40 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: AttackWhiteRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/attackwhiterule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: www.demo.com
+    mode: 0
+    name: tf-example
+    rules:
+    - matchContent: 1.1.1.1
+      matchField: IP
+      matchMethod: ipmatch
+    - matchContent: referer content
+      matchField: Referer
+      matchMethod: eq
+    - matchContent: /prefix
+      matchField: URL
+      matchMethod: contains
+    - matchContent: POST
+      matchField: HTTP_METHOD
+      matchMethod: neq
+    - matchContent: value
+      matchField: GET
+      matchMethod: ncontains
+      matchParams: key
+    status: 1
+    typeIds:
+    - "010000000"
+    - "020000000"
+    - "030000000"
+    - "040000000"
+    - "050000000"
+    - "060000000"
+    - "090000000"
+    - "110000000"

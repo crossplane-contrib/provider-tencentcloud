@@ -1,0 +1,16 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceParam
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/instanceparam
+  labels:
+    testing.upbound.io/example-name: instance_param
+  name: instance-param
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-bws8h88b
+    instanceId: cynosdbmysql-ins-rikr6z4o
+    instanceParamList:
+    - currentValue: "0"
+      paramName: init_connect
+    isInMaintainPeriod: "no"

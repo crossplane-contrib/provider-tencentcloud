@@ -1,0 +1,13 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: BucketPicStyle
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/bucketpicstyle
+  labels:
+    testing.upbound.io/example-name: bucket_pic_style
+  name: bucket-pic-style
+spec:
+  forProvider:
+    bucket: terraform-ci-xxxxxx
+    styleBody: imageMogr2/thumbnail/20x/crop/20x20/gravity/center/interlace/0/quality/100
+    styleName: rayscale_2

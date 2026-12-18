@@ -1,0 +1,162 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: FlowLog
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cloudLogId: ${tencentcloud_cls_topic.topic.id}
+    flowLogDescription: this is a testing flow log
+    flowLogName: tf-example
+    resourceId: ${tencentcloud_eni_attachment.example.eni_id}
+    resourceType: NETWORKINTERFACE
+    storageType: cls
+    tags:
+      createBy: Terraform
+    trafficType: ACCEPT
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Logset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: logset
+  name: logset
+spec:
+  forProvider:
+    logsetName: logset
+    tags:
+      createBy: Terraform
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Topic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: topic
+  name: topic
+spec:
+  forProvider:
+    autoSplit: false
+    logsetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: logset
+    maxSplitPartitions: 20
+    partitionCount: 1
+    period: 10
+    storageType: hot
+    tags:
+      createBy: Terraform
+    topicName: topic
+
+---
+
+apiVersion: eni.tencentcloud.crossplane.io/v1alpha1
+kind: Eni
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: eni desc
+    ipv4Count: 1
+    name: tf-example
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: eni.tencentcloud.crossplane.io/v1alpha1
+kind: EniAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    eniIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    instanceIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
+    disableMonitorService: true
+    disableSecurityService: true
+    imageId: ${data.tencentcloud_images.image.images.0.image_id}
+    instanceName: tf-example
+    instanceType: ${data.tencentcloud_instance_types.instance_types.instance_types.0.instance_type}
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: subnet
+    systemDiskType: CLOUD_PREMIUM
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
+    cidrBlock: 10.0.0.0/16
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/flowlog
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

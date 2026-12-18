@@ -1,0 +1,14 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: AuditService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/auditservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    auditAll: true
+    highLogExpireDay: 7
+    instanceId: cynosdbmysql-ins-f9j6sopi
+    logExpireDay: 30

@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: CodeFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/codefolder
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    folderName: tf_example
+    parentFolderPath: /
+    projectId: "2983848457986924544"

@@ -1,0 +1,36 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Batch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/batch
+  labels:
+    testing.upbound.io/example-name: cos_batch
+  name: cos-batch
+spec:
+  forProvider:
+    appid: "1308919341"
+    confirmationRequired: true
+    description: cos_batch
+    manifest:
+    - location:
+      - etag: 64357de8fd75a3abae2200135a2c9627
+        objectArn: qcs::cos:ap-guangzhou:uid/1308919341:keep-test-1308919341/cos_bucket_inventory/1308919341/keep-test/test/20230621/manifest.json
+      spec:
+      - format: COSInventoryReport_CSV_V1
+    operation:
+    - cosPutObjectCopy:
+      - accessControlDirective: Copy
+        metadataDirective: Copy
+        prefixReplace: false
+        storageClass: STANDARD
+        taggingDirective: Copy
+        targetResource: qcs::cos:ap-guangzhou:uid/1308919341:cos-lock-1308919341
+    priority: 1
+    report:
+    - bucket: qcs::cos:ap-guangzhou:uid/1308919341:keep-test-1308919341
+      enabled: "true"
+      format: Report_CSV_V1
+      reportScope: AllTasks
+    roleArn: qcs::cam::uin/100022975249:roleName/COSBatch_QCSRole
+    status: Cancelled
+    uin: "100022975249"

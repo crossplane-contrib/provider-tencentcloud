@@ -1,0 +1,18 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: APIGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/apigroup
+  labels:
+    testing.upbound.io/example-name: api_group
+  name: api-group
+spec:
+  forProvider:
+    authType: none
+    description: terraform-test
+    gatewayInstanceId: gw-ins-i6mjpgm8
+    groupContext: /terraform-test
+    groupName: terraform_test_group
+    groupType: ms
+    namespaceNameKeyPosition: path
+    serviceNameKeyPosition: path

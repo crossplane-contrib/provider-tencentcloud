@@ -1,0 +1,112 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: AlarmNotice
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/alarmnotice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    alarmShieldStatus: 2
+    callbackPrioritize: true
+    deliverConfig:
+    - region: ap-guangzhou
+      scope: 0
+      topicId: 898016cf-7e17-426f-9167-9b56fcfc603e
+    deliverStatus: 2
+    jumpDomain: https://console.cloud.tencent.com
+    name: tf-example
+    noticeRules:
+    - escalate: true
+      escalateNotices:
+      - escalate: true
+        interval: 10
+        noticeReceivers:
+        - endTime: "23:59:59"
+          index: 1
+          noticeContentId: Default-zh
+          receiverChannels:
+          - Phone
+          - Sms
+          receiverIds:
+          - 19284382
+          receiverType: Uin
+          startTime: "00:00:00"
+        type: 1
+      - escalate: false
+        interval: 10
+        noticeReceivers:
+        - endTime: "23:59:59"
+          index: 1
+          noticeContentId: Default-en
+          receiverChannels:
+          - Email
+          - Phone
+          - Sms
+          receiverIds:
+          - 19284382
+          receiverType: Uin
+          startTime: "00:00:00"
+        type: 1
+      interval: 10
+      noticeReceivers:
+      - endTime: "23:59:59"
+        index: 1
+        noticeContentId: Default-en
+        receiverChannels:
+        - Sms
+        receiverIds:
+        - 19284382
+        receiverType: Uin
+        startTime: "00:00:00"
+      rule: |-
+        ${jsonencode(
+              {
+                Children = [
+                  {
+                    Children = [
+                      {
+                        Type  = "Compare"
+                        Value = "In"
+                      },
+                      {
+                        Type = "Value"
+                        Value = jsonencode(
+                          [
+                            1,
+                          ]
+                        )
+                      },
+                    ]
+                    Type  = "Condition"
+                    Value = "NotifyType"
+                  },
+                  {
+                    Children = [
+                      {
+                        Type  = "Compare"
+                        Value = "In"
+                      },
+                      {
+                        Type = "Value"
+                        Value = jsonencode(
+                          [
+                            0,
+                            2,
+                          ]
+                        )
+                      },
+                    ]
+                    Type  = "Condition"
+                    Value = "Level"
+                  },
+                ]
+                Type  = "Operation"
+                Value = "AND"
+              }
+            )}
+      type: 1
+    secureDetailStatus: 1
+    tags:
+      createdBy: Terraform

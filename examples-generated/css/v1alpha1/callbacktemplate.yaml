@@ -1,0 +1,19 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: CallbackTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/callbacktemplate
+  labels:
+    testing.upbound.io/example-name: callback_template
+  name: callback-template
+spec:
+  forProvider:
+    callbackKey: adasda131312
+    description: this is demo
+    pornCensorshipNotifyUrl: http://www.yourdomain.com/api/notify?action=porn
+    pushExceptionNotifyUrl: http://www.yourdomain.com/api/notify?action=pushException
+    recordNotifyUrl: http://www.yourdomain.com/api/notify?action=record
+    snapshotNotifyUrl: http://www.yourdomain.com/api/notify?action=snapshot
+    streamBeginNotifyUrl: http://www.yourdomain.com/api/notify?action=streamBegin
+    streamEndNotifyUrl: http://www.yourdomain.com/api/notify?action=streamEnd
+    templateName: tf-test

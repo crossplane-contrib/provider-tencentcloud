@@ -1,0 +1,21 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionTargetsAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/functiontargetsattachment
+  labels:
+    testing.upbound.io/example-name: function_targets
+  name: function-targets
+spec:
+  forProvider:
+    domain: xxx.com
+    functionTargets:
+    - function:
+      - functionName: keep-tf-test-1675954233
+        functionNamespace: default
+        functionQualifier: $LATEST
+        functionQualifierType: VERSION
+      weight: 10
+    listenerId: lbl-nonkgvc2
+    loadBalancerId: lb-5dnrkgry
+    url: /

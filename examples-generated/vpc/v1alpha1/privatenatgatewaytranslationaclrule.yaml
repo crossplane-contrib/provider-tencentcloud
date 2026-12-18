@@ -1,0 +1,21 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: PrivateNATGatewayTranslationACLRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/privatenatgatewaytranslationaclrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    natGatewayId: intranat-bw389ya1
+    originalIp: 1.1.1.1
+    translationAclRules:
+    - description: remark.
+      destinationCidr: 8.8.8.8
+      destinationPort: "8080"
+      protocol: TCP
+      sourcePort: "80"
+    translationDirection: LOCAL
+    translationIp: 2.2.2.2
+    translationType: NETWORK_LAYER

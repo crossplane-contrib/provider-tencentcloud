@@ -1,0 +1,112 @@
+apiVersion: security.tencentcloud.crossplane.io/v1alpha1
+kind: GroupRuleSet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: security/v1alpha1/groupruleset
+  labels:
+    testing.upbound.io/example-name: base
+  name: base
+spec:
+  forProvider:
+    egress:
+    - action: DROP
+      cidrBlock: 10.0.0.0/16
+      description: A:Block ping3
+      protocol: ICMP
+    - action: DROP
+      addressTemplateId: ${tencentcloud_address_template.foo.id}
+      description: B:Allow template
+    - action: DROP
+      addressTemplateGroup: ${tencentcloud_address_template_group.foo.id}
+      description: C:DROP template group
+    ingress:
+    - action: ACCEPT
+      cidrBlock: 10.0.0.0/22
+      description: A:Allow Ips and 80-90
+      port: 80-90
+      protocol: TCP
+    - action: ACCEPT
+      cidrBlock: 10.0.2.1
+      description: B:Allow UDP 8080
+      port: "8080"
+      protocol: UDP
+    - action: ACCEPT
+      cidrBlock: 10.0.2.1
+      description: C:Allow UDP 8080
+      port: "8080"
+      protocol: UDP
+    - action: ACCEPT
+      cidrBlock: 172.18.1.2
+      description: D:Allow ALL
+      port: ALL
+      protocol: ALL
+    - action: DROP
+      description: E:Block relative
+      port: "80"
+      protocol: TCP
+      sourceSecurityId: ${tencentcloud_security_group.relative.id}
+    securityGroupId: ${tencentcloud_security_group.base.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: AddressTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: security/v1alpha1/groupruleset
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    addresses:
+    - 10.0.0.1
+    - 10.0.1.0/24
+    - 10.0.0.1-10.0.0.100
+    name: test-set-aTemp
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: AddressTemplateGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: security/v1alpha1/groupruleset
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    name: test-set-atg
+    templateIdsRefs:
+    - name: foo
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: security/v1alpha1/groupruleset
+  labels:
+    testing.upbound.io/example-name: base
+  name: base
+spec:
+  forProvider:
+    description: Testing Rule Set Security
+    name: test-set-sg
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: security/v1alpha1/groupruleset
+  labels:
+    testing.upbound.io/example-name: relative
+  name: relative
+spec:
+  forProvider:
+    description: Used for attach security policy
+    name: for-relative

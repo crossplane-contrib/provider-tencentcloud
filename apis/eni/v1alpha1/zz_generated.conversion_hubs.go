@@ -11,3 +11,12 @@ func (tr *Eni) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *EniAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IPv4Address) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IPv6Address) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SgAttachment) Hub() {}

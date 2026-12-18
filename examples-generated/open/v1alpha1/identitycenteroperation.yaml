@@ -1,0 +1,11 @@
+apiVersion: open.tencentcloud.crossplane.io/v1alpha1
+kind: IdentityCenterOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: open/v1alpha1/identitycenteroperation
+  labels:
+    testing.upbound.io/example-name: open_identity_center_operation
+  name: open-identity-center-operation
+spec:
+  forProvider:
+    zoneName: test

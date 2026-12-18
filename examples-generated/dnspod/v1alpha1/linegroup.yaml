@@ -1,0 +1,15 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: LineGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/linegroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: example.com
+    lines:
+    - 电信
+    - 移动
+    name: telecom_group

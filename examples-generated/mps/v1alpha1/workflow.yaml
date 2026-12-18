@@ -1,0 +1,62 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Workflow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/workflow
+  labels:
+    testing.upbound.io/example-name: workflow
+  name: workflow
+spec:
+  forProvider:
+    aiAnalysisTask:
+    - definition: 20
+    aiContentReviewTask:
+    - definition: 20
+    aiRecognitionTask:
+    - definition: 20
+    mediaProcessTask:
+    - adaptiveDynamicStreamingTaskSet:
+      - definition: 12
+        outputObjectPath: /out
+        outputStorage:
+        - cosOutputStorage:
+          - bucket: cos-lock-1308919341
+            region: ap-guangzhou
+          type: COS
+        segmentObjectName: /out
+        subStreamObjectName: /out/out/
+      animatedGraphicTaskSet:
+      - definition: 20000
+        endTimeOffset: 0
+        outputObjectPath: /test/
+        outputStorage:
+        - cosOutputStorage:
+          - bucket: cos-lock-1308919341
+            region: ap-guangzhou
+          type: COS
+        startTimeOffset: 0
+      snapshotByTimeOffsetTaskSet:
+      - definition: 10
+        extTimeOffsetSet:
+        - 1s
+        outputObjectPath: /snapshot/
+        outputStorage:
+        - cosOutputStorage:
+          - bucket: cos-lock-1308919341
+            region: ap-guangzhou
+          type: COS
+        timeOffsetSet: []
+    outputDir: /
+    outputStorage:
+    - cosOutputStorage:
+      - bucket: cos-lock-1308919341
+        region: ap-guangzhou
+      type: COS
+    taskPriority: 0
+    trigger:
+    - cosFileUploadTrigger:
+      - bucket: cos-lock-1308919341
+        dir: /
+        region: ap-guangzhou
+      type: CosFileUpload
+    workflowName: tf-workflow

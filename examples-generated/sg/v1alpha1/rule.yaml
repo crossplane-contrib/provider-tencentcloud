@@ -1,0 +1,21 @@
+apiVersion: sg.tencentcloud.crossplane.io/v1alpha1
+kind: Rule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sg/v1alpha1/rule
+  labels:
+    testing.upbound.io/example-name: sg_rule
+  name: sg-rule
+spec:
+  forProvider:
+    data:
+    - description: "1111112"
+      destContent: 0.0.0.0/0
+      destType: net
+      port: -1/-1
+      protocol: ANY
+      ruleAction: accept
+      serviceTemplateId: ppm-l9u5pf1y
+      sourceContent: 0.0.0.0/0
+      sourceType: net
+    enable: 1

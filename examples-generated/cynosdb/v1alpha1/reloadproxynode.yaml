@@ -1,0 +1,12 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ReloadProxyNode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/reloadproxynode
+  labels:
+    testing.upbound.io/example-name: reload_proxy_node
+  name: reload-proxy-node
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-cgd2gpwr
+    proxyGroupId: cynosdbmysql-proxy-8lqtl8pk

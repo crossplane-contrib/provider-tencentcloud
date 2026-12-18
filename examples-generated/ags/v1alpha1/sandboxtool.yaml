@@ -1,0 +1,51 @@
+apiVersion: ags.tencentcloud.crossplane.io/v1alpha1
+kind: SandboxTool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ags/v1alpha1/sandboxtool
+  labels:
+    testing.upbound.io/example-name: custom
+  name: custom
+spec:
+  forProvider:
+    customConfiguration:
+      args:
+      - -port
+      - "8080"
+      command:
+      - /bin/go-httpbin
+      dnsConfig: null
+      env: null
+      image: ccr.ccs.tencentyun.com/test/go-httpbin:v2.16.1
+      imageRegistryType: personal
+      ports:
+      - name: http
+        port: 8080
+        protocol: TCP
+      probe:
+        failureThreshold: 60
+        httpGet:
+          path: /status/200
+          port: 8080
+          scheme: HTTP
+        probePeriodMs: 1000
+        probeTimeoutMs: 1000
+        readyTimeoutMs: 30000
+        successThreshold: 1
+      resources:
+        cpu: "1"
+        memory: 1Gi
+        storage: null
+      securityContext: null
+    defaultTimeout: null
+    description: 'Guoning standard web sandbox: intranet TCR go-httpbin v2.16.1, 1C1Gi,
+      HTTP /status/200:8080'
+    logConfiguration: null
+    networkConfiguration:
+      networkMode: PUBLIC
+      vpcConfig: null
+    persistent: false
+    roleArn: qcs::cam::uin/xxxxxx:roleName/cos-tcr-full-ags
+    storageMounts: null
+    toolName: ${var.tool_name}
+    toolType: custom

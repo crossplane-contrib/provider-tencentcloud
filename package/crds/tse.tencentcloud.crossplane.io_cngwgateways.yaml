@@ -1,0 +1,788 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: cngwgateways.tse.tencentcloud.crossplane.io
+spec:
+  group: tse.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: CngwGateway
+    listKind: CngwGatewayList
+    plural: cngwgateways
+    singular: cngwgateway
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: CngwGateway is the Schema for the CngwGateways API. Provides
+          a resource to create a tse cngw_gateway
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CngwGatewaySpec defines the desired state of CngwGateway
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  description:
+                    description: |-
+                      description information, up to 120 characters.
+                      description information, up to 120 characters.
+                    type: string
+                  enableCls:
+                    description: |-
+                      whether to enable CLS log. Default value: fasle.
+                      whether to enable CLS log. Default value: fasle.
+                    type: boolean
+                  engineRegion:
+                    description: |-
+                      engine region of gateway.
+                      engine region of gateway.
+                    type: string
+                  featureVersion:
+                    description: |-
+                      product version. Reference value: TRIAL, STANDARD(default value), PROFESSIONAL.
+                      product version. Reference value: `TRIAL`, `STANDARD`(default value), `PROFESSIONAL`.
+                    type: string
+                  gatewayVersion:
+                    description: |-
+                      gateway vwersion. Reference value: 2.4.1, 2.5.1.
+                      gateway vwersion. Reference value: `2.4.1`, `2.5.1`.
+                    type: string
+                  ingressClassName:
+                    description: |-
+                      ingress class name.
+                      ingress class name.
+                    type: string
+                  internetConfig:
+                    description: |-
+                      internet configration.
+                      internet configration.
+                    items:
+                      properties:
+                        description:
+                          description: |-
+                            description information, up to 120 characters.
+                            description of clb.
+                          type: string
+                        internetAddressVersion:
+                          description: |-
+                            internet type. Reference value: IPV4(default value), IPV6.
+                            internet type. Reference value: `IPV4`(default value), `IPV6`.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            public network outbound traffic bandwidth,[1,2048]Mbps.
+                            public network bandwidth.
+                          type: number
+                        internetPayMode:
+                          description: |-
+                            trade type of internet. Reference value: BANDWIDTH, TRAFFIC(default value).
+                            trade type of internet. Reference value: `BANDWIDTH`, `TRAFFIC`(default value).
+                          type: string
+                        masterZoneId:
+                          description: |-
+                            primary availability zone.
+                            primary availability zone.
+                          type: string
+                        multiZoneFlag:
+                          description: |-
+                            Whether load balancing has multiple availability zones.
+                            Whether load balancing has multiple availability zones.
+                          type: boolean
+                        slaType:
+                          description: |-
+                            specification type of clb. Default shared type when this parameter is empty. Reference value:- SLA LCU-supported.
+                            specification type of clb. Default shared type when this parameter is empty. Reference value:- SLA LCU-supported.
+                          type: string
+                        slaveZoneId:
+                          description: |-
+                            alternate availability zone.
+                            alternate availability zone.
+                          type: string
+                      type: object
+                    type: array
+                  internetMaxBandwidthOut:
+                    description: |-
+                      public network outbound traffic bandwidth,[1,2048]Mbps.
+                      public network outbound traffic bandwidth,[1,2048]Mbps.
+                    type: number
+                  name:
+                    description: |-
+                      gateway name, supports up to 60 characters.
+                      gateway name, supports up to 60 characters.
+                    type: string
+                  nodeConfig:
+                    description: |-
+                      gateway node configration.
+                      gateway node configration.
+                    items:
+                      properties:
+                        number:
+                          description: |-
+                            node number, 2-50.
+                            node number, 2-50.
+                          type: number
+                        specification:
+                          description: |-
+                            specification, 1c2g|2c4g|4c8g|8c16g.
+                            specification, 1c2g|2c4g|4c8g|8c16g.
+                          type: string
+                      type: object
+                    type: array
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  tradeType:
+                    description: |-
+                      trade type. Reference value: 0: postpaid, 1:Prepaid (Interface does not support the creation of prepaid instances yet).
+                      trade type. Reference value: `0`: postpaid, `1`:Prepaid (Interface does not support the creation of prepaid instances yet).
+                    type: number
+                  type:
+                    description: |-
+                      gateway type,currently only supports kong.
+                      gateway type,currently only supports kong.
+                    type: string
+                  vpcConfig:
+                    description: |-
+                      vpc information.
+                      vpc information.
+                    items:
+                      properties:
+                        subnetId:
+                          description: |-
+                            subnet ID. Assign an IP address to the engine in the VPC subnet. Reference value: subnet-ahde9me9.
+                            subnet ID. Assign an IP address to the engine in the VPC subnet. Reference value: subnet-ahde9me9.
+                          type: string
+                        vpcId:
+                          description: |-
+                            VPC ID. Assign an IP address to the engine in the VPC subnet. Reference value: vpc-conz6aix.
+                            VPC ID. Assign an IP address to the engine in the VPC subnet. Reference value: vpc-conz6aix.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  description:
+                    description: |-
+                      description information, up to 120 characters.
+                      description information, up to 120 characters.
+                    type: string
+                  enableCls:
+                    description: |-
+                      whether to enable CLS log. Default value: fasle.
+                      whether to enable CLS log. Default value: fasle.
+                    type: boolean
+                  engineRegion:
+                    description: |-
+                      engine region of gateway.
+                      engine region of gateway.
+                    type: string
+                  featureVersion:
+                    description: |-
+                      product version. Reference value: TRIAL, STANDARD(default value), PROFESSIONAL.
+                      product version. Reference value: `TRIAL`, `STANDARD`(default value), `PROFESSIONAL`.
+                    type: string
+                  gatewayVersion:
+                    description: |-
+                      gateway vwersion. Reference value: 2.4.1, 2.5.1.
+                      gateway vwersion. Reference value: `2.4.1`, `2.5.1`.
+                    type: string
+                  ingressClassName:
+                    description: |-
+                      ingress class name.
+                      ingress class name.
+                    type: string
+                  internetConfig:
+                    description: |-
+                      internet configration.
+                      internet configration.
+                    items:
+                      properties:
+                        description:
+                          description: |-
+                            description information, up to 120 characters.
+                            description of clb.
+                          type: string
+                        internetAddressVersion:
+                          description: |-
+                            internet type. Reference value: IPV4(default value), IPV6.
+                            internet type. Reference value: `IPV4`(default value), `IPV6`.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            public network outbound traffic bandwidth,[1,2048]Mbps.
+                            public network bandwidth.
+                          type: number
+                        internetPayMode:
+                          description: |-
+                            trade type of internet. Reference value: BANDWIDTH, TRAFFIC(default value).
+                            trade type of internet. Reference value: `BANDWIDTH`, `TRAFFIC`(default value).
+                          type: string
+                        masterZoneId:
+                          description: |-
+                            primary availability zone.
+                            primary availability zone.
+                          type: string
+                        multiZoneFlag:
+                          description: |-
+                            Whether load balancing has multiple availability zones.
+                            Whether load balancing has multiple availability zones.
+                          type: boolean
+                        slaType:
+                          description: |-
+                            specification type of clb. Default shared type when this parameter is empty. Reference value:- SLA LCU-supported.
+                            specification type of clb. Default shared type when this parameter is empty. Reference value:- SLA LCU-supported.
+                          type: string
+                        slaveZoneId:
+                          description: |-
+                            alternate availability zone.
+                            alternate availability zone.
+                          type: string
+                      type: object
+                    type: array
+                  internetMaxBandwidthOut:
+                    description: |-
+                      public network outbound traffic bandwidth,[1,2048]Mbps.
+                      public network outbound traffic bandwidth,[1,2048]Mbps.
+                    type: number
+                  name:
+                    description: |-
+                      gateway name, supports up to 60 characters.
+                      gateway name, supports up to 60 characters.
+                    type: string
+                  nodeConfig:
+                    description: |-
+                      gateway node configration.
+                      gateway node configration.
+                    items:
+                      properties:
+                        number:
+                          description: |-
+                            node number, 2-50.
+                            node number, 2-50.
+                          type: number
+                        specification:
+                          description: |-
+                            specification, 1c2g|2c4g|4c8g|8c16g.
+                            specification, 1c2g|2c4g|4c8g|8c16g.
+                          type: string
+                      type: object
+                    type: array
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  tradeType:
+                    description: |-
+                      trade type. Reference value: 0: postpaid, 1:Prepaid (Interface does not support the creation of prepaid instances yet).
+                      trade type. Reference value: `0`: postpaid, `1`:Prepaid (Interface does not support the creation of prepaid instances yet).
+                    type: number
+                  type:
+                    description: |-
+                      gateway type,currently only supports kong.
+                      gateway type,currently only supports kong.
+                    type: string
+                  vpcConfig:
+                    description: |-
+                      vpc information.
+                      vpc information.
+                    items:
+                      properties:
+                        subnetId:
+                          description: |-
+                            subnet ID. Assign an IP address to the engine in the VPC subnet. Reference value: subnet-ahde9me9.
+                            subnet ID. Assign an IP address to the engine in the VPC subnet. Reference value: subnet-ahde9me9.
+                          type: string
+                        vpcId:
+                          description: |-
+                            VPC ID. Assign an IP address to the engine in the VPC subnet. Reference value: vpc-conz6aix.
+                            VPC ID. Assign an IP address to the engine in the VPC subnet. Reference value: vpc-conz6aix.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.gatewayVersion is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.gatewayVersion)
+                || (has(self.initProvider) && has(self.initProvider.gatewayVersion))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.nodeConfig is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.nodeConfig)
+                || (has(self.initProvider) && has(self.initProvider.nodeConfig))'
+            - message: spec.forProvider.type is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.type)
+                || (has(self.initProvider) && has(self.initProvider.type))'
+            - message: spec.forProvider.vpcConfig is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.vpcConfig)
+                || (has(self.initProvider) && has(self.initProvider.vpcConfig))'
+          status:
+            description: CngwGatewayStatus defines the observed state of CngwGateway.
+            properties:
+              atProvider:
+                properties:
+                  description:
+                    description: |-
+                      description information, up to 120 characters.
+                      description information, up to 120 characters.
+                    type: string
+                  enableCls:
+                    description: |-
+                      whether to enable CLS log. Default value: fasle.
+                      whether to enable CLS log. Default value: fasle.
+                    type: boolean
+                  engineRegion:
+                    description: |-
+                      engine region of gateway.
+                      engine region of gateway.
+                    type: string
+                  featureVersion:
+                    description: |-
+                      product version. Reference value: TRIAL, STANDARD(default value), PROFESSIONAL.
+                      product version. Reference value: `TRIAL`, `STANDARD`(default value), `PROFESSIONAL`.
+                    type: string
+                  gatewayVersion:
+                    description: |-
+                      gateway vwersion. Reference value: 2.4.1, 2.5.1.
+                      gateway vwersion. Reference value: `2.4.1`, `2.5.1`.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  ingressClassName:
+                    description: |-
+                      ingress class name.
+                      ingress class name.
+                    type: string
+                  instancePort:
+                    description: |-
+                      Port information that the instance listens to.
+                      Port information that the instance listens to.
+                    items:
+                      properties:
+                        httpPort:
+                          description: Http port range.
+                          type: string
+                        httpsPort:
+                          description: Https port range.
+                          type: string
+                        tcpPort:
+                          description: Tcp port range.
+                          type: string
+                        udpPort:
+                          description: Udp port range.
+                          type: string
+                      type: object
+                    type: array
+                  internetConfig:
+                    description: |-
+                      internet configration.
+                      internet configration.
+                    items:
+                      properties:
+                        description:
+                          description: |-
+                            description information, up to 120 characters.
+                            description of clb.
+                          type: string
+                        internetAddressVersion:
+                          description: |-
+                            internet type. Reference value: IPV4(default value), IPV6.
+                            internet type. Reference value: `IPV4`(default value), `IPV6`.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            public network outbound traffic bandwidth,[1,2048]Mbps.
+                            public network bandwidth.
+                          type: number
+                        internetPayMode:
+                          description: |-
+                            trade type of internet. Reference value: BANDWIDTH, TRAFFIC(default value).
+                            trade type of internet. Reference value: `BANDWIDTH`, `TRAFFIC`(default value).
+                          type: string
+                        masterZoneId:
+                          description: |-
+                            primary availability zone.
+                            primary availability zone.
+                          type: string
+                        multiZoneFlag:
+                          description: |-
+                            Whether load balancing has multiple availability zones.
+                            Whether load balancing has multiple availability zones.
+                          type: boolean
+                        slaType:
+                          description: |-
+                            specification type of clb. Default shared type when this parameter is empty. Reference value:- SLA LCU-supported.
+                            specification type of clb. Default shared type when this parameter is empty. Reference value:- SLA LCU-supported.
+                          type: string
+                        slaveZoneId:
+                          description: |-
+                            alternate availability zone.
+                            alternate availability zone.
+                          type: string
+                      type: object
+                    type: array
+                  internetMaxBandwidthOut:
+                    description: |-
+                      public network outbound traffic bandwidth,[1,2048]Mbps.
+                      public network outbound traffic bandwidth,[1,2048]Mbps.
+                    type: number
+                  name:
+                    description: |-
+                      gateway name, supports up to 60 characters.
+                      gateway name, supports up to 60 characters.
+                    type: string
+                  nodeConfig:
+                    description: |-
+                      gateway node configration.
+                      gateway node configration.
+                    items:
+                      properties:
+                        number:
+                          description: |-
+                            node number, 2-50.
+                            node number, 2-50.
+                          type: number
+                        specification:
+                          description: |-
+                            specification, 1c2g|2c4g|4c8g|8c16g.
+                            specification, 1c2g|2c4g|4c8g|8c16g.
+                          type: string
+                      type: object
+                    type: array
+                  publicIpAddresses:
+                    description: |-
+                      Public IP address list.
+                      Public IP address list.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  tradeType:
+                    description: |-
+                      trade type. Reference value: 0: postpaid, 1:Prepaid (Interface does not support the creation of prepaid instances yet).
+                      trade type. Reference value: `0`: postpaid, `1`:Prepaid (Interface does not support the creation of prepaid instances yet).
+                    type: number
+                  type:
+                    description: |-
+                      gateway type,currently only supports kong.
+                      gateway type,currently only supports kong.
+                    type: string
+                  vpcConfig:
+                    description: |-
+                      vpc information.
+                      vpc information.
+                    items:
+                      properties:
+                        subnetId:
+                          description: |-
+                            subnet ID. Assign an IP address to the engine in the VPC subnet. Reference value: subnet-ahde9me9.
+                            subnet ID. Assign an IP address to the engine in the VPC subnet. Reference value: subnet-ahde9me9.
+                          type: string
+                        vpcId:
+                          description: |-
+                            VPC ID. Assign an IP address to the engine in the VPC subnet. Reference value: vpc-conz6aix.
+                            VPC ID. Assign an IP address to the engine in the VPC subnet. Reference value: vpc-conz6aix.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

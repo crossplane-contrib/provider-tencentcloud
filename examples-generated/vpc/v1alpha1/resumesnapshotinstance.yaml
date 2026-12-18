@@ -1,0 +1,13 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: ResumeSnapshotInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/resumesnapshotinstance
+  labels:
+    testing.upbound.io/example-name: resume_snapshot_instance
+  name: resume-snapshot-instance
+spec:
+  forProvider:
+    instanceId: ntrgm89v
+    snapshotFileId: ssfile-emtabuwu2z
+    snapshotPolicyId: sspolicy-1t6cobbv

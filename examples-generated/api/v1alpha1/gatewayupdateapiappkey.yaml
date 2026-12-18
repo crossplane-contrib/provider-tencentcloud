@@ -1,0 +1,12 @@
+apiVersion: api.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayUpdateAPIAppKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewayupdateapiappkey
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiAppId: app-krljp4wn
+    apiAppKey: APID6JmG21yRCc03h4z16hlsTqj1wpO3dB3ZQcUP

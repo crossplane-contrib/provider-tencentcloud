@@ -1,0 +1,15 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: GrafanaDNSConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/grafanadnsconfig
+  labels:
+    testing.upbound.io/example-name: grafana_dns_config
+  name: grafana-dns-config
+spec:
+  forProvider:
+    instanceId: grafana-dp2hnnfa
+    nameServers:
+    - 10.1.2.1
+    - 10.1.2.2
+    - 10.1.2.3

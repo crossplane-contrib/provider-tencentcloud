@@ -1,0 +1,15 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: VPCACLRuleOrderConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/vpcaclruleorderconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    groupId: fwmrg-y53zyyg7da
+    ruleIdList:
+    - 946a38ff-cceb-4736-933f-b022de1645ae
+    - 630fee10-13be-4f5a-a929-d4c5348e6e3d
+    - 848c758e-cc95-4ce7-8811-5941a9a4983d

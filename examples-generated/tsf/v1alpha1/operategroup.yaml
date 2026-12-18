@@ -1,0 +1,12 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: OperateGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/operategroup
+  labels:
+    testing.upbound.io/example-name: operate_group
+  name: operate-group
+spec:
+  forProvider:
+    groupId: group-ynd95rea
+    operate: start

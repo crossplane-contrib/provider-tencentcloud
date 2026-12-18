@@ -1,0 +1,22 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: Resource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/resource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: 1
+    cidrBlock: 10.35.20.0/24
+    deployRegion: ap-guangzhou
+    deployZone: ap-guangzhou-6
+    packageBandwidth: 1
+    resourceEdition: standard
+    resourceNode: 50
+    subnetId: subnet-g7jhwhi2
+    timeSpan: 1
+    timeUnit: m
+    vpcCidrBlock: 10.35.0.0/16
+    vpcId: vpc-fmz6l9nz

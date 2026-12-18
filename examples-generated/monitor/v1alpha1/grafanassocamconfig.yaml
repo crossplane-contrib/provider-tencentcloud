@@ -1,0 +1,12 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: GrafanaSsoCamConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/grafanassocamconfig
+  labels:
+    testing.upbound.io/example-name: grafana_sso_cam_config
+  name: grafana-sso-cam-config
+spec:
+  forProvider:
+    enableSsoCamCheck: false
+    instanceId: grafana-dp2hnnfa

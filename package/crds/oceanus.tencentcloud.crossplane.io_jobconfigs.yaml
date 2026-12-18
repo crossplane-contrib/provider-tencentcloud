@@ -1,0 +1,1213 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: jobconfigs.oceanus.tencentcloud.crossplane.io
+spec:
+  group: oceanus.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: JobConfig
+    listKind: JobConfigList
+    plural: jobconfigs
+    singular: jobconfig
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: JobConfig is the Schema for the JobConfigs API. Provides a resource
+          to create a oceanus job_config
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: JobConfigSpec defines the desired state of JobConfig
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  autoRecover:
+                    description: |-
+                      Oceanus platform job recovery switch 1: on -1: off.
+                      Oceanus platform job recovery switch 1: on -1: off.
+                    type: number
+                  clazzLevels:
+                    description: |-
+                      Class log level.
+                      Class log level.
+                    items:
+                      properties:
+                        clazz:
+                          description: |-
+                            Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
+                            Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        level:
+                          description: |-
+                            Log level TRACE, DEBUG, INFO, WARN, ERRORNote: This field may return null, indicating that no valid value can be obtained.
+                            Log level TRACE, DEBUG, INFO, WARN, ERRORNote: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  clsLogsetId:
+                    description: |-
+                      CLS logset ID.
+                      CLS logset ID.
+                    type: string
+                  clsTopicId:
+                    description: |-
+                      CLS log topic ID.
+                      CLS log topic ID.
+                    type: string
+                  cosBucket:
+                    description: |-
+                      COS storage bucket name used by the job.
+                      COS storage bucket name used by the job.
+                    type: string
+                  defaultParallelism:
+                    description: |-
+                      Job default parallelism.
+                      Job default parallelism.
+                    type: number
+                  entrypointClass:
+                    description: |-
+                      Main class.
+                      Main class.
+                    type: string
+                  expertModeConfiguration:
+                    description: |-
+                      Expert mode configuration.
+                      Expert mode configuration.
+                    items:
+                      properties:
+                        jobGraph:
+                          description: |-
+                            Job graphNote: This field may return null, indicating that no valid value can be obtained.
+                            Job graphNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              edges:
+                                description: |-
+                                  Edge set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                  Edge set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    source:
+                                      description: |-
+                                        Starting node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                        Starting node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    target:
+                                      description: |-
+                                        Target node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                        Target node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                  type: object
+                                type: array
+                              nodes:
+                                description: |-
+                                  Point set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                  Point set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    description:
+                                      description: |-
+                                        Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    id:
+                                      description: |-
+                                        Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    name:
+                                      description: |-
+                                        Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    parallelism:
+                                      description: |-
+                                        Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        nodeConfig:
+                          description: |-
+                            Node configurationNote: This field may return null, indicating that no valid value can be obtained.
+                            Node configurationNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              configuration:
+                                description: |-
+                                  Configuration propertiesNote: This field may return null, indicating that no valid value can be obtained.
+                                  Configuration propertiesNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    key:
+                                      description: |-
+                                        System configuration key.
+                                        System configuration key.
+                                      type: string
+                                    value:
+                                      description: |-
+                                        System configuration value.
+                                        System configuration value.
+                                      type: string
+                                  type: object
+                                type: array
+                              id:
+                                description: |-
+                                  Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                  Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                type: number
+                              parallelism:
+                                description: |-
+                                  Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                  Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                type: number
+                              slotSharingGroup:
+                                description: |-
+                                  Slot sharing groupNote: This field may return null, indicating that no valid value can be obtained.
+                                  Slot sharing groupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              stateTtl:
+                                description: |-
+                                  State TTL configuration of the node, separated by semicolonsNote: This field may return null, indicating that no valid value can be obtained.
+                                  State TTL configuration of the node, separated by semicolonsNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        slotSharingGroups:
+                          description: |-
+                            Slot sharing groupsNote: This field may return null, indicating that no valid value can be obtained.
+                            Slot sharing groupsNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              description:
+                                description: |-
+                                  Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                  Description of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              name:
+                                description: |-
+                                  Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                  Name of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              spec:
+                                description: |-
+                                  Specification of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                  Specification of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    cpu:
+                                      description: |-
+                                        Applicable CPUNote: This field may return null, indicating that no valid value can be obtained.
+                                        Applicable CPUNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    heapMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    managedMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    offHeapMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  expertModeOn:
+                    description: |-
+                      Whether to enable expert mode.
+                      Whether to enable expert mode.
+                    type: boolean
+                  jobId:
+                    description: |-
+                      Job ID.
+                      Job ID.
+                    type: string
+                  jobManagerSpec:
+                    description: |-
+                      JobManager specification.
+                      JobManager specification.
+                    type: number
+                  logCollect:
+                    description: |-
+                      Whether to collect job logs.
+                      Whether to collect job logs.
+                    type: boolean
+                  logCollectType:
+                    description: |-
+                      Log collection type 2:CLS; 3:COS.
+                      Log collection type 2:CLS; 3:COS.
+                    type: number
+                  logLevel:
+                    description: |-
+                      Log level.
+                      Log level.
+                    type: string
+                  programArgs:
+                    description: |-
+                      Main class parameters.
+                      Main class parameters.
+                    type: string
+                  properties:
+                    description: |-
+                      System parameters.
+                      System parameters.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            System configuration key.
+                            System configuration key.
+                          type: string
+                        value:
+                          description: |-
+                            System configuration value.
+                            System configuration value.
+                          type: string
+                      type: object
+                    type: array
+                  pythonVersion:
+                    description: |-
+                      Python version used by the pyflink job at runtime.
+                      Python version used by the pyflink job at runtime.
+                    type: string
+                  remark:
+                    description: |-
+                      Remarks.
+                      Remarks.
+                    type: string
+                  resourceRefs:
+                    description: |-
+                      Resource reference array.
+                      Resource reference array.
+                    items:
+                      properties:
+                        resourceId:
+                          description: |-
+                            Resource ID.
+                            Resource ID.
+                          type: string
+                        type:
+                          description: |-
+                            Reference resource type, for example, setting the main resource to 1 represents the jar package where the main class is located.
+                            Reference resource type, for example, setting the main resource to 1 represents the jar package where the main class is located.
+                          type: number
+                        version:
+                          description: |-
+                            Resource version ID, -1 indicates the latest version.
+                            Resource version ID, -1 indicates the latest version.
+                          type: number
+                      type: object
+                    type: array
+                  taskManagerSpec:
+                    description: |-
+                      TaskManager specification.
+                      TaskManager specification.
+                    type: number
+                  workSpaceId:
+                    description: |-
+                      Workspace SerialId.
+                      Workspace SerialId.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  autoRecover:
+                    description: |-
+                      Oceanus platform job recovery switch 1: on -1: off.
+                      Oceanus platform job recovery switch 1: on -1: off.
+                    type: number
+                  clazzLevels:
+                    description: |-
+                      Class log level.
+                      Class log level.
+                    items:
+                      properties:
+                        clazz:
+                          description: |-
+                            Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
+                            Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        level:
+                          description: |-
+                            Log level TRACE, DEBUG, INFO, WARN, ERRORNote: This field may return null, indicating that no valid value can be obtained.
+                            Log level TRACE, DEBUG, INFO, WARN, ERRORNote: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  clsLogsetId:
+                    description: |-
+                      CLS logset ID.
+                      CLS logset ID.
+                    type: string
+                  clsTopicId:
+                    description: |-
+                      CLS log topic ID.
+                      CLS log topic ID.
+                    type: string
+                  cosBucket:
+                    description: |-
+                      COS storage bucket name used by the job.
+                      COS storage bucket name used by the job.
+                    type: string
+                  defaultParallelism:
+                    description: |-
+                      Job default parallelism.
+                      Job default parallelism.
+                    type: number
+                  entrypointClass:
+                    description: |-
+                      Main class.
+                      Main class.
+                    type: string
+                  expertModeConfiguration:
+                    description: |-
+                      Expert mode configuration.
+                      Expert mode configuration.
+                    items:
+                      properties:
+                        jobGraph:
+                          description: |-
+                            Job graphNote: This field may return null, indicating that no valid value can be obtained.
+                            Job graphNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              edges:
+                                description: |-
+                                  Edge set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                  Edge set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    source:
+                                      description: |-
+                                        Starting node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                        Starting node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    target:
+                                      description: |-
+                                        Target node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                        Target node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                  type: object
+                                type: array
+                              nodes:
+                                description: |-
+                                  Point set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                  Point set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    description:
+                                      description: |-
+                                        Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    id:
+                                      description: |-
+                                        Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    name:
+                                      description: |-
+                                        Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    parallelism:
+                                      description: |-
+                                        Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        nodeConfig:
+                          description: |-
+                            Node configurationNote: This field may return null, indicating that no valid value can be obtained.
+                            Node configurationNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              configuration:
+                                description: |-
+                                  Configuration propertiesNote: This field may return null, indicating that no valid value can be obtained.
+                                  Configuration propertiesNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    key:
+                                      description: |-
+                                        System configuration key.
+                                        System configuration key.
+                                      type: string
+                                    value:
+                                      description: |-
+                                        System configuration value.
+                                        System configuration value.
+                                      type: string
+                                  type: object
+                                type: array
+                              id:
+                                description: |-
+                                  Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                  Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                type: number
+                              parallelism:
+                                description: |-
+                                  Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                  Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                type: number
+                              slotSharingGroup:
+                                description: |-
+                                  Slot sharing groupNote: This field may return null, indicating that no valid value can be obtained.
+                                  Slot sharing groupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              stateTtl:
+                                description: |-
+                                  State TTL configuration of the node, separated by semicolonsNote: This field may return null, indicating that no valid value can be obtained.
+                                  State TTL configuration of the node, separated by semicolonsNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        slotSharingGroups:
+                          description: |-
+                            Slot sharing groupsNote: This field may return null, indicating that no valid value can be obtained.
+                            Slot sharing groupsNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              description:
+                                description: |-
+                                  Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                  Description of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              name:
+                                description: |-
+                                  Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                  Name of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              spec:
+                                description: |-
+                                  Specification of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                  Specification of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    cpu:
+                                      description: |-
+                                        Applicable CPUNote: This field may return null, indicating that no valid value can be obtained.
+                                        Applicable CPUNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    heapMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    managedMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    offHeapMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  expertModeOn:
+                    description: |-
+                      Whether to enable expert mode.
+                      Whether to enable expert mode.
+                    type: boolean
+                  jobId:
+                    description: |-
+                      Job ID.
+                      Job ID.
+                    type: string
+                  jobManagerSpec:
+                    description: |-
+                      JobManager specification.
+                      JobManager specification.
+                    type: number
+                  logCollect:
+                    description: |-
+                      Whether to collect job logs.
+                      Whether to collect job logs.
+                    type: boolean
+                  logCollectType:
+                    description: |-
+                      Log collection type 2:CLS; 3:COS.
+                      Log collection type 2:CLS; 3:COS.
+                    type: number
+                  logLevel:
+                    description: |-
+                      Log level.
+                      Log level.
+                    type: string
+                  programArgs:
+                    description: |-
+                      Main class parameters.
+                      Main class parameters.
+                    type: string
+                  properties:
+                    description: |-
+                      System parameters.
+                      System parameters.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            System configuration key.
+                            System configuration key.
+                          type: string
+                        value:
+                          description: |-
+                            System configuration value.
+                            System configuration value.
+                          type: string
+                      type: object
+                    type: array
+                  pythonVersion:
+                    description: |-
+                      Python version used by the pyflink job at runtime.
+                      Python version used by the pyflink job at runtime.
+                    type: string
+                  remark:
+                    description: |-
+                      Remarks.
+                      Remarks.
+                    type: string
+                  resourceRefs:
+                    description: |-
+                      Resource reference array.
+                      Resource reference array.
+                    items:
+                      properties:
+                        resourceId:
+                          description: |-
+                            Resource ID.
+                            Resource ID.
+                          type: string
+                        type:
+                          description: |-
+                            Reference resource type, for example, setting the main resource to 1 represents the jar package where the main class is located.
+                            Reference resource type, for example, setting the main resource to 1 represents the jar package where the main class is located.
+                          type: number
+                        version:
+                          description: |-
+                            Resource version ID, -1 indicates the latest version.
+                            Resource version ID, -1 indicates the latest version.
+                          type: number
+                      type: object
+                    type: array
+                  taskManagerSpec:
+                    description: |-
+                      TaskManager specification.
+                      TaskManager specification.
+                    type: number
+                  workSpaceId:
+                    description: |-
+                      Workspace SerialId.
+                      Workspace SerialId.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.jobId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.jobId)
+                || (has(self.initProvider) && has(self.initProvider.jobId))'
+          status:
+            description: JobConfigStatus defines the observed state of JobConfig.
+            properties:
+              atProvider:
+                properties:
+                  autoRecover:
+                    description: |-
+                      Oceanus platform job recovery switch 1: on -1: off.
+                      Oceanus platform job recovery switch 1: on -1: off.
+                    type: number
+                  clazzLevels:
+                    description: |-
+                      Class log level.
+                      Class log level.
+                    items:
+                      properties:
+                        clazz:
+                          description: |-
+                            Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
+                            Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                        level:
+                          description: |-
+                            Log level TRACE, DEBUG, INFO, WARN, ERRORNote: This field may return null, indicating that no valid value can be obtained.
+                            Log level TRACE, DEBUG, INFO, WARN, ERRORNote: This field may return null, indicating that no valid value can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  clsLogsetId:
+                    description: |-
+                      CLS logset ID.
+                      CLS logset ID.
+                    type: string
+                  clsTopicId:
+                    description: |-
+                      CLS log topic ID.
+                      CLS log topic ID.
+                    type: string
+                  cosBucket:
+                    description: |-
+                      COS storage bucket name used by the job.
+                      COS storage bucket name used by the job.
+                    type: string
+                  defaultParallelism:
+                    description: |-
+                      Job default parallelism.
+                      Job default parallelism.
+                    type: number
+                  entrypointClass:
+                    description: |-
+                      Main class.
+                      Main class.
+                    type: string
+                  expertModeConfiguration:
+                    description: |-
+                      Expert mode configuration.
+                      Expert mode configuration.
+                    items:
+                      properties:
+                        jobGraph:
+                          description: |-
+                            Job graphNote: This field may return null, indicating that no valid value can be obtained.
+                            Job graphNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              edges:
+                                description: |-
+                                  Edge set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                  Edge set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    source:
+                                      description: |-
+                                        Starting node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                        Starting node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    target:
+                                      description: |-
+                                        Target node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                        Target node ID of the edgeNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                  type: object
+                                type: array
+                              nodes:
+                                description: |-
+                                  Point set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                  Point set of the running graphNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    description:
+                                      description: |-
+                                        Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    id:
+                                      description: |-
+                                        Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    name:
+                                      description: |-
+                                        Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    parallelism:
+                                      description: |-
+                                        Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                        Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        nodeConfig:
+                          description: |-
+                            Node configurationNote: This field may return null, indicating that no valid value can be obtained.
+                            Node configurationNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              configuration:
+                                description: |-
+                                  Configuration propertiesNote: This field may return null, indicating that no valid value can be obtained.
+                                  Configuration propertiesNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    key:
+                                      description: |-
+                                        System configuration key.
+                                        System configuration key.
+                                      type: string
+                                    value:
+                                      description: |-
+                                        System configuration value.
+                                        System configuration value.
+                                      type: string
+                                  type: object
+                                type: array
+                              id:
+                                description: |-
+                                  Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                  Node IDNote: This field may return null, indicating that no valid value can be obtained.
+                                type: number
+                              parallelism:
+                                description: |-
+                                  Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                  Node parallelismNote: This field may return null, indicating that no valid value can be obtained.
+                                type: number
+                              slotSharingGroup:
+                                description: |-
+                                  Slot sharing groupNote: This field may return null, indicating that no valid value can be obtained.
+                                  Slot sharing groupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              stateTtl:
+                                description: |-
+                                  State TTL configuration of the node, separated by semicolonsNote: This field may return null, indicating that no valid value can be obtained.
+                                  State TTL configuration of the node, separated by semicolonsNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        slotSharingGroups:
+                          description: |-
+                            Slot sharing groupsNote: This field may return null, indicating that no valid value can be obtained.
+                            Slot sharing groupsNote: This field may return null, indicating that no valid value can be obtained.
+                          items:
+                            properties:
+                              description:
+                                description: |-
+                                  Node descriptionNote: This field may return null, indicating that no valid value can be obtained.
+                                  Description of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              name:
+                                description: |-
+                                  Node nameNote: This field may return null, indicating that no valid value can be obtained.
+                                  Name of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                type: string
+                              spec:
+                                description: |-
+                                  Specification of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                  Specification of the SlotSharingGroupNote: This field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    cpu:
+                                      description: |-
+                                        Applicable CPUNote: This field may return null, indicating that no valid value can be obtained.
+                                        Applicable CPUNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: number
+                                    heapMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    managedMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                    offHeapMemory:
+                                      description: |-
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                        Default is b, supporting units are b, kb, mb, gbNote: This field may return null, indicating that no valid value can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  expertModeOn:
+                    description: |-
+                      Whether to enable expert mode.
+                      Whether to enable expert mode.
+                    type: boolean
+                  id:
+                    description: 'Node IDNote: This field may return null, indicating
+                      that no valid value can be obtained.'
+                    type: string
+                  jobId:
+                    description: |-
+                      Job ID.
+                      Job ID.
+                    type: string
+                  jobManagerSpec:
+                    description: |-
+                      JobManager specification.
+                      JobManager specification.
+                    type: number
+                  logCollect:
+                    description: |-
+                      Whether to collect job logs.
+                      Whether to collect job logs.
+                    type: boolean
+                  logCollectType:
+                    description: |-
+                      Log collection type 2:CLS; 3:COS.
+                      Log collection type 2:CLS; 3:COS.
+                    type: number
+                  logLevel:
+                    description: |-
+                      Log level.
+                      Log level.
+                    type: string
+                  programArgs:
+                    description: |-
+                      Main class parameters.
+                      Main class parameters.
+                    type: string
+                  properties:
+                    description: |-
+                      System parameters.
+                      System parameters.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            System configuration key.
+                            System configuration key.
+                          type: string
+                        value:
+                          description: |-
+                            System configuration value.
+                            System configuration value.
+                          type: string
+                      type: object
+                    type: array
+                  pythonVersion:
+                    description: |-
+                      Python version used by the pyflink job at runtime.
+                      Python version used by the pyflink job at runtime.
+                    type: string
+                  remark:
+                    description: |-
+                      Remarks.
+                      Remarks.
+                    type: string
+                  resourceRefs:
+                    description: |-
+                      Resource reference array.
+                      Resource reference array.
+                    items:
+                      properties:
+                        resourceId:
+                          description: |-
+                            Resource ID.
+                            Resource ID.
+                          type: string
+                        type:
+                          description: |-
+                            Reference resource type, for example, setting the main resource to 1 represents the jar package where the main class is located.
+                            Reference resource type, for example, setting the main resource to 1 represents the jar package where the main class is located.
+                          type: number
+                        version:
+                          description: |-
+                            Resource version ID, -1 indicates the latest version.
+                            Resource version ID, -1 indicates the latest version.
+                          type: number
+                      type: object
+                    type: array
+                  taskManagerSpec:
+                    description: |-
+                      TaskManager specification.
+                      TaskManager specification.
+                    type: number
+                  workSpaceId:
+                    description: |-
+                      Workspace SerialId.
+                      Workspace SerialId.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

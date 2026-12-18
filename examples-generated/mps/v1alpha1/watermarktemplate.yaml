@@ -1,0 +1,20 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: WatermarkTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/watermarktemplate
+  labels:
+    testing.upbound.io/example-name: watermark_template
+  name: watermark-template
+spec:
+  forProvider:
+    coordinateOrigin: TopLeft
+    imageTemplate:
+    - height: 17px
+      imageContent: ${filebase64("./logo.png")}
+      repeatType: repeat
+      width: 12px
+    name: xZxasd
+    type: image
+    xPos: 12%
+    yPos: 21%

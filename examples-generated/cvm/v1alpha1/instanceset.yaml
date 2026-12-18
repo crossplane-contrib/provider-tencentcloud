@@ -8,7 +8,7 @@ metadata:
   name: my-awesome-app
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.my_favorite_zones.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.my_favorite_zones.zones.0.name}
     hostname: user
     imageId: ${data.tencentcloud_images.my_favorite_image.images.0.image_id}
     instanceCount: 10
@@ -40,7 +40,7 @@ metadata:
   name: app
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.my_favorite_zones.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.my_favorite_zones.zones.0.name}
     cidrBlock: 10.0.1.0/24
     name: awesome_app_subnet
     vpcIdSelector:

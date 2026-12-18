@@ -1,0 +1,11 @@
+apiVersion: accept.tencentcloud.crossplane.io/v1alpha1
+kind: JoinShareUnitInvitationOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: accept/v1alpha1/joinshareunitinvitationoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    unitId: shareUnit-xhreo**2p

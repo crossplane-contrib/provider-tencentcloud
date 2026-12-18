@@ -1,0 +1,37 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityAPIResource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securityapiresource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiResources:
+    - apiServiceIds:
+      - ${tencentcloud_teo_security_api_service.example.api_services[0].id}
+      methods:
+      - GET
+      - POST
+      name: tf-example
+      path: /api/v1/orders
+      requestConstraint: ${http.request.body.form['operationType']} in ['query', 'create']
+    zoneId: zone-3fkff38fyw8s
+
+---
+
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityAPIService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securityapiresource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiServices:
+    - basePath: /api/v1
+      name: tf-example
+    zoneId: zone-3fkff38fyw8s

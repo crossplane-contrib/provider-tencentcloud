@@ -1,0 +1,14 @@
+apiVersion: cbs.tencentcloud.crossplane.io/v1alpha1
+kind: SnapshotSharePermission
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cbs/v1alpha1/snapshotsharepermission
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountIds:
+    - 10002320****
+    - 10002277****
+    snapshotId: snap-cs5kj0j8

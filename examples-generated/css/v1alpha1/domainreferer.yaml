@@ -1,0 +1,15 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: DomainReferer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/domainreferer
+  labels:
+    testing.upbound.io/example-name: domain_referer
+  name: domain-referer
+spec:
+  forProvider:
+    allowEmpty: 1
+    domainName: test122.jingxhu.top
+    enable: 0
+    rules: example.com
+    type: 1

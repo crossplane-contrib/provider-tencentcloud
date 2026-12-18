@@ -48,7 +48,7 @@ type TemplateContentParameters struct {
 	Text *string `json:"text,omitempty" tf:"text,omitempty"`
 }
 
-type TemplateInitParameters struct {
+type TemplateInitParameters_2 struct {
 
 	// Sms Template Content.
 	// Sms Template Content.
@@ -59,7 +59,7 @@ type TemplateInitParameters struct {
 	TemplateName *string `json:"templateName,omitempty" tf:"template_name,omitempty"`
 }
 
-type TemplateObservation struct {
+type TemplateObservation_2 struct {
 
 	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -73,7 +73,7 @@ type TemplateObservation struct {
 	TemplateName *string `json:"templateName,omitempty" tf:"template_name,omitempty"`
 }
 
-type TemplateParameters struct {
+type TemplateParameters_2 struct {
 
 	// Sms Template Content.
 	// Sms Template Content.
@@ -89,7 +89,7 @@ type TemplateParameters struct {
 // TemplateSpec defines the desired state of Template
 type TemplateSpec struct {
 	v1.ResourceSpec `json:",inline"`
-	ForProvider     TemplateParameters `json:"forProvider"`
+	ForProvider     TemplateParameters_2 `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -100,13 +100,13 @@ type TemplateSpec struct {
 	// required on creation, but we do not desire to update them after creation,
 	// for example because of an external controller is managing them, like an
 	// autoscaler.
-	InitProvider TemplateInitParameters `json:"initProvider,omitempty"`
+	InitProvider TemplateInitParameters_2 `json:"initProvider,omitempty"`
 }
 
 // TemplateStatus defines the observed state of Template.
 type TemplateStatus struct {
 	v1.ResourceStatus `json:",inline"`
-	AtProvider        TemplateObservation `json:"atProvider,omitempty"`
+	AtProvider        TemplateObservation_2 `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

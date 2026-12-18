@@ -1,0 +1,15 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaPicProcessTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediapicprocesstemplate
+  labels:
+    testing.upbound.io/example-name: media_pic_process_template
+  name: media-pic-process-template
+spec:
+  forProvider:
+    bucket: terraform-ci-xxxxxx
+    name: pic_process_template
+    picProcess:
+    - isPicInfo: "true"
+      processRule: imageMogr2/rotate/90

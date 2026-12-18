@@ -1,0 +1,33 @@
+apiVersion: cdc.tencentcloud.crossplane.io/v1alpha1
+kind: DedicatedCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdc/v1alpha1/dedicatedcluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: desc.
+    name: tf-example
+    siteId: ${tencentcloud_cdc_site.example.id}
+    zone: ap-guangzhou-6
+
+---
+
+apiVersion: cdc.tencentcloud.crossplane.io/v1alpha1
+kind: Site
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdc/v1alpha1/dedicatedcluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addressLine: Tencent Building
+    city: Guangzhou
+    country: China
+    description: desc.
+    name: tf-example
+    province: Guangdong Province

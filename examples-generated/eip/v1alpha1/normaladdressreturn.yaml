@@ -1,0 +1,12 @@
+apiVersion: eip.tencentcloud.crossplane.io/v1alpha1
+kind: NormalAddressReturn
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eip/v1alpha1/normaladdressreturn
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addressIps:
+    - 172.16.17.32

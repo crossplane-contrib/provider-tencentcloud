@@ -1,0 +1,17 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ReadOnlyInstanceExclusiveAccess
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/readonlyinstanceexclusiveaccess
+  labels:
+    testing.upbound.io/example-name: read_only_instance_exclusive_access
+  name: read-only-instance-exclusive-access
+spec:
+  forProvider:
+    clusterId: ${var.cynosdb_cluster_id}
+    instanceId: ${var.cynosdb_cluster_instance_id}
+    port: 1234
+    securityGroupIds:
+    - ${var.cynosdb_cluster_security_group_id}
+    subnetId: ${local.subnet_id}
+    vpcId: ${local.vpc_id}

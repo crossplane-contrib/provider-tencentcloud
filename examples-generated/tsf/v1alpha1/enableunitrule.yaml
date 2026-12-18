@@ -1,0 +1,12 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: EnableUnitRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/enableunitrule
+  labels:
+    testing.upbound.io/example-name: enable_unit_rule
+  name: enable-unit-rule
+spec:
+  forProvider:
+    ruleId: unit-rl-is9m4nxz
+    switch: enabled
