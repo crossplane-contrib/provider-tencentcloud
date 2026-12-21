@@ -1,0 +1,14 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: AuthorizeDataSource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/authorizedatasource
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authProjectIds:
+    - "1857740139240632320"
+    - "1857740139240632318"
+    dataSourceId: "116203"

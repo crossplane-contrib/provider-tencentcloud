@@ -1,0 +1,11 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncCheckJobOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/synccheckjoboperation
+  labels:
+    testing.upbound.io/example-name: sync_check_job_operation
+  name: sync-check-job-operation
+spec:
+  forProvider:
+    jobId: ""

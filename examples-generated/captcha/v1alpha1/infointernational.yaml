@@ -1,0 +1,20 @@
+apiVersion: captcha.tencentcloud.crossplane.io/v1alpha1
+kind: InfoInternational
+metadata:
+  annotations:
+    meta.upbound.io/example-id: captcha/v1alpha1/infointernational
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    appName: tf-example
+    channelInfo: web
+    checkAppidSwitch: 1
+    checkBoxStyle: "2"
+    checkIvSwitch: 1
+    defendMode: block
+    disableInvisibleSwitch: "0"
+    userSetCapType: "2"
+    verifyDomain: example.com
+    verifyRank: "1"

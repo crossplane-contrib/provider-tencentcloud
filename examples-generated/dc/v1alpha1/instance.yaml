@@ -1,0 +1,14 @@
+apiVersion: dc.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dc/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessPointId: ap-shenzhen-b-ft
+    directConnectName: tf-example
+    lineOperator: In-houseWiring
+    portType: 10GBase-LR

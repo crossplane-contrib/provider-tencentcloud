@@ -1,0 +1,27 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: RemoteWriteTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/remotewritetask
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authInfo:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      username: root
+    authType: 1
+    enable: 1
+    hasServicesLog: 2
+    instanceId: prom-qha7cws8
+    name: tf-example
+    netType: 1
+    remoteWriteUrl: http://172.0.0.10:9090/api/v1/prom/write
+    target: TencentCloud_Prometheus
+    topicId: 3f5cc19d-f601-48b6-9671-9019b7b09bd0
+    virtualGatewayType: 1025
+    vpcId: vpc-mkegckdp

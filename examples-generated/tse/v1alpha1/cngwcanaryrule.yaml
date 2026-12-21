@@ -1,0 +1,60 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwCanaryRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwcanaryrule
+  labels:
+    testing.upbound.io/example-name: cngw_canary_rule
+  name: cngw-canary-rule
+spec:
+  forProvider:
+    canaryRule:
+    - balancedServiceList:
+      - percent: 100
+        serviceId: ${tencentcloud_tse_cngw_service.cngw_service.service_id}
+        serviceName: terraform-test
+      conditionList:
+      - key: test
+        operator: eq
+        type: query
+        value: "1"
+      enabled: true
+      priority: 100
+    gatewayId: ${tencentcloud_tse_cngw_service.cngw_service.gateway_id}
+    serviceId: ${tencentcloud_tse_cngw_service.cngw_service.service_id}
+    tags:
+      created: terraform
+
+---
+
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: CngwService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/cngwcanaryrule
+  labels:
+    testing.upbound.io/example-name: cngw_service
+  name: cngw-service
+spec:
+  forProvider:
+    gatewayId: gateway-ddbb709b
+    name: terraform-test
+    path: /test
+    protocol: http
+    retries: 5
+    tags:
+      created: terraform
+    timeout: 6000
+    upstreamInfo:
+    - algorithm: round-robin
+      autoScalingCvmPort: 80
+      autoScalingGroupId: asg-519acdug
+      autoScalingHookStatus: Normal
+      autoScalingTatCmdStatus: Normal
+      port: 0
+      slowStart: 20
+      targets:
+      - host: 192.168.0.1
+        port: 80
+        weight: 100
+    upstreamType: IPList

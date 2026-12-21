@@ -1,0 +1,10 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: OpenServiceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/openserviceoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider: {}

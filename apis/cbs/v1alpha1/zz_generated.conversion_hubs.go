@@ -7,6 +7,15 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *CopySnapshotCrossRegion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DiskBackup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DiskBackupRollbackOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Snapshot) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -16,6 +25,9 @@ func (tr *SnapshotPolicy) Hub() {}
 func (tr *SnapshotPolicyAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *SnapshotSharePermission) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Storage) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -23,3 +35,6 @@ func (tr *StorageAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *StorageSet) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StorageSetAttachment) Hub() {}

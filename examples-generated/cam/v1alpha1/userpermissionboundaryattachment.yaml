@@ -1,0 +1,12 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: UserPermissionBoundaryAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/userpermissionboundaryattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    policyId: 234290251
+    targetUin: 100037718101

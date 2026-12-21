@@ -1,0 +1,15 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Script
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/script
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bucketName: wedata-demo-1257305158
+    fileExtensionType: sql
+    filePath: /datastudio/project/tf_example.sql
+    projectId: "1470575647377821696"
+    region: ap-guangzhou

@@ -1,0 +1,25 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: CompareTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/comparetask
+  labels:
+    testing.upbound.io/example-name: compare_task
+  name: compare-task
+spec:
+  forProvider:
+    jobId: ""
+    objectMode: ""
+    objects:
+    - objectItems:
+      - dbMode: ""
+        dbName: ""
+        schemaName: ""
+        tableMode: ""
+        tables:
+        - tableName: ""
+        viewMode: ""
+        views:
+        - viewName: ""
+      objectMode: ""
+    taskName: ""

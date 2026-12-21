@@ -13,6 +13,41 @@ import (
 	v1 "github.com/crossplane/crossplane-runtime/apis/common/v1"
 )
 
+type AgentsExternalLabelsInitParameters struct {
+
+	// Indicator name.
+	// Indicator name.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Index value.
+	// Index value.
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
+}
+
+type AgentsExternalLabelsObservation struct {
+
+	// Indicator name.
+	// Indicator name.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Index value.
+	// Index value.
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
+}
+
+type AgentsExternalLabelsParameters struct {
+
+	// Indicator name.
+	// Indicator name.
+	// +kubebuilder:validation:Optional
+	Name *string `json:"name" tf:"name,omitempty"`
+
+	// Index value.
+	// Index value.
+	// +kubebuilder:validation:Optional
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
+}
+
 type AgentsInitParameters struct {
 
 	// An id identify the cluster, like cls-xxxxxx.
@@ -29,7 +64,7 @@ type AgentsInitParameters struct {
 
 	// All metrics collected by the cluster will carry these labels.
 	// All metrics collected by the cluster will carry these labels.
-	ExternalLabels []ExternalLabelsInitParameters `json:"externalLabels,omitempty" tf:"external_labels,omitempty"`
+	ExternalLabels []AgentsExternalLabelsInitParameters `json:"externalLabels,omitempty" tf:"external_labels,omitempty"`
 
 	// Pod configuration for components deployed in the cluster.
 	// Pod configuration for components deployed in the cluster.
@@ -58,7 +93,7 @@ type AgentsObservation struct {
 	// An id identify the cluster, like `cls-xxxxxx`.
 	ClusterID *string `json:"clusterId,omitempty" tf:"cluster_id,omitempty"`
 
-	// Indicator name.
+	// the name of the cluster.
 	// the name of the cluster.
 	ClusterName *string `json:"clusterName,omitempty" tf:"cluster_name,omitempty"`
 
@@ -72,7 +107,7 @@ type AgentsObservation struct {
 
 	// All metrics collected by the cluster will carry these labels.
 	// All metrics collected by the cluster will carry these labels.
-	ExternalLabels []ExternalLabelsObservation `json:"externalLabels,omitempty" tf:"external_labels,omitempty"`
+	ExternalLabels []AgentsExternalLabelsObservation `json:"externalLabels,omitempty" tf:"external_labels,omitempty"`
 
 	// Pod configuration for components deployed in the cluster.
 	// Pod configuration for components deployed in the cluster.
@@ -94,6 +129,7 @@ type AgentsObservation struct {
 	// Limitation of region.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
+	// agent state, normal, abnormal.
 	// agent state, `normal`, `abnormal`.
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
@@ -118,7 +154,7 @@ type AgentsParameters struct {
 	// All metrics collected by the cluster will carry these labels.
 	// All metrics collected by the cluster will carry these labels.
 	// +kubebuilder:validation:Optional
-	ExternalLabels []ExternalLabelsParameters `json:"externalLabels,omitempty" tf:"external_labels,omitempty"`
+	ExternalLabels []AgentsExternalLabelsParameters `json:"externalLabels,omitempty" tf:"external_labels,omitempty"`
 
 	// Pod configuration for components deployed in the cluster.
 	// Pod configuration for components deployed in the cluster.
@@ -144,41 +180,6 @@ type AgentsParameters struct {
 	// Limitation of region.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region" tf:"region,omitempty"`
-}
-
-type ExternalLabelsInitParameters struct {
-
-	// Indicator name.
-	// Indicator name.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// Index value.
-	// Index value.
-	Value *string `json:"value,omitempty" tf:"value,omitempty"`
-}
-
-type ExternalLabelsObservation struct {
-
-	// Indicator name.
-	// Indicator name.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// Index value.
-	// Index value.
-	Value *string `json:"value,omitempty" tf:"value,omitempty"`
-}
-
-type ExternalLabelsParameters struct {
-
-	// Indicator name.
-	// Indicator name.
-	// +kubebuilder:validation:Optional
-	Name *string `json:"name" tf:"name,omitempty"`
-
-	// Index value.
-	// Index value.
-	// +kubebuilder:validation:Optional
-	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type InClusterPodConfigInitParameters struct {

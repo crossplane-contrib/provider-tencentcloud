@@ -1,0 +1,13 @@
+apiVersion: cdwpg.tencentcloud.crossplane.io/v1alpha1
+kind: RestartInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwpg/v1alpha1/restartinstance
+  labels:
+    testing.upbound.io/example-name: cdwpg_restart_instance
+  name: cdwpg-restart-instance
+spec:
+  forProvider:
+    instanceId: cdwpg-zpiemnyd
+    nodeTypes:
+    - gtm

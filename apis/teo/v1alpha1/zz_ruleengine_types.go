@@ -48,53 +48,6 @@ type ActionsCodeActionParameters struct {
 	Parameters []CodeActionParametersParameters `json:"parameters" tf:"parameters,omitempty"`
 }
 
-type ActionsInitParameters struct {
-
-	// Feature operation with a status code. Features of this type include:
-	// Feature operation with a status code. Features of this type include:
-	// - `ErrorPage`: Custom error page.
-	// - `StatusCodeCache`: Status code cache TTL.
-	// Note: This field may return null, indicating that no valid values can be obtained.
-	CodeAction []CodeActionInitParameters `json:"codeAction,omitempty" tf:"code_action,omitempty"`
-
-	// Common operation. Values:
-	// Common operation. Values:
-	// - `AccessUrlRedirect`: Access URL rewrite.
-	// - `UpstreamUrlRedirect`: Origin-pull URL rewrite.
-	// - `QUIC`: QUIC.
-	// - `WebSocket`: WebSocket.
-	// - `VideoSeek`: Video dragging.
-	// - `Authentication`: Token authentication.
-	// - `CacheKey`: Custom cache key.
-	// - `Cache`: Node cache TTL.
-	// - `MaxAge`: Browser cache TTL.
-	// - `OfflineCache`: Offline cache.
-	// - `SmartRouting`: Smart acceleration.
-	// - `RangeOriginPull`: Range GETs.
-	// - `UpstreamHttp2`: HTTP/2 forwarding.
-	// - `HostHeader`: Host header rewrite.
-	// - `ForceRedirect`: Force HTTPS.
-	// - `OriginPullProtocol`: Origin-pull HTTPS.
-	// - `CachePrefresh`: Cache prefresh.
-	// - `Compression`: Smart compression.
-	// - `Hsts`.
-	// - `ClientIpHeader`.
-	// - `SslTlsSecureConf`.
-	// - `OcspStapling`.
-	// - `Http2`: HTTP/2 access.
-	// - `UpstreamFollowRedirect`: Follow origin redirect.
-	// - `Origin`: Origin.
-	// Note: This field may return `null`, indicating that no valid value can be obtained.
-	NormalAction []NormalActionInitParameters `json:"normalAction,omitempty" tf:"normal_action,omitempty"`
-
-	// Feature operation with a request/response header. Features of this type include:
-	// Feature operation with a request/response header. Features of this type include:
-	// - `RequestHeader`: HTTP request header modification.
-	// - `ResponseHeader`: HTTP response header modification.
-	// Note: This field may return null, indicating that no valid values can be obtained.
-	RewriteAction []RewriteActionInitParameters `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
-}
-
 type ActionsNormalActionInitParameters struct {
 
 	// Feature name. You can call the DescribeRulesSetting API to view the requirements for entering the feature name.
@@ -166,103 +119,6 @@ type ActionsNormalActionParametersParameters struct {
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Values []*string `json:"values" tf:"values,omitempty"`
-}
-
-type ActionsObservation struct {
-
-	// Feature operation with a status code. Features of this type include:
-	// Feature operation with a status code. Features of this type include:
-	// - `ErrorPage`: Custom error page.
-	// - `StatusCodeCache`: Status code cache TTL.
-	// Note: This field may return null, indicating that no valid values can be obtained.
-	CodeAction []CodeActionObservation `json:"codeAction,omitempty" tf:"code_action,omitempty"`
-
-	// Common operation. Values:
-	// Common operation. Values:
-	// - `AccessUrlRedirect`: Access URL rewrite.
-	// - `UpstreamUrlRedirect`: Origin-pull URL rewrite.
-	// - `QUIC`: QUIC.
-	// - `WebSocket`: WebSocket.
-	// - `VideoSeek`: Video dragging.
-	// - `Authentication`: Token authentication.
-	// - `CacheKey`: Custom cache key.
-	// - `Cache`: Node cache TTL.
-	// - `MaxAge`: Browser cache TTL.
-	// - `OfflineCache`: Offline cache.
-	// - `SmartRouting`: Smart acceleration.
-	// - `RangeOriginPull`: Range GETs.
-	// - `UpstreamHttp2`: HTTP/2 forwarding.
-	// - `HostHeader`: Host header rewrite.
-	// - `ForceRedirect`: Force HTTPS.
-	// - `OriginPullProtocol`: Origin-pull HTTPS.
-	// - `CachePrefresh`: Cache prefresh.
-	// - `Compression`: Smart compression.
-	// - `Hsts`.
-	// - `ClientIpHeader`.
-	// - `SslTlsSecureConf`.
-	// - `OcspStapling`.
-	// - `Http2`: HTTP/2 access.
-	// - `UpstreamFollowRedirect`: Follow origin redirect.
-	// - `Origin`: Origin.
-	// Note: This field may return `null`, indicating that no valid value can be obtained.
-	NormalAction []NormalActionObservation `json:"normalAction,omitempty" tf:"normal_action,omitempty"`
-
-	// Feature operation with a request/response header. Features of this type include:
-	// Feature operation with a request/response header. Features of this type include:
-	// - `RequestHeader`: HTTP request header modification.
-	// - `ResponseHeader`: HTTP response header modification.
-	// Note: This field may return null, indicating that no valid values can be obtained.
-	RewriteAction []RewriteActionObservation `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
-}
-
-type ActionsParameters struct {
-
-	// Feature operation with a status code. Features of this type include:
-	// Feature operation with a status code. Features of this type include:
-	// - `ErrorPage`: Custom error page.
-	// - `StatusCodeCache`: Status code cache TTL.
-	// Note: This field may return null, indicating that no valid values can be obtained.
-	// +kubebuilder:validation:Optional
-	CodeAction []CodeActionParameters `json:"codeAction,omitempty" tf:"code_action,omitempty"`
-
-	// Common operation. Values:
-	// Common operation. Values:
-	// - `AccessUrlRedirect`: Access URL rewrite.
-	// - `UpstreamUrlRedirect`: Origin-pull URL rewrite.
-	// - `QUIC`: QUIC.
-	// - `WebSocket`: WebSocket.
-	// - `VideoSeek`: Video dragging.
-	// - `Authentication`: Token authentication.
-	// - `CacheKey`: Custom cache key.
-	// - `Cache`: Node cache TTL.
-	// - `MaxAge`: Browser cache TTL.
-	// - `OfflineCache`: Offline cache.
-	// - `SmartRouting`: Smart acceleration.
-	// - `RangeOriginPull`: Range GETs.
-	// - `UpstreamHttp2`: HTTP/2 forwarding.
-	// - `HostHeader`: Host header rewrite.
-	// - `ForceRedirect`: Force HTTPS.
-	// - `OriginPullProtocol`: Origin-pull HTTPS.
-	// - `CachePrefresh`: Cache prefresh.
-	// - `Compression`: Smart compression.
-	// - `Hsts`.
-	// - `ClientIpHeader`.
-	// - `SslTlsSecureConf`.
-	// - `OcspStapling`.
-	// - `Http2`: HTTP/2 access.
-	// - `UpstreamFollowRedirect`: Follow origin redirect.
-	// - `Origin`: Origin.
-	// Note: This field may return `null`, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	NormalAction []NormalActionParameters `json:"normalAction,omitempty" tf:"normal_action,omitempty"`
-
-	// Feature operation with a request/response header. Features of this type include:
-	// Feature operation with a request/response header. Features of this type include:
-	// - `RequestHeader`: HTTP request header modification.
-	// - `ResponseHeader`: HTTP response header modification.
-	// Note: This field may return null, indicating that no valid values can be obtained.
-	// +kubebuilder:validation:Optional
-	RewriteAction []RewriteActionParameters `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
 }
 
 type ActionsRewriteActionInitParameters struct {
@@ -990,7 +846,7 @@ type RuleEngineInitParameters struct {
 
 	// Rule items list.
 	// Rule items list.
-	Rules []RulesInitParameters `json:"rules,omitempty" tf:"rules,omitempty"`
+	Rules []RuleEngineRulesInitParameters `json:"rules,omitempty" tf:"rules,omitempty"`
 
 	// Rule status. Values:
 	// Rule status. Values:
@@ -1036,7 +892,7 @@ type RuleEngineObservation struct {
 
 	// Rule items list.
 	// Rule items list.
-	Rules []RulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
+	Rules []RuleEngineRulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
 
 	// Rule status. Values:
 	// Rule status. Values:
@@ -1064,7 +920,7 @@ type RuleEngineParameters struct {
 	// Rule items list.
 	// Rule items list.
 	// +kubebuilder:validation:Optional
-	Rules []RulesParameters `json:"rules,omitempty" tf:"rules,omitempty"`
+	Rules []RuleEngineRulesParameters `json:"rules,omitempty" tf:"rules,omitempty"`
 
 	// Rule status. Values:
 	// Rule status. Values:
@@ -1094,7 +950,262 @@ type RuleEngineParameters struct {
 	ZoneIDSelector *v1.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
+type RuleEngineRulesInitParameters struct {
+
+	// The feature to be executed.
+	// Feature to be executed.
+	Actions []RulesActionsInitParameters `json:"actions,omitempty" tf:"actions,omitempty"`
+
+	// The condition that determines if a feature should run.
+	// Note: If any condition in the array is met, the feature will run.
+	// OR Conditions list of the rule. Rule would be triggered if any of the condition is true.
+	Or []OrInitParameters `json:"or,omitempty" tf:"or,omitempty"`
+
+	// The nested rule.
+	// The nested rule.
+	SubRules []RulesSubRulesInitParameters `json:"subRules,omitempty" tf:"sub_rules,omitempty"`
+}
+
+type RuleEngineRulesObservation struct {
+
+	// The feature to be executed.
+	// Feature to be executed.
+	Actions []RulesActionsObservation `json:"actions,omitempty" tf:"actions,omitempty"`
+
+	// The condition that determines if a feature should run.
+	// Note: If any condition in the array is met, the feature will run.
+	// OR Conditions list of the rule. Rule would be triggered if any of the condition is true.
+	Or []OrObservation `json:"or,omitempty" tf:"or,omitempty"`
+
+	// The nested rule.
+	// The nested rule.
+	SubRules []RulesSubRulesObservation `json:"subRules,omitempty" tf:"sub_rules,omitempty"`
+}
+
+type RuleEngineRulesParameters struct {
+
+	// The feature to be executed.
+	// Feature to be executed.
+	// +kubebuilder:validation:Optional
+	Actions []RulesActionsParameters `json:"actions,omitempty" tf:"actions,omitempty"`
+
+	// The condition that determines if a feature should run.
+	// Note: If any condition in the array is met, the feature will run.
+	// OR Conditions list of the rule. Rule would be triggered if any of the condition is true.
+	// +kubebuilder:validation:Optional
+	Or []OrParameters `json:"or" tf:"or,omitempty"`
+
+	// The nested rule.
+	// The nested rule.
+	// +kubebuilder:validation:Optional
+	SubRules []RulesSubRulesParameters `json:"subRules,omitempty" tf:"sub_rules,omitempty"`
+}
+
 type RulesActionsInitParameters struct {
+
+	// Feature operation with a status code. Features of this type include:
+	// Feature operation with a status code. Features of this type include:
+	// - `ErrorPage`: Custom error page.
+	// - `StatusCodeCache`: Status code cache TTL.
+	// Note: This field may return null, indicating that no valid values can be obtained.
+	CodeAction []CodeActionInitParameters `json:"codeAction,omitempty" tf:"code_action,omitempty"`
+
+	// Common operation. Values:
+	// Common operation. Values:
+	// - `AccessUrlRedirect`: Access URL rewrite.
+	// - `UpstreamUrlRedirect`: Origin-pull URL rewrite.
+	// - `QUIC`: QUIC.
+	// - `WebSocket`: WebSocket.
+	// - `VideoSeek`: Video dragging.
+	// - `Authentication`: Token authentication.
+	// - `CacheKey`: Custom cache key.
+	// - `Cache`: Node cache TTL.
+	// - `MaxAge`: Browser cache TTL.
+	// - `OfflineCache`: Offline cache.
+	// - `SmartRouting`: Smart acceleration.
+	// - `RangeOriginPull`: Range GETs.
+	// - `UpstreamHttp2`: HTTP/2 forwarding.
+	// - `HostHeader`: Host header rewrite.
+	// - `ForceRedirect`: Force HTTPS.
+	// - `OriginPullProtocol`: Origin-pull HTTPS.
+	// - `CachePrefresh`: Cache prefresh.
+	// - `Compression`: Smart compression.
+	// - `Hsts`.
+	// - `ClientIpHeader`.
+	// - `SslTlsSecureConf`.
+	// - `OcspStapling`.
+	// - `Http2`: HTTP/2 access.
+	// - `UpstreamFollowRedirect`: Follow origin redirect.
+	// - `Origin`: Origin.
+	// Note: This field may return `null`, indicating that no valid value can be obtained.
+	NormalAction []NormalActionInitParameters `json:"normalAction,omitempty" tf:"normal_action,omitempty"`
+
+	// Feature operation with a request/response header. Features of this type include:
+	// Feature operation with a request/response header. Features of this type include:
+	// - `RequestHeader`: HTTP request header modification.
+	// - `ResponseHeader`: HTTP response header modification.
+	// Note: This field may return null, indicating that no valid values can be obtained.
+	RewriteAction []RewriteActionInitParameters `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
+}
+
+type RulesActionsObservation struct {
+
+	// Feature operation with a status code. Features of this type include:
+	// Feature operation with a status code. Features of this type include:
+	// - `ErrorPage`: Custom error page.
+	// - `StatusCodeCache`: Status code cache TTL.
+	// Note: This field may return null, indicating that no valid values can be obtained.
+	CodeAction []CodeActionObservation `json:"codeAction,omitempty" tf:"code_action,omitempty"`
+
+	// Common operation. Values:
+	// Common operation. Values:
+	// - `AccessUrlRedirect`: Access URL rewrite.
+	// - `UpstreamUrlRedirect`: Origin-pull URL rewrite.
+	// - `QUIC`: QUIC.
+	// - `WebSocket`: WebSocket.
+	// - `VideoSeek`: Video dragging.
+	// - `Authentication`: Token authentication.
+	// - `CacheKey`: Custom cache key.
+	// - `Cache`: Node cache TTL.
+	// - `MaxAge`: Browser cache TTL.
+	// - `OfflineCache`: Offline cache.
+	// - `SmartRouting`: Smart acceleration.
+	// - `RangeOriginPull`: Range GETs.
+	// - `UpstreamHttp2`: HTTP/2 forwarding.
+	// - `HostHeader`: Host header rewrite.
+	// - `ForceRedirect`: Force HTTPS.
+	// - `OriginPullProtocol`: Origin-pull HTTPS.
+	// - `CachePrefresh`: Cache prefresh.
+	// - `Compression`: Smart compression.
+	// - `Hsts`.
+	// - `ClientIpHeader`.
+	// - `SslTlsSecureConf`.
+	// - `OcspStapling`.
+	// - `Http2`: HTTP/2 access.
+	// - `UpstreamFollowRedirect`: Follow origin redirect.
+	// - `Origin`: Origin.
+	// Note: This field may return `null`, indicating that no valid value can be obtained.
+	NormalAction []NormalActionObservation `json:"normalAction,omitempty" tf:"normal_action,omitempty"`
+
+	// Feature operation with a request/response header. Features of this type include:
+	// Feature operation with a request/response header. Features of this type include:
+	// - `RequestHeader`: HTTP request header modification.
+	// - `ResponseHeader`: HTTP response header modification.
+	// Note: This field may return null, indicating that no valid values can be obtained.
+	RewriteAction []RewriteActionObservation `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
+}
+
+type RulesActionsParameters struct {
+
+	// Feature operation with a status code. Features of this type include:
+	// Feature operation with a status code. Features of this type include:
+	// - `ErrorPage`: Custom error page.
+	// - `StatusCodeCache`: Status code cache TTL.
+	// Note: This field may return null, indicating that no valid values can be obtained.
+	// +kubebuilder:validation:Optional
+	CodeAction []CodeActionParameters `json:"codeAction,omitempty" tf:"code_action,omitempty"`
+
+	// Common operation. Values:
+	// Common operation. Values:
+	// - `AccessUrlRedirect`: Access URL rewrite.
+	// - `UpstreamUrlRedirect`: Origin-pull URL rewrite.
+	// - `QUIC`: QUIC.
+	// - `WebSocket`: WebSocket.
+	// - `VideoSeek`: Video dragging.
+	// - `Authentication`: Token authentication.
+	// - `CacheKey`: Custom cache key.
+	// - `Cache`: Node cache TTL.
+	// - `MaxAge`: Browser cache TTL.
+	// - `OfflineCache`: Offline cache.
+	// - `SmartRouting`: Smart acceleration.
+	// - `RangeOriginPull`: Range GETs.
+	// - `UpstreamHttp2`: HTTP/2 forwarding.
+	// - `HostHeader`: Host header rewrite.
+	// - `ForceRedirect`: Force HTTPS.
+	// - `OriginPullProtocol`: Origin-pull HTTPS.
+	// - `CachePrefresh`: Cache prefresh.
+	// - `Compression`: Smart compression.
+	// - `Hsts`.
+	// - `ClientIpHeader`.
+	// - `SslTlsSecureConf`.
+	// - `OcspStapling`.
+	// - `Http2`: HTTP/2 access.
+	// - `UpstreamFollowRedirect`: Follow origin redirect.
+	// - `Origin`: Origin.
+	// Note: This field may return `null`, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	NormalAction []NormalActionParameters `json:"normalAction,omitempty" tf:"normal_action,omitempty"`
+
+	// Feature operation with a request/response header. Features of this type include:
+	// Feature operation with a request/response header. Features of this type include:
+	// - `RequestHeader`: HTTP request header modification.
+	// - `ResponseHeader`: HTTP response header modification.
+	// Note: This field may return null, indicating that no valid values can be obtained.
+	// +kubebuilder:validation:Optional
+	RewriteAction []RewriteActionParameters `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
+}
+
+type RulesOrInitParameters struct {
+
+	// AND Conditions list of the rule. Rule would be triggered if all conditions are true.
+	// Rule engine condition. This condition will be considered met if all items in the array are met.
+	And []OrAndInitParameters `json:"and,omitempty" tf:"and,omitempty"`
+}
+
+type RulesOrObservation struct {
+
+	// AND Conditions list of the rule. Rule would be triggered if all conditions are true.
+	// Rule engine condition. This condition will be considered met if all items in the array are met.
+	And []OrAndObservation `json:"and,omitempty" tf:"and,omitempty"`
+}
+
+type RulesOrParameters struct {
+
+	// AND Conditions list of the rule. Rule would be triggered if all conditions are true.
+	// Rule engine condition. This condition will be considered met if all items in the array are met.
+	// +kubebuilder:validation:Optional
+	And []OrAndParameters `json:"and" tf:"and,omitempty"`
+}
+
+type RulesSubRulesInitParameters struct {
+
+	// Rule items list.
+	// Nested rule settings.
+	Rules []SubRulesRulesInitParameters `json:"rules,omitempty" tf:"rules,omitempty"`
+
+	// rule tag list.
+	// Tag of the rule.
+	// +listType=set
+	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
+}
+
+type RulesSubRulesObservation struct {
+
+	// Rule items list.
+	// Nested rule settings.
+	Rules []SubRulesRulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
+
+	// rule tag list.
+	// Tag of the rule.
+	// +listType=set
+	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
+}
+
+type RulesSubRulesParameters struct {
+
+	// Rule items list.
+	// Nested rule settings.
+	// +kubebuilder:validation:Optional
+	Rules []SubRulesRulesParameters `json:"rules" tf:"rules,omitempty"`
+
+	// rule tag list.
+	// Tag of the rule.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
+}
+
+type SubRulesRulesActionsInitParameters struct {
 
 	// Feature operation with a status code. Features of this type include:
 	// Feature operation with a status code. Features of this type include:
@@ -1141,7 +1252,7 @@ type RulesActionsInitParameters struct {
 	RewriteAction []ActionsRewriteActionInitParameters `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
 }
 
-type RulesActionsObservation struct {
+type SubRulesRulesActionsObservation struct {
 
 	// Feature operation with a status code. Features of this type include:
 	// Feature operation with a status code. Features of this type include:
@@ -1188,7 +1299,7 @@ type RulesActionsObservation struct {
 	RewriteAction []ActionsRewriteActionObservation `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
 }
 
-type RulesActionsParameters struct {
+type SubRulesRulesActionsParameters struct {
 
 	// Feature operation with a status code. Features of this type include:
 	// Feature operation with a status code. Features of this type include:
@@ -1238,122 +1349,11 @@ type RulesActionsParameters struct {
 	RewriteAction []ActionsRewriteActionParameters `json:"rewriteAction,omitempty" tf:"rewrite_action,omitempty"`
 }
 
-type RulesInitParameters struct {
-
-	// The feature to be executed.
-	// Feature to be executed.
-	Actions []ActionsInitParameters `json:"actions,omitempty" tf:"actions,omitempty"`
-
-	// The condition that determines if a feature should run.
-	// Note: If any condition in the array is met, the feature will run.
-	// OR Conditions list of the rule. Rule would be triggered if any of the condition is true.
-	Or []OrInitParameters `json:"or,omitempty" tf:"or,omitempty"`
-
-	// The nested rule.
-	// The nested rule.
-	SubRules []SubRulesInitParameters `json:"subRules,omitempty" tf:"sub_rules,omitempty"`
-}
-
-type RulesObservation struct {
-
-	// The feature to be executed.
-	// Feature to be executed.
-	Actions []ActionsObservation `json:"actions,omitempty" tf:"actions,omitempty"`
-
-	// The condition that determines if a feature should run.
-	// Note: If any condition in the array is met, the feature will run.
-	// OR Conditions list of the rule. Rule would be triggered if any of the condition is true.
-	Or []OrObservation `json:"or,omitempty" tf:"or,omitempty"`
-
-	// The nested rule.
-	// The nested rule.
-	SubRules []SubRulesObservation `json:"subRules,omitempty" tf:"sub_rules,omitempty"`
-}
-
-type RulesOrInitParameters struct {
-
-	// AND Conditions list of the rule. Rule would be triggered if all conditions are true.
-	// Rule engine condition. This condition will be considered met if all items in the array are met.
-	And []OrAndInitParameters `json:"and,omitempty" tf:"and,omitempty"`
-}
-
-type RulesOrObservation struct {
-
-	// AND Conditions list of the rule. Rule would be triggered if all conditions are true.
-	// Rule engine condition. This condition will be considered met if all items in the array are met.
-	And []OrAndObservation `json:"and,omitempty" tf:"and,omitempty"`
-}
-
-type RulesOrParameters struct {
-
-	// AND Conditions list of the rule. Rule would be triggered if all conditions are true.
-	// Rule engine condition. This condition will be considered met if all items in the array are met.
-	// +kubebuilder:validation:Optional
-	And []OrAndParameters `json:"and" tf:"and,omitempty"`
-}
-
-type RulesParameters struct {
-
-	// The feature to be executed.
-	// Feature to be executed.
-	// +kubebuilder:validation:Optional
-	Actions []ActionsParameters `json:"actions,omitempty" tf:"actions,omitempty"`
-
-	// The condition that determines if a feature should run.
-	// Note: If any condition in the array is met, the feature will run.
-	// OR Conditions list of the rule. Rule would be triggered if any of the condition is true.
-	// +kubebuilder:validation:Optional
-	Or []OrParameters `json:"or" tf:"or,omitempty"`
-
-	// The nested rule.
-	// The nested rule.
-	// +kubebuilder:validation:Optional
-	SubRules []SubRulesParameters `json:"subRules,omitempty" tf:"sub_rules,omitempty"`
-}
-
-type SubRulesInitParameters struct {
-
-	// Rule items list.
-	// Nested rule settings.
-	Rules []SubRulesRulesInitParameters `json:"rules,omitempty" tf:"rules,omitempty"`
-
-	// rule tag list.
-	// Tag of the rule.
-	// +listType=set
-	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
-}
-
-type SubRulesObservation struct {
-
-	// Rule items list.
-	// Nested rule settings.
-	Rules []SubRulesRulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
-
-	// rule tag list.
-	// Tag of the rule.
-	// +listType=set
-	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
-}
-
-type SubRulesParameters struct {
-
-	// Rule items list.
-	// Nested rule settings.
-	// +kubebuilder:validation:Optional
-	Rules []SubRulesRulesParameters `json:"rules" tf:"rules,omitempty"`
-
-	// rule tag list.
-	// Tag of the rule.
-	// +kubebuilder:validation:Optional
-	// +listType=set
-	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
-}
-
 type SubRulesRulesInitParameters struct {
 
 	// The feature to be executed.
 	// The feature to be executed.
-	Actions []RulesActionsInitParameters `json:"actions,omitempty" tf:"actions,omitempty"`
+	Actions []SubRulesRulesActionsInitParameters `json:"actions,omitempty" tf:"actions,omitempty"`
 
 	// The condition that determines if a feature should run.
 	// Note: If any condition in the array is met, the feature will run.
@@ -1366,7 +1366,7 @@ type SubRulesRulesObservation struct {
 
 	// The feature to be executed.
 	// The feature to be executed.
-	Actions []RulesActionsObservation `json:"actions,omitempty" tf:"actions,omitempty"`
+	Actions []SubRulesRulesActionsObservation `json:"actions,omitempty" tf:"actions,omitempty"`
 
 	// The condition that determines if a feature should run.
 	// Note: If any condition in the array is met, the feature will run.
@@ -1380,7 +1380,7 @@ type SubRulesRulesParameters struct {
 	// The feature to be executed.
 	// The feature to be executed.
 	// +kubebuilder:validation:Optional
-	Actions []RulesActionsParameters `json:"actions,omitempty" tf:"actions,omitempty"`
+	Actions []SubRulesRulesActionsParameters `json:"actions,omitempty" tf:"actions,omitempty"`
 
 	// The condition that determines if a feature should run.
 	// Note: If any condition in the array is met, the feature will run.

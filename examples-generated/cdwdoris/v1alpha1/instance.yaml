@@ -1,0 +1,92 @@
+apiVersion: cdwdoris.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    beSpec:
+    - count: 3
+      diskSize: 400
+      specName: S_8_32_H
+    caseSensitive: 0
+    chargeProperties:
+    - chargeType: POSTPAID_BY_HOUR
+    dorisUserPwdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    enableMultiZones: false
+    feSpec:
+    - count: 5
+      diskSize: 200
+      specName: S_8_32_H
+    haFlag: false
+    haType: 0
+    instanceName: tf-example
+    isSsc: true
+    productVersion: "3.1"
+    securityGroupIds:
+    - ${tencentcloud_security_group.example.id}
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform
+    userSubnetId: ${tencentcloud_subnet.subnet.id}
+    userVpcId: ${tencentcloud_vpc.vpc.id}
+    workloadGroupStatus: close
+    zone: ${var.availability_zone}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: security group desc.
+    name: tf-example
+    tags:
+      createBy: Terraform
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 172.16.0.0/24
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwdoris/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 172.16.0.0/16
+    name: vpc

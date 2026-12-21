@@ -23,6 +23,10 @@ type KeyInitParameters struct {
 	// Description of CMK. The maximum is 1024 bytes.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// The HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive/Managed Edition service instances).
+	// The HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive/Managed Edition service instances).
+	HSMClusterID *string `json:"hsmClusterId,omitempty" tf:"hsm_cluster_id,omitempty"`
+
 	// Specify whether to archive key. Default value is false. This field is conflict with is_enabled, valid when key_state is Enabled, Disabled, Archived.
 	// Specify whether to archive key. Default value is `false`. This field is conflict with `is_enabled`, valid when key_state is `Enabled`, `Disabled`, `Archived`.
 	IsArchived *bool `json:"isArchived,omitempty" tf:"is_archived,omitempty"`
@@ -43,6 +47,10 @@ type KeyInitParameters struct {
 	// Duration in days after which the key is deleted after destruction of the resource, must be between 7 and 30 days. Defaults to 7 days.
 	PendingDeleteWindowInDays *float64 `json:"pendingDeleteWindowInDays,omitempty" tf:"pending_delete_window_in_days,omitempty"`
 
+	// Key rotation period in days, range 7~365, default 365. Only effective when key_usage is ENCRYPT_DECRYPT and key_rotation_enabled is true.
+	// Key rotation period in days, range 7~365, default 365. Only effective when `key_usage` is `ENCRYPT_DECRYPT` and `key_rotation_enabled` is `true`.
+	RotateDays *float64 `json:"rotateDays,omitempty" tf:"rotate_days,omitempty"`
+
 	// Tags of CMK.
 	// Tags of CMK.
 	// +mapType=granular
@@ -58,6 +66,10 @@ type KeyObservation struct {
 	// Description of CMK. The maximum is 1024 bytes.
 	// Description of CMK. The maximum is 1024 bytes.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// The HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive/Managed Edition service instances).
+	// The HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive/Managed Edition service instances).
+	HSMClusterID *string `json:"hsmClusterId,omitempty" tf:"hsm_cluster_id,omitempty"`
 
 	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -86,6 +98,10 @@ type KeyObservation struct {
 	// Duration in days after which the key is deleted after destruction of the resource, must be between 7 and 30 days. Defaults to 7 days.
 	PendingDeleteWindowInDays *float64 `json:"pendingDeleteWindowInDays,omitempty" tf:"pending_delete_window_in_days,omitempty"`
 
+	// Key rotation period in days, range 7~365, default 365. Only effective when key_usage is ENCRYPT_DECRYPT and key_rotation_enabled is true.
+	// Key rotation period in days, range 7~365, default 365. Only effective when `key_usage` is `ENCRYPT_DECRYPT` and `key_rotation_enabled` is `true`.
+	RotateDays *float64 `json:"rotateDays,omitempty" tf:"rotate_days,omitempty"`
+
 	// Tags of CMK.
 	// Tags of CMK.
 	// +mapType=granular
@@ -103,6 +119,11 @@ type KeyParameters struct {
 	// Description of CMK. The maximum is 1024 bytes.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// The HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive/Managed Edition service instances).
+	// The HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive/Managed Edition service instances).
+	// +kubebuilder:validation:Optional
+	HSMClusterID *string `json:"hsmClusterId,omitempty" tf:"hsm_cluster_id,omitempty"`
 
 	// Specify whether to archive key. Default value is false. This field is conflict with is_enabled, valid when key_state is Enabled, Disabled, Archived.
 	// Specify whether to archive key. Default value is `false`. This field is conflict with `is_enabled`, valid when key_state is `Enabled`, `Disabled`, `Archived`.
@@ -128,6 +149,11 @@ type KeyParameters struct {
 	// Duration in days after which the key is deleted after destruction of the resource, must be between 7 and 30 days. Defaults to 7 days.
 	// +kubebuilder:validation:Optional
 	PendingDeleteWindowInDays *float64 `json:"pendingDeleteWindowInDays,omitempty" tf:"pending_delete_window_in_days,omitempty"`
+
+	// Key rotation period in days, range 7~365, default 365. Only effective when key_usage is ENCRYPT_DECRYPT and key_rotation_enabled is true.
+	// Key rotation period in days, range 7~365, default 365. Only effective when `key_usage` is `ENCRYPT_DECRYPT` and `key_rotation_enabled` is `true`.
+	// +kubebuilder:validation:Optional
+	RotateDays *float64 `json:"rotateDays,omitempty" tf:"rotate_days,omitempty"`
 
 	// Tags of CMK.
 	// Tags of CMK.

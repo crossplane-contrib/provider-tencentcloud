@@ -1,0 +1,16 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: DataMaskStrategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/datamaskstrategy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    strategy:
+    - groups:
+      - strategyType: MASK
+        workGroupId: 70220
+      strategyDesc: description.
+      strategyName: tf-example

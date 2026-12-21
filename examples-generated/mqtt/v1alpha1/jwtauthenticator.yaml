@@ -1,0 +1,15 @@
+apiVersion: mqtt.tencentcloud.crossplane.io/v1alpha1
+kind: JwtAuthenticator
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/jwtauthenticator
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    algorithm: hmac-based
+    from: password
+    instanceId: mqtt-zxjwkr98
+    remark: Remark.
+    secret: your secret content

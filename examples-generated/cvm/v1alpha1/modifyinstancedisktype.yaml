@@ -1,0 +1,26 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: ModifyInstanceDiskType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/modifyinstancedisktype
+  labels:
+    testing.upbound.io/example-name: modify_instance_disk_type
+  name: modify-instance-disk-type
+spec:
+  forProvider:
+    dataDisks:
+    - cdcId: cdc-b9pbd3px
+      deleteWithInstance: true
+      diskId: disk-hrsd0u81
+      diskSize: 50
+      diskType: CLOUD_BASIC
+      encrypt: false
+      kmsKeyId: kms-abcd1234
+      snapshotId: snap-r9unnd89
+      throughputPerformance: 2
+    instanceId: ins-r8hr2upy
+    systemDisk:
+    - cdcId: cdc-b9pbd3px
+      diskId: disk-1drr53sd
+      diskSize: 50
+      diskType: CLOUD_PREMIUM

@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: CheckCnameStatusOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/checkcnamestatusoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    recordNames:
+    - example.com
+    - www.example.com
+    zoneId: zone-12345678

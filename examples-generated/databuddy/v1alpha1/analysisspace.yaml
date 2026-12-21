@@ -1,0 +1,28 @@
+apiVersion: databuddy.tencentcloud.crossplane.io/v1alpha1
+kind: AnalysisSpace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: databuddy/v1alpha1/analysisspace
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    avatar: https://cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/228115a9-63f3-4022-80a4-fbf4dd797447.png
+    description: analysis space created by terraform
+    exampleQuestions:
+    - What data is available and what analyses can be performed?
+    - Look up key business indicator data
+    - Create a weekly data report including key indicator changes, year-over-year
+      and month-over-month comparisons, and key conclusions
+    - Check if any indicators have shown abnormal fluctuations recently; if so, perform
+      attribution analysis to identify the root cause
+    - Build a dashboard based on key business indicators
+    - Forecast the trend of key indicators for the next 14 days based on historical
+      data
+    - Analyze the correlation between key indicators and determine if there is a causal
+      relationship
+    name: tf-example
+    reportStyle: PRESENTATION
+    spaceType: 1
+    workspaceId: "17973170604763378"

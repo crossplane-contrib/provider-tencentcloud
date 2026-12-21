@@ -1,0 +1,15 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: GrafanaWhitelistConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/grafanawhitelistconfig
+  labels:
+    testing.upbound.io/example-name: grafana_whitelist_config
+  name: grafana-whitelist-config
+spec:
+  forProvider:
+    instanceId: grafana-dp2hnnfa
+    whitelist:
+    - 10.1.1.1
+    - 10.1.1.2
+    - 10.1.1.3

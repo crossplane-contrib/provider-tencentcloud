@@ -1,0 +1,99 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateJobConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejobconfig
+  labels:
+    testing.upbound.io/example-name: config
+  name: config
+spec:
+  forProvider:
+    action: pause
+    jobId: ${tencentcloud_dts_migrate_job_start_operation.start.id}
+
+---
+
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejobconfig
+  labels:
+    testing.upbound.io/example-name: job
+  name: job
+spec:
+  forProvider:
+    autoRetryTimeRangeMinutes: 0
+    dstInfo:
+    - accessType: cdb
+      databaseType: cynosdbmysql
+      info:
+      - instanceId: id
+        passwordSecretRef:
+          key: example-key
+          name: example-secret
+          namespace: upbound-system
+        user: user
+      nodeType: simple
+      region: ap-guangzhou
+    migrateOption:
+    - databaseTable:
+      - databases:
+        - dbMode: partial
+          dbName: tf_ci_test
+          tableMode: partial
+          tables:
+          - newTableName: test_xxx
+            tableEditMode: rename
+            tableName: test
+        objectMode: partial
+    runMode: immediate
+    serviceId: ${tencentcloud_dts_migrate_service.service.id}
+    srcInfo:
+    - accessType: cdb
+      databaseType: mysql
+      info:
+      - instanceId: id
+        passwordSecretRef:
+          key: example-key
+          name: example-secret
+          namespace: upbound-system
+        user: root
+      nodeType: simple
+      region: ap-guangzhou
+
+---
+
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateJobStartOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejobconfig
+  labels:
+    testing.upbound.io/example-name: start
+  name: start
+spec:
+  forProvider:
+    jobId: ${tencentcloud_dts_migrate_job.job.id}
+
+---
+
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejobconfig
+  labels:
+    testing.upbound.io/example-name: service
+  name: service
+spec:
+  forProvider:
+    dstDatabaseType: cynosdbmysql
+    dstRegion: ap-guangzhou
+    instanceClass: small
+    jobName: tf_test_xxx
+    srcDatabaseType: mysql
+    srcRegion: ap-guangzhou
+    tags:
+    - tagKey: aaa
+      tagValue: bbb

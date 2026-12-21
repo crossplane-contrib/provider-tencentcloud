@@ -1,0 +1,14 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: AddressTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/addresstemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    detail: test template
+    ipString: 1.1.1.1,2.2.2.2
+    name: tf_example
+    type: 1

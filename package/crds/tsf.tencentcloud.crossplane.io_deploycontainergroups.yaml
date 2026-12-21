@@ -1,0 +1,1866 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: deploycontainergroups.tsf.tencentcloud.crossplane.io
+spec:
+  group: tsf.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: DeployContainerGroup
+    listKind: DeployContainerGroupList
+    plural: deploycontainergroups
+    singular: deploycontainergroup
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: DeployContainerGroup is the Schema for the DeployContainerGroups
+          API. Provides a resource to create a tsf deploy_container_group
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DeployContainerGroupSpec defines the desired state of DeployContainerGroup
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  agentCpuLimit:
+                    description: |-
+                      The maximum number of CPU cores allocated to the agent container corresponds to the limit field in Kubernetes.
+                      The maximum number of CPU cores allocated to the agent container corresponds to the limit field in Kubernetes.
+                    type: string
+                  agentCpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the agent container corresponds to the request field in Kubernetes.
+                      The number of CPU cores allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  agentMemLimit:
+                    description: |-
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the &#39;limit&#39; field in Kubernetes.
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the &amp;#39;limit&amp;#39; field in Kubernetes.
+                    type: string
+                  agentMemRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  agentProfileList:
+                    description: |-
+                      javaagent info: SERVICE_AGENT/OT_AGENT.
+                      javaagent info: SERVICE_AGENT/OT_AGENT.
+                    items:
+                      properties:
+                        agentType:
+                          description: |-
+                            Agent type.
+                            Agent type.
+                          type: string
+                        agentVersion:
+                          description: |-
+                            Agent version.
+                            Agent version.
+                          type: string
+                      type: object
+                    type: array
+                  cpuLimit:
+                    description: |-
+                      The maximum number of CPU cores for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                      The maximum number of CPU cores for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                    type: string
+                  cpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the business container, corresponding to the request in K8S. The default value is 0.25.
+                      The number of CPU cores allocated to the business container, corresponding to the request in K8S. The default value is 0.25.
+                    type: string
+                  deployAgent:
+                    description: |-
+                      Whether to deploy the agent container. If this parameter is not specified, the agent container will not be deployed by default.
+                      Whether to deploy the agent container. If this parameter is not specified, the agent container will not be deployed by default.
+                    type: boolean
+                  doNotStart:
+                    description: |-
+                      Not start right away.
+                      Not start right away.
+                    type: boolean
+                  envs:
+                    description: |-
+                      The environment variables that the application runs in the deployment group. If this parameter is not specified, no additional environment variables are set by default.
+                      The environment variables that the application runs in the deployment group. If this parameter is not specified, no additional environment variables are set by default.
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            env param name.
+                            env param name.
+                          type: string
+                        value:
+                          description: |-
+                            value of env.
+                            value of env.
+                          type: string
+                        valueFrom:
+                          description: |-
+                            Kubernetes ValueFrom configuration. Note: This field may return null, indicating that no valid values can be obtained.
+                            Kubernetes ValueFrom configuration. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              fieldRef:
+                                description: |-
+                                  The FieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The FieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  properties:
+                                    fieldPath:
+                                      description: |-
+                                        The FieldPath configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                        The FieldPath configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                              resourceFieldRef:
+                                description: |-
+                                  The ResourceFieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The ResourceFieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  properties:
+                                    resource:
+                                      description: |-
+                                        The Resource configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                        The Resource configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  groupId:
+                    description: |-
+                      group Id.
+                      group Id.
+                    type: string
+                  healthCheckSettings:
+                    description: |-
+                      The configuration information for health checks. If this parameter is not specified, the health check is not set by default.
+                      The configuration information for health checks. If this parameter is not specified, the health check is not set by default.
+                    items:
+                      properties:
+                        livenessProbe:
+                          description: |-
+                            Liveness probe. Note: This field may return null, indicating that no valid values can be obtained.
+                            Liveness probe. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              actionType:
+                                description: |-
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              command:
+                                description: |-
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              failureThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              initialDelaySeconds:
+                                description: |-
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              path:
+                                description: |-
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              periodSeconds:
+                                description: |-
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              scheme:
+                                description: |-
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              successThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              timeoutSeconds:
+                                description: |-
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              type:
+                                description: |-
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        readinessProbe:
+                          description: |-
+                            Readiness health check. Note: This field may return null, indicating that no valid values can be obtained.
+                            Readiness health check. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              actionType:
+                                description: |-
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The health check method. HTTP indicates checking through an HTTP interface, CMD indicates checking through executing a command, and TCP indicates checking through establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              command:
+                                description: |-
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The command to be executed for command check. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              failureThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              initialDelaySeconds:
+                                description: |-
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time to delay the start of the container health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              path:
+                                description: |-
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              periodSeconds:
+                                description: |-
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              scheme:
+                                description: |-
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              successThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              timeoutSeconds:
+                                description: |-
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              type:
+                                description: |-
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  incrementalDeployment:
+                    description: |-
+                      Whether to perform incremental deployment. The default value is false, which means full update.
+                      Whether to perform incremental deployment. The default value is false, which means full update.
+                    type: boolean
+                  instanceNum:
+                    description: |-
+                      instance number.
+                      instance number.
+                    type: number
+                  istioCpuLimit:
+                    description: |-
+                      The maximum amount of CPU cores allocated to the istio proxy container corresponds to the &#39;limit&#39; field in Kubernetes.
+                      The maximum amount of CPU cores allocated to the istio proxy container corresponds to the &amp;#39;limit&amp;#39; field in Kubernetes.
+                    type: string
+                  istioCpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the istio proxy container corresponds to the &#39;request&#39; field in Kubernetes.
+                      The number of CPU cores allocated to the istio proxy container corresponds to the &amp;#39;request&amp;#39; field in Kubernetes.
+                    type: string
+                  istioMemLimit:
+                    description: |-
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  istioMemRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  jvmOpts:
+                    description: |-
+                      jvm options.
+                      jvm options.
+                    type: string
+                  maxSurge:
+                    description: |-
+                      MaxSurge parameter in Kubernetes rolling update strategy.
+                      MaxSurge parameter in Kubernetes rolling update strategy.
+                    type: string
+                  maxUnavailable:
+                    description: |-
+                      MaxUnavailable parameter in Kubernetes rolling update strategy.
+                      MaxUnavailable parameter in Kubernetes rolling update strategy.
+                    type: string
+                  memLimit:
+                    description: |-
+                      The maximum memory size in MiB for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                      The maximum memory size in MiB for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                    type: string
+                  memRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the business container, corresponding to the request in K8S. The default value is 640 MiB.
+                      The amount of memory in MiB allocated to the business container, corresponding to the request in K8S. The default value is 640 MiB.
+                    type: string
+                  repoName:
+                    description: |-
+                      (Priority use) New image name, such as /tsf/nginx.
+                      (Priority use) New image name, such as /tsf/nginx.
+                    type: string
+                  repoType:
+                    description: |-
+                      repo type, tcr or leave it blank.
+                      repo type, tcr or leave it blank.
+                    type: string
+                  reponame:
+                    description: |-
+                      old image name, eg: /tsf/server.
+                      old image name, eg: /tsf/server.
+                    type: string
+                  schedulingStrategy:
+                    description: |-
+                      Node scheduling strategy. If this parameter is not specified, the node scheduling strategy will not be used by default.
+                      Node scheduling strategy. If this parameter is not specified, the node scheduling strategy will not be used by default.
+                    items:
+                      properties:
+                        type:
+                          description: |-
+                            The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                            NONE: Do not use scheduling strategy; CROSS_AZ: Deploy across availability zones. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  server:
+                    description: |-
+                      image server.
+                      image server.
+                    type: string
+                  serviceSetting:
+                    description: |-
+                      Network settings for container deployment groups.
+                      Network settings for container deployment groups.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            0: Public network, 1: Access within the cluster, 2: NodePort, 3: Access within VPC. Note: This field may return null, indicating that no valid values can be obtained.
+                            0: Public network, 1: Access within the cluster, 2: NodePort, 3: Access within VPC. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        allowDeleteService:
+                          description: |-
+                            When set to true and DisableService is also true, the previously created service will be deleted. Please use with caution. Note: This field may return null, indicating that no valid values can be obtained.
+                            When set to true and DisableService is also true, the previously created service will be deleted. Please use with caution. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        disableService:
+                          description: |-
+                            Whether to create a Kubernetes service. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to create a Kubernetes service. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        headlessService:
+                          description: |-
+                            Whether the service is of headless type. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether the service is of headless type. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        openSessionAffinity:
+                          description: |-
+                            Enable session affinity. true means enabled, false means disabled. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                            Enable session affinity. true means enabled, false means disabled. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        protocolPorts:
+                          description: |-
+                            Container port mapping. Note: This field may return null, indicating that no valid values can be obtained.
+                            Container port mapping. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              nodePort:
+                                description: |-
+                                  node port.
+                                  node port.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  port.
+                                type: number
+                              protocol:
+                                description: |-
+                                  TCP or UDP.
+                                  TCP or UDP.
+                                type: string
+                              targetPort:
+                                description: |-
+                                  container port.
+                                  container port.
+                                type: number
+                            type: object
+                          type: array
+                        sessionAffinityTimeoutSeconds:
+                          description: |-
+                            Session affinity session time. The default value is 10800. Note: This field may return null, indicating that no valid values can be obtained.
+                            Session affinity session time. The default value is 10800. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        subnetId:
+                          description: |-
+                            subnet Id.
+                            subnet Id.
+                          type: string
+                      type: object
+                    type: array
+                  tagName:
+                    description: |-
+                      image version name, v1.
+                      image version name, v1.
+                    type: string
+                  updateIvl:
+                    description: |-
+                      update Interval, is required when rolling update.
+                      update Interval, is required when rolling update.
+                    type: number
+                  updateType:
+                    description: |-
+                      Update method: 0 for fast update, 1 for rolling update.
+                      Update method: 0 for fast update, 1 for rolling update.
+                    type: number
+                  volumeClean:
+                    description: |-
+                      Whether to clear the volume information. Default is false.
+                      Whether to clear the volume information. Default is false.
+                    type: boolean
+                  volumeInfoList:
+                    description: |-
+                      Volume information, as a list.
+                      Volume information, as a list.
+                    items:
+                      properties:
+                        volumeConfig:
+                          description: |-
+                            volume config.
+                            volume config.
+                          type: string
+                        volumeName:
+                          description: |-
+                            volume name.
+                            volume name.
+                          type: string
+                        volumeType:
+                          description: |-
+                            volume type.
+                            volume type.
+                          type: string
+                      type: object
+                    type: array
+                  volumeMountInfoList:
+                    description: |-
+                      Volume mount point information, list type.
+                      Volume mount point information, list type.
+                    items:
+                      properties:
+                        readOrWrite:
+                          description: |-
+                            Read and write access mode. 1: Read-only. 2: Read-write.
+                            Read and write access mode. 1: Read-only. 2: Read-write.
+                          type: string
+                        volumeMountName:
+                          description: |-
+                            mount volume name.
+                            mount volume name.
+                          type: string
+                        volumeMountPath:
+                          description: |-
+                            mount path.
+                            mount path.
+                          type: string
+                        volumeMountSubPath:
+                          description: |-
+                            mount subPath.
+                            mount subPath.
+                          type: string
+                      type: object
+                    type: array
+                  warmupSetting:
+                    description: |-
+                      warmup setting.
+                      warmup setting.
+                    items:
+                      properties:
+                        curvature:
+                          description: |-
+                            Preheating curvature, with a value between 1 and 5.
+                            Preheating curvature, with a value between 1 and 5.
+                          type: number
+                        enabled:
+                          description: |-
+                            Whether to enable preheating.
+                            Whether to enable preheating.
+                          type: boolean
+                        enabledProtection:
+                          description: |-
+                            Whether to enable preheating protection. If protection is enabled and more than 50% of nodes are in preheating state, preheating will be aborted.
+                            Whether to enable preheating protection. If protection is enabled and more than 50% of nodes are in preheating state, preheating will be aborted.
+                          type: boolean
+                        warmupTime:
+                          description: |-
+                            warmup time.
+                            warmup time.
+                          type: number
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  agentCpuLimit:
+                    description: |-
+                      The maximum number of CPU cores allocated to the agent container corresponds to the limit field in Kubernetes.
+                      The maximum number of CPU cores allocated to the agent container corresponds to the limit field in Kubernetes.
+                    type: string
+                  agentCpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the agent container corresponds to the request field in Kubernetes.
+                      The number of CPU cores allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  agentMemLimit:
+                    description: |-
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the &#39;limit&#39; field in Kubernetes.
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the &amp;#39;limit&amp;#39; field in Kubernetes.
+                    type: string
+                  agentMemRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  agentProfileList:
+                    description: |-
+                      javaagent info: SERVICE_AGENT/OT_AGENT.
+                      javaagent info: SERVICE_AGENT/OT_AGENT.
+                    items:
+                      properties:
+                        agentType:
+                          description: |-
+                            Agent type.
+                            Agent type.
+                          type: string
+                        agentVersion:
+                          description: |-
+                            Agent version.
+                            Agent version.
+                          type: string
+                      type: object
+                    type: array
+                  cpuLimit:
+                    description: |-
+                      The maximum number of CPU cores for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                      The maximum number of CPU cores for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                    type: string
+                  cpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the business container, corresponding to the request in K8S. The default value is 0.25.
+                      The number of CPU cores allocated to the business container, corresponding to the request in K8S. The default value is 0.25.
+                    type: string
+                  deployAgent:
+                    description: |-
+                      Whether to deploy the agent container. If this parameter is not specified, the agent container will not be deployed by default.
+                      Whether to deploy the agent container. If this parameter is not specified, the agent container will not be deployed by default.
+                    type: boolean
+                  doNotStart:
+                    description: |-
+                      Not start right away.
+                      Not start right away.
+                    type: boolean
+                  envs:
+                    description: |-
+                      The environment variables that the application runs in the deployment group. If this parameter is not specified, no additional environment variables are set by default.
+                      The environment variables that the application runs in the deployment group. If this parameter is not specified, no additional environment variables are set by default.
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            env param name.
+                            env param name.
+                          type: string
+                        value:
+                          description: |-
+                            value of env.
+                            value of env.
+                          type: string
+                        valueFrom:
+                          description: |-
+                            Kubernetes ValueFrom configuration. Note: This field may return null, indicating that no valid values can be obtained.
+                            Kubernetes ValueFrom configuration. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              fieldRef:
+                                description: |-
+                                  The FieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The FieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  properties:
+                                    fieldPath:
+                                      description: |-
+                                        The FieldPath configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                        The FieldPath configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                              resourceFieldRef:
+                                description: |-
+                                  The ResourceFieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The ResourceFieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  properties:
+                                    resource:
+                                      description: |-
+                                        The Resource configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                        The Resource configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  groupId:
+                    description: |-
+                      group Id.
+                      group Id.
+                    type: string
+                  healthCheckSettings:
+                    description: |-
+                      The configuration information for health checks. If this parameter is not specified, the health check is not set by default.
+                      The configuration information for health checks. If this parameter is not specified, the health check is not set by default.
+                    items:
+                      properties:
+                        livenessProbe:
+                          description: |-
+                            Liveness probe. Note: This field may return null, indicating that no valid values can be obtained.
+                            Liveness probe. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              actionType:
+                                description: |-
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              command:
+                                description: |-
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              failureThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              initialDelaySeconds:
+                                description: |-
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              path:
+                                description: |-
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              periodSeconds:
+                                description: |-
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              scheme:
+                                description: |-
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              successThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              timeoutSeconds:
+                                description: |-
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              type:
+                                description: |-
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        readinessProbe:
+                          description: |-
+                            Readiness health check. Note: This field may return null, indicating that no valid values can be obtained.
+                            Readiness health check. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              actionType:
+                                description: |-
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The health check method. HTTP indicates checking through an HTTP interface, CMD indicates checking through executing a command, and TCP indicates checking through establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              command:
+                                description: |-
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The command to be executed for command check. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              failureThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              initialDelaySeconds:
+                                description: |-
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time to delay the start of the container health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              path:
+                                description: |-
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              periodSeconds:
+                                description: |-
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              scheme:
+                                description: |-
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              successThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              timeoutSeconds:
+                                description: |-
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              type:
+                                description: |-
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  incrementalDeployment:
+                    description: |-
+                      Whether to perform incremental deployment. The default value is false, which means full update.
+                      Whether to perform incremental deployment. The default value is false, which means full update.
+                    type: boolean
+                  instanceNum:
+                    description: |-
+                      instance number.
+                      instance number.
+                    type: number
+                  istioCpuLimit:
+                    description: |-
+                      The maximum amount of CPU cores allocated to the istio proxy container corresponds to the &#39;limit&#39; field in Kubernetes.
+                      The maximum amount of CPU cores allocated to the istio proxy container corresponds to the &amp;#39;limit&amp;#39; field in Kubernetes.
+                    type: string
+                  istioCpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the istio proxy container corresponds to the &#39;request&#39; field in Kubernetes.
+                      The number of CPU cores allocated to the istio proxy container corresponds to the &amp;#39;request&amp;#39; field in Kubernetes.
+                    type: string
+                  istioMemLimit:
+                    description: |-
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  istioMemRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  jvmOpts:
+                    description: |-
+                      jvm options.
+                      jvm options.
+                    type: string
+                  maxSurge:
+                    description: |-
+                      MaxSurge parameter in Kubernetes rolling update strategy.
+                      MaxSurge parameter in Kubernetes rolling update strategy.
+                    type: string
+                  maxUnavailable:
+                    description: |-
+                      MaxUnavailable parameter in Kubernetes rolling update strategy.
+                      MaxUnavailable parameter in Kubernetes rolling update strategy.
+                    type: string
+                  memLimit:
+                    description: |-
+                      The maximum memory size in MiB for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                      The maximum memory size in MiB for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                    type: string
+                  memRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the business container, corresponding to the request in K8S. The default value is 640 MiB.
+                      The amount of memory in MiB allocated to the business container, corresponding to the request in K8S. The default value is 640 MiB.
+                    type: string
+                  repoName:
+                    description: |-
+                      (Priority use) New image name, such as /tsf/nginx.
+                      (Priority use) New image name, such as /tsf/nginx.
+                    type: string
+                  repoType:
+                    description: |-
+                      repo type, tcr or leave it blank.
+                      repo type, tcr or leave it blank.
+                    type: string
+                  reponame:
+                    description: |-
+                      old image name, eg: /tsf/server.
+                      old image name, eg: /tsf/server.
+                    type: string
+                  schedulingStrategy:
+                    description: |-
+                      Node scheduling strategy. If this parameter is not specified, the node scheduling strategy will not be used by default.
+                      Node scheduling strategy. If this parameter is not specified, the node scheduling strategy will not be used by default.
+                    items:
+                      properties:
+                        type:
+                          description: |-
+                            The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                            NONE: Do not use scheduling strategy; CROSS_AZ: Deploy across availability zones. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  server:
+                    description: |-
+                      image server.
+                      image server.
+                    type: string
+                  serviceSetting:
+                    description: |-
+                      Network settings for container deployment groups.
+                      Network settings for container deployment groups.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            0: Public network, 1: Access within the cluster, 2: NodePort, 3: Access within VPC. Note: This field may return null, indicating that no valid values can be obtained.
+                            0: Public network, 1: Access within the cluster, 2: NodePort, 3: Access within VPC. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        allowDeleteService:
+                          description: |-
+                            When set to true and DisableService is also true, the previously created service will be deleted. Please use with caution. Note: This field may return null, indicating that no valid values can be obtained.
+                            When set to true and DisableService is also true, the previously created service will be deleted. Please use with caution. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        disableService:
+                          description: |-
+                            Whether to create a Kubernetes service. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to create a Kubernetes service. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        headlessService:
+                          description: |-
+                            Whether the service is of headless type. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether the service is of headless type. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        openSessionAffinity:
+                          description: |-
+                            Enable session affinity. true means enabled, false means disabled. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                            Enable session affinity. true means enabled, false means disabled. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        protocolPorts:
+                          description: |-
+                            Container port mapping. Note: This field may return null, indicating that no valid values can be obtained.
+                            Container port mapping. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              nodePort:
+                                description: |-
+                                  node port.
+                                  node port.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  port.
+                                type: number
+                              protocol:
+                                description: |-
+                                  TCP or UDP.
+                                  TCP or UDP.
+                                type: string
+                              targetPort:
+                                description: |-
+                                  container port.
+                                  container port.
+                                type: number
+                            type: object
+                          type: array
+                        sessionAffinityTimeoutSeconds:
+                          description: |-
+                            Session affinity session time. The default value is 10800. Note: This field may return null, indicating that no valid values can be obtained.
+                            Session affinity session time. The default value is 10800. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        subnetId:
+                          description: |-
+                            subnet Id.
+                            subnet Id.
+                          type: string
+                      type: object
+                    type: array
+                  tagName:
+                    description: |-
+                      image version name, v1.
+                      image version name, v1.
+                    type: string
+                  updateIvl:
+                    description: |-
+                      update Interval, is required when rolling update.
+                      update Interval, is required when rolling update.
+                    type: number
+                  updateType:
+                    description: |-
+                      Update method: 0 for fast update, 1 for rolling update.
+                      Update method: 0 for fast update, 1 for rolling update.
+                    type: number
+                  volumeClean:
+                    description: |-
+                      Whether to clear the volume information. Default is false.
+                      Whether to clear the volume information. Default is false.
+                    type: boolean
+                  volumeInfoList:
+                    description: |-
+                      Volume information, as a list.
+                      Volume information, as a list.
+                    items:
+                      properties:
+                        volumeConfig:
+                          description: |-
+                            volume config.
+                            volume config.
+                          type: string
+                        volumeName:
+                          description: |-
+                            volume name.
+                            volume name.
+                          type: string
+                        volumeType:
+                          description: |-
+                            volume type.
+                            volume type.
+                          type: string
+                      type: object
+                    type: array
+                  volumeMountInfoList:
+                    description: |-
+                      Volume mount point information, list type.
+                      Volume mount point information, list type.
+                    items:
+                      properties:
+                        readOrWrite:
+                          description: |-
+                            Read and write access mode. 1: Read-only. 2: Read-write.
+                            Read and write access mode. 1: Read-only. 2: Read-write.
+                          type: string
+                        volumeMountName:
+                          description: |-
+                            mount volume name.
+                            mount volume name.
+                          type: string
+                        volumeMountPath:
+                          description: |-
+                            mount path.
+                            mount path.
+                          type: string
+                        volumeMountSubPath:
+                          description: |-
+                            mount subPath.
+                            mount subPath.
+                          type: string
+                      type: object
+                    type: array
+                  warmupSetting:
+                    description: |-
+                      warmup setting.
+                      warmup setting.
+                    items:
+                      properties:
+                        curvature:
+                          description: |-
+                            Preheating curvature, with a value between 1 and 5.
+                            Preheating curvature, with a value between 1 and 5.
+                          type: number
+                        enabled:
+                          description: |-
+                            Whether to enable preheating.
+                            Whether to enable preheating.
+                          type: boolean
+                        enabledProtection:
+                          description: |-
+                            Whether to enable preheating protection. If protection is enabled and more than 50% of nodes are in preheating state, preheating will be aborted.
+                            Whether to enable preheating protection. If protection is enabled and more than 50% of nodes are in preheating state, preheating will be aborted.
+                          type: boolean
+                        warmupTime:
+                          description: |-
+                            warmup time.
+                            warmup time.
+                          type: number
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.groupId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.groupId)
+                || (has(self.initProvider) && has(self.initProvider.groupId))'
+            - message: spec.forProvider.instanceNum is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.instanceNum)
+                || (has(self.initProvider) && has(self.initProvider.instanceNum))'
+            - message: spec.forProvider.tagName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.tagName)
+                || (has(self.initProvider) && has(self.initProvider.tagName))'
+          status:
+            description: DeployContainerGroupStatus defines the observed state of
+              DeployContainerGroup.
+            properties:
+              atProvider:
+                properties:
+                  agentCpuLimit:
+                    description: |-
+                      The maximum number of CPU cores allocated to the agent container corresponds to the limit field in Kubernetes.
+                      The maximum number of CPU cores allocated to the agent container corresponds to the limit field in Kubernetes.
+                    type: string
+                  agentCpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the agent container corresponds to the request field in Kubernetes.
+                      The number of CPU cores allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  agentMemLimit:
+                    description: |-
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the &#39;limit&#39; field in Kubernetes.
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the &amp;#39;limit&amp;#39; field in Kubernetes.
+                    type: string
+                  agentMemRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  agentProfileList:
+                    description: |-
+                      javaagent info: SERVICE_AGENT/OT_AGENT.
+                      javaagent info: SERVICE_AGENT/OT_AGENT.
+                    items:
+                      properties:
+                        agentType:
+                          description: |-
+                            Agent type.
+                            Agent type.
+                          type: string
+                        agentVersion:
+                          description: |-
+                            Agent version.
+                            Agent version.
+                          type: string
+                      type: object
+                    type: array
+                  cpuLimit:
+                    description: |-
+                      The maximum number of CPU cores for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                      The maximum number of CPU cores for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                    type: string
+                  cpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the business container, corresponding to the request in K8S. The default value is 0.25.
+                      The number of CPU cores allocated to the business container, corresponding to the request in K8S. The default value is 0.25.
+                    type: string
+                  deployAgent:
+                    description: |-
+                      Whether to deploy the agent container. If this parameter is not specified, the agent container will not be deployed by default.
+                      Whether to deploy the agent container. If this parameter is not specified, the agent container will not be deployed by default.
+                    type: boolean
+                  doNotStart:
+                    description: |-
+                      Not start right away.
+                      Not start right away.
+                    type: boolean
+                  envs:
+                    description: |-
+                      The environment variables that the application runs in the deployment group. If this parameter is not specified, no additional environment variables are set by default.
+                      The environment variables that the application runs in the deployment group. If this parameter is not specified, no additional environment variables are set by default.
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            env param name.
+                            env param name.
+                          type: string
+                        value:
+                          description: |-
+                            value of env.
+                            value of env.
+                          type: string
+                        valueFrom:
+                          description: |-
+                            Kubernetes ValueFrom configuration. Note: This field may return null, indicating that no valid values can be obtained.
+                            Kubernetes ValueFrom configuration. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              fieldRef:
+                                description: |-
+                                  The FieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The FieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  properties:
+                                    fieldPath:
+                                      description: |-
+                                        The FieldPath configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                        The FieldPath configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                              resourceFieldRef:
+                                description: |-
+                                  The ResourceFieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The ResourceFieldRef configuration of Kubernetes env. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  properties:
+                                    resource:
+                                      description: |-
+                                        The Resource configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                        The Resource configuration of Kubernetes. Note: This field may return null, indicating that no valid values can be obtained.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  groupId:
+                    description: |-
+                      group Id.
+                      group Id.
+                    type: string
+                  healthCheckSettings:
+                    description: |-
+                      The configuration information for health checks. If this parameter is not specified, the health check is not set by default.
+                      The configuration information for health checks. If this parameter is not specified, the health check is not set by default.
+                    items:
+                      properties:
+                        livenessProbe:
+                          description: |-
+                            Liveness probe. Note: This field may return null, indicating that no valid values can be obtained.
+                            Liveness probe. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              actionType:
+                                description: |-
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              command:
+                                description: |-
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              failureThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              initialDelaySeconds:
+                                description: |-
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              path:
+                                description: |-
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              periodSeconds:
+                                description: |-
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              scheme:
+                                description: |-
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              successThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              timeoutSeconds:
+                                description: |-
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              type:
+                                description: |-
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        readinessProbe:
+                          description: |-
+                            Readiness health check. Note: This field may return null, indicating that no valid values can be obtained.
+                            Readiness health check. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              actionType:
+                                description: |-
+                                  The health check method. HTTP: checks through an HTTP interface; CMD: checks by executing a command; TCP: checks by establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The health check method. HTTP indicates checking through an HTTP interface, CMD indicates checking through executing a command, and TCP indicates checking through establishing a TCP connection. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              command:
+                                description: |-
+                                  The command to be executed for command health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The command to be executed for command check. Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              failureThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from success to failure. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              initialDelaySeconds:
+                                description: |-
+                                  The time delay for the container to start the health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time to delay the start of the container health check. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              path:
+                                description: |-
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The request path for HTTP health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              periodSeconds:
+                                description: |-
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The time interval for performing health checks. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              scheme:
+                                description: |-
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The protocol used for HTTP health checks. HTTP and HTTPS are supported. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              successThreshold:
+                                description: |-
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The number of consecutive successful health checks required for the backend container to transition from failure to success. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              timeoutSeconds:
+                                description: |-
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The maximum timeout period for each health check response. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: number
+                              type:
+                                description: |-
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                  The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  incrementalDeployment:
+                    description: |-
+                      Whether to perform incremental deployment. The default value is false, which means full update.
+                      Whether to perform incremental deployment. The default value is false, which means full update.
+                    type: boolean
+                  instanceNum:
+                    description: |-
+                      instance number.
+                      instance number.
+                    type: number
+                  istioCpuLimit:
+                    description: |-
+                      The maximum amount of CPU cores allocated to the istio proxy container corresponds to the &#39;limit&#39; field in Kubernetes.
+                      The maximum amount of CPU cores allocated to the istio proxy container corresponds to the &amp;#39;limit&amp;#39; field in Kubernetes.
+                    type: string
+                  istioCpuRequest:
+                    description: |-
+                      The number of CPU cores allocated to the istio proxy container corresponds to the &#39;request&#39; field in Kubernetes.
+                      The number of CPU cores allocated to the istio proxy container corresponds to the &amp;#39;request&amp;#39; field in Kubernetes.
+                    type: string
+                  istioMemLimit:
+                    description: |-
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The maximum amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  istioMemRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                      The amount of memory in MiB allocated to the agent container corresponds to the request field in Kubernetes.
+                    type: string
+                  jvmOpts:
+                    description: |-
+                      jvm options.
+                      jvm options.
+                    type: string
+                  maxSurge:
+                    description: |-
+                      MaxSurge parameter in Kubernetes rolling update strategy.
+                      MaxSurge parameter in Kubernetes rolling update strategy.
+                    type: string
+                  maxUnavailable:
+                    description: |-
+                      MaxUnavailable parameter in Kubernetes rolling update strategy.
+                      MaxUnavailable parameter in Kubernetes rolling update strategy.
+                    type: string
+                  memLimit:
+                    description: |-
+                      The maximum memory size in MiB for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                      The maximum memory size in MiB for the business container, corresponding to the limit in K8S. If not specified, it defaults to twice the request.
+                    type: string
+                  memRequest:
+                    description: |-
+                      The amount of memory in MiB allocated to the business container, corresponding to the request in K8S. The default value is 640 MiB.
+                      The amount of memory in MiB allocated to the business container, corresponding to the request in K8S. The default value is 640 MiB.
+                    type: string
+                  repoName:
+                    description: |-
+                      (Priority use) New image name, such as /tsf/nginx.
+                      (Priority use) New image name, such as /tsf/nginx.
+                    type: string
+                  repoType:
+                    description: |-
+                      repo type, tcr or leave it blank.
+                      repo type, tcr or leave it blank.
+                    type: string
+                  reponame:
+                    description: |-
+                      old image name, eg: /tsf/server.
+                      old image name, eg: /tsf/server.
+                    type: string
+                  schedulingStrategy:
+                    description: |-
+                      Node scheduling strategy. If this parameter is not specified, the node scheduling strategy will not be used by default.
+                      Node scheduling strategy. If this parameter is not specified, the node scheduling strategy will not be used by default.
+                    items:
+                      properties:
+                        type:
+                          description: |-
+                            The type of readiness probe. TSF_DEFAULT represents the default readiness probe of TSF, while K8S_NATIVE represents the native readiness probe of Kubernetes. If this field is not specified, the native readiness probe of Kubernetes is used by default. Note: This field may return null, indicating that no valid values can be obtained.
+                            NONE: Do not use scheduling strategy; CROSS_AZ: Deploy across availability zones. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  server:
+                    description: |-
+                      image server.
+                      image server.
+                    type: string
+                  serviceSetting:
+                    description: |-
+                      Network settings for container deployment groups.
+                      Network settings for container deployment groups.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            0: Public network, 1: Access within the cluster, 2: NodePort, 3: Access within VPC. Note: This field may return null, indicating that no valid values can be obtained.
+                            0: Public network, 1: Access within the cluster, 2: NodePort, 3: Access within VPC. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        allowDeleteService:
+                          description: |-
+                            When set to true and DisableService is also true, the previously created service will be deleted. Please use with caution. Note: This field may return null, indicating that no valid values can be obtained.
+                            When set to true and DisableService is also true, the previously created service will be deleted. Please use with caution. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        disableService:
+                          description: |-
+                            Whether to create a Kubernetes service. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to create a Kubernetes service. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        headlessService:
+                          description: |-
+                            Whether the service is of headless type. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether the service is of headless type. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        openSessionAffinity:
+                          description: |-
+                            Enable session affinity. true means enabled, false means disabled. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                            Enable session affinity. true means enabled, false means disabled. The default value is false. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        protocolPorts:
+                          description: |-
+                            Container port mapping. Note: This field may return null, indicating that no valid values can be obtained.
+                            Container port mapping. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              nodePort:
+                                description: |-
+                                  node port.
+                                  node port.
+                                type: number
+                              port:
+                                description: |-
+                                  The port used for health checks, ranging from 1 to 65535. Note: This field may return null, indicating that no valid values can be obtained.
+                                  port.
+                                type: number
+                              protocol:
+                                description: |-
+                                  TCP or UDP.
+                                  TCP or UDP.
+                                type: string
+                              targetPort:
+                                description: |-
+                                  container port.
+                                  container port.
+                                type: number
+                            type: object
+                          type: array
+                        sessionAffinityTimeoutSeconds:
+                          description: |-
+                            Session affinity session time. The default value is 10800. Note: This field may return null, indicating that no valid values can be obtained.
+                            Session affinity session time. The default value is 10800. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: number
+                        subnetId:
+                          description: |-
+                            subnet Id.
+                            subnet Id.
+                          type: string
+                      type: object
+                    type: array
+                  tagName:
+                    description: |-
+                      image version name, v1.
+                      image version name, v1.
+                    type: string
+                  updateIvl:
+                    description: |-
+                      update Interval, is required when rolling update.
+                      update Interval, is required when rolling update.
+                    type: number
+                  updateType:
+                    description: |-
+                      Update method: 0 for fast update, 1 for rolling update.
+                      Update method: 0 for fast update, 1 for rolling update.
+                    type: number
+                  volumeClean:
+                    description: |-
+                      Whether to clear the volume information. Default is false.
+                      Whether to clear the volume information. Default is false.
+                    type: boolean
+                  volumeInfoList:
+                    description: |-
+                      Volume information, as a list.
+                      Volume information, as a list.
+                    items:
+                      properties:
+                        volumeConfig:
+                          description: |-
+                            volume config.
+                            volume config.
+                          type: string
+                        volumeName:
+                          description: |-
+                            volume name.
+                            volume name.
+                          type: string
+                        volumeType:
+                          description: |-
+                            volume type.
+                            volume type.
+                          type: string
+                      type: object
+                    type: array
+                  volumeMountInfoList:
+                    description: |-
+                      Volume mount point information, list type.
+                      Volume mount point information, list type.
+                    items:
+                      properties:
+                        readOrWrite:
+                          description: |-
+                            Read and write access mode. 1: Read-only. 2: Read-write.
+                            Read and write access mode. 1: Read-only. 2: Read-write.
+                          type: string
+                        volumeMountName:
+                          description: |-
+                            mount volume name.
+                            mount volume name.
+                          type: string
+                        volumeMountPath:
+                          description: |-
+                            mount path.
+                            mount path.
+                          type: string
+                        volumeMountSubPath:
+                          description: |-
+                            mount subPath.
+                            mount subPath.
+                          type: string
+                      type: object
+                    type: array
+                  warmupSetting:
+                    description: |-
+                      warmup setting.
+                      warmup setting.
+                    items:
+                      properties:
+                        curvature:
+                          description: |-
+                            Preheating curvature, with a value between 1 and 5.
+                            Preheating curvature, with a value between 1 and 5.
+                          type: number
+                        enabled:
+                          description: |-
+                            Whether to enable preheating.
+                            Whether to enable preheating.
+                          type: boolean
+                        enabledProtection:
+                          description: |-
+                            Whether to enable preheating protection. If protection is enabled and more than 50% of nodes are in preheating state, preheating will be aborted.
+                            Whether to enable preheating protection. If protection is enabled and more than 50% of nodes are in preheating state, preheating will be aborted.
+                          type: boolean
+                        warmupTime:
+                          description: |-
+                            warmup time.
+                            warmup time.
+                          type: number
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

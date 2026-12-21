@@ -1,0 +1,13 @@
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: StartBackupIncrementalMigration
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/startbackupincrementalmigration
+  labels:
+    testing.upbound.io/example-name: start_backup_incremental_migration
+  name: start-backup-incremental-migration
+spec:
+  forProvider:
+    backupMigrationId: mssql-backup-migration-cg0ffgqt
+    incrementalMigrationId: mssql-incremental-migration-kp7bgv8p
+    instanceId: mssql-i1z41iwd

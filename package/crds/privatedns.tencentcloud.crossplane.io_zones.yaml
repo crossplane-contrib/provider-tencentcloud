@@ -96,7 +96,7 @@ spec:
                           type: string
                         vpcName:
                           description: |-
-                            VPC NAME.
+                            It has been deprecated from version 1.83.35. Please do not re-enter this field as entering a value will be ignored. VPC NAME.
                             VPC NAME.
                           type: string
                       type: object
@@ -202,7 +202,7 @@ spec:
                           type: string
                         vpcName:
                           description: |-
-                            VPC NAME.
+                            It has been deprecated from version 1.83.35. Please do not re-enter this field as entering a value will be ignored. VPC NAME.
                             VPC NAME.
                           type: string
                       type: object
@@ -472,7 +472,7 @@ spec:
                           type: string
                         vpcName:
                           description: |-
-                            VPC NAME.
+                            It has been deprecated from version 1.83.35. Please do not re-enter this field as entering a value will be ignored. VPC NAME.
                             VPC NAME.
                           type: string
                       type: object

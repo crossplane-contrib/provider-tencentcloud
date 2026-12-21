@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: OpsStopTaskAsync
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/opsstoptaskasync
+  labels:
+    testing.upbound.io/example-name: wedata_ops_stop_task_async
+  name: wedata-ops-stop-task-async
+spec:
+  forProvider:
+    projectId: "1859317240494305280"
+    taskIds:
+    - "20251013154418424"

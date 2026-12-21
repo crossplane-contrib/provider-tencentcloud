@@ -1,0 +1,30 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: InstancesAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/instancesattachment
+  labels:
+    testing.upbound.io/example-name: instances_attachment
+  name: instances-attachment
+spec:
+  forProvider:
+    clusterId: cluster-123456
+    featureIdList:
+    - ""
+    imageId: img-123456
+    instance_id_list:
+    - ""
+    instanceAdvancedSettings:
+    - dockerGraphPath: /var/lib/docker
+      mountTarget: /mnt/data
+    instanceImportMode: R
+    keyId: key-123456
+    osCustomizeType: my_customize
+    osName: Ubuntu 20.04
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    securityGroupIds:
+    - ""
+    sgId: sg-123456

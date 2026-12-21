@@ -1,0 +1,19 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: DetachWorkGroupPolicyOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/detachworkgrouppolicyoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    policySet:
+    - catalog: DataLakeCatalog
+      database: tf_example_db
+      mode: COMMON
+      operation: ASSAYER
+      policyType: DATABASE
+      source: USER
+      table: tf_example_table
+    workGroupId: 23184

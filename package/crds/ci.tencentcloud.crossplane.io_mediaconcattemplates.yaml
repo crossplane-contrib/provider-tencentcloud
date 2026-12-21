@@ -1,0 +1,884 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: mediaconcattemplates.ci.tencentcloud.crossplane.io
+spec:
+  group: ci.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: MediaConcatTemplate
+    listKind: MediaConcatTemplateList
+    plural: mediaconcattemplates
+    singular: mediaconcattemplate
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: MediaConcatTemplate is the Schema for the MediaConcatTemplates
+          API. Provides a resource to create a ci media_concat_template
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: MediaConcatTemplateSpec defines the desired state of MediaConcatTemplate
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  bucket:
+                    description: |-
+                      bucket name.
+                      bucket name.
+                    type: string
+                  concatTemplate:
+                    description: |-
+                      stitching template.
+                      stitching template.
+                    items:
+                      properties:
+                        audio:
+                          description: |-
+                            audio parameters, the target file does not require Audio information, need to set Audio.Remove to true.
+                            audio parameters, the target file does not require Audio information, need to set Audio.Remove to true.
+                          items:
+                            properties:
+                              bitrate:
+                                description: |-
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                type: string
+                              channels:
+                                description: |-
+                                  number of channels- When Codec is set to aac, support 1, 2, 4, 5, 6, 8- When Codec is set to mp3, support 1, 2.
+                                  number of channels- When Codec is set to aac, support 1, 2, 4, 5, 6, 8- When Codec is set to mp3, support 1, 2.
+                                type: string
+                              codec:
+                                description: |-
+                                  Codec format, value aac, mp3.
+                                  Codec format, value aac, mp3.
+                                type: string
+                              samplerate:
+                                description: |-
+                                  Sampling Rate- Unit: Hz- Optional 11025, 22050, 32000, 44100, 48000, 96000- Different packages, mp3 supports different sampling rates, as shown in the table below.
+                                  Sampling Rate- Unit: Hz- Optional 11025, 22050, 32000, 44100, 48000, 96000- Different packages, mp3 supports different sampling rates, as shown in the table below.
+                                type: string
+                            type: object
+                          type: array
+                        audioMix:
+                          description: |-
+                            mixing parameters.
+                            mixing parameters.
+                          items:
+                            properties:
+                              audioSource:
+                                description: |-
+                                  The media address of the audio track that needs to be mixed.
+                                  The media address of the audio track that needs to be mixed.
+                                type: string
+                              effectConfig:
+                                description: |-
+                                  Mix Fade Configuration.
+                                  Mix Fade Configuration.
+                                items:
+                                  properties:
+                                    bgmFadeTime:
+                                      description: |-
+                                        bgm transition fade-in duration, support floating point numbers.
+                                        bgm transition fade-in duration, support floating point numbers.
+                                      type: string
+                                    enableBgmFade:
+                                      description: |-
+                                        Enable bgm conversion fade in.
+                                        Enable bgm conversion fade in.
+                                      type: string
+                                    enableEndFadeout:
+                                      description: |-
+                                        enable fade out.
+                                        enable fade out.
+                                      type: string
+                                    enableStartFadein:
+                                      description: |-
+                                        enable fade in.
+                                        enable fade in.
+                                      type: string
+                                    endFadeoutTime:
+                                      description: |-
+                                        fade out time, greater than 0, support floating point numbers.
+                                        fade out time, greater than 0, support floating point numbers.
+                                      type: string
+                                    startFadeinTime:
+                                      description: |-
+                                        Fade in duration, greater than 0, support floating point numbers.
+                                        Fade in duration, greater than 0, support floating point numbers.
+                                      type: string
+                                  type: object
+                                type: array
+                              mixMode:
+                                description: |-
+                                  Mixing mode Repeat: background sound loop, Once: The background sound is played once.
+                                  Mixing mode Repeat: background sound loop, Once: The background sound is played once.
+                                type: string
+                              replace:
+                                description: |-
+                                  Whether to replace the original audio of the Input media file with the mixed audio track media.
+                                  Whether to replace the original audio of the Input media file with the mixed audio track media.
+                                type: string
+                            type: object
+                          type: array
+                        concatFragment:
+                          description: |-
+                            Package format.
+                            Package format.
+                          items:
+                            properties:
+                              mode:
+                                description: |-
+                                  node type, start, end.
+                                  node type, `start`, `end`.
+                                type: string
+                              url:
+                                description: |-
+                                  Splicing object address.
+                                  Splicing object address.
+                                type: string
+                            type: object
+                          type: array
+                        container:
+                          description: |-
+                            Only splicing without transcoding.
+                            Only splicing without transcoding.
+                          items:
+                            properties:
+                              format:
+                                description: |-
+                                  Container format: mp4, flv, hls, ts, mp3, aac.
+                                  Container format: mp4, flv, hls, ts, mp3, aac.
+                                type: string
+                            type: object
+                          type: array
+                        video:
+                          description: |-
+                            video information, do not upload Video, which is equivalent to deleting video information.
+                            video information, do not upload Video, which is equivalent to deleting video information.
+                          items:
+                            properties:
+                              bitrate:
+                                description: |-
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                type: string
+                              codec:
+                                description: |-
+                                  Codec format, value aac, mp3.
+                                  Codec format `H.264`.
+                                type: string
+                              crf:
+                                description: |-
+                                  Bit rate-quality control factor, value range: (0, 51], If Crf is set, the setting of Bitrate will be invalid, When Bitrate is empty, the default is 25.
+                                  Bit rate-quality control factor, value range: (0, 51], If Crf is set, the setting of Bitrate will be invalid, When Bitrate is empty, the default is 25.
+                                type: string
+                              fps:
+                                description: |-
+                                  Frame rate, value range: (0, 60], Unit: fps.
+                                  Frame rate, value range: (0, 60], Unit: fps.
+                                type: string
+                              height:
+                                description: |-
+                                  High, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video, must be even.
+                                  High, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video, must be even.
+                                type: string
+                              remove:
+                                description: |-
+                                  Whether to delete the source audio stream, the value is true, false.
+                                  Whether to delete the source audio stream, the value is true, false.
+                                type: string
+                              rotate:
+                                description: |-
+                                  Rotation angle, Value range: [0, 360), Unit: degree.
+                                  Rotation angle, Value range: [0, 360), Unit: degree.
+                                type: string
+                              width:
+                                description: |-
+                                  width, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video, must be even.
+                                  width, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video, must be even.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      The template name only supports Chinese, English, numbers, _, - and *.
+                      The template name only supports `Chinese`, `English`, `numbers`, `_`, `-` and `*`.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  bucket:
+                    description: |-
+                      bucket name.
+                      bucket name.
+                    type: string
+                  concatTemplate:
+                    description: |-
+                      stitching template.
+                      stitching template.
+                    items:
+                      properties:
+                        audio:
+                          description: |-
+                            audio parameters, the target file does not require Audio information, need to set Audio.Remove to true.
+                            audio parameters, the target file does not require Audio information, need to set Audio.Remove to true.
+                          items:
+                            properties:
+                              bitrate:
+                                description: |-
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                type: string
+                              channels:
+                                description: |-
+                                  number of channels- When Codec is set to aac, support 1, 2, 4, 5, 6, 8- When Codec is set to mp3, support 1, 2.
+                                  number of channels- When Codec is set to aac, support 1, 2, 4, 5, 6, 8- When Codec is set to mp3, support 1, 2.
+                                type: string
+                              codec:
+                                description: |-
+                                  Codec format, value aac, mp3.
+                                  Codec format, value aac, mp3.
+                                type: string
+                              samplerate:
+                                description: |-
+                                  Sampling Rate- Unit: Hz- Optional 11025, 22050, 32000, 44100, 48000, 96000- Different packages, mp3 supports different sampling rates, as shown in the table below.
+                                  Sampling Rate- Unit: Hz- Optional 11025, 22050, 32000, 44100, 48000, 96000- Different packages, mp3 supports different sampling rates, as shown in the table below.
+                                type: string
+                            type: object
+                          type: array
+                        audioMix:
+                          description: |-
+                            mixing parameters.
+                            mixing parameters.
+                          items:
+                            properties:
+                              audioSource:
+                                description: |-
+                                  The media address of the audio track that needs to be mixed.
+                                  The media address of the audio track that needs to be mixed.
+                                type: string
+                              effectConfig:
+                                description: |-
+                                  Mix Fade Configuration.
+                                  Mix Fade Configuration.
+                                items:
+                                  properties:
+                                    bgmFadeTime:
+                                      description: |-
+                                        bgm transition fade-in duration, support floating point numbers.
+                                        bgm transition fade-in duration, support floating point numbers.
+                                      type: string
+                                    enableBgmFade:
+                                      description: |-
+                                        Enable bgm conversion fade in.
+                                        Enable bgm conversion fade in.
+                                      type: string
+                                    enableEndFadeout:
+                                      description: |-
+                                        enable fade out.
+                                        enable fade out.
+                                      type: string
+                                    enableStartFadein:
+                                      description: |-
+                                        enable fade in.
+                                        enable fade in.
+                                      type: string
+                                    endFadeoutTime:
+                                      description: |-
+                                        fade out time, greater than 0, support floating point numbers.
+                                        fade out time, greater than 0, support floating point numbers.
+                                      type: string
+                                    startFadeinTime:
+                                      description: |-
+                                        Fade in duration, greater than 0, support floating point numbers.
+                                        Fade in duration, greater than 0, support floating point numbers.
+                                      type: string
+                                  type: object
+                                type: array
+                              mixMode:
+                                description: |-
+                                  Mixing mode Repeat: background sound loop, Once: The background sound is played once.
+                                  Mixing mode Repeat: background sound loop, Once: The background sound is played once.
+                                type: string
+                              replace:
+                                description: |-
+                                  Whether to replace the original audio of the Input media file with the mixed audio track media.
+                                  Whether to replace the original audio of the Input media file with the mixed audio track media.
+                                type: string
+                            type: object
+                          type: array
+                        concatFragment:
+                          description: |-
+                            Package format.
+                            Package format.
+                          items:
+                            properties:
+                              mode:
+                                description: |-
+                                  node type, start, end.
+                                  node type, `start`, `end`.
+                                type: string
+                              url:
+                                description: |-
+                                  Splicing object address.
+                                  Splicing object address.
+                                type: string
+                            type: object
+                          type: array
+                        container:
+                          description: |-
+                            Only splicing without transcoding.
+                            Only splicing without transcoding.
+                          items:
+                            properties:
+                              format:
+                                description: |-
+                                  Container format: mp4, flv, hls, ts, mp3, aac.
+                                  Container format: mp4, flv, hls, ts, mp3, aac.
+                                type: string
+                            type: object
+                          type: array
+                        video:
+                          description: |-
+                            video information, do not upload Video, which is equivalent to deleting video information.
+                            video information, do not upload Video, which is equivalent to deleting video information.
+                          items:
+                            properties:
+                              bitrate:
+                                description: |-
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                type: string
+                              codec:
+                                description: |-
+                                  Codec format, value aac, mp3.
+                                  Codec format `H.264`.
+                                type: string
+                              crf:
+                                description: |-
+                                  Bit rate-quality control factor, value range: (0, 51], If Crf is set, the setting of Bitrate will be invalid, When Bitrate is empty, the default is 25.
+                                  Bit rate-quality control factor, value range: (0, 51], If Crf is set, the setting of Bitrate will be invalid, When Bitrate is empty, the default is 25.
+                                type: string
+                              fps:
+                                description: |-
+                                  Frame rate, value range: (0, 60], Unit: fps.
+                                  Frame rate, value range: (0, 60], Unit: fps.
+                                type: string
+                              height:
+                                description: |-
+                                  High, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video, must be even.
+                                  High, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video, must be even.
+                                type: string
+                              remove:
+                                description: |-
+                                  Whether to delete the source audio stream, the value is true, false.
+                                  Whether to delete the source audio stream, the value is true, false.
+                                type: string
+                              rotate:
+                                description: |-
+                                  Rotation angle, Value range: [0, 360), Unit: degree.
+                                  Rotation angle, Value range: [0, 360), Unit: degree.
+                                type: string
+                              width:
+                                description: |-
+                                  width, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video, must be even.
+                                  width, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video, must be even.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      The template name only supports Chinese, English, numbers, _, - and *.
+                      The template name only supports `Chinese`, `English`, `numbers`, `_`, `-` and `*`.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.bucket is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.bucket)
+                || (has(self.initProvider) && has(self.initProvider.bucket))'
+            - message: spec.forProvider.concatTemplate is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.concatTemplate)
+                || (has(self.initProvider) && has(self.initProvider.concatTemplate))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: MediaConcatTemplateStatus defines the observed state of MediaConcatTemplate.
+            properties:
+              atProvider:
+                properties:
+                  bucket:
+                    description: |-
+                      bucket name.
+                      bucket name.
+                    type: string
+                  concatTemplate:
+                    description: |-
+                      stitching template.
+                      stitching template.
+                    items:
+                      properties:
+                        audio:
+                          description: |-
+                            audio parameters, the target file does not require Audio information, need to set Audio.Remove to true.
+                            audio parameters, the target file does not require Audio information, need to set Audio.Remove to true.
+                          items:
+                            properties:
+                              bitrate:
+                                description: |-
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                type: string
+                              channels:
+                                description: |-
+                                  number of channels- When Codec is set to aac, support 1, 2, 4, 5, 6, 8- When Codec is set to mp3, support 1, 2.
+                                  number of channels- When Codec is set to aac, support 1, 2, 4, 5, 6, 8- When Codec is set to mp3, support 1, 2.
+                                type: string
+                              codec:
+                                description: |-
+                                  Codec format, value aac, mp3.
+                                  Codec format, value aac, mp3.
+                                type: string
+                              samplerate:
+                                description: |-
+                                  Sampling Rate- Unit: Hz- Optional 11025, 22050, 32000, 44100, 48000, 96000- Different packages, mp3 supports different sampling rates, as shown in the table below.
+                                  Sampling Rate- Unit: Hz- Optional 11025, 22050, 32000, 44100, 48000, 96000- Different packages, mp3 supports different sampling rates, as shown in the table below.
+                                type: string
+                            type: object
+                          type: array
+                        audioMix:
+                          description: |-
+                            mixing parameters.
+                            mixing parameters.
+                          items:
+                            properties:
+                              audioSource:
+                                description: |-
+                                  The media address of the audio track that needs to be mixed.
+                                  The media address of the audio track that needs to be mixed.
+                                type: string
+                              effectConfig:
+                                description: |-
+                                  Mix Fade Configuration.
+                                  Mix Fade Configuration.
+                                items:
+                                  properties:
+                                    bgmFadeTime:
+                                      description: |-
+                                        bgm transition fade-in duration, support floating point numbers.
+                                        bgm transition fade-in duration, support floating point numbers.
+                                      type: string
+                                    enableBgmFade:
+                                      description: |-
+                                        Enable bgm conversion fade in.
+                                        Enable bgm conversion fade in.
+                                      type: string
+                                    enableEndFadeout:
+                                      description: |-
+                                        enable fade out.
+                                        enable fade out.
+                                      type: string
+                                    enableStartFadein:
+                                      description: |-
+                                        enable fade in.
+                                        enable fade in.
+                                      type: string
+                                    endFadeoutTime:
+                                      description: |-
+                                        fade out time, greater than 0, support floating point numbers.
+                                        fade out time, greater than 0, support floating point numbers.
+                                      type: string
+                                    startFadeinTime:
+                                      description: |-
+                                        Fade in duration, greater than 0, support floating point numbers.
+                                        Fade in duration, greater than 0, support floating point numbers.
+                                      type: string
+                                  type: object
+                                type: array
+                              mixMode:
+                                description: |-
+                                  Mixing mode Repeat: background sound loop, Once: The background sound is played once.
+                                  Mixing mode Repeat: background sound loop, Once: The background sound is played once.
+                                type: string
+                              replace:
+                                description: |-
+                                  Whether to replace the original audio of the Input media file with the mixed audio track media.
+                                  Whether to replace the original audio of the Input media file with the mixed audio track media.
+                                type: string
+                            type: object
+                          type: array
+                        concatFragment:
+                          description: |-
+                            Package format.
+                            Package format.
+                          items:
+                            properties:
+                              mode:
+                                description: |-
+                                  node type, start, end.
+                                  node type, `start`, `end`.
+                                type: string
+                              url:
+                                description: |-
+                                  Splicing object address.
+                                  Splicing object address.
+                                type: string
+                            type: object
+                          type: array
+                        container:
+                          description: |-
+                            Only splicing without transcoding.
+                            Only splicing without transcoding.
+                          items:
+                            properties:
+                              format:
+                                description: |-
+                                  Container format: mp4, flv, hls, ts, mp3, aac.
+                                  Container format: mp4, flv, hls, ts, mp3, aac.
+                                type: string
+                            type: object
+                          type: array
+                        video:
+                          description: |-
+                            video information, do not upload Video, which is equivalent to deleting video information.
+                            video information, do not upload Video, which is equivalent to deleting video information.
+                          items:
+                            properties:
+                              bitrate:
+                                description: |-
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                  Original audio bit rate, unit: Kbps, Value range: [8, 1000].
+                                type: string
+                              codec:
+                                description: |-
+                                  Codec format, value aac, mp3.
+                                  Codec format `H.264`.
+                                type: string
+                              crf:
+                                description: |-
+                                  Bit rate-quality control factor, value range: (0, 51], If Crf is set, the setting of Bitrate will be invalid, When Bitrate is empty, the default is 25.
+                                  Bit rate-quality control factor, value range: (0, 51], If Crf is set, the setting of Bitrate will be invalid, When Bitrate is empty, the default is 25.
+                                type: string
+                              fps:
+                                description: |-
+                                  Frame rate, value range: (0, 60], Unit: fps.
+                                  Frame rate, value range: (0, 60], Unit: fps.
+                                type: string
+                              height:
+                                description: |-
+                                  High, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video, must be even.
+                                  High, value range: [128, 4096], Unit: px, If only Height is set, Width is calculated according to the original ratio of the video, must be even.
+                                type: string
+                              remove:
+                                description: |-
+                                  Whether to delete the source audio stream, the value is true, false.
+                                  Whether to delete the source audio stream, the value is true, false.
+                                type: string
+                              rotate:
+                                description: |-
+                                  Rotation angle, Value range: [0, 360), Unit: degree.
+                                  Rotation angle, Value range: [0, 360), Unit: degree.
+                                type: string
+                              width:
+                                description: |-
+                                  width, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video, must be even.
+                                  width, value range: [128, 4096], Unit: px, If only Width is set, Height is calculated according to the original ratio of the video, must be even.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  name:
+                    description: |-
+                      The template name only supports Chinese, English, numbers, _, - and *.
+                      The template name only supports `Chinese`, `English`, `numbers`, `_`, `-` and `*`.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

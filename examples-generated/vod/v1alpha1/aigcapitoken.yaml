@@ -1,0 +1,34 @@
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: AigcAPIToken
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/aigcapitoken
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actionType: Overwrite
+    extInfo: |-
+      ${jsonencode({
+          name  = "tf-aigc-token"
+          ip    = { "11.12.112.90" : true, "15.12.112.90" : true }
+          model = { "deepseek-v4-pro" : true }
+        })}
+    subAppId: ${tencentcloud_vod_sub_application.example.sub_app_id}
+
+---
+
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SubApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/aigcapitoken
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: this is sub application
+    name: tf-example
+    status: "On"

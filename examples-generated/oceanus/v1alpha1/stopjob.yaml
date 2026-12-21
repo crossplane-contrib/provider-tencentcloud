@@ -1,0 +1,14 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: StopJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/stopjob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    stopJobDescriptions:
+    - jobId: cql-4xwincyn
+      stopType: 1
+    workSpaceId: space-2idq8wbr

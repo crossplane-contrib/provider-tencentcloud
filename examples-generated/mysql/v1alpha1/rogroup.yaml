@@ -1,0 +1,23 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: RoGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/rogroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: cdb-e8i766hx
+    isBalanceRoLoad: 1
+    roGroupId: cdbrg-f49t0gnj
+    roGroupInfo:
+    - minRoInGroup: 1
+      replicationDelayTime: 1
+      roGroupName: keep-ro
+      roMaxDelayTime: 1
+      roOfflineDelay: 1
+      weightMode: custom
+    roWeightValues:
+    - instanceId: cdbro-f49t0gnj
+      weight: 10

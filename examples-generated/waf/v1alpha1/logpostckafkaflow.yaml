@@ -1,0 +1,28 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: LogPostCkafkaFlow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/logpostckafkaflow
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    brokers: ckafka-qzoeajkz.ap-guangzhou.ckafka.tencentcloudmq.com:50000
+    ckafkaId: ckafka-qzoeajkz
+    ckafkaRegion: ap-guangzhou
+    compression: snappy
+    kafkaVersion: 2.8.1
+    logType: 2
+    saslEnable: 1
+    saslPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    saslUser: ckafka-qzoeajkz#root
+    topic: tf-example
+    vipType: 1
+    writeConfig:
+    - enableBody: 1
+      enableBot: 1
+      enableHeaders: 1

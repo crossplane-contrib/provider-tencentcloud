@@ -1,0 +1,13 @@
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: VectorBucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cos/v1alpha1/vectorbucket
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    encryptionConfiguration:
+      sseType: AES256
+    vectorBucketName: tf-example-${local.app_id}

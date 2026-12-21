@@ -1,0 +1,11 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobPauseOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobpauseoperation
+  labels:
+    testing.upbound.io/example-name: sync_job_pause_operation
+  name: sync-job-pause-operation
+spec:
+  forProvider:
+    jobId: sync-werwfs23

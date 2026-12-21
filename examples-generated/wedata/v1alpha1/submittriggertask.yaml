@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: SubmitTriggerTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/submittriggertask
+  labels:
+    testing.upbound.io/example-name: wedata_submit_trigger_task
+  name: wedata-submit-trigger-task
+spec:
+  forProvider:
+    projectId: "2905622749543821312"
+    taskId: "20251015164958429"
+    versionRemark: v1

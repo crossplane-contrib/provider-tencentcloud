@@ -1,0 +1,12 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: DomainAlias
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/domainalias
+  labels:
+    testing.upbound.io/example-name: domain_alias
+  name: domain-alias
+spec:
+  forProvider:
+    domain: dnspod.cn
+    domainAlias: dnspod.com

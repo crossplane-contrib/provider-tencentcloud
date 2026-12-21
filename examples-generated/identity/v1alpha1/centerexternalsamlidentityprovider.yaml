@@ -1,0 +1,13 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterExternalSAMLIdentityProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerexternalsamlidentityprovider
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    encodedMetadataDocument: PD94bWwgdmVyc2lvbj0iM......VzY3JpcHRvcj4=
+    ssoStatus: Enabled
+    zoneId: z-1os7c9znogct

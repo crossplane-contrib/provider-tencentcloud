@@ -1,0 +1,13 @@
+apiVersion: kms.tencentcloud.crossplane.io/v1alpha1
+kind: CloudResourceAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kms/v1alpha1/cloudresourceattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    keyId: 72688f39-1fe8-11ee-9f1a-525400cf25a4
+    productId: mysql
+    resourceId: cdb-fitq5t9h

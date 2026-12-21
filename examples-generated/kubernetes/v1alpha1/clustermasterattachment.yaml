@@ -1,0 +1,41 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterMasterAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/clustermasterattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-fp5o961e
+    enhancedAutomationService: true
+    enhancedMonitorService: true
+    enhancedSecurityService: true
+    instanceId: ins-7d6tpbyg
+    masterConfig:
+    - dataDisk:
+      - autoFormatAndMount: true
+        diskPartition: /dev/vdb
+        fileSystem: ext4
+        mountTarget: /var/data
+      dockerGraphPath: /var/lib/containerd
+      extraArgs:
+      - kubelet:
+        - root-dir=/root
+      labels:
+      - name: key
+        value: value
+      mountTarget: /var/data
+      taints:
+      - effect: NoSchedule
+        key: key
+        value: value
+      unschedulable: 0
+    nodeRole: MASTER_ETCD
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    securityGroupIds:
+    - sg-hjs685q9

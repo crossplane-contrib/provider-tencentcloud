@@ -1,0 +1,13 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgMemberAuthIdentityAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgmemberauthidentityattachment
+  labels:
+    testing.upbound.io/example-name: org_member_auth_identity
+  name: org-member-auth-identity
+spec:
+  forProvider:
+    identityIds:
+    - 1657
+    memberUin: 100033704327

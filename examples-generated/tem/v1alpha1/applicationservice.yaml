@@ -1,0 +1,19 @@
+apiVersion: tem.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tem/v1alpha1/applicationservice
+  labels:
+    testing.upbound.io/example-name: application_service
+  name: application-service
+spec:
+  forProvider:
+    applicationId: app-jrl3346j
+    environmentId: en-dpxyydl5
+    service:
+    - portMappingItemList:
+      - port: 80
+        protocol: TCP
+        targetPort: 80
+      serviceName: test0-1
+      type: CLUSTER

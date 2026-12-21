@@ -1,0 +1,15 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaSuperResolutionTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediasuperresolutiontemplate
+  labels:
+    testing.upbound.io/example-name: media_super_resolution_template
+  name: media-super-resolution-template
+spec:
+  forProvider:
+    bucket: terraform-ci-1308919341
+    enableScaleUp: "true"
+    name: super_resolution_template
+    resolution: sdtohd
+    version: Enhance

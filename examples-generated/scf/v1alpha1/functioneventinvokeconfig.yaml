@@ -1,0 +1,16 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionEventInvokeConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/functioneventinvokeconfig
+  labels:
+    testing.upbound.io/example-name: function_event_invoke_config
+  name: function-event-invoke-config
+spec:
+  forProvider:
+    asyncTriggerConfig:
+    - msgTtl: 24
+      retryConfig:
+      - retryNum: 2
+    functionName: keep-1676351130
+    namespace: default

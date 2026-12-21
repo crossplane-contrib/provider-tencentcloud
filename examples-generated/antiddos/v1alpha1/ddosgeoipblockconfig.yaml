@@ -1,0 +1,16 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: DdosGeoIPBlockConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/ddosgeoipblockconfig
+  labels:
+    testing.upbound.io/example-name: ddos_geo_ip_block_config
+  name: ddos-geo-ip-block-config
+spec:
+  forProvider:
+    ddosGeoIpBlockConfig:
+    - action: drop
+      areaList:
+      - 100002
+      regionType: customized
+    instanceId: bgp-xxxxxx

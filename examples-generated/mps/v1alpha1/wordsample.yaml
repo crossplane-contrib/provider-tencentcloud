@@ -1,0 +1,18 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: WordSample
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/wordsample
+  labels:
+    testing.upbound.io/example-name: word_sample
+  name: word-sample
+spec:
+  forProvider:
+    keyword: tf_test_kw_1
+    tags:
+    - tags_1
+    - tags_2
+    usages:
+    - Recognition.Ocr
+    - Review.Ocr
+    - Review.Asr

@@ -1,0 +1,54 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: PolicyVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/policyversion
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    policyDocument: |-
+      ${jsonencode({
+          "version" : "3.0",
+          "statement" : [
+            {
+              "effect" : "allow",
+              "action" : [
+                "sts:AssumeRole"
+              ],
+              "resource" : [
+                "*"
+              ]
+            },
+            {
+              "effect" : "allow",
+              "action" : [
+                "cos:PutObject"
+              ],
+              "resource" : [
+                "*"
+              ]
+            },
+            {
+              "effect" : "deny",
+              "action" : [
+                "aa:*"
+              ],
+              "resource" : [
+                "*"
+              ]
+            },
+            {
+              "effect" : "deny",
+              "action" : [
+                "aa:*"
+              ],
+              "resource" : [
+                "*"
+              ]
+            }
+          ]
+        })}
+    policyId: 171173780
+    setAsDefault: "false"

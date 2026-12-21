@@ -1,0 +1,12 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: StartLogstashPipelineOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/startlogstashpipelineoperation
+  labels:
+    testing.upbound.io/example-name: start_logstash_pipeline_operation
+  name: start-logstash-pipeline-operation
+spec:
+  forProvider:
+    instanceId: ls-xxxxxx
+    pipelineId: xxxxxx

@@ -1,0 +1,19 @@
+apiVersion: ioa.tencentcloud.crossplane.io/v1alpha1
+kind: DeliveryServer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ioa/v1alpha1/deliveryserver
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    data:
+      description: syslog delivery server managed by terraform
+      name: tf-example
+      syslogFacility: local0
+      targetHttpTimeout: 60
+      targetSyslogAddress: http://www.example.com
+      targetSyslogPort: 601
+      targetSyslogProtocol: tcp
+      type: 4

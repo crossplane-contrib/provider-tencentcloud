@@ -1,0 +1,14 @@
+apiVersion: chdfs.tencentcloud.crossplane.io/v1alpha1
+kind: AccessGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: chdfs/v1alpha1/accessgroup
+  labels:
+    testing.upbound.io/example-name: access_group
+  name: access-group
+spec:
+  forProvider:
+    accessGroupName: testAccessGroup
+    description: test access group
+    vpcId: vpc-4owdpnwr
+    vpcType: 1

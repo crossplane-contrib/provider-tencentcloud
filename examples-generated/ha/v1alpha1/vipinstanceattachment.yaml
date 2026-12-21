@@ -1,0 +1,13 @@
+apiVersion: ha.tencentcloud.crossplane.io/v1alpha1
+kind: VipInstanceAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ha/v1alpha1/vipinstanceattachment
+  labels:
+    testing.upbound.io/example-name: ha_vip_instance_attachment
+  name: ha-vip-instance-attachment
+spec:
+  forProvider:
+    haVipId: havip-xxxxxx
+    instanceId: eni-xxxxxx
+    instanceType: ENI

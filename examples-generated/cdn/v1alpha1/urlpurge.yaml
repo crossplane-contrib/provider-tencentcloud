@@ -1,0 +1,12 @@
+apiVersion: cdn.tencentcloud.crossplane.io/v1alpha1
+kind: UrlPurge
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdn/v1alpha1/urlpurge
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    urls:
+    - https://www.example.com/a

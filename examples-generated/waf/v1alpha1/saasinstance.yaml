@@ -1,0 +1,12 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: SaasInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/saasinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    goodsCategory: premium_saas
+    instanceName: tf-example-saas-waf

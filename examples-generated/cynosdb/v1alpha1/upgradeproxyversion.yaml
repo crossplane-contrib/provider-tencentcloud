@@ -1,0 +1,12 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: UpgradeProxyVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/upgradeproxyversion
+  labels:
+    testing.upbound.io/example-name: upgrade_proxy_version
+  name: upgrade-proxy-version
+spec:
+  forProvider:
+    clusterId: cynosdbmysql-bws8h88b
+    dstProxyVersion: 1.3.7

@@ -1,0 +1,13 @@
+apiVersion: api.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayUpdateService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewayupdateservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    environmentName: test
+    serviceId: service-oczq2nyk
+    versionName: 20240204142759-b5a4f741-adc0-4964-b01b-2a4a04ff6964

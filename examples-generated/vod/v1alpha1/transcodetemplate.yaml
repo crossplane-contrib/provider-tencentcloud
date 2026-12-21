@@ -1,0 +1,50 @@
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: TranscodeTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/transcodetemplate
+  labels:
+    testing.upbound.io/example-name: transcode_template
+  name: transcode-template
+spec:
+  forProvider:
+    audioTemplate:
+    - audioChannel: 2
+      bitrate: 128
+      codec: libfdk_aac
+      sampleRate: 44100
+    comment: test transcode mp4 720p
+    container: mp4
+    name: 720pTranscodeTemplate
+    removeAudio: 0
+    removeVideo: 0
+    segmentType: ts
+    subAppId: ${tonumber(split("#", tencentcloud_vod_sub_application.sub_application.id)[1])}
+    videoTemplate:
+    - bitrate: 1000
+      codec: libx264
+      codecTag: hvc1
+      fillType: stretch
+      fps: 26
+      gop: 250
+      height: 720
+      preserveHdrSwitch: "OFF"
+      resolutionAdaptive: open
+      vcrf: 1
+      width: 0
+
+---
+
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SubApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/transcodetemplate
+  labels:
+    testing.upbound.io/example-name: sub_application
+  name: sub-application
+spec:
+  forProvider:
+    description: this is sub application
+    name: transcodeTemplateSubApplication
+    status: "On"

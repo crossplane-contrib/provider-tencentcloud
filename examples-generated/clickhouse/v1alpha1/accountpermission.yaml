@@ -1,0 +1,17 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: AccountPermission
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/accountpermission
+  labels:
+    testing.upbound.io/example-name: account_permission_all_database
+  name: account-permission-all-database
+spec:
+  forProvider:
+    allDatabase: true
+    cluster: default_cluster
+    globalPrivileges:
+    - SELECT
+    - ALTER
+    instanceId: cdwch-xxxxxx
+    userName: user1

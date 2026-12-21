@@ -1,0 +1,61 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: AggregateCompliancePack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/aggregatecompliancepack
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountGroupId: ca-Zp9EiU7Pa4Vy0lFFm8XM
+    compliancePackName: tf-example
+    configRules:
+    - description: CAM用户密码策略中各项配置满足参数设置的值，视为“合规”。CAM用户密码策略中各项配置不满足参数设置的值，视为“不合规”。
+      identifier: cam-password-policy-check
+      inputParameter:
+      - parameterKey: PasswordExpirationInvalidation
+        type: Optional
+        value: "true"
+      - parameterKey: ForcePasswordChange
+        type: Optional
+        value: "365"
+      - parameterKey: RetryPasswordLimit
+        type: Optional
+        value: "10"
+      - parameterKey: MinimumLength
+        type: Optional
+        value: "8"
+      - parameterKey: ReusePasswordLimit
+        type: Optional
+        value: "1"
+      - parameterKey: requireLowercaseCharacters
+        type: Optional
+        value: "true"
+      - parameterKey: requireNumbers
+        type: Optional
+        value: "true"
+      - parameterKey: requireSymbols
+        type: Optional
+        value: "true"
+      - parameterKey: requireUppercaseCharacters
+        type: Optional
+        value: "true"
+      managedRuleIdentifier: cam-password-policy-check
+      riskLevel: 1
+      ruleName: CAM用户密码策略符合要求
+    - description: 操作审计中存在开启状态的跟踪，且跟踪全部地域和全部事件类型，视为“合规”，否则视为不合规。
+      identifier: actiontrail-trail-intact-enabled
+      inputParameter: []
+      managedRuleIdentifier: actiontrail-trail-intact-enabled
+      riskLevel: 1
+      ruleName: 操作审计开启全量日志跟踪
+    - description: 主机安全为轻量版、专业版或以上版本，同时容器安全服务为专业版或以上版本，视为“合规”；否则视为“不合规”。
+      identifier: cwp-and-tcss-version-check
+      inputParameter: []
+      managedRuleIdentifier: cwp-and-tcss-version-check
+      riskLevel: 2
+      ruleName: 使用主机安全、容器安全专业版或以上版本
+    description: remark.
+    riskLevel: 1
+    status: ACTIVE

@@ -1,0 +1,12 @@
+apiVersion: tse.tencentcloud.crossplane.io/v1alpha1
+kind: WafDomains
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tse/v1alpha1/wafdomains
+  labels:
+    testing.upbound.io/example-name: waf_domains
+  name: waf-domains
+spec:
+  forProvider:
+    domain: tse.exmaple.com
+    gatewayId: gateway-ed63e957

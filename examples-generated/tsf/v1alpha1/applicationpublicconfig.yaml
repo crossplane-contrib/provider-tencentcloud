@@ -1,0 +1,16 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationPublicConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/applicationpublicconfig
+  labels:
+    testing.upbound.io/example-name: application_public_config
+  name: application-public-config
+spec:
+  forProvider:
+    configName: my_config
+    configType: P
+    configValue: 'test: 1'
+    configVersion: "1.0"
+    configVersionDesc: product version
+    encodeWithBase64: true

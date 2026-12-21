@@ -1,0 +1,856 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: dbcustomnodes.dbdc.tencentcloud.crossplane.io
+spec:
+  group: dbdc.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: DBCustomNode
+    listKind: DBCustomNodeList
+    plural: dbcustomnodes
+    singular: dbcustomnode
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: DBCustomNode is the Schema for the DBCustomNodes API. Provides
+          a resource to create a DBDC db custom node.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DBCustomNodeSpec defines the desired state of DBCustomNode
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  autoRenew:
+                    description: |-
+                      Auto-renew flag. Valid values: 1 (auto-renew), 2 (not auto-renew). Mutable via the renew API.
+                      Auto-renew flag. Valid values: `1` (auto-renew), `2` (not auto-renew). Mutable via the renew API.
+                    type: number
+                  autoVoucher:
+                    description: |-
+                      Whether to use voucher to deduct automatically. Valid values: 1 (use), 0 (not use). Default value is 0.
+                      Whether to use voucher to deduct automatically. Valid values: `1` (use), `0` (not use). Default value is `0`.
+                    type: number
+                  chargeType:
+                    description: |-
+                      Charge type. Valid values: PREPAID (subscription, default), POSTPAID (pay-as-you-go).
+                      Charge type. Valid values: `PREPAID` (subscription, default), `POSTPAID` (pay-as-you-go).
+                    type: string
+                  dataDisks:
+                    description: |-
+                      Data disk configuration. Only cloud-disk node types (e.g. DB.SA5) support setting this; local-disk types (e.g. DB.AT5) do not. Refreshed from the DescribeDBCustomNodes API response. Note: disk_name is read-only and ignored as a create input.
+                      Data disk configuration. Only cloud-disk node types (e.g. `DB.SA5`) support setting this; local-disk types (e.g. `DB.AT5`) do not. Refreshed from the `DescribeDBCustomNodes` API response. Note: `disk_name` is read-only and ignored as a create input.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Disk size, unit: GiB.
+                            Disk size, unit: GiB.
+                          type: number
+                        diskType:
+                          description: |-
+                            Disk type. Valid values: CLOUD_HSSD (enhanced cloud disk), LOCAL_NVME (local disk).
+                            Disk type. Valid values: `CLOUD_HSSD` (enhanced cloud disk), `LOCAL_NVME` (local disk).
+                          type: string
+                      type: object
+                    type: array
+                  disasterRecoverGroupIds:
+                    description: |-
+                      Placement (disaster recover) group ID list to bind to the node. Maps to the DisasterRecoverGroupIds request field of the CreateDBCustomNodes API. The API supports specifying only one placement group ID.
+                      Placement (disaster recover) group ID list to bind to the node. Maps to the `DisasterRecoverGroupIds` request field of the `CreateDBCustomNodes` API. The API supports specifying only one placement group ID.
+                    items:
+                      type: string
+                    type: array
+                  hostName:
+                    description: |-
+                      Hostname of the node. Dots (.) and hyphens (-) cannot be the first/last character or be used consecutively; underscores (_) are not allowed. Windows: 2-15 chars (letters, digits, -, no .); Linux/others: 2-60 chars (supports multiple dot-separated segments). Write-only: not returned by DescribeDBCustomNodes, so the configured value is preserved in state.
+                      Hostname of the node. Dots (`.`) and hyphens (`-`) cannot be the first/last character or be used consecutively; underscores (`_`) are not allowed. Windows: 2-15 chars (letters, digits, `-`, no `.`); Linux/others: 2-60 chars (supports multiple dot-separated segments). Write-only: not returned by `DescribeDBCustomNodes`, so the configured value is preserved in state.
+                    type: string
+                  imageId:
+                    description: |-
+                      Image ID, format img-xxxxxxx. Must be an image owned by the DB Custom product under the current account.
+                      Image ID, format `img-xxxxxxx`. Must be an image owned by the DB Custom product under the current account.
+                    type: string
+                  loginSettings:
+                    description: |-
+                      Instance login settings. You can set the login method to password, key, or keep the original image login settings. Only one method can be set.
+                      Instance login settings. You can set the login method to password, key, or keep the original image login settings. Only one method can be set.
+                    items:
+                      properties:
+                        keepImageLogin:
+                          description: |-
+                            Whether to keep the original login settings of the image. Valid values: true, false. Cannot be specified together with Password or KeyIds.
+                            Whether to keep the original login settings of the image. Valid values: `true`, `false`. Cannot be specified together with Password or KeyIds.
+                          type: string
+                        keyIds:
+                          description: |-
+                            Key pair ID list. Only a single ID is supported currently. Password and key cannot be specified at the same time.
+                            Key pair ID list. Only a single ID is supported currently. Password and key cannot be specified at the same time.
+                          items:
+                            type: string
+                          type: array
+                        passwordSecretRef:
+                          description: |-
+                            Instance login password. Password complexity limits vary by operating system type.
+                            Instance login password. Password complexity limits vary by operating system type.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                      type: object
+                    type: array
+                  networkMode:
+                    description: |-
+                      Node network mode. Valid values: privatelink (four-layer SSH connectivity), cross_tenant_eni (three-layer dual-NIC access). Default is privatelink. Refreshed from the DescribeDBCustomNodes API response.
+                      Node network mode. Valid values: `privatelink` (four-layer SSH connectivity), `cross_tenant_eni` (three-layer dual-NIC access). Default is `privatelink`. Refreshed from the `DescribeDBCustomNodes` API response.
+                    type: string
+                  nodeName:
+                    description: |-
+                      Node name. Up to 128 characters.
+                      Node name. Up to 128 characters.
+                    type: string
+                  nodeType:
+                    description: |-
+                      Node spec, e.g. DB.AT5.8XLARGE128, DB.AT5.16XLARGE256, DB.AT5.32XLARGE512, DB.AT5.64XLARGE1152, DB.AT5.128XLARGE2304.
+                      Node spec, e.g. `DB.AT5.8XLARGE128`, `DB.AT5.16XLARGE256`, `DB.AT5.32XLARGE512`, `DB.AT5.64XLARGE1152`, `DB.AT5.128XLARGE2304`.
+                    type: string
+                  period:
+                    description: |-
+                      Purchase duration in months. Valid values: 1/2/3/4/5/6/7/8/9/10/11/12/24/36. Default value is 1.
+                      Purchase duration in months. Valid values: 1/2/3/4/5/6/7/8/9/10/11/12/24/36. Default value is `1`.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Set of security group IDs to bind to the node. Treated as an unordered set; HCL element order has no semantic meaning. Mutable via the ModifyDBCustomNodeSecurityGroups API; refreshed from the DescribeDBCustomNodeSecurityGroups API.
+                      Set of security group IDs to bind to the node. Treated as an unordered set; HCL element order has no semantic meaning. Mutable via the `ModifyDBCustomNodeSecurityGroups` API; refreshed from the `DescribeDBCustomNodeSecurityGroups` API.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  subnetId:
+                    description: |-
+                      Subnet ID used to establish the SSH connection for the node. Must belong to the VPC and match the availability zone.
+                      Subnet ID used to establish the SSH connection for the node. Must belong to the VPC and match the availability zone.
+                    type: string
+                  systemDisk:
+                    description: |-
+                      System disk configuration. Only cloud-disk node types (e.g. DB.SA5) support setting this; local-disk types (e.g. DB.AT5) do not. Refreshed from the DescribeDBCustomNodes API response.
+                      System disk configuration. Only cloud-disk node types (e.g. `DB.SA5`) support setting this; local-disk types (e.g. `DB.AT5`) do not. Refreshed from the `DescribeDBCustomNodes` API response.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Disk size, unit: GiB.
+                            Disk size, unit: GiB.
+                          type: number
+                        diskType:
+                          description: |-
+                            Disk type. Valid values: CLOUD_HSSD (enhanced cloud disk), LOCAL_NVME (local disk).
+                            Disk type. Valid values: `CLOUD_HSSD` (enhanced cloud disk).
+                          type: string
+                      type: object
+                    type: array
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Node tags.
+                      Node tags.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  voucherIds:
+                    description: |-
+                      Voucher ID list. Must be undeducted voucher IDs owned by the current account.
+                      Voucher ID list. Must be undeducted voucher IDs owned by the current account.
+                    items:
+                      type: string
+                    type: array
+                  vpcId:
+                    description: |-
+                      VPC ID used to establish the SSH connection for the node. Must be owned by the current account and cannot be cross-region.
+                      VPC ID used to establish the SSH connection for the node. Must be owned by the current account and cannot be cross-region.
+                    type: string
+                  zone:
+                    description: |-
+                      Availability zone supported by the product, e.g. ap-shanghai-5, ap-shanghai-8, ap-nanjing-3.
+                      Availability zone supported by the product, e.g. `ap-shanghai-5`, `ap-shanghai-8`, `ap-nanjing-3`.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  autoRenew:
+                    description: |-
+                      Auto-renew flag. Valid values: 1 (auto-renew), 2 (not auto-renew). Mutable via the renew API.
+                      Auto-renew flag. Valid values: `1` (auto-renew), `2` (not auto-renew). Mutable via the renew API.
+                    type: number
+                  autoVoucher:
+                    description: |-
+                      Whether to use voucher to deduct automatically. Valid values: 1 (use), 0 (not use). Default value is 0.
+                      Whether to use voucher to deduct automatically. Valid values: `1` (use), `0` (not use). Default value is `0`.
+                    type: number
+                  chargeType:
+                    description: |-
+                      Charge type. Valid values: PREPAID (subscription, default), POSTPAID (pay-as-you-go).
+                      Charge type. Valid values: `PREPAID` (subscription, default), `POSTPAID` (pay-as-you-go).
+                    type: string
+                  dataDisks:
+                    description: |-
+                      Data disk configuration. Only cloud-disk node types (e.g. DB.SA5) support setting this; local-disk types (e.g. DB.AT5) do not. Refreshed from the DescribeDBCustomNodes API response. Note: disk_name is read-only and ignored as a create input.
+                      Data disk configuration. Only cloud-disk node types (e.g. `DB.SA5`) support setting this; local-disk types (e.g. `DB.AT5`) do not. Refreshed from the `DescribeDBCustomNodes` API response. Note: `disk_name` is read-only and ignored as a create input.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Disk size, unit: GiB.
+                            Disk size, unit: GiB.
+                          type: number
+                        diskType:
+                          description: |-
+                            Disk type. Valid values: CLOUD_HSSD (enhanced cloud disk), LOCAL_NVME (local disk).
+                            Disk type. Valid values: `CLOUD_HSSD` (enhanced cloud disk), `LOCAL_NVME` (local disk).
+                          type: string
+                      type: object
+                    type: array
+                  disasterRecoverGroupIds:
+                    description: |-
+                      Placement (disaster recover) group ID list to bind to the node. Maps to the DisasterRecoverGroupIds request field of the CreateDBCustomNodes API. The API supports specifying only one placement group ID.
+                      Placement (disaster recover) group ID list to bind to the node. Maps to the `DisasterRecoverGroupIds` request field of the `CreateDBCustomNodes` API. The API supports specifying only one placement group ID.
+                    items:
+                      type: string
+                    type: array
+                  hostName:
+                    description: |-
+                      Hostname of the node. Dots (.) and hyphens (-) cannot be the first/last character or be used consecutively; underscores (_) are not allowed. Windows: 2-15 chars (letters, digits, -, no .); Linux/others: 2-60 chars (supports multiple dot-separated segments). Write-only: not returned by DescribeDBCustomNodes, so the configured value is preserved in state.
+                      Hostname of the node. Dots (`.`) and hyphens (`-`) cannot be the first/last character or be used consecutively; underscores (`_`) are not allowed. Windows: 2-15 chars (letters, digits, `-`, no `.`); Linux/others: 2-60 chars (supports multiple dot-separated segments). Write-only: not returned by `DescribeDBCustomNodes`, so the configured value is preserved in state.
+                    type: string
+                  imageId:
+                    description: |-
+                      Image ID, format img-xxxxxxx. Must be an image owned by the DB Custom product under the current account.
+                      Image ID, format `img-xxxxxxx`. Must be an image owned by the DB Custom product under the current account.
+                    type: string
+                  loginSettings:
+                    description: |-
+                      Instance login settings. You can set the login method to password, key, or keep the original image login settings. Only one method can be set.
+                      Instance login settings. You can set the login method to password, key, or keep the original image login settings. Only one method can be set.
+                    items:
+                      properties:
+                        keepImageLogin:
+                          description: |-
+                            Whether to keep the original login settings of the image. Valid values: true, false. Cannot be specified together with Password or KeyIds.
+                            Whether to keep the original login settings of the image. Valid values: `true`, `false`. Cannot be specified together with Password or KeyIds.
+                          type: string
+                        keyIds:
+                          description: |-
+                            Key pair ID list. Only a single ID is supported currently. Password and key cannot be specified at the same time.
+                            Key pair ID list. Only a single ID is supported currently. Password and key cannot be specified at the same time.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  networkMode:
+                    description: |-
+                      Node network mode. Valid values: privatelink (four-layer SSH connectivity), cross_tenant_eni (three-layer dual-NIC access). Default is privatelink. Refreshed from the DescribeDBCustomNodes API response.
+                      Node network mode. Valid values: `privatelink` (four-layer SSH connectivity), `cross_tenant_eni` (three-layer dual-NIC access). Default is `privatelink`. Refreshed from the `DescribeDBCustomNodes` API response.
+                    type: string
+                  nodeName:
+                    description: |-
+                      Node name. Up to 128 characters.
+                      Node name. Up to 128 characters.
+                    type: string
+                  nodeType:
+                    description: |-
+                      Node spec, e.g. DB.AT5.8XLARGE128, DB.AT5.16XLARGE256, DB.AT5.32XLARGE512, DB.AT5.64XLARGE1152, DB.AT5.128XLARGE2304.
+                      Node spec, e.g. `DB.AT5.8XLARGE128`, `DB.AT5.16XLARGE256`, `DB.AT5.32XLARGE512`, `DB.AT5.64XLARGE1152`, `DB.AT5.128XLARGE2304`.
+                    type: string
+                  period:
+                    description: |-
+                      Purchase duration in months. Valid values: 1/2/3/4/5/6/7/8/9/10/11/12/24/36. Default value is 1.
+                      Purchase duration in months. Valid values: 1/2/3/4/5/6/7/8/9/10/11/12/24/36. Default value is `1`.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Set of security group IDs to bind to the node. Treated as an unordered set; HCL element order has no semantic meaning. Mutable via the ModifyDBCustomNodeSecurityGroups API; refreshed from the DescribeDBCustomNodeSecurityGroups API.
+                      Set of security group IDs to bind to the node. Treated as an unordered set; HCL element order has no semantic meaning. Mutable via the `ModifyDBCustomNodeSecurityGroups` API; refreshed from the `DescribeDBCustomNodeSecurityGroups` API.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  subnetId:
+                    description: |-
+                      Subnet ID used to establish the SSH connection for the node. Must belong to the VPC and match the availability zone.
+                      Subnet ID used to establish the SSH connection for the node. Must belong to the VPC and match the availability zone.
+                    type: string
+                  systemDisk:
+                    description: |-
+                      System disk configuration. Only cloud-disk node types (e.g. DB.SA5) support setting this; local-disk types (e.g. DB.AT5) do not. Refreshed from the DescribeDBCustomNodes API response.
+                      System disk configuration. Only cloud-disk node types (e.g. `DB.SA5`) support setting this; local-disk types (e.g. `DB.AT5`) do not. Refreshed from the `DescribeDBCustomNodes` API response.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Disk size, unit: GiB.
+                            Disk size, unit: GiB.
+                          type: number
+                        diskType:
+                          description: |-
+                            Disk type. Valid values: CLOUD_HSSD (enhanced cloud disk), LOCAL_NVME (local disk).
+                            Disk type. Valid values: `CLOUD_HSSD` (enhanced cloud disk).
+                          type: string
+                      type: object
+                    type: array
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Node tags.
+                      Node tags.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  voucherIds:
+                    description: |-
+                      Voucher ID list. Must be undeducted voucher IDs owned by the current account.
+                      Voucher ID list. Must be undeducted voucher IDs owned by the current account.
+                    items:
+                      type: string
+                    type: array
+                  vpcId:
+                    description: |-
+                      VPC ID used to establish the SSH connection for the node. Must be owned by the current account and cannot be cross-region.
+                      VPC ID used to establish the SSH connection for the node. Must be owned by the current account and cannot be cross-region.
+                    type: string
+                  zone:
+                    description: |-
+                      Availability zone supported by the product, e.g. ap-shanghai-5, ap-shanghai-8, ap-nanjing-3.
+                      Availability zone supported by the product, e.g. `ap-shanghai-5`, `ap-shanghai-8`, `ap-nanjing-3`.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.imageId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.imageId)
+                || (has(self.initProvider) && has(self.initProvider.imageId))'
+            - message: spec.forProvider.nodeType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.nodeType)
+                || (has(self.initProvider) && has(self.initProvider.nodeType))'
+            - message: spec.forProvider.subnetId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.subnetId)
+                || (has(self.initProvider) && has(self.initProvider.subnetId))'
+            - message: spec.forProvider.vpcId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.vpcId)
+                || (has(self.initProvider) && has(self.initProvider.vpcId))'
+            - message: spec.forProvider.zone is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.zone)
+                || (has(self.initProvider) && has(self.initProvider.zone))'
+          status:
+            description: DBCustomNodeStatus defines the observed state of DBCustomNode.
+            properties:
+              atProvider:
+                properties:
+                  autoRenew:
+                    description: |-
+                      Auto-renew flag. Valid values: 1 (auto-renew), 2 (not auto-renew). Mutable via the renew API.
+                      Auto-renew flag. Valid values: `1` (auto-renew), `2` (not auto-renew). Mutable via the renew API.
+                    type: number
+                  autoVoucher:
+                    description: |-
+                      Whether to use voucher to deduct automatically. Valid values: 1 (use), 0 (not use). Default value is 0.
+                      Whether to use voucher to deduct automatically. Valid values: `1` (use), `0` (not use). Default value is `0`.
+                    type: number
+                  chargeType:
+                    description: |-
+                      Charge type. Valid values: PREPAID (subscription, default), POSTPAID (pay-as-you-go).
+                      Charge type. Valid values: `PREPAID` (subscription, default), `POSTPAID` (pay-as-you-go).
+                    type: string
+                  clusterId:
+                    description: |-
+                      Cluster ID that the node belongs to.
+                      Cluster ID that the node belongs to.
+                    type: string
+                  cpu:
+                    description: |-
+                      Node CPU size, unit: core.
+                      Node CPU size, unit: core.
+                    type: number
+                  createdTime:
+                    description: |-
+                      Node creation time.
+                      Node creation time.
+                    type: string
+                  dataDisks:
+                    description: |-
+                      Data disk configuration. Only cloud-disk node types (e.g. DB.SA5) support setting this; local-disk types (e.g. DB.AT5) do not. Refreshed from the DescribeDBCustomNodes API response. Note: disk_name is read-only and ignored as a create input.
+                      Data disk configuration. Only cloud-disk node types (e.g. `DB.SA5`) support setting this; local-disk types (e.g. `DB.AT5`) do not. Refreshed from the `DescribeDBCustomNodes` API response. Note: `disk_name` is read-only and ignored as a create input.
+                    items:
+                      properties:
+                        diskName:
+                          description: |-
+                            Disk name. Read-only; ignored as a create input (per API).
+                            Disk name. Read-only; ignored as a create input (per API).
+                          type: string
+                        diskSize:
+                          description: |-
+                            Disk size, unit: GiB.
+                            Disk size, unit: GiB.
+                          type: number
+                        diskType:
+                          description: |-
+                            Disk type. Valid values: CLOUD_HSSD (enhanced cloud disk), LOCAL_NVME (local disk).
+                            Disk type. Valid values: `CLOUD_HSSD` (enhanced cloud disk), `LOCAL_NVME` (local disk).
+                          type: string
+                      type: object
+                    type: array
+                  disasterRecoverGroupIds:
+                    description: |-
+                      Placement (disaster recover) group ID list to bind to the node. Maps to the DisasterRecoverGroupIds request field of the CreateDBCustomNodes API. The API supports specifying only one placement group ID.
+                      Placement (disaster recover) group ID list to bind to the node. Maps to the `DisasterRecoverGroupIds` request field of the `CreateDBCustomNodes` API. The API supports specifying only one placement group ID.
+                    items:
+                      type: string
+                    type: array
+                  eniIp:
+                    description: |-
+                      Node access IP address when the NetworkModeCrossTenantENI network mode is selected. Refreshed from the DescribeDBCustomNodes API response.
+                      Node access IP address when the `NetworkModeCrossTenantENI` network mode is selected. Refreshed from the `DescribeDBCustomNodes` API response.
+                    type: string
+                  expireTime:
+                    description: |-
+                      Node expiration time.
+                      Node expiration time.
+                    type: string
+                  hostName:
+                    description: |-
+                      Hostname of the node. Dots (.) and hyphens (-) cannot be the first/last character or be used consecutively; underscores (_) are not allowed. Windows: 2-15 chars (letters, digits, -, no .); Linux/others: 2-60 chars (supports multiple dot-separated segments). Write-only: not returned by DescribeDBCustomNodes, so the configured value is preserved in state.
+                      Hostname of the node. Dots (`.`) and hyphens (`-`) cannot be the first/last character or be used consecutively; underscores (`_`) are not allowed. Windows: 2-15 chars (letters, digits, `-`, no `.`); Linux/others: 2-60 chars (supports multiple dot-separated segments). Write-only: not returned by `DescribeDBCustomNodes`, so the configured value is preserved in state.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  imageId:
+                    description: |-
+                      Image ID, format img-xxxxxxx. Must be an image owned by the DB Custom product under the current account.
+                      Image ID, format `img-xxxxxxx`. Must be an image owned by the DB Custom product under the current account.
+                    type: string
+                  isolatedTime:
+                    description: |-
+                      Node isolation time.
+                      Node isolation time.
+                    type: string
+                  lanIp:
+                    description: |-
+                      Intranet communication IP address of the node.
+                      Intranet communication IP address of the node.
+                    type: string
+                  loginSettings:
+                    description: |-
+                      Instance login settings. You can set the login method to password, key, or keep the original image login settings. Only one method can be set.
+                      Instance login settings. You can set the login method to password, key, or keep the original image login settings. Only one method can be set.
+                    items:
+                      properties:
+                        keepImageLogin:
+                          description: |-
+                            Whether to keep the original login settings of the image. Valid values: true, false. Cannot be specified together with Password or KeyIds.
+                            Whether to keep the original login settings of the image. Valid values: `true`, `false`. Cannot be specified together with Password or KeyIds.
+                          type: string
+                        keyIds:
+                          description: |-
+                            Key pair ID list. Only a single ID is supported currently. Password and key cannot be specified at the same time.
+                            Key pair ID list. Only a single ID is supported currently. Password and key cannot be specified at the same time.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  memory:
+                    description: |-
+                      Node memory, unit: GiB.
+                      Node memory, unit: GiB.
+                    type: number
+                  networkMode:
+                    description: |-
+                      Node network mode. Valid values: privatelink (four-layer SSH connectivity), cross_tenant_eni (three-layer dual-NIC access). Default is privatelink. Refreshed from the DescribeDBCustomNodes API response.
+                      Node network mode. Valid values: `privatelink` (four-layer SSH connectivity), `cross_tenant_eni` (three-layer dual-NIC access). Default is `privatelink`. Refreshed from the `DescribeDBCustomNodes` API response.
+                    type: string
+                  nodeId:
+                    description: |-
+                      Node ID.
+                      Node ID.
+                    type: string
+                  nodeName:
+                    description: |-
+                      Node name. Up to 128 characters.
+                      Node name. Up to 128 characters.
+                    type: string
+                  nodeType:
+                    description: |-
+                      Node spec, e.g. DB.AT5.8XLARGE128, DB.AT5.16XLARGE256, DB.AT5.32XLARGE512, DB.AT5.64XLARGE1152, DB.AT5.128XLARGE2304.
+                      Node spec, e.g. `DB.AT5.8XLARGE128`, `DB.AT5.16XLARGE256`, `DB.AT5.32XLARGE512`, `DB.AT5.64XLARGE1152`, `DB.AT5.128XLARGE2304`.
+                    type: string
+                  osName:
+                    description: |-
+                      Operating system name of the node.
+                      Operating system name of the node.
+                    type: string
+                  period:
+                    description: |-
+                      Purchase duration in months. Valid values: 1/2/3/4/5/6/7/8/9/10/11/12/24/36. Default value is 1.
+                      Purchase duration in months. Valid values: 1/2/3/4/5/6/7/8/9/10/11/12/24/36. Default value is `1`.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Set of security group IDs to bind to the node. Treated as an unordered set; HCL element order has no semantic meaning. Mutable via the ModifyDBCustomNodeSecurityGroups API; refreshed from the DescribeDBCustomNodeSecurityGroups API.
+                      Set of security group IDs to bind to the node. Treated as an unordered set; HCL element order has no semantic meaning. Mutable via the `ModifyDBCustomNodeSecurityGroups` API; refreshed from the `DescribeDBCustomNodeSecurityGroups` API.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  sshEndpoint:
+                    description: |-
+                      SSH endpoint to access this node, in the format IP:Port.
+                      SSH endpoint to access this node, in the format `IP:Port`.
+                    type: string
+                  status:
+                    description: |-
+                      Node status. Valid values: Creating, Running, Isolating, Isolated, Activating, Destroying.
+                      Node status. Valid values: `Creating`, `Running`, `Isolating`, `Isolated`, `Activating`, `Destroying`.
+                    type: string
+                  subnetId:
+                    description: |-
+                      Subnet ID used to establish the SSH connection for the node. Must belong to the VPC and match the availability zone.
+                      Subnet ID used to establish the SSH connection for the node. Must belong to the VPC and match the availability zone.
+                    type: string
+                  systemDisk:
+                    description: |-
+                      System disk configuration. Only cloud-disk node types (e.g. DB.SA5) support setting this; local-disk types (e.g. DB.AT5) do not. Refreshed from the DescribeDBCustomNodes API response.
+                      System disk configuration. Only cloud-disk node types (e.g. `DB.SA5`) support setting this; local-disk types (e.g. `DB.AT5`) do not. Refreshed from the `DescribeDBCustomNodes` API response.
+                    items:
+                      properties:
+                        diskSize:
+                          description: |-
+                            Disk size, unit: GiB.
+                            Disk size, unit: GiB.
+                          type: number
+                        diskType:
+                          description: |-
+                            Disk type. Valid values: CLOUD_HSSD (enhanced cloud disk), LOCAL_NVME (local disk).
+                            Disk type. Valid values: `CLOUD_HSSD` (enhanced cloud disk).
+                          type: string
+                      type: object
+                    type: array
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Node tags.
+                      Node tags.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  voucherIds:
+                    description: |-
+                      Voucher ID list. Must be undeducted voucher IDs owned by the current account.
+                      Voucher ID list. Must be undeducted voucher IDs owned by the current account.
+                    items:
+                      type: string
+                    type: array
+                  vpcId:
+                    description: |-
+                      VPC ID used to establish the SSH connection for the node. Must be owned by the current account and cannot be cross-region.
+                      VPC ID used to establish the SSH connection for the node. Must be owned by the current account and cannot be cross-region.
+                    type: string
+                  zone:
+                    description: |-
+                      Availability zone supported by the product, e.g. ap-shanghai-5, ap-shanghai-8, ap-nanjing-3.
+                      Availability zone supported by the product, e.g. `ap-shanghai-5`, `ap-shanghai-8`, `ap-nanjing-3`.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

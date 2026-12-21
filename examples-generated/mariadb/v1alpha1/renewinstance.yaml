@@ -1,0 +1,12 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: RenewInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/renewinstance
+  labels:
+    testing.upbound.io/example-name: renew_instance
+  name: renew-instance
+spec:
+  forProvider:
+    instanceId: tdsql-9vqvls95
+    period: 1

@@ -1,0 +1,17 @@
+apiVersion: reserve.tencentcloud.crossplane.io/v1alpha1
+kind: IPAddress
+metadata:
+  annotations:
+    meta.upbound.io/example-id: reserve/v1alpha1/ipaddress
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: remark.
+    ipAddress: 10.0.30.27
+    name: tf-example
+    subnetId: subnet-hhi88a58
+    tags:
+      createBy: Terraform
+    vpcId: vpc-i5yyodl9

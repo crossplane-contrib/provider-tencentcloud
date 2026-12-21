@@ -1,0 +1,42 @@
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: AigcQuota
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/aigcquota
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    modelQuotaSwitch: "ON"
+    modelQuotas:
+    - modelName: model1
+      modelVersion: v1
+      quotaLimit: 100
+    - modelName: model2
+      modelVersion: v2
+      quotaLimit: 50
+    - modelName: model3
+      modelVersion: v3
+      quotaLimit: 80
+    quotaLimit: 100
+    quotaPeriod: Month
+    quotaType: Image
+    resetDay: 1
+    subAppId: ${tencentcloud_vod_sub_application.example.sub_app_id}
+
+---
+
+apiVersion: vod.tencentcloud.crossplane.io/v1alpha1
+kind: SubApplication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vod/v1alpha1/aigcquota
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: this is sub application
+    name: tf-example
+    status: "On"

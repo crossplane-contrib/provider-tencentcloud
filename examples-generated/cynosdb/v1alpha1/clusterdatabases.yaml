@@ -1,0 +1,19 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterDatabases
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/clusterdatabases
+  labels:
+    testing.upbound.io/example-name: cluster_databases
+  name: cluster-databases
+spec:
+  forProvider:
+    characterSet: utf8
+    clusterId: cynosdbmysql-bws8h88b
+    collateRule: utf8_general_ci
+    dbName: terraform-test
+    description: terraform test
+    userHostPrivileges:
+    - dbHost: '%'
+      dbPrivilege: READ_ONLY
+      dbUserName: root

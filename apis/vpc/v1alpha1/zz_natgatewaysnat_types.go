@@ -23,8 +23,8 @@ type NatGatewaySnatInitParameters struct {
 	// Instance ID, required when `resource_type` is NETWORKINTERFACE.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
-	// Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE.
-	// Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE.
+	// Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE or USERDEFINED.
+	// Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE or USERDEFINED.
 	InstancePrivateIPAddr *string `json:"instancePrivateIpAddr,omitempty" tf:"instance_private_ip_addr,omitempty"`
 
 	// NAT gateway ID.
@@ -35,8 +35,8 @@ type NatGatewaySnatInitParameters struct {
 	// Elastic IP address pool.
 	PublicIPAddr []*string `json:"publicIpAddr,omitempty" tf:"public_ip_addr,omitempty"`
 
-	// Resource type. Valid values: SUBNET, NETWORKINTERFACE.
-	// Resource type. Valid values: SUBNET, NETWORKINTERFACE.
+	// Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
+	// Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
 
 	// The IPv4 CIDR of the subnet, required when resource_type is SUBNET.
@@ -74,8 +74,8 @@ type NatGatewaySnatObservation struct {
 	// Instance ID, required when `resource_type` is NETWORKINTERFACE.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
-	// Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE.
-	// Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE.
+	// Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE or USERDEFINED.
+	// Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE or USERDEFINED.
 	InstancePrivateIPAddr *string `json:"instancePrivateIpAddr,omitempty" tf:"instance_private_ip_addr,omitempty"`
 
 	// NAT gateway ID.
@@ -86,8 +86,8 @@ type NatGatewaySnatObservation struct {
 	// Elastic IP address pool.
 	PublicIPAddr []*string `json:"publicIpAddr,omitempty" tf:"public_ip_addr,omitempty"`
 
-	// Resource type. Valid values: SUBNET, NETWORKINTERFACE.
-	// Resource type. Valid values: SUBNET, NETWORKINTERFACE.
+	// Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
+	// Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
 
 	// SNAT rule ID.
@@ -115,8 +115,8 @@ type NatGatewaySnatParameters struct {
 	// +kubebuilder:validation:Optional
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
-	// Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE.
-	// Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE.
+	// Private IPs of the instance's primary ENI, required when resource_type is NETWORKINTERFACE or USERDEFINED.
+	// Private IPs of the instance's primary ENI, required when `resource_type` is NETWORKINTERFACE or USERDEFINED.
 	// +kubebuilder:validation:Optional
 	InstancePrivateIPAddr *string `json:"instancePrivateIpAddr,omitempty" tf:"instance_private_ip_addr,omitempty"`
 
@@ -130,8 +130,8 @@ type NatGatewaySnatParameters struct {
 	// +kubebuilder:validation:Optional
 	PublicIPAddr []*string `json:"publicIpAddr,omitempty" tf:"public_ip_addr,omitempty"`
 
-	// Resource type. Valid values: SUBNET, NETWORKINTERFACE.
-	// Resource type. Valid values: SUBNET, NETWORKINTERFACE.
+	// Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
+	// Resource type. Valid values: SUBNET, NETWORKINTERFACE, USERDEFINED.
 	// +kubebuilder:validation:Optional
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
 

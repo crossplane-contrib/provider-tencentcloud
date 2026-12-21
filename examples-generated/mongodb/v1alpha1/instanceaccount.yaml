@@ -1,0 +1,24 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instanceaccount
+  labels:
+    testing.upbound.io/example-name: instance_account
+  name: instance-account
+spec:
+  forProvider:
+    authRole:
+    - mask: 0
+      namespace: '*'
+    instanceId: cmgo-lxaz2c9b
+    mongoUserPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    userDesc: test account
+    userName: test_account

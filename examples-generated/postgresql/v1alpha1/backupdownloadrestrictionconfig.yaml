@@ -1,0 +1,11 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: BackupDownloadRestrictionConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/backupdownloadrestrictionconfig
+  labels:
+    testing.upbound.io/example-name: backup_download_restriction_config
+  name: backup-download-restriction-config
+spec:
+  forProvider:
+    restrictionType: NONE

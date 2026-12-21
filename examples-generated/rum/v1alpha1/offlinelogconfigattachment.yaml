@@ -1,0 +1,12 @@
+apiVersion: rum.tencentcloud.crossplane.io/v1alpha1
+kind: OfflineLogConfigAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: rum/v1alpha1/offlinelogconfigattachment
+  labels:
+    testing.upbound.io/example-name: offline_log_config_attachment
+  name: offline-log-config-attachment
+spec:
+  forProvider:
+    projectKey: ZEYrYfvaYQ30jRdmPx
+    uniqueId: "100027012454"

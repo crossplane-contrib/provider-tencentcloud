@@ -1,0 +1,1280 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: ratelimits.waf.tencentcloud.crossplane.io
+spec:
+  group: waf.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: RateLimit
+    listKind: RateLimitList
+    plural: ratelimits
+    singular: ratelimit
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: RateLimit is the Schema for the RateLimits API. Provides a resource
+          to create a WAF rate limit rule
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: RateLimitSpec defines the desired state of RateLimit
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  blockPage:
+                    description: |-
+                      Block page, 0 means 429, otherwise fill in blockPageID.
+                      Block page, 0 means 429, otherwise fill in blockPageID.
+                    type: number
+                  domain:
+                    description: |-
+                      Domain name.
+                      Domain name.
+                    type: string
+                  getParamsName:
+                    description: |-
+                      Rate limit based on GET parameter name.
+                      Rate limit based on GET parameter name.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  getParamsValue:
+                    description: |-
+                      Rate limit based on GET parameter value.
+                      Rate limit based on GET parameter value.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  ipLocation:
+                    description: |-
+                      Rate limit based on IP location.
+                      Rate limit based on IP location.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  limitHeaderName:
+                    description: |-
+                      Rate limit based on header parameter name.
+                      Rate limit based on header parameter name.
+                    items:
+                      properties:
+                        paramsName:
+                          description: |-
+                            Parameter name.
+                            Parameter name.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                          type: string
+                      type: object
+                    type: array
+                  limitHeaders:
+                    description: |-
+                      Rate limit headers configuration.
+                      Rate limit headers configuration.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Header key.
+                            Header key.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type, supports EXACT, REGEX, IN, NOT_IN, CONTAINS, NOT_CONTAINS.
+                          type: string
+                        value:
+                          description: |-
+                            Header value.
+                            Header value.
+                          type: string
+                      type: object
+                    type: array
+                  limitMethod:
+                    description: |-
+                      Rate limit method configuration.
+                      Rate limit method configuration.
+                    items:
+                      properties:
+                        method:
+                          description: |-
+                            Request method to rate limit.
+                            Request method to rate limit.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type, supports EXACT, REGEX, IN, NOT_IN, CONTAINS, NOT_CONTAINS.
+                          type: string
+                      type: object
+                    type: array
+                  limitObject:
+                    description: |-
+                      Rate limit object, supports API or Domain. If based on API, LimitPaths cannot be empty.
+                      Rate limit object, supports API or Domain. If based on API, LimitPaths cannot be empty.
+                    type: string
+                  limitPaths:
+                    description: |-
+                      Rate limit path configuration.
+                      Rate limit path configuration.
+                    items:
+                      properties:
+                        path:
+                          description: |-
+                            Rate limit path.
+                            Rate limit path.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type.
+                          type: string
+                      type: object
+                    type: array
+                  limitStrategy:
+                    description: |-
+                      Rate limit strategy, 0: observe, 1: block, 2: CAPTCHA.
+                      Rate limit strategy, 0: observe, 1: block, 2: CAPTCHA.
+                    type: number
+                  limitWindow:
+                    description: |-
+                      Rate limit window configuration.
+                      Rate limit window configuration.
+                    items:
+                      properties:
+                        hour:
+                          description: |-
+                            Maximum requests allowed per hour.
+                            Maximum requests allowed per hour.
+                          type: number
+                        minute:
+                          description: |-
+                            Maximum requests allowed per minute.
+                            Maximum requests allowed per minute.
+                          type: number
+                        quotaShare:
+                          description: |-
+                            Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                            Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                          type: boolean
+                        second:
+                          description: |-
+                            Maximum requests allowed per second.
+                            Maximum requests allowed per second.
+                          type: number
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      Rule name.
+                      Rule name.
+                    type: string
+                  objectSrc:
+                    description: |-
+                      Rate limit object source, 0: manual input, 1: API asset.
+                      Rate limit object source, 0: manual input, 1: API asset.
+                    type: number
+                  order:
+                    description: |-
+                      Rate limit execution order, 0: default, rate limit first, 1: security protection first.
+                      Rate limit execution order, 0: default, rate limit first, 1: security protection first.
+                    type: number
+                  pathsOption:
+                    description: |-
+                      Path options, can configure request method for each path.
+                      Path options, can configure request method for each path.
+                    items:
+                      properties:
+                        method:
+                          description: |-
+                            Request method to rate limit.
+                            Request method.
+                          type: string
+                        path:
+                          description: |-
+                            Rate limit path.
+                            Request path.
+                          type: string
+                      type: object
+                    type: array
+                  postParamsName:
+                    description: |-
+                      Rate limit based on POST parameter name.
+                      Rate limit based on POST parameter name.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  postParamsValue:
+                    description: |-
+                      Rate limit based on POST parameter value.
+                      Rate limit based on POST parameter value.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  priority:
+                    description: |-
+                      Rule priority.
+                      Rule priority.
+                    type: number
+                  quotaShare:
+                    description: |-
+                      Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                      Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                    type: boolean
+                  redirectInfo:
+                    description: |-
+                      Redirect information. Required when LimitStrategy is redirect.
+                      Redirect information. Required when LimitStrategy is redirect.
+                    items:
+                      properties:
+                        domain:
+                          description: |-
+                            Domain name.
+                            Domain.
+                          type: string
+                        protocol:
+                          description: |-
+                            Protocol.
+                            Protocol.
+                          type: string
+                        url:
+                          description: |-
+                            URL path.
+                            URL path.
+                          type: string
+                      type: object
+                    type: array
+                  status:
+                    description: |-
+                      Rule switch, 0: off, 1: on.
+                      Rule switch, 0: off, 1: on.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  blockPage:
+                    description: |-
+                      Block page, 0 means 429, otherwise fill in blockPageID.
+                      Block page, 0 means 429, otherwise fill in blockPageID.
+                    type: number
+                  domain:
+                    description: |-
+                      Domain name.
+                      Domain name.
+                    type: string
+                  getParamsName:
+                    description: |-
+                      Rate limit based on GET parameter name.
+                      Rate limit based on GET parameter name.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  getParamsValue:
+                    description: |-
+                      Rate limit based on GET parameter value.
+                      Rate limit based on GET parameter value.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  ipLocation:
+                    description: |-
+                      Rate limit based on IP location.
+                      Rate limit based on IP location.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  limitHeaderName:
+                    description: |-
+                      Rate limit based on header parameter name.
+                      Rate limit based on header parameter name.
+                    items:
+                      properties:
+                        paramsName:
+                          description: |-
+                            Parameter name.
+                            Parameter name.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                          type: string
+                      type: object
+                    type: array
+                  limitHeaders:
+                    description: |-
+                      Rate limit headers configuration.
+                      Rate limit headers configuration.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Header key.
+                            Header key.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type, supports EXACT, REGEX, IN, NOT_IN, CONTAINS, NOT_CONTAINS.
+                          type: string
+                        value:
+                          description: |-
+                            Header value.
+                            Header value.
+                          type: string
+                      type: object
+                    type: array
+                  limitMethod:
+                    description: |-
+                      Rate limit method configuration.
+                      Rate limit method configuration.
+                    items:
+                      properties:
+                        method:
+                          description: |-
+                            Request method to rate limit.
+                            Request method to rate limit.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type, supports EXACT, REGEX, IN, NOT_IN, CONTAINS, NOT_CONTAINS.
+                          type: string
+                      type: object
+                    type: array
+                  limitObject:
+                    description: |-
+                      Rate limit object, supports API or Domain. If based on API, LimitPaths cannot be empty.
+                      Rate limit object, supports API or Domain. If based on API, LimitPaths cannot be empty.
+                    type: string
+                  limitPaths:
+                    description: |-
+                      Rate limit path configuration.
+                      Rate limit path configuration.
+                    items:
+                      properties:
+                        path:
+                          description: |-
+                            Rate limit path.
+                            Rate limit path.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type.
+                          type: string
+                      type: object
+                    type: array
+                  limitStrategy:
+                    description: |-
+                      Rate limit strategy, 0: observe, 1: block, 2: CAPTCHA.
+                      Rate limit strategy, 0: observe, 1: block, 2: CAPTCHA.
+                    type: number
+                  limitWindow:
+                    description: |-
+                      Rate limit window configuration.
+                      Rate limit window configuration.
+                    items:
+                      properties:
+                        hour:
+                          description: |-
+                            Maximum requests allowed per hour.
+                            Maximum requests allowed per hour.
+                          type: number
+                        minute:
+                          description: |-
+                            Maximum requests allowed per minute.
+                            Maximum requests allowed per minute.
+                          type: number
+                        quotaShare:
+                          description: |-
+                            Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                            Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                          type: boolean
+                        second:
+                          description: |-
+                            Maximum requests allowed per second.
+                            Maximum requests allowed per second.
+                          type: number
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      Rule name.
+                      Rule name.
+                    type: string
+                  objectSrc:
+                    description: |-
+                      Rate limit object source, 0: manual input, 1: API asset.
+                      Rate limit object source, 0: manual input, 1: API asset.
+                    type: number
+                  order:
+                    description: |-
+                      Rate limit execution order, 0: default, rate limit first, 1: security protection first.
+                      Rate limit execution order, 0: default, rate limit first, 1: security protection first.
+                    type: number
+                  pathsOption:
+                    description: |-
+                      Path options, can configure request method for each path.
+                      Path options, can configure request method for each path.
+                    items:
+                      properties:
+                        method:
+                          description: |-
+                            Request method to rate limit.
+                            Request method.
+                          type: string
+                        path:
+                          description: |-
+                            Rate limit path.
+                            Request path.
+                          type: string
+                      type: object
+                    type: array
+                  postParamsName:
+                    description: |-
+                      Rate limit based on POST parameter name.
+                      Rate limit based on POST parameter name.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  postParamsValue:
+                    description: |-
+                      Rate limit based on POST parameter value.
+                      Rate limit based on POST parameter value.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  priority:
+                    description: |-
+                      Rule priority.
+                      Rule priority.
+                    type: number
+                  quotaShare:
+                    description: |-
+                      Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                      Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                    type: boolean
+                  redirectInfo:
+                    description: |-
+                      Redirect information. Required when LimitStrategy is redirect.
+                      Redirect information. Required when LimitStrategy is redirect.
+                    items:
+                      properties:
+                        domain:
+                          description: |-
+                            Domain name.
+                            Domain.
+                          type: string
+                        protocol:
+                          description: |-
+                            Protocol.
+                            Protocol.
+                          type: string
+                        url:
+                          description: |-
+                            URL path.
+                            URL path.
+                          type: string
+                      type: object
+                    type: array
+                  status:
+                    description: |-
+                      Rule switch, 0: off, 1: on.
+                      Rule switch, 0: off, 1: on.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.domain is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.domain)
+                || (has(self.initProvider) && has(self.initProvider.domain))'
+            - message: spec.forProvider.limitObject is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.limitObject)
+                || (has(self.initProvider) && has(self.initProvider.limitObject))'
+            - message: spec.forProvider.limitStrategy is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.limitStrategy)
+                || (has(self.initProvider) && has(self.initProvider.limitStrategy))'
+            - message: spec.forProvider.limitWindow is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.limitWindow)
+                || (has(self.initProvider) && has(self.initProvider.limitWindow))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.priority is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.priority)
+                || (has(self.initProvider) && has(self.initProvider.priority))'
+            - message: spec.forProvider.status is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.status)
+                || (has(self.initProvider) && has(self.initProvider.status))'
+          status:
+            description: RateLimitStatus defines the observed state of RateLimit.
+            properties:
+              atProvider:
+                properties:
+                  blockPage:
+                    description: |-
+                      Block page, 0 means 429, otherwise fill in blockPageID.
+                      Block page, 0 means 429, otherwise fill in blockPageID.
+                    type: number
+                  domain:
+                    description: |-
+                      Domain name.
+                      Domain name.
+                    type: string
+                  getParamsName:
+                    description: |-
+                      Rate limit based on GET parameter name.
+                      Rate limit based on GET parameter name.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  getParamsValue:
+                    description: |-
+                      Rate limit based on GET parameter value.
+                      Rate limit based on GET parameter value.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  ipLocation:
+                    description: |-
+                      Rate limit based on IP location.
+                      Rate limit based on IP location.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  limitHeaderName:
+                    description: |-
+                      Rate limit based on header parameter name.
+                      Rate limit based on header parameter name.
+                    items:
+                      properties:
+                        paramsName:
+                          description: |-
+                            Parameter name.
+                            Parameter name.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                          type: string
+                      type: object
+                    type: array
+                  limitHeaders:
+                    description: |-
+                      Rate limit headers configuration.
+                      Rate limit headers configuration.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Header key.
+                            Header key.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type, supports EXACT, REGEX, IN, NOT_IN, CONTAINS, NOT_CONTAINS.
+                          type: string
+                        value:
+                          description: |-
+                            Header value.
+                            Header value.
+                          type: string
+                      type: object
+                    type: array
+                  limitMethod:
+                    description: |-
+                      Rate limit method configuration.
+                      Rate limit method configuration.
+                    items:
+                      properties:
+                        method:
+                          description: |-
+                            Request method to rate limit.
+                            Request method to rate limit.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type, supports EXACT, REGEX, IN, NOT_IN, CONTAINS, NOT_CONTAINS.
+                          type: string
+                      type: object
+                    type: array
+                  limitObject:
+                    description: |-
+                      Rate limit object, supports API or Domain. If based on API, LimitPaths cannot be empty.
+                      Rate limit object, supports API or Domain. If based on API, LimitPaths cannot be empty.
+                    type: string
+                  limitPaths:
+                    description: |-
+                      Rate limit path configuration.
+                      Rate limit path configuration.
+                    items:
+                      properties:
+                        path:
+                          description: |-
+                            Rate limit path.
+                            Rate limit path.
+                          type: string
+                        type:
+                          description: |-
+                            Operator, supports REGEX, IN, NOT_IN, EACH.
+                            Match type.
+                          type: string
+                      type: object
+                    type: array
+                  limitRuleId:
+                    description: |-
+                      Rate limit rule ID.
+                      Rate limit rule ID.
+                    type: number
+                  limitStrategy:
+                    description: |-
+                      Rate limit strategy, 0: observe, 1: block, 2: CAPTCHA.
+                      Rate limit strategy, 0: observe, 1: block, 2: CAPTCHA.
+                    type: number
+                  limitWindow:
+                    description: |-
+                      Rate limit window configuration.
+                      Rate limit window configuration.
+                    items:
+                      properties:
+                        hour:
+                          description: |-
+                            Maximum requests allowed per hour.
+                            Maximum requests allowed per hour.
+                          type: number
+                        minute:
+                          description: |-
+                            Maximum requests allowed per minute.
+                            Maximum requests allowed per minute.
+                          type: number
+                        quotaShare:
+                          description: |-
+                            Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                            Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                          type: boolean
+                        second:
+                          description: |-
+                            Maximum requests allowed per second.
+                            Maximum requests allowed per second.
+                          type: number
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      Rule name.
+                      Rule name.
+                    type: string
+                  objectSrc:
+                    description: |-
+                      Rate limit object source, 0: manual input, 1: API asset.
+                      Rate limit object source, 0: manual input, 1: API asset.
+                    type: number
+                  order:
+                    description: |-
+                      Rate limit execution order, 0: default, rate limit first, 1: security protection first.
+                      Rate limit execution order, 0: default, rate limit first, 1: security protection first.
+                    type: number
+                  pathsOption:
+                    description: |-
+                      Path options, can configure request method for each path.
+                      Path options, can configure request method for each path.
+                    items:
+                      properties:
+                        method:
+                          description: |-
+                            Request method to rate limit.
+                            Request method.
+                          type: string
+                        path:
+                          description: |-
+                            Rate limit path.
+                            Request path.
+                          type: string
+                      type: object
+                    type: array
+                  postParamsName:
+                    description: |-
+                      Rate limit based on POST parameter name.
+                      Rate limit based on POST parameter name.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  postParamsValue:
+                    description: |-
+                      Rate limit based on POST parameter value.
+                      Rate limit based on POST parameter value.
+                    items:
+                      properties:
+                        content:
+                          description: |-
+                            Match content.
+                            Match content.
+                          type: string
+                        func:
+                          description: |-
+                            Logic operator.
+                            Logic operator.
+                          type: string
+                        params:
+                          description: |-
+                            Match parameter.
+                            Match parameter.
+                          type: string
+                      type: object
+                    type: array
+                  priority:
+                    description: |-
+                      Rule priority.
+                      Rule priority.
+                    type: number
+                  quotaShare:
+                    description: |-
+                      Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                      Whether to share quota. Only valid when object is URL. false: URL exclusive quota, true: all URLs share quota.
+                    type: boolean
+                  redirectInfo:
+                    description: |-
+                      Redirect information. Required when LimitStrategy is redirect.
+                      Redirect information. Required when LimitStrategy is redirect.
+                    items:
+                      properties:
+                        domain:
+                          description: |-
+                            Domain name.
+                            Domain.
+                          type: string
+                        protocol:
+                          description: |-
+                            Protocol.
+                            Protocol.
+                          type: string
+                        url:
+                          description: |-
+                            URL path.
+                            URL path.
+                          type: string
+                      type: object
+                    type: array
+                  status:
+                    description: |-
+                      Rule switch, 0: off, 1: on.
+                      Rule switch, 0: off, 1: on.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

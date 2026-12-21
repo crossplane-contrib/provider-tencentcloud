@@ -1,0 +1,12 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: UpdateDataEngineConfigOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/updatedataengineconfigoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataEngineConfigCommand: UpdateSparkSQLLakefsPath
+    dataEngineId: DataEngine-o3lzpqpo

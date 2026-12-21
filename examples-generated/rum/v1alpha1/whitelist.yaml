@@ -1,0 +1,13 @@
+apiVersion: rum.tencentcloud.crossplane.io/v1alpha1
+kind: Whitelist
+metadata:
+  annotations:
+    meta.upbound.io/example-id: rum/v1alpha1/whitelist
+  labels:
+    testing.upbound.io/example-name: whitelist
+  name: whitelist
+spec:
+  forProvider:
+    instanceId: rum-pasZKEI3RLgakj
+    remark: white list remark
+    whitelistUin: "20221122"

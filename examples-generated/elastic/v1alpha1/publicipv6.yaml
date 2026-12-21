@@ -1,0 +1,14 @@
+apiVersion: elastic.tencentcloud.crossplane.io/v1alpha1
+kind: PublicIPv6
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elastic/v1alpha1/publicipv6
+  labels:
+    testing.upbound.io/example-name: elastic_public_ipv6
+  name: elastic-public-ipv6
+spec:
+  forProvider:
+    addressName: test
+    internetMaxBandwidthOut: 1
+    tags:
+      test1key: test1value

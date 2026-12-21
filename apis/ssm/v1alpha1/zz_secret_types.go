@@ -23,6 +23,10 @@ type SecretInitParameters struct {
 	// Description of secret. The maximum is 2048 bytes.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// Encryption type of secret. 0: KMS key encryption. 1: soft key encryption. Default is 0. Once created, it cannot be modified.
+	// Encryption type of secret. `0`: KMS key encryption. `1`: soft key encryption. Default is `0`. Once created, it cannot be modified.
+	EncryptType *float64 `json:"encryptType,omitempty" tf:"encrypt_type,omitempty"`
+
 	// Specify whether to enable secret. Default value is true.
 	// Specify whether to enable secret. Default value is `true`.
 	IsEnabled *bool `json:"isEnabled,omitempty" tf:"is_enabled,omitempty"`
@@ -58,6 +62,10 @@ type SecretObservation struct {
 	// Description of secret. The maximum is 2048 bytes.
 	// Description of secret. The maximum is 2048 bytes.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// Encryption type of secret. 0: KMS key encryption. 1: soft key encryption. Default is 0. Once created, it cannot be modified.
+	// Encryption type of secret. `0`: KMS key encryption. `1`: soft key encryption. Default is `0`. Once created, it cannot be modified.
+	EncryptType *float64 `json:"encryptType,omitempty" tf:"encrypt_type,omitempty"`
 
 	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -103,6 +111,11 @@ type SecretParameters struct {
 	// Description of secret. The maximum is 2048 bytes.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// Encryption type of secret. 0: KMS key encryption. 1: soft key encryption. Default is 0. Once created, it cannot be modified.
+	// Encryption type of secret. `0`: KMS key encryption. `1`: soft key encryption. Default is `0`. Once created, it cannot be modified.
+	// +kubebuilder:validation:Optional
+	EncryptType *float64 `json:"encryptType,omitempty" tf:"encrypt_type,omitempty"`
 
 	// Specify whether to enable secret. Default value is true.
 	// Specify whether to enable secret. Default value is `true`.

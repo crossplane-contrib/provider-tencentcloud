@@ -48,7 +48,7 @@ metadata:
 spec:
   forProvider:
     allocatePublicIp: true
-    availabilityZone: ${data.tencentcloud_availability_zones.zones.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
     imageId: ${data.tencentcloud_images.example.images.0.image_id}
     instanceName: tf_example_instance
     instanceType: ${data.tencentcloud_instance_types.instance_types.instance_types.0.instance_type}
@@ -97,7 +97,7 @@ metadata:
   name: subnet
 spec:
   forProvider:
-    availabilityZone: ${data.tencentcloud_availability_zones.zones.zones.0.name}
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
     cidrBlock: 10.0.0.0/16
     isMulticast: false
     name: example-vpc

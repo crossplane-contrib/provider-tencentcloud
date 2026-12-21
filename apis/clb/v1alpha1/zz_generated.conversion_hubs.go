@@ -13,13 +13,34 @@ func (tr *AlbServerAttachment) Hub() {}
 func (tr *Attachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ClsLogAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *CustomizedConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *CustomizedConfigAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *CustomizedConfigV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *FunctionTargetsAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Instance) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *InstanceMixIPTargetConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstanceSLAConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Listener) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ListenerDefaultDomain) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ListenerRule) Hub() {}
@@ -34,6 +55,12 @@ func (tr *LogTopic) Hub() {}
 func (tr *Redirection) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ReplaceCertForLbs) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityGroupAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *SnatIp) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -41,6 +68,9 @@ func (tr *TargetGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TargetGroupAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TargetGroupAttachmentSet) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TargetGroupInstanceAttachment) Hub() {}

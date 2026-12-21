@@ -1,0 +1,26 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/functionrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    functionId: ef-m01xn26e
+    functionRuleConditions:
+    - ruleConditions:
+      - ignoreCase: false
+        operator: equal
+        target: host
+        values:
+        - test.makn.cn
+      - ignoreCase: false
+        operator: equal
+        target: url
+        values:
+        - /path
+    remark: remark.
+    triggerType: direct
+    zoneId: zone-3fkff38fyw8s

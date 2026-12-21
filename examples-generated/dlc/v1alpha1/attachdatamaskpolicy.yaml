@@ -1,0 +1,37 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: AttachDataMaskPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/attachdatamaskpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataMaskStrategyPolicySet:
+    - columnType: string
+      dataMaskStrategyId: ${tencentcloud_dlc_data_mask_strategy.example.id}
+      policyInfo:
+      - catalog: DataLakeCatalog
+        column: id
+        database: tf-example
+        table: tf-example
+
+---
+
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: DataMaskStrategy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/attachdatamaskpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    strategy:
+    - groups:
+      - strategyType: MASK
+        workGroupId: 70220
+      strategyDesc: description.
+      strategyName: tf-example

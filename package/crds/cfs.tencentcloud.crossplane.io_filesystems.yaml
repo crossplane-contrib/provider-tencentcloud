@@ -167,10 +167,30 @@ spec:
                       CCN instance ID .
                       CCN instance ID (required if the network type is CCN).
                     type: string
+                  cfsVersion:
+                    description: |-
+                      File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+                      File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+                    type: string
                   cidrBlock:
                     description: |-
                       CCN IP range used by the CFS , which cannot conflict with other IP ranges bound in CCN.
                       CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
+                    type: string
+                  encrypted:
+                    description: |-
+                      Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+                      Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+                    type: boolean
+                  kmsKeyId:
+                    description: |-
+                      ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+                      ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+                    type: string
+                  metaType:
+                    description: |-
+                      Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+                      Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
                     type: string
                   mountIp:
                     description: |-
@@ -191,6 +211,11 @@ spec:
                     description: |-
                       File system protocol. Valid values: NFS, CIFS, TURBO. If this parameter is left empty, NFS is used by default. For the Turbo series, you must set this parameter to TURBO.
                       File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+                    type: string
+                  scenario:
+                    description: |-
+                      Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+                      Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
                     type: string
                   storageType:
                     description: |-
@@ -471,10 +496,30 @@ spec:
                       CCN instance ID .
                       CCN instance ID (required if the network type is CCN).
                     type: string
+                  cfsVersion:
+                    description: |-
+                      File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+                      File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+                    type: string
                   cidrBlock:
                     description: |-
                       CCN IP range used by the CFS , which cannot conflict with other IP ranges bound in CCN.
                       CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
+                    type: string
+                  encrypted:
+                    description: |-
+                      Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+                      Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+                    type: boolean
+                  kmsKeyId:
+                    description: |-
+                      ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+                      ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+                    type: string
+                  metaType:
+                    description: |-
+                      Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+                      Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
                     type: string
                   mountIp:
                     description: |-
@@ -495,6 +540,11 @@ spec:
                     description: |-
                       File system protocol. Valid values: NFS, CIFS, TURBO. If this parameter is left empty, NFS is used by default. For the Turbo series, you must set this parameter to TURBO.
                       File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+                    type: string
+                  scenario:
+                    description: |-
+                      Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+                      Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
                     type: string
                   storageType:
                     description: |-
@@ -865,6 +915,11 @@ spec:
                       CCN instance ID .
                       CCN instance ID (required if the network type is CCN).
                     type: string
+                  cfsVersion:
+                    description: |-
+                      File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+                      File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+                    type: string
                   cidrBlock:
                     description: |-
                       CCN IP range used by the CFS , which cannot conflict with other IP ranges bound in CCN.
@@ -875,6 +930,11 @@ spec:
                       Create time of the file system.
                       Create time of the file system.
                     type: string
+                  encrypted:
+                    description: |-
+                      Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+                      Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+                    type: boolean
                   fsId:
                     description: |-
                       Mount root-directory.
@@ -882,6 +942,16 @@ spec:
                     type: string
                   id:
                     description: ID of the resource.
+                    type: string
+                  kmsKeyId:
+                    description: |-
+                      ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+                      ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+                    type: string
+                  metaType:
+                    description: |-
+                      Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+                      Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
                     type: string
                   mountIp:
                     description: |-
@@ -902,6 +972,11 @@ spec:
                     description: |-
                       File system protocol. Valid values: NFS, CIFS, TURBO. If this parameter is left empty, NFS is used by default. For the Turbo series, you must set this parameter to TURBO.
                       File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+                    type: string
+                  scenario:
+                    description: |-
+                      Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+                      Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
                     type: string
                   storageType:
                     description: |-

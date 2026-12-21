@@ -1,0 +1,105 @@
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: AuditLogFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endTime: "2023-10-01 00:00:00"
+    instanceId: ${tencentcloud_mysql_instance.example.id}
+    order: ASC
+    orderBy: timestamp
+    startTime: "2023-07-01 00:00:00"
+
+---
+
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
+    chargeType: POSTPAID
+    engineVersion: "5.7"
+    instanceName: tf-example-mysql
+    internetService: 1
+    intranetPort: 3306
+    memSize: 4000
+    parameters:
+      character_set_server: utf8
+      max_connections: "1000"
+    rootPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    securityGroups:
+    - ${tencentcloud_security_group.security_group.id}
+    slaveDeployMode: 0
+    slaveSyncMode: 1
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: subnet
+    tags:
+      name: test
+    volumeSize: 200
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: security_group
+  name: security-group
+spec:
+  forProvider:
+    description: mysql test
+    name: sg-mysql
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${data.tencentcloud_availability_zones_by_product.zones.zones.0.name}
+    cidrBlock: 10.0.0.0/16
+    isMulticast: false
+    name: subnet-mysql
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mysql/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc-mysql

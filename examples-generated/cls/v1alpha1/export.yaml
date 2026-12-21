@@ -1,0 +1,17 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Export
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/export
+  labels:
+    testing.upbound.io/example-name: export
+  name: export
+spec:
+  forProvider:
+    format: json
+    from: 1607499107000
+    logCount: 2
+    order: desc
+    query: select count(*) as count
+    to: 1607499108000
+    topicId: 7e34a3a7-635e-4da8-9005-88106c1fde69

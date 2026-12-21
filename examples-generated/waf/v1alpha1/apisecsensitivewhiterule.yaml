@@ -1,0 +1,19 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: APISecSensitiveWhiteRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/apisecsensitivewhiterule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiNameOp:
+    - op: belong
+      value:
+      - /api/user/info
+    description: tf example white rule
+    domain: www.example.com
+    ruleName: tf-example
+    status: 1
+    whiteMode: 1

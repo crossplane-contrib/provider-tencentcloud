@@ -1,0 +1,18 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: Object
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/object
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: waf_2kxtlbky11b2v4fe
+    ipHeaders:
+    - my-header1
+    - my-header2
+    - my-header3
+    objectId: lb-9h5x9lze
+    proxy: 3
+    status: 1

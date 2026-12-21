@@ -1,0 +1,13 @@
+apiVersion: route.tencentcloud.crossplane.io/v1alpha1
+kind: TableEntryConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: route/v1alpha1/tableentryconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    disabled: false
+    routeItemId: rti-4f6efqwn
+    routeTableId: rtb-8425lgjy

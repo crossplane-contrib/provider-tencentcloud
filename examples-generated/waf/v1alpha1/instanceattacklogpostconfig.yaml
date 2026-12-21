@@ -1,0 +1,12 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceAttackLogPostConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/instanceattacklogpostconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    attackLogPost: 1
+    instanceId: waf_2kxtlbky11b4wcrb

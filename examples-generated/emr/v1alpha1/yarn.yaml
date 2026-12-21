@@ -1,0 +1,15 @@
+apiVersion: emr.tencentcloud.crossplane.io/v1alpha1
+kind: Yarn
+metadata:
+  annotations:
+    meta.upbound.io/example-id: emr/v1alpha1/yarn
+  labels:
+    testing.upbound.io/example-name: emr_yarn
+  name: emr-yarn
+spec:
+  forProvider:
+    enableResourceSchedule: true
+    fairGlobalConfig:
+    - userMaxAppsDefault: 1000
+    instanceId: emr-rzrochgp
+    scheduler: fair

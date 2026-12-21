@@ -1,0 +1,42 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Alarm
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/alarm
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    alarmLevel: 1
+    alarmNoticeIds:
+    - notice-c2af43ee-1a4b-4c4a-ae3e-f81481280101
+    alarmPeriod: 15
+    alarmTargets:
+    - endTimeOffset: 0
+      logsetId: e74efb8e-f647-48b2-a725-43f11b122081
+      number: 1
+      query: status:>500 | select count(*) as errorCounts
+      startTimeOffset: -15
+      syntaxRule: 1
+      topicId: 59cf3ec0-1612-4157-be3f-341b2e7a53cb
+    analysis:
+    - configInfo:
+      - key: QueryIndex
+        value: "1"
+      content: __FILENAME__
+      name: terraform
+      type: field
+    classifications:
+      env: production
+      service: api-gateway
+    condition: $1.source='10.0.0.1'
+    messageTemplate: '{{.Label}}'
+    monitorTime:
+    - time: 1
+      type: Period
+    name: tf-example
+    status: true
+    tags:
+      createdBy: terraform
+    triggerCount: 1

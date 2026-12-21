@@ -1,0 +1,39 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: OpsAlarmRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/opsalarmrule
+  labels:
+    testing.upbound.io/example-name: wedata_ops_alarm_rule
+  name: wedata-ops-alarm-rule
+spec:
+  forProvider:
+    alarmGroups:
+    - alarmEscalationInterval: 15
+      alarmEscalationRecipientIds: []
+      alarmRecipientIds:
+      - "100029411056"
+      alarmRecipientType: 1
+      alarmWays:
+      - "1"
+      notificationFatigue:
+      - notifyCount: 1
+        notifyInterval: 5
+        quietIntervals:
+        - daysOfWeek:
+          - 6
+          - 7
+          endTime: "21:00:00"
+          startTime: "10:00:00"
+    alarmLevel: 1
+    alarmRuleDetail:
+    - dataBackfillOrRerunTrigger: 1
+      trigger: 2
+    alarmRuleName: tf_test
+    alarmTypes:
+    - failure
+    description: ccc
+    monitorObjectIds:
+    - "20230906105118824"
+    monitorObjectType: 1
+    projectId: "1859317240494305280"

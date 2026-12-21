@@ -1,0 +1,14 @@
+apiVersion: bi.tencentcloud.crossplane.io/v1alpha1
+kind: EmbedIntervalApply
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bi/v1alpha1/embedintervalapply
+  labels:
+    testing.upbound.io/example-name: embed_interval
+  name: embed-interval
+spec:
+  forProvider:
+    biToken: 4192d65b-d674-4117-9a59-xxxxxxxxx
+    pageId: 10520483
+    projectId: 11015030
+    scope: page

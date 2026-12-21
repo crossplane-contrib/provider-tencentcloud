@@ -1,0 +1,14 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceBackupDownloadTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instancebackupdownloadtask
+  labels:
+    testing.upbound.io/example-name: instance_backup_download_task
+  name: instance-backup-download-task
+spec:
+  forProvider:
+    backupName: cmgo-b43i3wkj_2023-05-09 14:54
+    backupSets:
+    - replicaSetId: cmgo-b43i3wkj_0
+    instanceId: cmgo-b43i3wkj

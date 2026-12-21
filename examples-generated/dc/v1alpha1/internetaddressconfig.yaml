@@ -1,0 +1,28 @@
+apiVersion: dc.tencentcloud.crossplane.io/v1alpha1
+kind: InternetAddressConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dc/v1alpha1/internetaddressconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: true
+    instanceId: ${tencentcloud_dc_internet_address.example.id}
+
+---
+
+apiVersion: dc.tencentcloud.crossplane.io/v1alpha1
+kind: InternetAddress
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dc/v1alpha1/internetaddressconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addrProto: 0
+    addrType: 2
+    maskLen: 30

@@ -1,0 +1,16 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: ConsumerGroupModifyOffset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/consumergroupmodifyoffset
+  labels:
+    testing.upbound.io/example-name: consumer_group_modify_offset
+  name: consumer-group-modify-offset
+spec:
+  forProvider:
+    group: xxxxxx
+    instanceId: ckafka-xxxxxx
+    offset: 0
+    strategy: 2
+    topics:
+    - xxxxxx

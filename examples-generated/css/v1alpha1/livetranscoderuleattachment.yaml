@@ -1,0 +1,57 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: LiveTranscodeRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/livetranscoderuleattachment
+  labels:
+    testing.upbound.io/example-name: live_transcode_rule_attachment
+  name: live-transcode-rule-attachment
+spec:
+  forProvider:
+    appName: ${tencentcloud_css_pull_stream_task.task.app_name}
+    domainName: ${tencentcloud_css_pull_stream_task.task.domain_name}
+    streamName: ${tencentcloud_css_pull_stream_task.task.stream_name}
+    templateId: ${tencentcloud_css_live_transcode_template.temp.id}
+
+---
+
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: LiveTranscodeTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/livetranscoderuleattachment
+  labels:
+    testing.upbound.io/example-name: temp
+  name: temp
+spec:
+  forProvider:
+    acodec: aac
+    description: This_is_a_tf_test_temp.
+    needAudio: 1
+    needVideo: 1
+    templateName: xxx
+    vcodec: origin
+    videoBitrate: 100
+
+---
+
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PullStreamTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/livetranscoderuleattachment
+  labels:
+    testing.upbound.io/example-name: task
+  name: task
+spec:
+  forProvider:
+    appName: '%s'
+    comment: This is a demo.
+    domainName: '%s'
+    endTime: '%s'
+    operator: '%s'
+    sourceType: '%s'
+    sourceUrls:
+    - '%s'
+    startTime: '%s'
+    streamName: '%s'

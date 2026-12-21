@@ -1,0 +1,20 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: DdosSpeedLimitConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/ddosspeedlimitconfig
+  labels:
+    testing.upbound.io/example-name: ddos_speed_limit_config
+  name: ddos-speed-limit-config
+spec:
+  forProvider:
+    ddosSpeedLimitConfig:
+    - dstPortList: "8000"
+      mode: 1
+      protocolList: ALL
+      speedValues:
+      - type: 1
+        value: 1
+      - type: 2
+        value: 2
+    instanceId: bgp-xxxxxx

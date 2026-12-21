@@ -1,0 +1,26 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: JustInTimeTranscodeTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/justintimetranscodetemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    audioStreamSwitch: "on"
+    audioTemplate:
+    - audioChannel: 2
+      codec: libfdk_aac
+    comment: Example transcode template
+    templateName: my-template
+    videoStreamSwitch: "on"
+    videoTemplate:
+    - bitrate: 2000
+      fillType: black
+      fps: 30
+      height: 720
+      resolutionAdaptive: open
+      videoCodec: H.264
+      width: 1280
+    zoneId: zone-2qtuhspy7cr6

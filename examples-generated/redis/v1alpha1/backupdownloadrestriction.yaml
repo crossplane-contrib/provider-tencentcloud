@@ -1,0 +1,20 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: BackupDownloadRestriction
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/backupdownloadrestriction
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ipComparisonSymbol: In
+    limitIp:
+    - 10.1.1.12
+    - 10.1.1.13
+    limitType: Customize
+    limitVpc:
+    - region: ap-guangzhou
+      vpcList:
+      - vpc-pu8wqojl
+    vpcComparisonSymbol: In

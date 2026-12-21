@@ -1,0 +1,81 @@
+apiVersion: dbdc.tencentcloud.crossplane.io/v1alpha1
+kind: NodeToDBCustomClusterAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbdc/v1alpha1/nodetodbcustomclusterattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: ${tencentcloud_dbdc_db_custom_cluster.example.id}
+    hostName: host-name
+    hostNameType: 1
+    imageId: img-rm13akp3
+    labels:
+    - key: env
+      value: prod
+    loginSettings:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    nodeId: ${tencentcloud_dbdc_db_custom_node.example.id}
+    taints:
+    - effect: NoSchedule
+      key: key
+      value: value
+
+---
+
+apiVersion: dbdc.tencentcloud.crossplane.io/v1alpha1
+kind: DBCustomCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbdc/v1alpha1/nodetodbcustomclusterattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiServerNetwork:
+    - subnetId: subnet-cp3juq8r
+      vpcId: vpc-b4zgfr3a
+    clusterDescription: cluster description.
+    clusterName: tf-example
+    containerNetwork:
+    - subnetIds:
+      - subnet-qd4upp83
+      - subnet-g7vmz57f
+      - subnet-hqbm5bwx
+      vpcId: vpc-py7mlxqm
+    tags:
+      createBy: Terraform
+
+---
+
+apiVersion: dbdc.tencentcloud.crossplane.io/v1alpha1
+kind: DBCustomNode
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbdc/v1alpha1/nodetodbcustomclusterattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenew: 2
+    imageId: img-rm13akp3
+    loginSettings:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    nodeName: tf-example
+    nodeType: DB.AT5.8XLARGE128
+    period: 1
+    subnetId: subnet-qd4upp83
+    tags:
+      createBy: Terraform
+    vpcId: vpc-py7mlxqm
+    zone: ap-shanghai-5

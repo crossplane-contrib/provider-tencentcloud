@@ -1,0 +1,18 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaVoiceSeparateTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediavoiceseparatetemplate
+  labels:
+    testing.upbound.io/example-name: media_voice_separate_template
+  name: media-voice-separate-template
+spec:
+  forProvider:
+    audioConfig:
+    - bitrate: "128"
+      channels: "4"
+      codec: aac
+      samplerate: "44100"
+    audioMode: IsAudio
+    bucket: terraform-ci-xxxxx
+    name: voice_separate_template

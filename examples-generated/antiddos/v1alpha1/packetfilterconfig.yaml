@@ -1,0 +1,26 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: PacketFilterConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/packetfilterconfig
+  labels:
+    testing.upbound.io/example-name: packet_filter_config
+  name: packet-filter-config
+spec:
+  forProvider:
+    instanceId: bgp-00000ry7
+    packetFilterConfig:
+    - action: drop
+      depth: 1
+      dportEnd: 80
+      dportStart: 80
+      isNot: 0
+      matchBegin: begin_l5
+      matchType: pcre
+      offset: 1
+      pktlenMax: 1400
+      pktlenMin: 1400
+      protocol: all
+      sportEnd: 8080
+      sportStart: 8080
+      str: a

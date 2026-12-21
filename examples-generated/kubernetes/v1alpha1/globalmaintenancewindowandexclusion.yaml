@@ -1,0 +1,30 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalMaintenanceWindowAndExclusion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/globalmaintenancewindowandexclusion
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dayOfWeek:
+    - MO
+    - TU
+    - WE
+    - TH
+    - FR
+    duration: 4
+    exclusions:
+    - endAt: "2026-03-07 23:59:59"
+      name: name1
+      startAt: "2026-03-01 23:59:59"
+    - endAt: "2026-03-07 23:59:59"
+      name: name2
+      startAt: "2026-03-01 23:59:59"
+    - endAt: "2026-03-07 23:59:59"
+      name: name3
+      startAt: "2026-03-01 23:59:59"
+    maintenanceTime: "02:00:00"
+    targetRegions:
+    - ap-guangzhou

@@ -27,7 +27,7 @@ type AccountVPCSetInitParameters struct {
 	// VPC ID.
 	UniqVPCID *string `json:"uniqVpcId,omitempty" tf:"uniq_vpc_id,omitempty"`
 
-	// VPC NAME.
+	// It has been deprecated from version 1.83.35. Please do not re-enter this field as entering a value will be ignored. VPC NAME.
 	// VPC NAME.
 	VPCName *string `json:"vpcName,omitempty" tf:"vpc_name,omitempty"`
 }
@@ -46,7 +46,7 @@ type AccountVPCSetObservation struct {
 	// VPC ID.
 	UniqVPCID *string `json:"uniqVpcId,omitempty" tf:"uniq_vpc_id,omitempty"`
 
-	// VPC NAME.
+	// It has been deprecated from version 1.83.35. Please do not re-enter this field as entering a value will be ignored. VPC NAME.
 	// VPC NAME.
 	VPCName *string `json:"vpcName,omitempty" tf:"vpc_name,omitempty"`
 }
@@ -68,10 +68,10 @@ type AccountVPCSetParameters struct {
 	// +kubebuilder:validation:Optional
 	UniqVPCID *string `json:"uniqVpcId" tf:"uniq_vpc_id,omitempty"`
 
-	// VPC NAME.
+	// It has been deprecated from version 1.83.35. Please do not re-enter this field as entering a value will be ignored. VPC NAME.
 	// VPC NAME.
 	// +kubebuilder:validation:Optional
-	VPCName *string `json:"vpcName" tf:"vpc_name,omitempty"`
+	VPCName *string `json:"vpcName,omitempty" tf:"vpc_name,omitempty"`
 }
 
 type TagSetInitParameters struct {

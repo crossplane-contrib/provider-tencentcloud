@@ -1,0 +1,13 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: AuditService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/auditservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    auditAll: true
+    instanceId: cmgo-5aqo4yf7
+    logExpireDay: 7

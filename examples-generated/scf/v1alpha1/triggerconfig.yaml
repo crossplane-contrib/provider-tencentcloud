@@ -1,0 +1,19 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: TriggerConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/triggerconfig
+  labels:
+    testing.upbound.io/example-name: trigger_config
+  name: trigger-config
+spec:
+  forProvider:
+    customArgument: Information
+    description: func
+    enable: OPEN
+    functionName: keep-1676351130
+    namespace: default
+    qualifier: $DEFAULT
+    triggerDesc: '* 1 2 * * * *'
+    triggerName: SCF-timer-1685540160
+    type: timer

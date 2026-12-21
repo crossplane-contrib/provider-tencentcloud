@@ -1,0 +1,13 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: RenewDBInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/renewdbinstanceoperation
+  labels:
+    testing.upbound.io/example-name: renew_db_instance_operation
+  name: renew-db-instance-operation
+spec:
+  forProvider:
+    autoVoucher: 0
+    dbInstanceId: ${tencentcloud_postgresql_instance.oper_test_PREPAID.id}
+    period: 1

@@ -1,0 +1,14 @@
+apiVersion: bi.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bi/v1alpha1/project
+  labels:
+    testing.upbound.io/example-name: project
+  name: project
+spec:
+  forProvider:
+    colorCode: '#7BD936'
+    logo: TF-test
+    mark: project mark
+    name: terraform_test

@@ -1,0 +1,12 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: StopSQLScriptRunOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/stopsqlscriptrunoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    jobId: ac13aceb-7a30-4414-91c0-6504f177462f
+    projectId: "2983848457986924544"

@@ -1,0 +1,13 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: WorkflowFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/workflowfolder
+  labels:
+    testing.upbound.io/example-name: wedata_workflow_folder
+  name: wedata-workflow-folder
+spec:
+  forProvider:
+    folderName: test
+    parentFolderPath: /
+    projectId: 2905622749543821312

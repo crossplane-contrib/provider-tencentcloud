@@ -1,0 +1,183 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRetryTimeRangeMinutes: 5
+    dstAccessType: cdb
+    dstInfo:
+    - dbName: testDB
+      instanceId: ${tencentcloud_cynosdb_cluster.example.id}
+      passwordSecretRef:
+        key: attribute.password
+        name: example-cynosdb-cluster
+        namespace: upbound-system
+      region: ap-guangzhou
+      subnetId: subnet-hhi88a58
+      user: root
+      vpcId: vpc-i5yyodl9
+    jobId: ${tencentcloud_dts_sync_job.example.job_id}
+    jobMode: liteMode
+    jobName: tf_example
+    objects:
+    - advancedObjects:
+      - procedure
+      - function
+      databases:
+      - dbMode: Partial
+        dbName: testDB
+        functionMode: Partial
+        procedureMode: Partial
+        tableMode: Partial
+        tables:
+        - columnMode: Partial
+          columns:
+          - columnName: id
+          tableEditMode: pt
+          tableName: testTable
+          tmpTables:
+          - _testTable_new
+          - _testTable_old
+          - _testTable_ghc
+          - _testTable_gho
+          - _testTable_del
+        viewMode: Partial
+      mode: Partial
+    runMode: Immediate
+    srcAccessType: cdb
+    srcInfo:
+    - dbName: testDB
+      instanceId: ${tencentcloud_mysql_instance.example.id}
+      passwordSecretRef:
+        key: attribute.root_password
+        name: example-mysql-instance
+        namespace: upbound-system
+      region: ap-guangzhou
+      subnetId: subnet-hhi88a58
+      user: root
+      vpcId: vpc-i5yyodl9
+
+---
+
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availableZone: ap-guangzhou-6
+    clusterName: tf-example
+    dbMode: NORMAL
+    dbType: MYSQL
+    dbVersion: "5.7"
+    forceDelete: true
+    instanceCpuCore: 2
+    instanceMaintainDuration: 7200
+    instanceMaintainStartTime: 10800
+    instanceMaintainWeekdays:
+    - Fri
+    - Mon
+    - Sat
+    - Sun
+    - Thu
+    - Wed
+    - Tue
+    instanceMemorySize: 4
+    paramItems:
+    - currentValue: utf8mb4
+      name: character_set_server
+    - currentValue: "0"
+      name: lower_case_table_names
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    port: 3306
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      createBy: terraform
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenew: 0
+    dstDatabaseType: cynosdbmysql
+    dstRegion: ap-guangzhou
+    instanceClass: micro
+    payMode: PostPay
+    srcDatabaseType: mysql
+    srcRegion: ap-guangzhou
+    tags:
+    - tagKey: key
+      tagValue: value
+
+---
+
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ap-guangzhou-6
+    chargeType: POSTPAID
+    clusterTopology:
+    - readWriteNode:
+      - zone: ap-guangzhou-6
+    cpu: 2
+    deviceType: CLOUD_NATIVE_CLUSTER
+    engineVersion: "5.7"
+    instanceName: tf-example
+    internetService: 1
+    intranetPort: 3306
+    memSize: 4000
+    parameters:
+      character_set_server: utf8
+      max_connections: "1000"
+    rootPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    securityGroups:
+    - sg-4rd5741x
+    slaveDeployMode: 0
+    slaveSyncMode: 0
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      createBy: terraform
+    timeouts:
+    - create: 30m
+      delete: 30m
+    volumeSize: 200
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

@@ -1,0 +1,12 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceSSL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instancessl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: true
+    instanceId: cmgo-olr1xx9d

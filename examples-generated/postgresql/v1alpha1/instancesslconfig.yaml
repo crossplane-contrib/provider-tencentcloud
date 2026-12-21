@@ -1,0 +1,13 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceSSLConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/instancesslconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    connectAddress: 10.0.0.12
+    dbInstanceId: postgres-5wux9sub
+    sslEnabled: true

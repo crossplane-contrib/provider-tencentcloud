@@ -1,0 +1,32 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: LiveTranscodeTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/livetranscodetemplate
+  labels:
+    testing.upbound.io/example-name: live_transcode_template
+  name: live-transcode-template
+spec:
+  forProvider:
+    acodec: aac
+    adaptBitratePercent: 0
+    aiTransCode: 0
+    audioBitrate: 128
+    bitrateToOrig: 0
+    description: This_is_a_tf_test_temp.
+    drmTracks: SD
+    drmType: fairplay
+    fps: 0
+    fpsToOrig: 0
+    gop: 2
+    height: 0
+    heightToOrig: 0
+    needAudio: 1
+    needVideo: 1
+    profile: baseline
+    rotate: 0
+    shortEdgeAsHeight: 0
+    templateName: template_name
+    vcodec: origin
+    videoBitrate: 100
+    width: 0

@@ -1,0 +1,22 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: BackupPlan
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/backupplan
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupMethod: physical
+    backupPeriod:
+    - "1"
+    - "2"
+    - "15"
+    backupPeriodType: month
+    baseBackupRetentionPeriod: 30
+    dbInstanceId: postgres-ckwcgdf1
+    logBackupRetentionPeriod: 7
+    maxBackupStartTime: "03:00:00"
+    minBackupStartTime: "01:00:00"
+    planName: tf-example

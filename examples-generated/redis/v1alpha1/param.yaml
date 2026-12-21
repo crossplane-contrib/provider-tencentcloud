@@ -1,0 +1,29 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: Param
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/param
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: crs-cqdfdzvt
+    instanceParams:
+      cluster-node-timeout: "15000"
+      disable-command-list: '""'
+      hash-max-ziplist-entries: "512"
+      hash-max-ziplist-value: "64"
+      hz: "10"
+      lazyfree-lazy-eviction: "yes"
+      lazyfree-lazy-expire: "yes"
+      lazyfree-lazy-server-del: "yes"
+      maxmemory-policy: noeviction
+      notify-keyspace-events: '""'
+      proxy-slowlog-log-slower-than: "500"
+      sentineauth: "no"
+      set-max-intset-entries: "512"
+      slowlog-log-slower-than: "10"
+      timeout: "31536000"
+      zset-max-ziplist-entries: "128"
+      zset-max-ziplist-value: "64"

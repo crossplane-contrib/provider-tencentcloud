@@ -1,0 +1,49 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: RealtimeLogDelivery
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/realtimelogdelivery
+  labels:
+    testing.upbound.io/example-name: teo_realtime_log_delivery
+  name: teo-realtime-log-delivery
+spec:
+  forProvider:
+    area: overseas
+    deliveryStatus: disabled
+    entityList:
+    - sid-2yvhjw98uaco
+    fields:
+    - ServiceID
+    - ConnectTimeStamp
+    - DisconnetTimeStamp
+    - DisconnetReason
+    - ClientRealIP
+    - ClientRegion
+    - EdgeIP
+    - ForwardProtocol
+    - ForwardPort
+    - SentBytes
+    - ReceivedBytes
+    - LogTimeStamp
+    logFormat:
+    - fieldDelimiter: ','
+      formatType: json
+      recordDelimiter: |2+
+
+      recordPrefix: '{'
+      recordSuffix: '}'
+    logType: application
+    s3:
+    - accessId: xxxxxxxxxx
+      accessKeySecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      bucket: test-1253833068
+      compressType: gzip
+      endpoint: https://test-1253833068.cos.ap-nanjing.myqcloud.com
+      region: ap-nanjing
+    sample: 0
+    taskName: test
+    taskType: s3
+    zoneId: zone-2qtuhspy7cr6

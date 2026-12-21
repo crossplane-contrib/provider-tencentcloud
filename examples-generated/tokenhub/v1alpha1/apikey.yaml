@@ -1,0 +1,23 @@
+apiVersion: tokenhub.tencentcloud.crossplane.io/v1alpha1
+kind: APIKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tokenhub/v1alpha1/apikey
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiKeyName: tf-example-api-key
+    bindType: model_custom_endpoint_custom
+    bindings:
+    - resourceId: endpoint-12345
+      resourceType: endpoint
+    ipWhitelist:
+    - 10.0.0.1
+    - 10.0.0.0/24
+    platform: maas
+    quotas:
+    - cycleCredits: "1000000"
+      cycleUnit: d
+      monthStartDay: 1

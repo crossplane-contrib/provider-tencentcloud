@@ -1,0 +1,18 @@
+apiVersion: bi.tencentcloud.crossplane.io/v1alpha1
+kind: ProjectUserRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bi/v1alpha1/projectuserrole
+  labels:
+    testing.upbound.io/example-name: project_user_role
+  name: project-user-role
+spec:
+  forProvider:
+    areaCode: "+86"
+    email: 123456@qq.com
+    phoneNumber: "13130001000"
+    projectId: 11015030
+    roleIdList:
+    - 10629453
+    userId: "100024664626"
+    userName: keep-cam-user

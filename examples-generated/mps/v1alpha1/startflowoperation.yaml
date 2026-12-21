@@ -1,0 +1,12 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: StartFlowOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/startflowoperation
+  labels:
+    testing.upbound.io/example-name: operation
+  name: operation
+spec:
+  forProvider:
+    flowId: ${tencentcloud_mps_flow.flow_rtp.id}
+    start: true

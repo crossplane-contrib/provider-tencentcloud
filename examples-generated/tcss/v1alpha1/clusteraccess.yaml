@@ -1,0 +1,16 @@
+apiVersion: tcss.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterAccess
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcss/v1alpha1/clusteraccess
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-fdy7hm1q
+    switchOn: true
+    timeouts:
+    - create: 20m
+      delete: 20m
+      update: 20m

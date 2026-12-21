@@ -1,0 +1,41 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: MetricSubscribe
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/metricsubscribe
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: 2
+    instanceInfo:
+    - instanceDimension:
+      - InstanceId
+      - diskid
+      instances:
+      - values:
+        - ins-ly9ibb5w
+        - disk-781trig2
+    metrics:
+    - metricLabels:
+      - key: label_key
+        value: label_value
+      metricName: BaseCpuUsage
+      periods:
+      - 10
+    - metricLabels:
+      - key: label_key
+        value: label_value
+      metricName: CbsVolumeFsUsage
+      periods:
+      - 10
+    - metricLabels:
+      - key: label_key
+        value: label_value
+      metricName: MemUsed
+      periods:
+      - 10
+    name: tf-example
+    namespace: qce/cvm
+    topicId: da978f4a-b205-4286-830c-86d0ca45d7f3

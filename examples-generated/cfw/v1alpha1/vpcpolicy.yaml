@@ -1,0 +1,20 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: VPCPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/vpcpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: description.
+    destContent: 192.168.0.2
+    destType: net
+    enable: "true"
+    fwGroupId: ALL
+    port: -1/-1
+    protocol: ANY
+    ruleAction: log
+    sourceContent: 0.0.0.0/0
+    sourceType: net

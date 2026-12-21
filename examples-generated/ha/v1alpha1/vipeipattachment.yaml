@@ -1,0 +1,12 @@
+apiVersion: ha.tencentcloud.crossplane.io/v1alpha1
+kind: VipEIPAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ha/v1alpha1/vipeipattachment
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    addressIp: 1.1.1.1
+    havipId: havip-kjqwe4ba

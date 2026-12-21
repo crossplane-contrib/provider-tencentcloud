@@ -1,0 +1,23 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaSpeechRecognitionTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediaspeechrecognitiontemplate
+  labels:
+    testing.upbound.io/example-name: media_speech_recognition_template
+  name: media-speech-recognition-template
+spec:
+  forProvider:
+    bucket: terraform-ci-1308919341
+    name: speech_recognition_template
+    speechRecognition:
+    - channelNum: "1"
+      convertNumMode: "0"
+      engineModelType: 16k_zh
+      filterDirty: "0"
+      filterModal: "1"
+      filterPunc: "0"
+      outputFileType: txt
+      resTextFormat: "1"
+      speakerDiarization: "1"
+      speakerNumber: "0"

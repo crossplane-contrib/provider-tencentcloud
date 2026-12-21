@@ -1,0 +1,31 @@
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalAcceleratorACLPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/globalacceleratoraclpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    defaultAction: ACCEPT
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    status: OPEN
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalAccelerator
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/globalacceleratoraclpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: tf example global accelerator
+    instanceChargeType: POSTPAID
+    name: tf-example
+    tags:
+      createdBy: Terraform

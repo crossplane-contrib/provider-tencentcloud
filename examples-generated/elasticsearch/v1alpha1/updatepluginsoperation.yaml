@@ -1,0 +1,15 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: UpdatePluginsOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/updatepluginsoperation
+  labels:
+    testing.upbound.io/example-name: update_plugins_operation
+  name: update-plugins-operation
+spec:
+  forProvider:
+    forceRestart: false
+    forceUpdate: true
+    installPluginList:
+    - analysis-pinyin
+    instanceId: es-xxxxxx

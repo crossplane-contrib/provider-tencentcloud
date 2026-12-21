@@ -1,0 +1,13 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: BotSceneStatusConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/botscenestatusconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: example.com
+    sceneId: "3024324123"
+    status: true

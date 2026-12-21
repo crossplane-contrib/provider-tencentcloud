@@ -1,0 +1,12 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: PackageOrder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/packageorder
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: demo.com
+    grade: DPG_ULTIMATE

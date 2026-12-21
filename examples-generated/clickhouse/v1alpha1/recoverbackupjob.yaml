@@ -1,0 +1,12 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: RecoverBackupJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/recoverbackupjob
+  labels:
+    testing.upbound.io/example-name: recover_backup_job
+  name: recover-backup-job
+spec:
+  forProvider:
+    backUpJobId: 1234
+    instanceId: cdwch-xxxxxx

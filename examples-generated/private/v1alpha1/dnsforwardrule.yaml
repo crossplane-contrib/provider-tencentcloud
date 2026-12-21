@@ -1,0 +1,35 @@
+apiVersion: private.tencentcloud.crossplane.io/v1alpha1
+kind: DNSForwardRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: private/v1alpha1/dnsforwardrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endPointId: ${tencentcloud_private_dns_extend_end_point.example.id}
+    ruleName: tf-example
+    ruleType: DOWN
+    zoneId: zone-cmmbvaq8
+
+---
+
+apiVersion: private.tencentcloud.crossplane.io/v1alpha1
+kind: DNSExtendEndPoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: private/v1alpha1/dnsforwardrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endPointName: tf-example
+    endPointRegion: ap-jakarta
+    forwardIp:
+    - accessGatewayId: ccn-eo13f8ub
+      accessType: CCN
+      host: 1.1.1.1
+      port: 8080
+      vpcId: vpc-2qjckjg2

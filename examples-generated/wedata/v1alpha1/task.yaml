@@ -1,0 +1,71 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Task
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/task
+  labels:
+    testing.upbound.io/example-name: wedata_task
+  name: wedata-task
+spec:
+  forProvider:
+    projectId: 2905622749543821312
+    taskBaseAttribute:
+    - taskName: tfTask
+      taskTypeId: 30
+      workflowId: ${tencentcloud_wedata_workflow.wedata_workflow.workflow_id}
+    taskConfiguration:
+    - codeContent: ${base64encode("Hello World")}
+      taskExtConfigurationList:
+      - paramKey: bucket
+        paramValue: wedata-fusion-bjjr-1257305158
+      - paramKey: ftp.file.name
+        paramValue: /datastudio/project/2905622749543821312/tftest/test_workflow1/tfTask.py
+      - paramKey: tenantId
+        paramValue: "1257305158"
+      - paramKey: region
+        paramValue: ap-beijing-fsi
+      - paramKey: extraInfo
+        paramValue: '{"fromMapping":false}'
+      - paramKey: ssmDynamicSkSwitch
+        paramValue: "ON"
+      - paramKey: calendar_open
+        paramValue: "0"
+      - paramKey: specLabelConfItems
+        paramValue: eyJzcGVjTGFiZWxDb25mSXRlbXMiOltdfQ==
+      - paramKey: waitExecutionTotalTTL
+        paramValue: "-1"
+    taskSchedulerConfiguration:
+    - cycleType: DAY_CYCLE
+
+---
+
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Workflow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/task
+  labels:
+    testing.upbound.io/example-name: wedata_workflow
+  name: wedata-workflow
+spec:
+  forProvider:
+    parentFolderPath: ${tencentcloud_wedata_workflow_folder.wedata_workflow_folder.parent_folder_path}${tencentcloud_wedata_workflow_folder.wedata_workflow_folder.folder_name}
+    projectId: 2905622749543821300
+    workflowName: test_workflow1
+    workflowType: cycle
+
+---
+
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: WorkflowFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/task
+  labels:
+    testing.upbound.io/example-name: wedata_workflow_folder
+  name: wedata-workflow-folder
+spec:
+  forProvider:
+    folderName: tftest
+    parentFolderPath: /
+    projectId: "2905622749543821312"

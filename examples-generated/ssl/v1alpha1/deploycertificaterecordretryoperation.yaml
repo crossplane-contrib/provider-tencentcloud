@@ -1,0 +1,11 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: DeployCertificateRecordRetryOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/deploycertificaterecordretryoperation
+  labels:
+    testing.upbound.io/example-name: deploy_certificate_record_retry
+  name: deploy-certificate-record-retry
+spec:
+  forProvider:
+    deployRecordId: 35474

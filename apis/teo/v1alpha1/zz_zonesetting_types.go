@@ -60,262 +60,6 @@ type CacheCacheParameters struct {
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type CacheInitParameters struct {
-
-	// Cache expiration time configuration.
-	// Cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	Cache []CacheCacheInitParameters `json:"cache,omitempty" tf:"cache,omitempty"`
-
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	FollowOrigin []FollowOriginInitParameters `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
-
-	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	NoCache []NoCacheInitParameters `json:"noCache,omitempty" tf:"no_cache,omitempty"`
-}
-
-type CacheKeyInitParameters struct {
-
-	// Specifies whether to enable full-path cache.
-	// Specifies whether to enable full-path cache.
-	// - `on`: Enable full-path cache (i.e., disable Ignore Query String).
-	// - `off`: Disable full-path cache (i.e., enable Ignore Query String). Note: This field may return null, indicating that no valid value can be obtained.
-	FullURLCache *string `json:"fullUrlCache,omitempty" tf:"full_url_cache,omitempty"`
-
-	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
-	IgnoreCase *string `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
-
-	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
-	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
-	QueryString []QueryStringInitParameters `json:"queryString,omitempty" tf:"query_string,omitempty"`
-}
-
-type CacheKeyObservation struct {
-
-	// Specifies whether to enable full-path cache.
-	// Specifies whether to enable full-path cache.
-	// - `on`: Enable full-path cache (i.e., disable Ignore Query String).
-	// - `off`: Disable full-path cache (i.e., enable Ignore Query String). Note: This field may return null, indicating that no valid value can be obtained.
-	FullURLCache *string `json:"fullUrlCache,omitempty" tf:"full_url_cache,omitempty"`
-
-	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
-	IgnoreCase *string `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
-
-	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
-	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
-	QueryString []QueryStringObservation `json:"queryString,omitempty" tf:"query_string,omitempty"`
-}
-
-type CacheKeyParameters struct {
-
-	// Specifies whether to enable full-path cache.
-	// Specifies whether to enable full-path cache.
-	// - `on`: Enable full-path cache (i.e., disable Ignore Query String).
-	// - `off`: Disable full-path cache (i.e., enable Ignore Query String). Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	FullURLCache *string `json:"fullUrlCache,omitempty" tf:"full_url_cache,omitempty"`
-
-	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	IgnoreCase *string `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
-
-	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
-	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	QueryString []QueryStringParameters `json:"queryString,omitempty" tf:"query_string,omitempty"`
-}
-
-type CacheObservation struct {
-
-	// Cache expiration time configuration.
-	// Cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	Cache []CacheCacheObservation `json:"cache,omitempty" tf:"cache,omitempty"`
-
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	FollowOrigin []FollowOriginObservation `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
-
-	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	NoCache []NoCacheObservation `json:"noCache,omitempty" tf:"no_cache,omitempty"`
-}
-
-type CacheParameters struct {
-
-	// Cache expiration time configuration.
-	// Cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	Cache []CacheCacheParameters `json:"cache,omitempty" tf:"cache,omitempty"`
-
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	FollowOrigin []FollowOriginParameters `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
-
-	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	NoCache []NoCacheParameters `json:"noCache,omitempty" tf:"no_cache,omitempty"`
-}
-
-type CachePrefreshInitParameters struct {
-
-	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
-	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
-	Percent *float64 `json:"percent,omitempty" tf:"percent,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable cache prefresh.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type CachePrefreshObservation struct {
-
-	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
-	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
-	Percent *float64 `json:"percent,omitempty" tf:"percent,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable cache prefresh.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type CachePrefreshParameters struct {
-
-	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
-	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
-	// +kubebuilder:validation:Optional
-	Percent *float64 `json:"percent,omitempty" tf:"percent,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable cache prefresh.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
-}
-
-type ClientIPHeaderInitParameters struct {
-
-	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
-	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
-	HeaderName *string `json:"headerName,omitempty" tf:"header_name,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable client IP header.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type ClientIPHeaderObservation struct {
-
-	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
-	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
-	HeaderName *string `json:"headerName,omitempty" tf:"header_name,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable client IP header.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type ClientIPHeaderParameters struct {
-
-	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
-	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	HeaderName *string `json:"headerName,omitempty" tf:"header_name,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable client IP header.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
-}
-
-type CompressionInitParameters struct {
-
-	// Compression algorithms to select. Valid values: brotli, gzip.
-	// Compression algorithms to select. Valid values: `brotli`, `gzip`.
-	// +listType=set
-	Algorithms []*string `json:"algorithms,omitempty" tf:"algorithms,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable Smart compression.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type CompressionObservation struct {
-
-	// Compression algorithms to select. Valid values: brotli, gzip.
-	// Compression algorithms to select. Valid values: `brotli`, `gzip`.
-	// +listType=set
-	Algorithms []*string `json:"algorithms,omitempty" tf:"algorithms,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable Smart compression.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type CompressionParameters struct {
-
-	// Compression algorithms to select. Valid values: brotli, gzip.
-	// Compression algorithms to select. Valid values: `brotli`, `gzip`.
-	// +kubebuilder:validation:Optional
-	// +listType=set
-	Algorithms []*string `json:"algorithms,omitempty" tf:"algorithms,omitempty"`
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable Smart compression.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
-}
-
-type FollowOriginInitParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to follow the origin server configuration.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type FollowOriginObservation struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to follow the origin server configuration.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type FollowOriginParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Specifies whether to follow the origin server configuration.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
 type ForceRedirectInitParameters struct {
 
 	// Redirection status code.
@@ -363,11 +107,75 @@ type ForceRedirectParameters struct {
 	Switch *string `json:"switch" tf:"switch,omitempty"`
 }
 
+type HTTPSHstsInitParameters struct {
+
+	// Specifies whether to include subdomain names. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to include subdomain names. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
+	IncludeSubDomains *string `json:"includeSubDomains,omitempty" tf:"include_sub_domains,omitempty"`
+
+	// Browser cache configuration.
+	// MaxAge value in seconds, should be no more than 1 day. Note: This field may return null, indicating that no valid value can be obtained.
+	MaxAge *float64 `json:"maxAge,omitempty" tf:"max_age,omitempty"`
+
+	// Specifies whether to preload. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to preload. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
+	Preload *string `json:"preload,omitempty" tf:"preload,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type HTTPSHstsObservation struct {
+
+	// Specifies whether to include subdomain names. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to include subdomain names. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
+	IncludeSubDomains *string `json:"includeSubDomains,omitempty" tf:"include_sub_domains,omitempty"`
+
+	// Browser cache configuration.
+	// MaxAge value in seconds, should be no more than 1 day. Note: This field may return null, indicating that no valid value can be obtained.
+	MaxAge *float64 `json:"maxAge,omitempty" tf:"max_age,omitempty"`
+
+	// Specifies whether to preload. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to preload. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
+	Preload *string `json:"preload,omitempty" tf:"preload,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type HTTPSHstsParameters struct {
+
+	// Specifies whether to include subdomain names. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to include subdomain names. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	IncludeSubDomains *string `json:"includeSubDomains,omitempty" tf:"include_sub_domains,omitempty"`
+
+	// Browser cache configuration.
+	// MaxAge value in seconds, should be no more than 1 day. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	MaxAge *float64 `json:"maxAge,omitempty" tf:"max_age,omitempty"`
+
+	// Specifies whether to preload. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to preload. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	Preload *string `json:"preload,omitempty" tf:"preload,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+}
+
 type HTTPSInitParameters struct {
 
 	// HSTS Configuration. Note: This field may return null, indicating that no valid value can be obtained.
 	// HSTS Configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	Hsts []HstsInitParameters `json:"hsts,omitempty" tf:"hsts,omitempty"`
+	Hsts []HTTPSHstsInitParameters `json:"hsts,omitempty" tf:"hsts,omitempty"`
 
 	// HTTP2 configuration switch.
 	// HTTP2 configuration switch.
@@ -394,7 +202,7 @@ type HTTPSObservation struct {
 
 	// HSTS Configuration. Note: This field may return null, indicating that no valid value can be obtained.
 	// HSTS Configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	Hsts []HstsObservation `json:"hsts,omitempty" tf:"hsts,omitempty"`
+	Hsts []HTTPSHstsObservation `json:"hsts,omitempty" tf:"hsts,omitempty"`
 
 	// HTTP2 configuration switch.
 	// HTTP2 configuration switch.
@@ -422,7 +230,7 @@ type HTTPSParameters struct {
 	// HSTS Configuration. Note: This field may return null, indicating that no valid value can be obtained.
 	// HSTS Configuration. Note: This field may return null, indicating that no valid value can be obtained.
 	// +kubebuilder:validation:Optional
-	Hsts []HstsParameters `json:"hsts,omitempty" tf:"hsts,omitempty"`
+	Hsts []HTTPSHstsParameters `json:"hsts,omitempty" tf:"hsts,omitempty"`
 
 	// HTTP2 configuration switch.
 	// HTTP2 configuration switch.
@@ -448,191 +256,30 @@ type HTTPSParameters struct {
 	TLSVersion []*string `json:"tlsVersion,omitempty" tf:"tls_version,omitempty"`
 }
 
-type HstsInitParameters struct {
-
-	// Specifies whether to include subdomain names. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to include subdomain names. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
-	IncludeSubDomains *string `json:"includeSubDomains,omitempty" tf:"include_sub_domains,omitempty"`
-
-	// Browser cache configuration.
-	// MaxAge value in seconds, should be no more than 1 day. Note: This field may return null, indicating that no valid value can be obtained.
-	MaxAge *float64 `json:"maxAge,omitempty" tf:"max_age,omitempty"`
-
-	// Specifies whether to preload. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to preload. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
-	Preload *string `json:"preload,omitempty" tf:"preload,omitempty"`
+type JitVideoProcessInitParameters struct {
 
 	// Specifies whether to enable cache prefresh.
+	// Whether to enable JIT video process.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type HstsObservation struct {
-
-	// Specifies whether to include subdomain names. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to include subdomain names. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
-	IncludeSubDomains *string `json:"includeSubDomains,omitempty" tf:"include_sub_domains,omitempty"`
-
-	// Browser cache configuration.
-	// MaxAge value in seconds, should be no more than 1 day. Note: This field may return null, indicating that no valid value can be obtained.
-	MaxAge *float64 `json:"maxAge,omitempty" tf:"max_age,omitempty"`
-
-	// Specifies whether to preload. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to preload. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
-	Preload *string `json:"preload,omitempty" tf:"preload,omitempty"`
+type JitVideoProcessObservation struct {
 
 	// Specifies whether to enable cache prefresh.
+	// Whether to enable JIT video process.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type HstsParameters struct {
-
-	// Specifies whether to include subdomain names. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to include subdomain names. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	IncludeSubDomains *string `json:"includeSubDomains,omitempty" tf:"include_sub_domains,omitempty"`
-
-	// Browser cache configuration.
-	// MaxAge value in seconds, should be no more than 1 day. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	MaxAge *float64 `json:"maxAge,omitempty" tf:"max_age,omitempty"`
-
-	// Specifies whether to preload. Valid values: on and off. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to preload. Valid values: `on` and `off`. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	Preload *string `json:"preload,omitempty" tf:"preload,omitempty"`
+type JitVideoProcessParameters struct {
 
 	// Specifies whether to enable cache prefresh.
+	// Whether to enable JIT video process.
 	// - `on`: Enable.
 	// - `off`: Disable.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
-}
-
-type IPv6InitParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type IPv6Observation struct {
-
-	// Specifies whether to enable cache prefresh.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type IPv6Parameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
-}
-
-type MaxAgeInitParameters struct {
-
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to follow the max cache age of the origin server.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	// If it's on, MaxAgeTime is ignored. Note: This field may return null, indicating that no valid value can be obtained.
-	FollowOrigin *string `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
-
-	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
-	MaxAgeTime *float64 `json:"maxAgeTime,omitempty" tf:"max_age_time,omitempty"`
-}
-
-type MaxAgeObservation struct {
-
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to follow the max cache age of the origin server.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	// If it's on, MaxAgeTime is ignored. Note: This field may return null, indicating that no valid value can be obtained.
-	FollowOrigin *string `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
-
-	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
-	MaxAgeTime *float64 `json:"maxAgeTime,omitempty" tf:"max_age_time,omitempty"`
-}
-
-type MaxAgeParameters struct {
-
-	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies whether to follow the max cache age of the origin server.
-	// - `on`: Enable.
-	// - `off`: Disable.
-	// If it's on, MaxAgeTime is ignored. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	FollowOrigin *string `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
-
-	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
-	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	MaxAgeTime *float64 `json:"maxAgeTime,omitempty" tf:"max_age_time,omitempty"`
-}
-
-type NoCacheInitParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to cache the configuration.
-	// - `on`: Do not cache.
-	// - `off`: Cache. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type NoCacheObservation struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to cache the configuration.
-	// - `on`: Do not cache.
-	// - `off`: Cache. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type NoCacheParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to cache the configuration.
-	// - `on`: Do not cache.
-	// - `off`: Cache. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type OfflineCacheInitParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable offline cache.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type OfflineCacheObservation struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable offline cache.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-}
-
-type OfflineCacheParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable offline cache.
-	// - `on`: Enable.
-	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
 	// +kubebuilder:validation:Optional
 	Switch *string `json:"switch" tf:"switch,omitempty"`
 }
@@ -700,48 +347,104 @@ type OriginParameters struct {
 	Origins []*string `json:"origins,omitempty" tf:"origins,omitempty"`
 }
 
-type PostMaxSizeInitParameters struct {
-
-	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
-	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
-	MaxSize *float64 `json:"maxSize,omitempty" tf:"max_size,omitempty"`
+type ZoneSettingCacheFollowOriginInitParameters struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable custom setting of the maximum file size.
-	// - `on`: Enable. You can set a custom max size.
-	// - `off`: Disable. In this case, the max size defaults to 32 MB.
+	// Specifies whether to follow the origin server configuration.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type PostMaxSizeObservation struct {
-
-	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
-	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
-	MaxSize *float64 `json:"maxSize,omitempty" tf:"max_size,omitempty"`
+type ZoneSettingCacheFollowOriginObservation struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable custom setting of the maximum file size.
-	// - `on`: Enable. You can set a custom max size.
-	// - `off`: Disable. In this case, the max size defaults to 32 MB.
+	// Specifies whether to follow the origin server configuration.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type PostMaxSizeParameters struct {
-
-	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
-	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
-	// +kubebuilder:validation:Optional
-	MaxSize *float64 `json:"maxSize,omitempty" tf:"max_size,omitempty"`
+type ZoneSettingCacheFollowOriginParameters struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Specifies whether to enable custom setting of the maximum file size.
-	// - `on`: Enable. You can set a custom max size.
-	// - `off`: Disable. In this case, the max size defaults to 32 MB.
+	// Specifies whether to follow the origin server configuration.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
 	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type QueryStringInitParameters struct {
+type ZoneSettingCacheInitParameters struct {
+
+	// Cache expiration time configuration.
+	// Cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	Cache []CacheCacheInitParameters `json:"cache,omitempty" tf:"cache,omitempty"`
+
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	FollowOrigin []ZoneSettingCacheFollowOriginInitParameters `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
+
+	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	NoCache []ZoneSettingCacheNoCacheInitParameters `json:"noCache,omitempty" tf:"no_cache,omitempty"`
+}
+
+type ZoneSettingCacheKeyInitParameters struct {
+
+	// Specifies whether to enable full-path cache.
+	// Specifies whether to enable full-path cache.
+	// - `on`: Enable full-path cache (i.e., disable Ignore Query String).
+	// - `off`: Disable full-path cache (i.e., enable Ignore Query String). Note: This field may return null, indicating that no valid value can be obtained.
+	FullURLCache *string `json:"fullUrlCache,omitempty" tf:"full_url_cache,omitempty"`
+
+	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
+	IgnoreCase *string `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
+
+	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
+	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
+	QueryString []ZoneSettingCacheKeyQueryStringInitParameters `json:"queryString,omitempty" tf:"query_string,omitempty"`
+}
+
+type ZoneSettingCacheKeyObservation struct {
+
+	// Specifies whether to enable full-path cache.
+	// Specifies whether to enable full-path cache.
+	// - `on`: Enable full-path cache (i.e., disable Ignore Query String).
+	// - `off`: Disable full-path cache (i.e., enable Ignore Query String). Note: This field may return null, indicating that no valid value can be obtained.
+	FullURLCache *string `json:"fullUrlCache,omitempty" tf:"full_url_cache,omitempty"`
+
+	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
+	IgnoreCase *string `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
+
+	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
+	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
+	QueryString []ZoneSettingCacheKeyQueryStringObservation `json:"queryString,omitempty" tf:"query_string,omitempty"`
+}
+
+type ZoneSettingCacheKeyParameters struct {
+
+	// Specifies whether to enable full-path cache.
+	// Specifies whether to enable full-path cache.
+	// - `on`: Enable full-path cache (i.e., disable Ignore Query String).
+	// - `off`: Disable full-path cache (i.e., enable Ignore Query String). Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	FullURLCache *string `json:"fullUrlCache,omitempty" tf:"full_url_cache,omitempty"`
+
+	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether the cache key is case-sensitive. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	IgnoreCase *string `json:"ignoreCase,omitempty" tf:"ignore_case,omitempty"`
+
+	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
+	// Request parameter contained in CacheKey. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	QueryString []ZoneSettingCacheKeyQueryStringParameters `json:"queryString,omitempty" tf:"query_string,omitempty"`
+}
+
+type ZoneSettingCacheKeyQueryStringInitParameters struct {
 
 	// - includeCustom: Include the specified query strings.
 	// - `includeCustom`: Include the specified query strings.
@@ -760,7 +463,7 @@ type QueryStringInitParameters struct {
 	Value []*string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
-type QueryStringObservation struct {
+type ZoneSettingCacheKeyQueryStringObservation struct {
 
 	// - includeCustom: Include the specified query strings.
 	// - `includeCustom`: Include the specified query strings.
@@ -779,7 +482,7 @@ type QueryStringObservation struct {
 	Value []*string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
-type QueryStringParameters struct {
+type ZoneSettingCacheKeyQueryStringParameters struct {
 
 	// - includeCustom: Include the specified query strings.
 	// - `includeCustom`: Include the specified query strings.
@@ -801,146 +504,239 @@ type QueryStringParameters struct {
 	Value []*string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
-type QuicInitParameters struct {
+type ZoneSettingCacheNoCacheInitParameters struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable QUIC.
+	// Whether to cache the configuration.
+	// - `on`: Do not cache.
+	// - `off`: Cache. Note: This field may return null, indicating that no valid value can be obtained.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingCacheNoCacheObservation struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to cache the configuration.
+	// - `on`: Do not cache.
+	// - `off`: Cache. Note: This field may return null, indicating that no valid value can be obtained.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingCacheNoCacheParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to cache the configuration.
+	// - `on`: Do not cache.
+	// - `off`: Cache. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingCacheObservation struct {
+
+	// Cache expiration time configuration.
+	// Cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	Cache []CacheCacheObservation `json:"cache,omitempty" tf:"cache,omitempty"`
+
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	FollowOrigin []ZoneSettingCacheFollowOriginObservation `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
+
+	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	NoCache []ZoneSettingCacheNoCacheObservation `json:"noCache,omitempty" tf:"no_cache,omitempty"`
+}
+
+type ZoneSettingCacheParameters struct {
+
+	// Cache expiration time configuration.
+	// Cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	Cache []CacheCacheParameters `json:"cache,omitempty" tf:"cache,omitempty"`
+
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	FollowOrigin []ZoneSettingCacheFollowOriginParameters `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
+
+	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// No-cache configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	NoCache []ZoneSettingCacheNoCacheParameters `json:"noCache,omitempty" tf:"no_cache,omitempty"`
+}
+
+type ZoneSettingCachePrefreshInitParameters struct {
+
+	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
+	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
+	Percent *float64 `json:"percent,omitempty" tf:"percent,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Specifies whether to enable cache prefresh.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type QuicObservation struct {
+type ZoneSettingCachePrefreshObservation struct {
+
+	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
+	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
+	Percent *float64 `json:"percent,omitempty" tf:"percent,omitempty"`
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable QUIC.
+	// Specifies whether to enable cache prefresh.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type QuicParameters struct {
+type ZoneSettingCachePrefreshParameters struct {
+
+	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
+	// Percentage of cache time before try to prefresh. Valid value range: 1-99.
+	// +kubebuilder:validation:Optional
+	Percent *float64 `json:"percent,omitempty" tf:"percent,omitempty"`
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable QUIC.
+	// Specifies whether to enable cache prefresh.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	// +kubebuilder:validation:Optional
 	Switch *string `json:"switch" tf:"switch,omitempty"`
 }
 
-type SmartRoutingInitParameters struct {
+type ZoneSettingClientIPHeaderInitParameters struct {
+
+	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
+	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
+	HeaderName *string `json:"headerName,omitempty" tf:"header_name,omitempty"`
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable smart acceleration.
+	// Specifies whether to enable client IP header.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingClientIPHeaderObservation struct {
+
+	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
+	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
+	HeaderName *string `json:"headerName,omitempty" tf:"header_name,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Specifies whether to enable client IP header.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingClientIPHeaderParameters struct {
+
+	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
+	// Name of the origin-pull client IP request header. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	HeaderName *string `json:"headerName,omitempty" tf:"header_name,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Specifies whether to enable client IP header.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+}
+
+type ZoneSettingCompressionInitParameters struct {
+
+	// Compression algorithms to select. Valid values: brotli, gzip.
+	// Compression algorithms to select. Valid values: `brotli`, `gzip`.
+	// +listType=set
+	Algorithms []*string `json:"algorithms,omitempty" tf:"algorithms,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable Smart compression.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type SmartRoutingObservation struct {
+type ZoneSettingCompressionObservation struct {
+
+	// Compression algorithms to select. Valid values: brotli, gzip.
+	// Compression algorithms to select. Valid values: `brotli`, `gzip`.
+	// +listType=set
+	Algorithms []*string `json:"algorithms,omitempty" tf:"algorithms,omitempty"`
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable smart acceleration.
+	// Whether to enable Smart compression.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type SmartRoutingParameters struct {
+type ZoneSettingCompressionParameters struct {
+
+	// Compression algorithms to select. Valid values: brotli, gzip.
+	// Compression algorithms to select. Valid values: `brotli`, `gzip`.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Algorithms []*string `json:"algorithms,omitempty" tf:"algorithms,omitempty"`
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable smart acceleration.
+	// Whether to enable Smart compression.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	// +kubebuilder:validation:Optional
 	Switch *string `json:"switch" tf:"switch,omitempty"`
 }
 
-type UpstreamHttp2InitParameters struct {
+type ZoneSettingIPv6InitParameters struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable HTTP2 origin-pull.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type UpstreamHttp2Observation struct {
+type ZoneSettingIPv6Observation struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable HTTP2 origin-pull.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
 }
 
-type UpstreamHttp2Parameters struct {
+type ZoneSettingIPv6Parameters struct {
 
 	// Specifies whether to enable cache prefresh.
-	// Whether to enable HTTP2 origin-pull.
 	// - `on`: Enable.
 	// - `off`: Disable.
 	// +kubebuilder:validation:Optional
 	Switch *string `json:"switch" tf:"switch,omitempty"`
-}
-
-type WebSocketInitParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable custom WebSocket timeout setting. When it's off: it means to keep the default WebSocket connection timeout period, which is 15 seconds. To change the timeout period, please set it to on.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-
-	// Sets timeout period in seconds. Maximum value: 120.
-	// Sets timeout period in seconds. Maximum value: 120.
-	Timeout *float64 `json:"timeout,omitempty" tf:"timeout,omitempty"`
-}
-
-type WebSocketObservation struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable custom WebSocket timeout setting. When it's off: it means to keep the default WebSocket connection timeout period, which is 15 seconds. To change the timeout period, please set it to on.
-	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
-
-	// Sets timeout period in seconds. Maximum value: 120.
-	// Sets timeout period in seconds. Maximum value: 120.
-	Timeout *float64 `json:"timeout,omitempty" tf:"timeout,omitempty"`
-}
-
-type WebSocketParameters struct {
-
-	// Specifies whether to enable cache prefresh.
-	// Whether to enable custom WebSocket timeout setting. When it's off: it means to keep the default WebSocket connection timeout period, which is 15 seconds. To change the timeout period, please set it to on.
-	// +kubebuilder:validation:Optional
-	Switch *string `json:"switch" tf:"switch,omitempty"`
-
-	// Sets timeout period in seconds. Maximum value: 120.
-	// Sets timeout period in seconds. Maximum value: 120.
-	// +kubebuilder:validation:Optional
-	Timeout *float64 `json:"timeout,omitempty" tf:"timeout,omitempty"`
 }
 
 type ZoneSettingInitParameters struct {
 
 	// Cache expiration time configuration.
 	// Cache expiration time configuration.
-	Cache []CacheInitParameters `json:"cache,omitempty" tf:"cache,omitempty"`
+	Cache []ZoneSettingCacheInitParameters `json:"cache,omitempty" tf:"cache,omitempty"`
 
 	// Node cache key configuration.
 	// Node cache key configuration.
-	CacheKey []CacheKeyInitParameters `json:"cacheKey,omitempty" tf:"cache_key,omitempty"`
+	CacheKey []ZoneSettingCacheKeyInitParameters `json:"cacheKey,omitempty" tf:"cache_key,omitempty"`
 
 	// Cache pre-refresh configuration.
 	// Cache pre-refresh configuration.
-	CachePrefresh []CachePrefreshInitParameters `json:"cachePrefresh,omitempty" tf:"cache_prefresh,omitempty"`
+	CachePrefresh []ZoneSettingCachePrefreshInitParameters `json:"cachePrefresh,omitempty" tf:"cache_prefresh,omitempty"`
 
 	// Origin-pull client IP header configuration.
 	// Origin-pull client IP header configuration.
-	ClientIPHeader []ClientIPHeaderInitParameters `json:"clientIpHeader,omitempty" tf:"client_ip_header,omitempty"`
+	ClientIPHeader []ZoneSettingClientIPHeaderInitParameters `json:"clientIpHeader,omitempty" tf:"client_ip_header,omitempty"`
 
 	// Smart compression configuration.
 	// Smart compression configuration.
-	Compression []CompressionInitParameters `json:"compression,omitempty" tf:"compression,omitempty"`
+	Compression []ZoneSettingCompressionInitParameters `json:"compression,omitempty" tf:"compression,omitempty"`
 
 	// Force HTTPS redirect configuration.
 	// Force HTTPS redirect configuration.
@@ -952,15 +748,19 @@ type ZoneSettingInitParameters struct {
 
 	// IPv6 access configuration.
 	// IPv6 access configuration.
-	IPv6 []IPv6InitParameters `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
+	IPv6 []ZoneSettingIPv6InitParameters `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
+
+	// JIT video process configuration.
+	// JIT video process configuration.
+	JitVideoProcess []JitVideoProcessInitParameters `json:"jitVideoProcess,omitempty" tf:"jit_video_process,omitempty"`
 
 	// Browser cache configuration.
 	// Browser cache configuration.
-	MaxAge []MaxAgeInitParameters `json:"maxAge,omitempty" tf:"max_age,omitempty"`
+	MaxAge []ZoneSettingMaxAgeInitParameters `json:"maxAge,omitempty" tf:"max_age,omitempty"`
 
 	// Offline cache configuration.
 	// Offline cache configuration.
-	OfflineCache []OfflineCacheInitParameters `json:"offlineCache,omitempty" tf:"offline_cache,omitempty"`
+	OfflineCache []ZoneSettingOfflineCacheInitParameters `json:"offlineCache,omitempty" tf:"offline_cache,omitempty"`
 
 	// Origin server configuration.
 	// Origin server configuration.
@@ -968,23 +768,23 @@ type ZoneSettingInitParameters struct {
 
 	// Maximum size of files transferred over POST request.
 	// Maximum size of files transferred over POST request.
-	PostMaxSize []PostMaxSizeInitParameters `json:"postMaxSize,omitempty" tf:"post_max_size,omitempty"`
+	PostMaxSize []ZoneSettingPostMaxSizeInitParameters `json:"postMaxSize,omitempty" tf:"post_max_size,omitempty"`
 
 	// QUIC access configuration.
 	// QUIC access configuration.
-	Quic []QuicInitParameters `json:"quic,omitempty" tf:"quic,omitempty"`
+	Quic []ZoneSettingQuicInitParameters `json:"quic,omitempty" tf:"quic,omitempty"`
 
 	// Smart acceleration configuration.
 	// Smart acceleration configuration.
-	SmartRouting []SmartRoutingInitParameters `json:"smartRouting,omitempty" tf:"smart_routing,omitempty"`
+	SmartRouting []ZoneSettingSmartRoutingInitParameters `json:"smartRouting,omitempty" tf:"smart_routing,omitempty"`
 
 	// HTTP2 origin-pull configuration.
 	// HTTP2 origin-pull configuration.
-	UpstreamHttp2 []UpstreamHttp2InitParameters `json:"upstreamHttp2,omitempty" tf:"upstream_http2,omitempty"`
+	UpstreamHttp2 []ZoneSettingUpstreamHttp2InitParameters `json:"upstreamHttp2,omitempty" tf:"upstream_http2,omitempty"`
 
 	// WebSocket configuration.
 	// WebSocket configuration.
-	WebSocket []WebSocketInitParameters `json:"webSocket,omitempty" tf:"web_socket,omitempty"`
+	WebSocket []ZoneSettingWebSocketInitParameters `json:"webSocket,omitempty" tf:"web_socket,omitempty"`
 
 	// Site ID.
 	// Site ID.
@@ -1000,6 +800,50 @@ type ZoneSettingInitParameters struct {
 	ZoneIDSelector *v1.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
+type ZoneSettingMaxAgeInitParameters struct {
+
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to follow the max cache age of the origin server.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// If it's on, MaxAgeTime is ignored. Note: This field may return null, indicating that no valid value can be obtained.
+	FollowOrigin *string `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
+
+	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
+	MaxAgeTime *float64 `json:"maxAgeTime,omitempty" tf:"max_age_time,omitempty"`
+}
+
+type ZoneSettingMaxAgeObservation struct {
+
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to follow the max cache age of the origin server.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// If it's on, MaxAgeTime is ignored. Note: This field may return null, indicating that no valid value can be obtained.
+	FollowOrigin *string `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
+
+	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
+	MaxAgeTime *float64 `json:"maxAgeTime,omitempty" tf:"max_age_time,omitempty"`
+}
+
+type ZoneSettingMaxAgeParameters struct {
+
+	// Follows the origin server configuration. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies whether to follow the max cache age of the origin server.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// If it's on, MaxAgeTime is ignored. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	FollowOrigin *string `json:"followOrigin,omitempty" tf:"follow_origin,omitempty"`
+
+	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
+	// Specifies the max age of the cache (in seconds). The maximum value is 365 days. Note: the value 0 means not to cache. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	MaxAgeTime *float64 `json:"maxAgeTime,omitempty" tf:"max_age_time,omitempty"`
+}
+
 type ZoneSettingObservation struct {
 
 	// Acceleration area of the zone. Valid values: mainland, overseas.
@@ -1008,23 +852,23 @@ type ZoneSettingObservation struct {
 
 	// Cache expiration time configuration.
 	// Cache expiration time configuration.
-	Cache []CacheObservation `json:"cache,omitempty" tf:"cache,omitempty"`
+	Cache []ZoneSettingCacheObservation `json:"cache,omitempty" tf:"cache,omitempty"`
 
 	// Node cache key configuration.
 	// Node cache key configuration.
-	CacheKey []CacheKeyObservation `json:"cacheKey,omitempty" tf:"cache_key,omitempty"`
+	CacheKey []ZoneSettingCacheKeyObservation `json:"cacheKey,omitempty" tf:"cache_key,omitempty"`
 
 	// Cache pre-refresh configuration.
 	// Cache pre-refresh configuration.
-	CachePrefresh []CachePrefreshObservation `json:"cachePrefresh,omitempty" tf:"cache_prefresh,omitempty"`
+	CachePrefresh []ZoneSettingCachePrefreshObservation `json:"cachePrefresh,omitempty" tf:"cache_prefresh,omitempty"`
 
 	// Origin-pull client IP header configuration.
 	// Origin-pull client IP header configuration.
-	ClientIPHeader []ClientIPHeaderObservation `json:"clientIpHeader,omitempty" tf:"client_ip_header,omitempty"`
+	ClientIPHeader []ZoneSettingClientIPHeaderObservation `json:"clientIpHeader,omitempty" tf:"client_ip_header,omitempty"`
 
 	// Smart compression configuration.
 	// Smart compression configuration.
-	Compression []CompressionObservation `json:"compression,omitempty" tf:"compression,omitempty"`
+	Compression []ZoneSettingCompressionObservation `json:"compression,omitempty" tf:"compression,omitempty"`
 
 	// Force HTTPS redirect configuration.
 	// Force HTTPS redirect configuration.
@@ -1039,15 +883,19 @@ type ZoneSettingObservation struct {
 
 	// IPv6 access configuration.
 	// IPv6 access configuration.
-	IPv6 []IPv6Observation `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
+	IPv6 []ZoneSettingIPv6Observation `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
+
+	// JIT video process configuration.
+	// JIT video process configuration.
+	JitVideoProcess []JitVideoProcessObservation `json:"jitVideoProcess,omitempty" tf:"jit_video_process,omitempty"`
 
 	// Browser cache configuration.
 	// Browser cache configuration.
-	MaxAge []MaxAgeObservation `json:"maxAge,omitempty" tf:"max_age,omitempty"`
+	MaxAge []ZoneSettingMaxAgeObservation `json:"maxAge,omitempty" tf:"max_age,omitempty"`
 
 	// Offline cache configuration.
 	// Offline cache configuration.
-	OfflineCache []OfflineCacheObservation `json:"offlineCache,omitempty" tf:"offline_cache,omitempty"`
+	OfflineCache []ZoneSettingOfflineCacheObservation `json:"offlineCache,omitempty" tf:"offline_cache,omitempty"`
 
 	// Origin server configuration.
 	// Origin server configuration.
@@ -1055,27 +903,59 @@ type ZoneSettingObservation struct {
 
 	// Maximum size of files transferred over POST request.
 	// Maximum size of files transferred over POST request.
-	PostMaxSize []PostMaxSizeObservation `json:"postMaxSize,omitempty" tf:"post_max_size,omitempty"`
+	PostMaxSize []ZoneSettingPostMaxSizeObservation `json:"postMaxSize,omitempty" tf:"post_max_size,omitempty"`
 
 	// QUIC access configuration.
 	// QUIC access configuration.
-	Quic []QuicObservation `json:"quic,omitempty" tf:"quic,omitempty"`
+	Quic []ZoneSettingQuicObservation `json:"quic,omitempty" tf:"quic,omitempty"`
 
 	// Smart acceleration configuration.
 	// Smart acceleration configuration.
-	SmartRouting []SmartRoutingObservation `json:"smartRouting,omitempty" tf:"smart_routing,omitempty"`
+	SmartRouting []ZoneSettingSmartRoutingObservation `json:"smartRouting,omitempty" tf:"smart_routing,omitempty"`
 
 	// HTTP2 origin-pull configuration.
 	// HTTP2 origin-pull configuration.
-	UpstreamHttp2 []UpstreamHttp2Observation `json:"upstreamHttp2,omitempty" tf:"upstream_http2,omitempty"`
+	UpstreamHttp2 []ZoneSettingUpstreamHttp2Observation `json:"upstreamHttp2,omitempty" tf:"upstream_http2,omitempty"`
 
 	// WebSocket configuration.
 	// WebSocket configuration.
-	WebSocket []WebSocketObservation `json:"webSocket,omitempty" tf:"web_socket,omitempty"`
+	WebSocket []ZoneSettingWebSocketObservation `json:"webSocket,omitempty" tf:"web_socket,omitempty"`
 
 	// Site ID.
 	// Site ID.
 	ZoneID *string `json:"zoneId,omitempty" tf:"zone_id,omitempty"`
+
+	// Zone name.
+	// Zone name.
+	ZoneName *string `json:"zoneName,omitempty" tf:"zone_name,omitempty"`
+}
+
+type ZoneSettingOfflineCacheInitParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable offline cache.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingOfflineCacheObservation struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable offline cache.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingOfflineCacheParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable offline cache.
+	// - `on`: Enable.
+	// - `off`: Disable. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
 }
 
 type ZoneSettingParameters struct {
@@ -1083,27 +963,27 @@ type ZoneSettingParameters struct {
 	// Cache expiration time configuration.
 	// Cache expiration time configuration.
 	// +kubebuilder:validation:Optional
-	Cache []CacheParameters `json:"cache,omitempty" tf:"cache,omitempty"`
+	Cache []ZoneSettingCacheParameters `json:"cache,omitempty" tf:"cache,omitempty"`
 
 	// Node cache key configuration.
 	// Node cache key configuration.
 	// +kubebuilder:validation:Optional
-	CacheKey []CacheKeyParameters `json:"cacheKey,omitempty" tf:"cache_key,omitempty"`
+	CacheKey []ZoneSettingCacheKeyParameters `json:"cacheKey,omitempty" tf:"cache_key,omitempty"`
 
 	// Cache pre-refresh configuration.
 	// Cache pre-refresh configuration.
 	// +kubebuilder:validation:Optional
-	CachePrefresh []CachePrefreshParameters `json:"cachePrefresh,omitempty" tf:"cache_prefresh,omitempty"`
+	CachePrefresh []ZoneSettingCachePrefreshParameters `json:"cachePrefresh,omitempty" tf:"cache_prefresh,omitempty"`
 
 	// Origin-pull client IP header configuration.
 	// Origin-pull client IP header configuration.
 	// +kubebuilder:validation:Optional
-	ClientIPHeader []ClientIPHeaderParameters `json:"clientIpHeader,omitempty" tf:"client_ip_header,omitempty"`
+	ClientIPHeader []ZoneSettingClientIPHeaderParameters `json:"clientIpHeader,omitempty" tf:"client_ip_header,omitempty"`
 
 	// Smart compression configuration.
 	// Smart compression configuration.
 	// +kubebuilder:validation:Optional
-	Compression []CompressionParameters `json:"compression,omitempty" tf:"compression,omitempty"`
+	Compression []ZoneSettingCompressionParameters `json:"compression,omitempty" tf:"compression,omitempty"`
 
 	// Force HTTPS redirect configuration.
 	// Force HTTPS redirect configuration.
@@ -1118,17 +998,22 @@ type ZoneSettingParameters struct {
 	// IPv6 access configuration.
 	// IPv6 access configuration.
 	// +kubebuilder:validation:Optional
-	IPv6 []IPv6Parameters `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
+	IPv6 []ZoneSettingIPv6Parameters `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
+
+	// JIT video process configuration.
+	// JIT video process configuration.
+	// +kubebuilder:validation:Optional
+	JitVideoProcess []JitVideoProcessParameters `json:"jitVideoProcess,omitempty" tf:"jit_video_process,omitempty"`
 
 	// Browser cache configuration.
 	// Browser cache configuration.
 	// +kubebuilder:validation:Optional
-	MaxAge []MaxAgeParameters `json:"maxAge,omitempty" tf:"max_age,omitempty"`
+	MaxAge []ZoneSettingMaxAgeParameters `json:"maxAge,omitempty" tf:"max_age,omitempty"`
 
 	// Offline cache configuration.
 	// Offline cache configuration.
 	// +kubebuilder:validation:Optional
-	OfflineCache []OfflineCacheParameters `json:"offlineCache,omitempty" tf:"offline_cache,omitempty"`
+	OfflineCache []ZoneSettingOfflineCacheParameters `json:"offlineCache,omitempty" tf:"offline_cache,omitempty"`
 
 	// Origin server configuration.
 	// Origin server configuration.
@@ -1138,27 +1023,27 @@ type ZoneSettingParameters struct {
 	// Maximum size of files transferred over POST request.
 	// Maximum size of files transferred over POST request.
 	// +kubebuilder:validation:Optional
-	PostMaxSize []PostMaxSizeParameters `json:"postMaxSize,omitempty" tf:"post_max_size,omitempty"`
+	PostMaxSize []ZoneSettingPostMaxSizeParameters `json:"postMaxSize,omitempty" tf:"post_max_size,omitempty"`
 
 	// QUIC access configuration.
 	// QUIC access configuration.
 	// +kubebuilder:validation:Optional
-	Quic []QuicParameters `json:"quic,omitempty" tf:"quic,omitempty"`
+	Quic []ZoneSettingQuicParameters `json:"quic,omitempty" tf:"quic,omitempty"`
 
 	// Smart acceleration configuration.
 	// Smart acceleration configuration.
 	// +kubebuilder:validation:Optional
-	SmartRouting []SmartRoutingParameters `json:"smartRouting,omitempty" tf:"smart_routing,omitempty"`
+	SmartRouting []ZoneSettingSmartRoutingParameters `json:"smartRouting,omitempty" tf:"smart_routing,omitempty"`
 
 	// HTTP2 origin-pull configuration.
 	// HTTP2 origin-pull configuration.
 	// +kubebuilder:validation:Optional
-	UpstreamHttp2 []UpstreamHttp2Parameters `json:"upstreamHttp2,omitempty" tf:"upstream_http2,omitempty"`
+	UpstreamHttp2 []ZoneSettingUpstreamHttp2Parameters `json:"upstreamHttp2,omitempty" tf:"upstream_http2,omitempty"`
 
 	// WebSocket configuration.
 	// WebSocket configuration.
 	// +kubebuilder:validation:Optional
-	WebSocket []WebSocketParameters `json:"webSocket,omitempty" tf:"web_socket,omitempty"`
+	WebSocket []ZoneSettingWebSocketParameters `json:"webSocket,omitempty" tf:"web_socket,omitempty"`
 
 	// Site ID.
 	// Site ID.
@@ -1173,6 +1058,166 @@ type ZoneSettingParameters struct {
 	// Selector for a Zone to populate zoneId.
 	// +kubebuilder:validation:Optional
 	ZoneIDSelector *v1.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
+}
+
+type ZoneSettingPostMaxSizeInitParameters struct {
+
+	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
+	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
+	MaxSize *float64 `json:"maxSize,omitempty" tf:"max_size,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Specifies whether to enable custom setting of the maximum file size.
+	// - `on`: Enable. You can set a custom max size.
+	// - `off`: Disable. In this case, the max size defaults to 32 MB.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingPostMaxSizeObservation struct {
+
+	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
+	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
+	MaxSize *float64 `json:"maxSize,omitempty" tf:"max_size,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Specifies whether to enable custom setting of the maximum file size.
+	// - `on`: Enable. You can set a custom max size.
+	// - `off`: Disable. In this case, the max size defaults to 32 MB.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingPostMaxSizeParameters struct {
+
+	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
+	// Maximum size. Value range: 1-500 MB. Note: This field may return null, indicating that no valid value can be obtained.
+	// +kubebuilder:validation:Optional
+	MaxSize *float64 `json:"maxSize,omitempty" tf:"max_size,omitempty"`
+
+	// Specifies whether to enable cache prefresh.
+	// Specifies whether to enable custom setting of the maximum file size.
+	// - `on`: Enable. You can set a custom max size.
+	// - `off`: Disable. In this case, the max size defaults to 32 MB.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+}
+
+type ZoneSettingQuicInitParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable QUIC.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingQuicObservation struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable QUIC.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingQuicParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable QUIC.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+}
+
+type ZoneSettingSmartRoutingInitParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable smart acceleration.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingSmartRoutingObservation struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable smart acceleration.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingSmartRoutingParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable smart acceleration.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+}
+
+type ZoneSettingUpstreamHttp2InitParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable HTTP2 origin-pull.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingUpstreamHttp2Observation struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable HTTP2 origin-pull.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+}
+
+type ZoneSettingUpstreamHttp2Parameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable HTTP2 origin-pull.
+	// - `on`: Enable.
+	// - `off`: Disable.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+}
+
+type ZoneSettingWebSocketInitParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable custom WebSocket timeout setting. When it's off: it means to keep the default WebSocket connection timeout period, which is 15 seconds. To change the timeout period, please set it to on.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+
+	// Sets timeout period in seconds. Maximum value: 120.
+	// Sets timeout period in seconds. Maximum value: 120.
+	Timeout *float64 `json:"timeout,omitempty" tf:"timeout,omitempty"`
+}
+
+type ZoneSettingWebSocketObservation struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable custom WebSocket timeout setting. When it's off: it means to keep the default WebSocket connection timeout period, which is 15 seconds. To change the timeout period, please set it to on.
+	Switch *string `json:"switch,omitempty" tf:"switch,omitempty"`
+
+	// Sets timeout period in seconds. Maximum value: 120.
+	// Sets timeout period in seconds. Maximum value: 120.
+	Timeout *float64 `json:"timeout,omitempty" tf:"timeout,omitempty"`
+}
+
+type ZoneSettingWebSocketParameters struct {
+
+	// Specifies whether to enable cache prefresh.
+	// Whether to enable custom WebSocket timeout setting. When it's off: it means to keep the default WebSocket connection timeout period, which is 15 seconds. To change the timeout period, please set it to on.
+	// +kubebuilder:validation:Optional
+	Switch *string `json:"switch" tf:"switch,omitempty"`
+
+	// Sets timeout period in seconds. Maximum value: 120.
+	// Sets timeout period in seconds. Maximum value: 120.
+	// +kubebuilder:validation:Optional
+	Timeout *float64 `json:"timeout,omitempty" tf:"timeout,omitempty"`
 }
 
 // ZoneSettingSpec defines the desired state of ZoneSetting

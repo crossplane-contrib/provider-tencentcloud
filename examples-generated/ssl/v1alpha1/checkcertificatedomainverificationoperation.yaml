@@ -1,0 +1,11 @@
+apiVersion: ssl.tencentcloud.crossplane.io/v1alpha1
+kind: CheckCertificateDomainVerificationOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ssl/v1alpha1/checkcertificatedomainverificationoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    certificateId: 6BE701Jx

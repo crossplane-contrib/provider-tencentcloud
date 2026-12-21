@@ -1,0 +1,17 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterVPCFwSwitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/clustervpcfwswitch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ccnId: ccn-8qv0ro89
+    regionCidrConfigs:
+    - cidrMode: 1
+      customCidr: ""
+      region: ap-guangzhou
+    routingMode: 0
+    switchMode: 2

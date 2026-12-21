@@ -1,0 +1,12 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: Diagnose
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/diagnose
+  labels:
+    testing.upbound.io/example-name: diagnose
+  name: diagnose
+spec:
+  forProvider:
+    cronTime: "15:00:00"
+    instanceId: es-xxxxxx

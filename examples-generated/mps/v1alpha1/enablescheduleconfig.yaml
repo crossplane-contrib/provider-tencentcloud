@@ -1,0 +1,119 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: EnableScheduleConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/enablescheduleconfig
+  labels:
+    testing.upbound.io/example-name: config
+  name: config
+spec:
+  forProvider:
+    enabled: true
+    scheduleId: ${tencentcloud_mps_schedule.example.id}
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/enablescheduleconfig
+  labels:
+    testing.upbound.io/example-name: output
+  name: output
+spec:
+  forProvider:
+    acl: public-read
+    bucket: tf-bucket-mps-schedule-config-output1-${local.app_id}
+    forceClean: true
+
+---
+
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: Schedule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/enablescheduleconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    activities:
+    - activityType: input
+      reardriveIndex:
+      - 1
+      - 2
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 3
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 6
+      - 7
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 4
+      - 5
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 10
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 10
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 10
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 8
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 9
+    - activityPara:
+      - transcodeTask:
+        - definition: 10
+      activityType: action-trans
+      reardriveIndex:
+      - 10
+    - activityType: output
+    outputDir: output/
+    outputStorage:
+    - cosOutputStorage:
+      - bucket: tf-bucket-mps-schedule-config-output1-${local.app_id}
+        region: '%s'
+      type: COS
+    scheduleName: tf_test_mps_schedule_config
+    trigger:
+    - cosFileUploadTrigger:
+      - bucket: ${data.tencentcloud_cos_bucket_object.object.bucket}
+        dir: /upload/
+        formats:
+        - flv
+        - mov
+        region: '%s'
+      type: CosFileUpload

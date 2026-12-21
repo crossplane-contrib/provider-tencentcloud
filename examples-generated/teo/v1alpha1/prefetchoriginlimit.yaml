@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: PrefetchOriginLimit
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/prefetchoriginlimit
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: Overseas
+    bandwidth: 200
+    domainName: example.com
+    zoneId: zone-3edjdliiw3he

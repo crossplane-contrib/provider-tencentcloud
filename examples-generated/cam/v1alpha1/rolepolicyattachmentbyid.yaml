@@ -1,0 +1,12 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: RolePolicyAttachmentById
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/rolepolicyattachmentbyid
+  labels:
+    testing.upbound.io/example-name: role_policy_attachment_basic
+  name: role-policy-attachment-basic
+spec:
+  forProvider:
+    policyId: ${data.tencentcloud_cam_policies.policy.policy_list.0.policy_id}
+    roleId: ${data.tencentcloud_cam_roles.roles.role_list.0.role_id}

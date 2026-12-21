@@ -1,0 +1,42 @@
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: Monitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/monitor
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    checkInterval: 60
+    checkProtocol: PING
+    continuePeriod: 1
+    detectorGroupIds:
+    - 30
+    - 31
+    - 32
+    - 34
+    - 37
+    - 38
+    - 39
+    - 1
+    - 2
+    - 3
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    detectorStyle: INTERNAL
+    enableRedirect: DISABLED
+    enableSni: DISABLED
+    failRate: 50
+    failTimes: 1
+    monitorName: tf-example
+    packetLossRate: 90
+    path: /
+    pingNum: 20
+    returnCodeThreshold: 500
+    tcpPort: 443
+    timeout: 5

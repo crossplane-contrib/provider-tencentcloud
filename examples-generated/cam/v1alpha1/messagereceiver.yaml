@@ -1,0 +1,15 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: MessageReceiver
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/messagereceiver
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    countryCode: "86"
+    email: demo@qq.com
+    name: tf-example
+    phoneNumber: "18123456789"
+    remark: remark.

@@ -1,0 +1,14 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceParams
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/instanceparams
+  labels:
+    testing.upbound.io/example-name: mongodb_instance_params
+  name: mongodb-instance-params
+spec:
+  forProvider:
+    instanceId: cmgo-xxxxxx
+    instanceParams:
+    - key: cmgo.crossZoneLoadBalancing
+      value: "on"

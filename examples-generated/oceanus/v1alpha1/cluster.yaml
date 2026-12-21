@@ -1,0 +1,29 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/cluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterName: tf-test4
+    clusterType: ""
+    cu: 12
+    cuMemory: 4
+    defaultCosBucket: keep-tf-test-1308726196
+    flinkWebUiNetworkAccessType: NetworkAccess_EXTERNAL
+    instanceChargeType: PREPAID
+    loginPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    period: 1
+    region: ap-guangzhou
+    remark: 测试
+    renewFlag: NOTIFY_AND_MANUAL_RENEW
+    vpcDescriptions:
+    - subnetId: subnet-4sp1mbni
+      vpcId: vpc-2trcrynd
+    zone: ap-guangzhou-7

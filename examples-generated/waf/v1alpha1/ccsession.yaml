@@ -1,0 +1,20 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: CcSession
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/ccsession
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    category: match
+    domain: www.demo.com
+    edition: sparta-waf
+    endMat: '&'
+    endOffset: "-1"
+    key: sessionId
+    keyOrStartMat: key_a=123
+    sessionName: terraformDemo
+    source: get
+    startOffset: "-1"

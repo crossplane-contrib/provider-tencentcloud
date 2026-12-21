@@ -73,6 +73,99 @@ func (tr *VPCBandwidthPackage) Hub() {}
 func (tr *VPCBandwidthPackageAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ClassicLinkAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DHCPAssociateAddress) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DHCPIP) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EnableEndPointConnect) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EndPoint) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EndPointService) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EndPointServiceWhiteList) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *FlowLog) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *FlowLogConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IPv6CidrBlock) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IPv6EniAddress) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IPv6SubnetCidrBlock) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LocalGateway) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *NetDetect) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *NetworkACLQuintuple) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *NotifyRoutes) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PeerConnectAcceptOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PeerConnectManager) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PeerConnectRejectOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrivateNATGateway) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrivateNATGatewayTranslationACLRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrivateNATGatewayTranslationNATRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReplaceRoutesWithRoutePolicyConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ResumeSnapshotInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RoutePolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RoutePolicyAssociation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RoutePolicyEntries) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SnapshotPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SnapshotPolicyAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SnapshotPolicyConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TrafficPackage) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *VPNConnection) Hub() {}
 
 // Hub marks this type as a conversion hub.

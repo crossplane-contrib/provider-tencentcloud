@@ -1,0 +1,19 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: CloudProductLogTaskV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/cloudproductlogtaskv2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    assumerName: PostgreSQL
+    cloudProductRegion: gz
+    clsRegion: ap-guangzhou
+    instanceId: postgres-0an6hpv3
+    isDeleteLogset: true
+    isDeleteTopic: true
+    logType: PostgreSQL-SLOW
+    logsetName: tf-example
+    topicName: tf-example

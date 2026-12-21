@@ -1,0 +1,1758 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: alarmnotices.cls.tencentcloud.crossplane.io
+spec:
+  group: cls.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: AlarmNotice
+    listKind: AlarmNoticeList
+    plural: alarmnotices
+    singular: alarmnotice
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: AlarmNotice is the Schema for the AlarmNotices API. Provides
+          a resource to create a cls alarm notice
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: AlarmNoticeSpec defines the desired state of AlarmNotice
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  alarmShieldStatus:
+                    description: |-
+                      Alarm shield status (no-login operation). Valid values: 1 (off), 2 (on, default).
+                      Alarm shield status (no-login operation). Valid values: 1 (off), 2 (on, default).
+                    type: number
+                  callbackPrioritize:
+                    description: |-
+                      Callback prioritize. true: use custom callback params from notice content template; false: use params from alarm policy.
+                      Callback prioritize. true: use custom callback params from notice content template; false: use params from alarm policy.
+                    type: boolean
+                  deliverConfig:
+                    description: |-
+                      Deliver log configuration. Required when deliver_status is 2.
+                      Deliver log configuration. Required when deliver_status is 2.
+                    items:
+                      properties:
+                        region:
+                          description: |-
+                            Region of the target log topic. e.g. ap-guangzhou.
+                            Region of the target log topic. e.g. ap-guangzhou.
+                          type: string
+                        scope:
+                          description: |-
+                            Deliver data scope. 0: all logs (default); 1: only alarm trigger and recovery logs.
+                            Deliver data scope. 0: all logs (default); 1: only alarm trigger and recovery logs.
+                          type: number
+                        topicId:
+                          description: |-
+                            Target log topic ID.
+                            Target log topic ID.
+                          type: string
+                      type: object
+                    type: array
+                  deliverStatus:
+                    description: |-
+                      Deliver log switch. Valid values: 1 (off, default), 2 (on). When set to 2, deliver_config is required.
+                      Deliver log switch. Valid values: 1 (off, default), 2 (on). When set to 2, deliver_config is required.
+                    type: number
+                  jumpDomain:
+                    description: |-
+                      Jump domain. Must start with http:// or https://, cannot end with /.
+                      Jump domain. Must start with http:// or https://, cannot end with /.
+                    type: string
+                  name:
+                    description: |-
+                      Alarm notice name.
+                      Alarm notice name.
+                    type: string
+                  noticeReceivers:
+                    description: |-
+                      Notice receivers.
+                      Notice receivers.
+                    items:
+                      properties:
+                        endTime:
+                          description: |-
+                            End time allowed to receive messages.
+                            End time allowed to receive messages.
+                          type: string
+                        index:
+                          description: |-
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                          type: number
+                        noticeContentId:
+                          description: |-
+                            Notice content ID.
+                            Notice content ID.
+                          type: string
+                        receiverChannels:
+                          description: |-
+                            Receiver channels, Value: Email, Sms, WeChat, Phone.
+                            Receiver channels, Value: Email, Sms, WeChat, Phone.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        receiverIds:
+                          description: |-
+                            Receiver id list.
+                            Receiver id list.
+                          items:
+                            type: number
+                          type: array
+                          x-kubernetes-list-type: set
+                        receiverType:
+                          description: |-
+                            Receiver type, Uin or Group.
+                            Receiver type, Uin or Group.
+                          type: string
+                        startTime:
+                          description: |-
+                            Start time allowed to receive messages.
+                            Start time allowed to receive messages.
+                          type: string
+                      type: object
+                    type: array
+                  noticeRules:
+                    description: |-
+                      Notice rules (advanced mode). Mutually exclusive with type/notice_receivers/web_callbacks (simple mode).
+                      Notice rules (advanced mode). Mutually exclusive with type/notice_receivers/web_callbacks (simple mode).
+                    items:
+                      properties:
+                        escalate:
+                          description: |-
+                            Whether to continue escalating from this level. true: enable; false: disable.
+                            Alarm escalate switch. true: enable; false: disable (default).
+                          type: boolean
+                        escalateNotices:
+                          description: |-
+                            Alarm escalate notice chain, ordered from level 1 to level 5 (max). Each element represents the next escalation level.
+                            Alarm escalate notice chain, ordered from level 1 to level 5 (max). Each element represents the next escalation level.
+                          items:
+                            properties:
+                              escalate:
+                                description: |-
+                                  Whether to continue escalating from this level. true: enable; false: disable.
+                                  Whether to continue escalating from this level. true: enable; false: disable.
+                                type: boolean
+                              interval:
+                                description: |-
+                                  Escalate interval in minutes. Range: [1, 14400].
+                                  Escalate interval in minutes. Range: [1, 14400].
+                                type: number
+                              noticeReceivers:
+                                description: |-
+                                  Notice receivers.
+                                  Notice receivers for this escalation level.
+                                items:
+                                  properties:
+                                    endTime:
+                                      description: |-
+                                        End time allowed to receive messages.
+                                        End time allowed to receive messages.
+                                      type: string
+                                    index:
+                                      description: |-
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                      type: number
+                                    noticeContentId:
+                                      description: |-
+                                        Notice content ID.
+                                        Notice content ID.
+                                      type: string
+                                    receiverChannels:
+                                      description: |-
+                                        Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                        Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    receiverIds:
+                                      description: |-
+                                        Receiver id list.
+                                        Receiver id list.
+                                      items:
+                                        type: number
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    receiverType:
+                                      description: |-
+                                        Receiver type, Uin or Group.
+                                        Receiver type, Uin or Group.
+                                      type: string
+                                    startTime:
+                                      description: |-
+                                        Start time allowed to receive messages.
+                                        Start time allowed to receive messages.
+                                      type: string
+                                  type: object
+                                type: array
+                              type:
+                                description: |-
+                                  Notice type. Value: Trigger, Recovery, All.
+                                  Escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
+                                type: number
+                              webCallbacks:
+                                description: |-
+                                  Callback info.
+                                  Web callbacks for this escalation level.
+                                items:
+                                  properties:
+                                    body:
+                                      description: |-
+                                        This parameter is deprecated. Please use notice_content_id. Request body.
+                                        Request body.
+                                      type: string
+                                    callbackType:
+                                      description: |-
+                                        Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                        Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                      type: string
+                                    headers:
+                                      description: |-
+                                        This parameter is deprecated. Please use notice_content_id. Request headers.
+                                        Request headers.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    index:
+                                      description: |-
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                      type: number
+                                    method:
+                                      description: |-
+                                        Method, POST or PUT.
+                                        Method, POST or PUT.
+                                      type: string
+                                    mobiles:
+                                      description: |-
+                                        Telephone list.
+                                        Telephone list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    noticeContentId:
+                                      description: |-
+                                        Notice content ID.
+                                        Notice content ID.
+                                      type: string
+                                    remindType:
+                                      description: |-
+                                        Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                        Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                      type: number
+                                    url:
+                                      description: |-
+                                        Callback url.
+                                        Callback url.
+                                      type: string
+                                    userIds:
+                                      description: |-
+                                        User ID list.
+                                        User ID list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    webCallbackId:
+                                      description: |-
+                                        Integration configuration ID.
+                                        Integration configuration ID.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        interval:
+                          description: |-
+                            Escalate interval in minutes. Range: [1, 14400].
+                            Alarm escalate interval in minutes. Range: [1, 14400].
+                          type: number
+                        noticeReceivers:
+                          description: |-
+                            Notice receivers.
+                            Notice receivers for this rule.
+                          items:
+                            properties:
+                              endTime:
+                                description: |-
+                                  End time allowed to receive messages.
+                                  End time allowed to receive messages.
+                                type: string
+                              index:
+                                description: |-
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                type: number
+                              noticeContentId:
+                                description: |-
+                                  Notice content ID.
+                                  Notice content ID.
+                                type: string
+                              receiverChannels:
+                                description: |-
+                                  Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                  Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              receiverIds:
+                                description: |-
+                                  Receiver id list.
+                                  Receiver id list.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              receiverType:
+                                description: |-
+                                  Receiver type, Uin or Group.
+                                  Receiver type, Uin or Group.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time allowed to receive messages.
+                                  Start time allowed to receive messages.
+                                type: string
+                            type: object
+                          type: array
+                        rule:
+                          description: |-
+                            Matching rule JSON string.
+                            Matching rule JSON string.
+                          type: string
+                        type:
+                          description: |-
+                            Notice type. Value: Trigger, Recovery, All.
+                            Alarm escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
+                          type: number
+                        webCallbacks:
+                          description: |-
+                            Callback info.
+                            Web callbacks for this rule.
+                          items:
+                            properties:
+                              body:
+                                description: |-
+                                  This parameter is deprecated. Please use notice_content_id. Request body.
+                                  Request body.
+                                type: string
+                              callbackType:
+                                description: |-
+                                  Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                  Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                type: string
+                              headers:
+                                description: |-
+                                  This parameter is deprecated. Please use notice_content_id. Request headers.
+                                  Request headers.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              index:
+                                description: |-
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                type: number
+                              method:
+                                description: |-
+                                  Method, POST or PUT.
+                                  Method, POST or PUT.
+                                type: string
+                              mobiles:
+                                description: |-
+                                  Telephone list.
+                                  Telephone list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              noticeContentId:
+                                description: |-
+                                  Notice content ID.
+                                  Notice content ID.
+                                type: string
+                              remindType:
+                                description: |-
+                                  Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                  Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                type: number
+                              url:
+                                description: |-
+                                  Callback url.
+                                  Callback url.
+                                type: string
+                              userIds:
+                                description: |-
+                                  User ID list.
+                                  User ID list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              webCallbackId:
+                                description: |-
+                                  Integration configuration ID.
+                                  Integration configuration ID.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  secureDetailStatus:
+                    description: |-
+                      Alarm detail secure authentication redirect switch. Valid values: 1 (off, default), 2 (on).
+                      Alarm detail secure authentication redirect switch. Valid values: 1 (off, default), 2 (on).
+                    type: number
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  type:
+                    description: |-
+                      Notice type. Value: Trigger, Recovery, All.
+                      Notice type. Value: Trigger, Recovery, All.
+                    type: string
+                  webCallbacks:
+                    description: |-
+                      Callback info.
+                      Callback info.
+                    items:
+                      properties:
+                        body:
+                          description: |-
+                            This parameter is deprecated. Please use notice_content_id. Request body.
+                            Request body.
+                          type: string
+                        callbackType:
+                          description: |-
+                            Callback type, Values: Http, WeCom, DingTalk, Lark.
+                            Callback type, Values: Http, WeCom, DingTalk, Lark.
+                          type: string
+                        headers:
+                          description: |-
+                            This parameter is deprecated. Please use notice_content_id. Request headers.
+                            Request headers.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        index:
+                          description: |-
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                          type: number
+                        method:
+                          description: |-
+                            Method, POST or PUT.
+                            Method, POST or PUT.
+                          type: string
+                        mobiles:
+                          description: |-
+                            Telephone list.
+                            Telephone list.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        noticeContentId:
+                          description: |-
+                            Notice content ID.
+                            Notice content ID.
+                          type: string
+                        remindType:
+                          description: |-
+                            Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                            Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                          type: number
+                        url:
+                          description: |-
+                            Callback url.
+                            Callback url.
+                          type: string
+                        userIds:
+                          description: |-
+                            User ID list.
+                            User ID list.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        webCallbackId:
+                          description: |-
+                            Integration configuration ID.
+                            Integration configuration ID.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  alarmShieldStatus:
+                    description: |-
+                      Alarm shield status (no-login operation). Valid values: 1 (off), 2 (on, default).
+                      Alarm shield status (no-login operation). Valid values: 1 (off), 2 (on, default).
+                    type: number
+                  callbackPrioritize:
+                    description: |-
+                      Callback prioritize. true: use custom callback params from notice content template; false: use params from alarm policy.
+                      Callback prioritize. true: use custom callback params from notice content template; false: use params from alarm policy.
+                    type: boolean
+                  deliverConfig:
+                    description: |-
+                      Deliver log configuration. Required when deliver_status is 2.
+                      Deliver log configuration. Required when deliver_status is 2.
+                    items:
+                      properties:
+                        region:
+                          description: |-
+                            Region of the target log topic. e.g. ap-guangzhou.
+                            Region of the target log topic. e.g. ap-guangzhou.
+                          type: string
+                        scope:
+                          description: |-
+                            Deliver data scope. 0: all logs (default); 1: only alarm trigger and recovery logs.
+                            Deliver data scope. 0: all logs (default); 1: only alarm trigger and recovery logs.
+                          type: number
+                        topicId:
+                          description: |-
+                            Target log topic ID.
+                            Target log topic ID.
+                          type: string
+                      type: object
+                    type: array
+                  deliverStatus:
+                    description: |-
+                      Deliver log switch. Valid values: 1 (off, default), 2 (on). When set to 2, deliver_config is required.
+                      Deliver log switch. Valid values: 1 (off, default), 2 (on). When set to 2, deliver_config is required.
+                    type: number
+                  jumpDomain:
+                    description: |-
+                      Jump domain. Must start with http:// or https://, cannot end with /.
+                      Jump domain. Must start with http:// or https://, cannot end with /.
+                    type: string
+                  name:
+                    description: |-
+                      Alarm notice name.
+                      Alarm notice name.
+                    type: string
+                  noticeReceivers:
+                    description: |-
+                      Notice receivers.
+                      Notice receivers.
+                    items:
+                      properties:
+                        endTime:
+                          description: |-
+                            End time allowed to receive messages.
+                            End time allowed to receive messages.
+                          type: string
+                        index:
+                          description: |-
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                          type: number
+                        noticeContentId:
+                          description: |-
+                            Notice content ID.
+                            Notice content ID.
+                          type: string
+                        receiverChannels:
+                          description: |-
+                            Receiver channels, Value: Email, Sms, WeChat, Phone.
+                            Receiver channels, Value: Email, Sms, WeChat, Phone.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        receiverIds:
+                          description: |-
+                            Receiver id list.
+                            Receiver id list.
+                          items:
+                            type: number
+                          type: array
+                          x-kubernetes-list-type: set
+                        receiverType:
+                          description: |-
+                            Receiver type, Uin or Group.
+                            Receiver type, Uin or Group.
+                          type: string
+                        startTime:
+                          description: |-
+                            Start time allowed to receive messages.
+                            Start time allowed to receive messages.
+                          type: string
+                      type: object
+                    type: array
+                  noticeRules:
+                    description: |-
+                      Notice rules (advanced mode). Mutually exclusive with type/notice_receivers/web_callbacks (simple mode).
+                      Notice rules (advanced mode). Mutually exclusive with type/notice_receivers/web_callbacks (simple mode).
+                    items:
+                      properties:
+                        escalate:
+                          description: |-
+                            Whether to continue escalating from this level. true: enable; false: disable.
+                            Alarm escalate switch. true: enable; false: disable (default).
+                          type: boolean
+                        escalateNotices:
+                          description: |-
+                            Alarm escalate notice chain, ordered from level 1 to level 5 (max). Each element represents the next escalation level.
+                            Alarm escalate notice chain, ordered from level 1 to level 5 (max). Each element represents the next escalation level.
+                          items:
+                            properties:
+                              escalate:
+                                description: |-
+                                  Whether to continue escalating from this level. true: enable; false: disable.
+                                  Whether to continue escalating from this level. true: enable; false: disable.
+                                type: boolean
+                              interval:
+                                description: |-
+                                  Escalate interval in minutes. Range: [1, 14400].
+                                  Escalate interval in minutes. Range: [1, 14400].
+                                type: number
+                              noticeReceivers:
+                                description: |-
+                                  Notice receivers.
+                                  Notice receivers for this escalation level.
+                                items:
+                                  properties:
+                                    endTime:
+                                      description: |-
+                                        End time allowed to receive messages.
+                                        End time allowed to receive messages.
+                                      type: string
+                                    index:
+                                      description: |-
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                      type: number
+                                    noticeContentId:
+                                      description: |-
+                                        Notice content ID.
+                                        Notice content ID.
+                                      type: string
+                                    receiverChannels:
+                                      description: |-
+                                        Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                        Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    receiverIds:
+                                      description: |-
+                                        Receiver id list.
+                                        Receiver id list.
+                                      items:
+                                        type: number
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    receiverType:
+                                      description: |-
+                                        Receiver type, Uin or Group.
+                                        Receiver type, Uin or Group.
+                                      type: string
+                                    startTime:
+                                      description: |-
+                                        Start time allowed to receive messages.
+                                        Start time allowed to receive messages.
+                                      type: string
+                                  type: object
+                                type: array
+                              type:
+                                description: |-
+                                  Notice type. Value: Trigger, Recovery, All.
+                                  Escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
+                                type: number
+                              webCallbacks:
+                                description: |-
+                                  Callback info.
+                                  Web callbacks for this escalation level.
+                                items:
+                                  properties:
+                                    body:
+                                      description: |-
+                                        This parameter is deprecated. Please use notice_content_id. Request body.
+                                        Request body.
+                                      type: string
+                                    callbackType:
+                                      description: |-
+                                        Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                        Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                      type: string
+                                    headers:
+                                      description: |-
+                                        This parameter is deprecated. Please use notice_content_id. Request headers.
+                                        Request headers.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    index:
+                                      description: |-
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                      type: number
+                                    method:
+                                      description: |-
+                                        Method, POST or PUT.
+                                        Method, POST or PUT.
+                                      type: string
+                                    mobiles:
+                                      description: |-
+                                        Telephone list.
+                                        Telephone list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    noticeContentId:
+                                      description: |-
+                                        Notice content ID.
+                                        Notice content ID.
+                                      type: string
+                                    remindType:
+                                      description: |-
+                                        Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                        Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                      type: number
+                                    url:
+                                      description: |-
+                                        Callback url.
+                                        Callback url.
+                                      type: string
+                                    userIds:
+                                      description: |-
+                                        User ID list.
+                                        User ID list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    webCallbackId:
+                                      description: |-
+                                        Integration configuration ID.
+                                        Integration configuration ID.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        interval:
+                          description: |-
+                            Escalate interval in minutes. Range: [1, 14400].
+                            Alarm escalate interval in minutes. Range: [1, 14400].
+                          type: number
+                        noticeReceivers:
+                          description: |-
+                            Notice receivers.
+                            Notice receivers for this rule.
+                          items:
+                            properties:
+                              endTime:
+                                description: |-
+                                  End time allowed to receive messages.
+                                  End time allowed to receive messages.
+                                type: string
+                              index:
+                                description: |-
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                type: number
+                              noticeContentId:
+                                description: |-
+                                  Notice content ID.
+                                  Notice content ID.
+                                type: string
+                              receiverChannels:
+                                description: |-
+                                  Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                  Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              receiverIds:
+                                description: |-
+                                  Receiver id list.
+                                  Receiver id list.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              receiverType:
+                                description: |-
+                                  Receiver type, Uin or Group.
+                                  Receiver type, Uin or Group.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time allowed to receive messages.
+                                  Start time allowed to receive messages.
+                                type: string
+                            type: object
+                          type: array
+                        rule:
+                          description: |-
+                            Matching rule JSON string.
+                            Matching rule JSON string.
+                          type: string
+                        type:
+                          description: |-
+                            Notice type. Value: Trigger, Recovery, All.
+                            Alarm escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
+                          type: number
+                        webCallbacks:
+                          description: |-
+                            Callback info.
+                            Web callbacks for this rule.
+                          items:
+                            properties:
+                              body:
+                                description: |-
+                                  This parameter is deprecated. Please use notice_content_id. Request body.
+                                  Request body.
+                                type: string
+                              callbackType:
+                                description: |-
+                                  Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                  Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                type: string
+                              headers:
+                                description: |-
+                                  This parameter is deprecated. Please use notice_content_id. Request headers.
+                                  Request headers.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              index:
+                                description: |-
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                type: number
+                              method:
+                                description: |-
+                                  Method, POST or PUT.
+                                  Method, POST or PUT.
+                                type: string
+                              mobiles:
+                                description: |-
+                                  Telephone list.
+                                  Telephone list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              noticeContentId:
+                                description: |-
+                                  Notice content ID.
+                                  Notice content ID.
+                                type: string
+                              remindType:
+                                description: |-
+                                  Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                  Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                type: number
+                              url:
+                                description: |-
+                                  Callback url.
+                                  Callback url.
+                                type: string
+                              userIds:
+                                description: |-
+                                  User ID list.
+                                  User ID list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              webCallbackId:
+                                description: |-
+                                  Integration configuration ID.
+                                  Integration configuration ID.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  secureDetailStatus:
+                    description: |-
+                      Alarm detail secure authentication redirect switch. Valid values: 1 (off, default), 2 (on).
+                      Alarm detail secure authentication redirect switch. Valid values: 1 (off, default), 2 (on).
+                    type: number
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  type:
+                    description: |-
+                      Notice type. Value: Trigger, Recovery, All.
+                      Notice type. Value: Trigger, Recovery, All.
+                    type: string
+                  webCallbacks:
+                    description: |-
+                      Callback info.
+                      Callback info.
+                    items:
+                      properties:
+                        body:
+                          description: |-
+                            This parameter is deprecated. Please use notice_content_id. Request body.
+                            Request body.
+                          type: string
+                        callbackType:
+                          description: |-
+                            Callback type, Values: Http, WeCom, DingTalk, Lark.
+                            Callback type, Values: Http, WeCom, DingTalk, Lark.
+                          type: string
+                        headers:
+                          description: |-
+                            This parameter is deprecated. Please use notice_content_id. Request headers.
+                            Request headers.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        index:
+                          description: |-
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                          type: number
+                        method:
+                          description: |-
+                            Method, POST or PUT.
+                            Method, POST or PUT.
+                          type: string
+                        mobiles:
+                          description: |-
+                            Telephone list.
+                            Telephone list.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        noticeContentId:
+                          description: |-
+                            Notice content ID.
+                            Notice content ID.
+                          type: string
+                        remindType:
+                          description: |-
+                            Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                            Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                          type: number
+                        url:
+                          description: |-
+                            Callback url.
+                            Callback url.
+                          type: string
+                        userIds:
+                          description: |-
+                            User ID list.
+                            User ID list.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        webCallbackId:
+                          description: |-
+                            Integration configuration ID.
+                            Integration configuration ID.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: AlarmNoticeStatus defines the observed state of AlarmNotice.
+            properties:
+              atProvider:
+                properties:
+                  alarmShieldStatus:
+                    description: |-
+                      Alarm shield status (no-login operation). Valid values: 1 (off), 2 (on, default).
+                      Alarm shield status (no-login operation). Valid values: 1 (off), 2 (on, default).
+                    type: number
+                  callbackPrioritize:
+                    description: |-
+                      Callback prioritize. true: use custom callback params from notice content template; false: use params from alarm policy.
+                      Callback prioritize. true: use custom callback params from notice content template; false: use params from alarm policy.
+                    type: boolean
+                  deliverConfig:
+                    description: |-
+                      Deliver log configuration. Required when deliver_status is 2.
+                      Deliver log configuration. Required when deliver_status is 2.
+                    items:
+                      properties:
+                        region:
+                          description: |-
+                            Region of the target log topic. e.g. ap-guangzhou.
+                            Region of the target log topic. e.g. ap-guangzhou.
+                          type: string
+                        scope:
+                          description: |-
+                            Deliver data scope. 0: all logs (default); 1: only alarm trigger and recovery logs.
+                            Deliver data scope. 0: all logs (default); 1: only alarm trigger and recovery logs.
+                          type: number
+                        topicId:
+                          description: |-
+                            Target log topic ID.
+                            Target log topic ID.
+                          type: string
+                      type: object
+                    type: array
+                  deliverStatus:
+                    description: |-
+                      Deliver log switch. Valid values: 1 (off, default), 2 (on). When set to 2, deliver_config is required.
+                      Deliver log switch. Valid values: 1 (off, default), 2 (on). When set to 2, deliver_config is required.
+                    type: number
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  jumpDomain:
+                    description: |-
+                      Jump domain. Must start with http:// or https://, cannot end with /.
+                      Jump domain. Must start with http:// or https://, cannot end with /.
+                    type: string
+                  name:
+                    description: |-
+                      Alarm notice name.
+                      Alarm notice name.
+                    type: string
+                  noticeReceivers:
+                    description: |-
+                      Notice receivers.
+                      Notice receivers.
+                    items:
+                      properties:
+                        endTime:
+                          description: |-
+                            End time allowed to receive messages.
+                            End time allowed to receive messages.
+                          type: string
+                        index:
+                          description: |-
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                          type: number
+                        noticeContentId:
+                          description: |-
+                            Notice content ID.
+                            Notice content ID.
+                          type: string
+                        receiverChannels:
+                          description: |-
+                            Receiver channels, Value: Email, Sms, WeChat, Phone.
+                            Receiver channels, Value: Email, Sms, WeChat, Phone.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        receiverIds:
+                          description: |-
+                            Receiver id list.
+                            Receiver id list.
+                          items:
+                            type: number
+                          type: array
+                          x-kubernetes-list-type: set
+                        receiverType:
+                          description: |-
+                            Receiver type, Uin or Group.
+                            Receiver type, Uin or Group.
+                          type: string
+                        startTime:
+                          description: |-
+                            Start time allowed to receive messages.
+                            Start time allowed to receive messages.
+                          type: string
+                      type: object
+                    type: array
+                  noticeRules:
+                    description: |-
+                      Notice rules (advanced mode). Mutually exclusive with type/notice_receivers/web_callbacks (simple mode).
+                      Notice rules (advanced mode). Mutually exclusive with type/notice_receivers/web_callbacks (simple mode).
+                    items:
+                      properties:
+                        escalate:
+                          description: |-
+                            Whether to continue escalating from this level. true: enable; false: disable.
+                            Alarm escalate switch. true: enable; false: disable (default).
+                          type: boolean
+                        escalateNotices:
+                          description: |-
+                            Alarm escalate notice chain, ordered from level 1 to level 5 (max). Each element represents the next escalation level.
+                            Alarm escalate notice chain, ordered from level 1 to level 5 (max). Each element represents the next escalation level.
+                          items:
+                            properties:
+                              escalate:
+                                description: |-
+                                  Whether to continue escalating from this level. true: enable; false: disable.
+                                  Whether to continue escalating from this level. true: enable; false: disable.
+                                type: boolean
+                              interval:
+                                description: |-
+                                  Escalate interval in minutes. Range: [1, 14400].
+                                  Escalate interval in minutes. Range: [1, 14400].
+                                type: number
+                              noticeReceivers:
+                                description: |-
+                                  Notice receivers.
+                                  Notice receivers for this escalation level.
+                                items:
+                                  properties:
+                                    endTime:
+                                      description: |-
+                                        End time allowed to receive messages.
+                                        End time allowed to receive messages.
+                                      type: string
+                                    index:
+                                      description: |-
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                      type: number
+                                    noticeContentId:
+                                      description: |-
+                                        Notice content ID.
+                                        Notice content ID.
+                                      type: string
+                                    receiverChannels:
+                                      description: |-
+                                        Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                        Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    receiverIds:
+                                      description: |-
+                                        Receiver id list.
+                                        Receiver id list.
+                                      items:
+                                        type: number
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    receiverType:
+                                      description: |-
+                                        Receiver type, Uin or Group.
+                                        Receiver type, Uin or Group.
+                                      type: string
+                                    startTime:
+                                      description: |-
+                                        Start time allowed to receive messages.
+                                        Start time allowed to receive messages.
+                                      type: string
+                                  type: object
+                                type: array
+                              type:
+                                description: |-
+                                  Notice type. Value: Trigger, Recovery, All.
+                                  Escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
+                                type: number
+                              webCallbacks:
+                                description: |-
+                                  Callback info.
+                                  Web callbacks for this escalation level.
+                                items:
+                                  properties:
+                                    body:
+                                      description: |-
+                                        This parameter is deprecated. Please use notice_content_id. Request body.
+                                        Request body.
+                                      type: string
+                                    callbackType:
+                                      description: |-
+                                        Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                        Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                      type: string
+                                    headers:
+                                      description: |-
+                                        This parameter is deprecated. Please use notice_content_id. Request headers.
+                                        Request headers.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    index:
+                                      description: |-
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                        Index. The input parameter is invalid, but the output parameter is valid.
+                                      type: number
+                                    method:
+                                      description: |-
+                                        Method, POST or PUT.
+                                        Method, POST or PUT.
+                                      type: string
+                                    mobiles:
+                                      description: |-
+                                        Telephone list.
+                                        Telephone list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    noticeContentId:
+                                      description: |-
+                                        Notice content ID.
+                                        Notice content ID.
+                                      type: string
+                                    remindType:
+                                      description: |-
+                                        Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                        Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                      type: number
+                                    url:
+                                      description: |-
+                                        Callback url.
+                                        Callback url.
+                                      type: string
+                                    userIds:
+                                      description: |-
+                                        User ID list.
+                                        User ID list.
+                                      items:
+                                        type: string
+                                      type: array
+                                      x-kubernetes-list-type: set
+                                    webCallbackId:
+                                      description: |-
+                                        Integration configuration ID.
+                                        Integration configuration ID.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        interval:
+                          description: |-
+                            Escalate interval in minutes. Range: [1, 14400].
+                            Alarm escalate interval in minutes. Range: [1, 14400].
+                          type: number
+                        noticeReceivers:
+                          description: |-
+                            Notice receivers.
+                            Notice receivers for this rule.
+                          items:
+                            properties:
+                              endTime:
+                                description: |-
+                                  End time allowed to receive messages.
+                                  End time allowed to receive messages.
+                                type: string
+                              index:
+                                description: |-
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                type: number
+                              noticeContentId:
+                                description: |-
+                                  Notice content ID.
+                                  Notice content ID.
+                                type: string
+                              receiverChannels:
+                                description: |-
+                                  Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                  Receiver channels, Value: Email, Sms, WeChat, Phone.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              receiverIds:
+                                description: |-
+                                  Receiver id list.
+                                  Receiver id list.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              receiverType:
+                                description: |-
+                                  Receiver type, Uin or Group.
+                                  Receiver type, Uin or Group.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time allowed to receive messages.
+                                  Start time allowed to receive messages.
+                                type: string
+                            type: object
+                          type: array
+                        rule:
+                          description: |-
+                            Matching rule JSON string.
+                            Matching rule JSON string.
+                          type: string
+                        type:
+                          description: |-
+                            Notice type. Value: Trigger, Recovery, All.
+                            Alarm escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
+                          type: number
+                        webCallbacks:
+                          description: |-
+                            Callback info.
+                            Web callbacks for this rule.
+                          items:
+                            properties:
+                              body:
+                                description: |-
+                                  This parameter is deprecated. Please use notice_content_id. Request body.
+                                  Request body.
+                                type: string
+                              callbackType:
+                                description: |-
+                                  Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                  Callback type, Values: Http, WeCom, DingTalk, Lark.
+                                type: string
+                              headers:
+                                description: |-
+                                  This parameter is deprecated. Please use notice_content_id. Request headers.
+                                  Request headers.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              index:
+                                description: |-
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                  Index. The input parameter is invalid, but the output parameter is valid.
+                                type: number
+                              method:
+                                description: |-
+                                  Method, POST or PUT.
+                                  Method, POST or PUT.
+                                type: string
+                              mobiles:
+                                description: |-
+                                  Telephone list.
+                                  Telephone list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              noticeContentId:
+                                description: |-
+                                  Notice content ID.
+                                  Notice content ID.
+                                type: string
+                              remindType:
+                                description: |-
+                                  Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                  Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                                type: number
+                              url:
+                                description: |-
+                                  Callback url.
+                                  Callback url.
+                                type: string
+                              userIds:
+                                description: |-
+                                  User ID list.
+                                  User ID list.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              webCallbackId:
+                                description: |-
+                                  Integration configuration ID.
+                                  Integration configuration ID.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  secureDetailStatus:
+                    description: |-
+                      Alarm detail secure authentication redirect switch. Valid values: 1 (off, default), 2 (on).
+                      Alarm detail secure authentication redirect switch. Valid values: 1 (off, default), 2 (on).
+                    type: number
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list.
+                      Tag description list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  type:
+                    description: |-
+                      Notice type. Value: Trigger, Recovery, All.
+                      Notice type. Value: Trigger, Recovery, All.
+                    type: string
+                  webCallbacks:
+                    description: |-
+                      Callback info.
+                      Callback info.
+                    items:
+                      properties:
+                        body:
+                          description: |-
+                            This parameter is deprecated. Please use notice_content_id. Request body.
+                            Request body.
+                          type: string
+                        callbackType:
+                          description: |-
+                            Callback type, Values: Http, WeCom, DingTalk, Lark.
+                            Callback type, Values: Http, WeCom, DingTalk, Lark.
+                          type: string
+                        headers:
+                          description: |-
+                            This parameter is deprecated. Please use notice_content_id. Request headers.
+                            Request headers.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        index:
+                          description: |-
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                            Index. The input parameter is invalid, but the output parameter is valid.
+                          type: number
+                        method:
+                          description: |-
+                            Method, POST or PUT.
+                            Method, POST or PUT.
+                          type: string
+                        mobiles:
+                          description: |-
+                            Telephone list.
+                            Telephone list.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        noticeContentId:
+                          description: |-
+                            Notice content ID.
+                            Notice content ID.
+                          type: string
+                        remindType:
+                          description: |-
+                            Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                            Remind type. 0: Do not remind; 1: Specified person; 2: Everyone.
+                          type: number
+                        url:
+                          description: |-
+                            Callback url.
+                            Callback url.
+                          type: string
+                        userIds:
+                          description: |-
+                            User ID list.
+                            User ID list.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        webCallbackId:
+                          description: |-
+                            Integration configuration ID.
+                            Integration configuration ID.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

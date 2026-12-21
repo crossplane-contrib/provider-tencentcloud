@@ -1,0 +1,24 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: NoticeContent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/noticecontent
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf-example
+    noticeContents:
+    - recoveryContent:
+      - content: This is content.
+        headers:
+        - Content-Type:application/json
+        title: title
+      triggerContent:
+      - content: This is content.
+        headers:
+        - Content-Type:application/json
+        title: title
+      type: Email
+    type: 0

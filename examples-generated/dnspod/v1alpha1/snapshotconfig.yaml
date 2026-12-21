@@ -1,0 +1,12 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: SnapshotConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/snapshotconfig
+  labels:
+    testing.upbound.io/example-name: snapshot_config
+  name: snapshot-config
+spec:
+  forProvider:
+    domain: dnspod.cn
+    period: hourly

@@ -1,0 +1,885 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: owaspwhiterules.waf.tencentcloud.crossplane.io
+spec:
+  group: waf.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: OwaspWhiteRule
+    listKind: OwaspWhiteRuleList
+    plural: owaspwhiterules
+    singular: owaspwhiterule
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: OwaspWhiteRule is the Schema for the OwaspWhiteRules API. Provides
+          a resource to create a WAF owasp white rule
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: OwaspWhiteRuleSpec defines the desired state of OwaspWhiteRule
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  domain:
+                    description: |-
+                      Domain name.
+                      Domain name.
+                    type: string
+                  expireTime:
+                    description: |-
+                      If the JobDateTime field is not set, this field is used. 0 means permanent, other values indicate the cutoff time for scheduled effect (unit: seconds).
+                      If the JobDateTime field is not set, this field is used. 0 means permanent, other values indicate the cutoff time for scheduled effect (unit: seconds).
+                    type: number
+                  ids:
+                    description: |-
+                      ID list of allowlisted rules.
+                      ID list of allowlisted rules.
+                    items:
+                      type: number
+                    type: array
+                    x-kubernetes-list-type: set
+                  jobDateTime:
+                    description: |-
+                      Scheduled task configuration.
+                      Scheduled task configuration.
+                    items:
+                      properties:
+                        cron:
+                          description: |-
+                            Time parameter for periodic execution.
+                            Time parameter for periodic execution.
+                          items:
+                            properties:
+                              days:
+                                description: |-
+                                  Execution day of each month.
+                                  Execution day of each month.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              endTime:
+                                description: |-
+                                  End time.
+                                  End time.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time.
+                                  Start time.
+                                type: string
+                              wDays:
+                                description: |-
+                                  Execution day of each week.
+                                  Execution day of each week.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timeTZone:
+                          description: |-
+                            Specifies the time zone.
+                            Specifies the time zone.
+                          type: string
+                        timed:
+                          description: |-
+                            Time parameter for scheduled execution.
+                            Time parameter for scheduled execution.
+                          items:
+                            properties:
+                              endDateTime:
+                                description: |-
+                                  End timestamp, in seconds.
+                                  End timestamp, in seconds.
+                                type: number
+                              startDateTime:
+                                description: |-
+                                  Start timestamp, in seconds.
+                                  Start timestamp, in seconds.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  jobType:
+                    description: |-
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                    type: string
+                  name:
+                    description: |-
+                      Rule name.
+                      Rule name.
+                    type: string
+                  status:
+                    description: |-
+                      Rule status. valid values: 0 (disabled), 1 (enabled). enabled by default.
+                      Rule status. valid values: 0 (disabled), 1 (enabled). enabled by default.
+                    type: number
+                  strategies:
+                    description: |-
+                      Rule-Based matching policy list.
+                      Rule-Based matching policy list.
+                    items:
+                      properties:
+                        arg:
+                          description: |-
+                            Specifies the matching parameter.
+                            Specifies the matching parameter.
+
+
+                            Configuration parameters are divided into two data types: parameter not supported and support parameters.
+                            When the match field is one of the following four, the matching parameter can be entered, otherwise not supported.
+                            GET (get parameter value).
+                            POST (post parameter value).
+                            ARGS_COOKIE (COOKIE parameter value).
+                            ARGS_HEADER (HEADER parameter value).
+                          type: string
+                        caseNotSensitive:
+                          description: |-
+                            Case-Sensitive.
+                            Case-Insensitive.
+                          type: number
+                        compareFunc:
+                          description: |-
+                            Specifies the logic symbol.
+                            Specifies the logic symbol.
+
+
+                            Logical symbols are divided into the following types:.
+                            Empty (content is empty).
+                            null (not found).
+                            Eq (equal to).
+                            neq (not equal to).
+                            contains (contain).
+                            ncontains (do not contain).
+                            strprefix (prefix matching).
+                            strsuffix (suffix matching).
+                            Len_eq (length equals to).
+                            Len_gt (length greater than).
+                            Len_lt (length less than).
+                            ipmatch (belong).
+                            ipnmatch (not_in).
+                            numgt (value greater than).
+                            NumValue smaller than].
+                            Value equal to.
+                            numneq (value not equal to).
+                            numle (less than or equal to).
+                            numge (value is greater than or equal to).
+                            geo_in (IP geographic belong).
+                            geo_not_in (IP geographic not_in).
+                            Specifies different logical operators for matching fields. for details, see the matching field table above.
+                          type: string
+                        content:
+                          description: |-
+                            Specifies the match content.
+                            Specifies the match content.
+
+
+                            Currently, when the match field is COOKIE (COOKIE), match content is not required. all others are needed.
+                          type: string
+                        field:
+                          description: |-
+                            Specifies the matching field.
+                            Specifies the matching field.
+
+
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. the details are as follows:.
+                            <table><thead><tr><th>Matching Field</th> <th>Matching Parameter</th> <th>Logical Symbol</th> <th>Matching Content</th></tr></thead> <tbody><tr><td>IP (source IP)</td> <td>Parameters are not supported.</td> <td>ipmatch (match)<br/>ipnmatch (mismatch)</td> <td>Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.</td></tr> <tr><td>IPv6 (source IPv6)</td> <td>Parameters are not supported.</td> <td>ipmatch (match)<br/>ipnmatch (mismatch)</td> <td>A single IPv6 address is supported.</td></tr> <tr><td>Referer (referer)</td> <td>Parameters are not supported.</td> <td>empty (Content is empty.)<br/>null (do not exist)<br/>eq (equal to)<br/>neq (not equal to)<br/>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td> <td>Enter the content, with a maximum of 512 characters.</td></tr> <tr><td>URL (request path)</td> <td>Parameters are not supported.</td> <td>eq (equal to)<br/>neq (not equal to)<br/>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is
+                            less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td> <td>Enter the content starting with /, with a maximum of 512 characters.</td></tr> <tr><td>UserAgent (UserAgent)</td> <td>Parameters are not supported.</td><td>Same logical symbols as the matching field <font color="Red">Referer</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>HTTP_METHOD (HTTP request method)</td> <td>Parameters are not supported.</td> <td>eq (equal to)<br/>neq (not equal to)</td> <td>Enter the method name. The uppercase is recommended.</td></tr> <tr><td>QUERY_STRING (request string)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET (GET parameter value)</td> <td>Parameter entry is supported.</td> <td>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)</td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET_PARAMS_NAMES (GET parameter name)</td> <td>Parameters are not supported.</td> <td>exist (Parameter exists.)<br/>nexist (Parameter does not exist.)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>POST (POST parameter value)</td> <td>Parameter entry is supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET_POST_NAMES (POST parameter name)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>POST_BODY (complete body)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the body content with a maximum of 512 characters.</td></tr> <tr><td>COOKIE (cookie)</td> <td>Parameters are not supported.</td> <td>empty (Content is empty.)<br/>null (do not exist)<br/>rematch (regular expression matching)</td> <td><font color="Red">Unsupported currently</font></td></tr> <tr><td>GET_COOKIES_NAMES (cookie parameter name)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>ARGS_COOKIE (cookie parameter value)</td> <td>Parameter entry is supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td> <td>Enter the content512 characters limit</td></tr><tr><td>GET_HEADERS_NAMES (Header parameter name)</td><td>parameter not supported</td><td>exsit (parameter exists)<br/>nexsit (parameter does not exist)<br/>len_eq (LENGTH equal)<br/>len_gt (LENGTH greater than)<br/>len_lt (LENGTH less than)<br/>strprefix (prefix match)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td><td>enter CONTENT, lowercase is recommended, up to 512 characters</td></tr><tr><td>ARGS_Header (Header parameter value)</td><td>support parameter entry</td><td>contains (include)<br/>ncontains (does not include)<br/>len_eq (LENGTH equal)<br/>len_gt (LENGTH greater than)<br/>len_lt (LENGTH less than)<br/>strprefix (prefix match)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td><td>enter CONTENT, up to 512 characters</td></tr><tr><td>CONTENT_LENGTH (CONTENT-LENGTH)</td><td>support parameter entry</td><td>numgt (value greater than)<br/>numlt (value smaller than)<br/>numeq (value equal to)<br/></td><td>enter an integer between 0-9999999999999</td></tr><tr><td>IP_GEO (source IP geolocation)</td><td>support parameter entry</td><td>GEO_in (belong)<br/>GEO_not_in (not_in)<br/></td><td>enter CONTENT, up to 10240 characters, format: serialized JSON, format: [{"Country":"china","Region":"guangdong","City":"shenzhen"}]</td></tr><tr><td>CAPTCHA_RISK (CAPTCHA RISK)</td><td>parameter not supported</td><td>eq (equal)<br/>neq (not equal to)<br/>belong (belong)<br/>not_belong (not belong to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter RISK level value, value range 0-255</td></tr><tr><td>CAPTCHA_DEVICE_RISK (CAPTCHA DEVICE RISK)</td><td>parameter not supported</td><td>eq (equal)<br/>neq (not equal to)<br/>belong (belong)<br/>not_belong (not belong to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter DEVICE RISK code, valid values: 101, 201, 301, 401, 501, 601, 701</td></tr><tr><td>CAPTCHAR_SCORE (CAPTCHA RISK assessment SCORE)</td><td>parameter not supported</td><td>numeq (value equal to)<br/>numgt (value greater than)<br/>numlt (value smaller than)<br/>numle (less than or equal to)<br/>numge (value is greater than or equal to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter assessment SCORE, value range 0-100</td></tr>.
+                            </tbody></table>.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Allowlist type. valid values: 0 (allowlisting by specific rule ID), 1 (allowlisting by rule type).
+                      Allowlist type. valid values: 0 (allowlisting by specific rule ID), 1 (allowlisting by rule type).
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  domain:
+                    description: |-
+                      Domain name.
+                      Domain name.
+                    type: string
+                  expireTime:
+                    description: |-
+                      If the JobDateTime field is not set, this field is used. 0 means permanent, other values indicate the cutoff time for scheduled effect (unit: seconds).
+                      If the JobDateTime field is not set, this field is used. 0 means permanent, other values indicate the cutoff time for scheduled effect (unit: seconds).
+                    type: number
+                  ids:
+                    description: |-
+                      ID list of allowlisted rules.
+                      ID list of allowlisted rules.
+                    items:
+                      type: number
+                    type: array
+                    x-kubernetes-list-type: set
+                  jobDateTime:
+                    description: |-
+                      Scheduled task configuration.
+                      Scheduled task configuration.
+                    items:
+                      properties:
+                        cron:
+                          description: |-
+                            Time parameter for periodic execution.
+                            Time parameter for periodic execution.
+                          items:
+                            properties:
+                              days:
+                                description: |-
+                                  Execution day of each month.
+                                  Execution day of each month.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              endTime:
+                                description: |-
+                                  End time.
+                                  End time.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time.
+                                  Start time.
+                                type: string
+                              wDays:
+                                description: |-
+                                  Execution day of each week.
+                                  Execution day of each week.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timeTZone:
+                          description: |-
+                            Specifies the time zone.
+                            Specifies the time zone.
+                          type: string
+                        timed:
+                          description: |-
+                            Time parameter for scheduled execution.
+                            Time parameter for scheduled execution.
+                          items:
+                            properties:
+                              endDateTime:
+                                description: |-
+                                  End timestamp, in seconds.
+                                  End timestamp, in seconds.
+                                type: number
+                              startDateTime:
+                                description: |-
+                                  Start timestamp, in seconds.
+                                  Start timestamp, in seconds.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  jobType:
+                    description: |-
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                    type: string
+                  name:
+                    description: |-
+                      Rule name.
+                      Rule name.
+                    type: string
+                  status:
+                    description: |-
+                      Rule status. valid values: 0 (disabled), 1 (enabled). enabled by default.
+                      Rule status. valid values: 0 (disabled), 1 (enabled). enabled by default.
+                    type: number
+                  strategies:
+                    description: |-
+                      Rule-Based matching policy list.
+                      Rule-Based matching policy list.
+                    items:
+                      properties:
+                        arg:
+                          description: |-
+                            Specifies the matching parameter.
+                            Specifies the matching parameter.
+
+
+                            Configuration parameters are divided into two data types: parameter not supported and support parameters.
+                            When the match field is one of the following four, the matching parameter can be entered, otherwise not supported.
+                            GET (get parameter value).
+                            POST (post parameter value).
+                            ARGS_COOKIE (COOKIE parameter value).
+                            ARGS_HEADER (HEADER parameter value).
+                          type: string
+                        caseNotSensitive:
+                          description: |-
+                            Case-Sensitive.
+                            Case-Insensitive.
+                          type: number
+                        compareFunc:
+                          description: |-
+                            Specifies the logic symbol.
+                            Specifies the logic symbol.
+
+
+                            Logical symbols are divided into the following types:.
+                            Empty (content is empty).
+                            null (not found).
+                            Eq (equal to).
+                            neq (not equal to).
+                            contains (contain).
+                            ncontains (do not contain).
+                            strprefix (prefix matching).
+                            strsuffix (suffix matching).
+                            Len_eq (length equals to).
+                            Len_gt (length greater than).
+                            Len_lt (length less than).
+                            ipmatch (belong).
+                            ipnmatch (not_in).
+                            numgt (value greater than).
+                            NumValue smaller than].
+                            Value equal to.
+                            numneq (value not equal to).
+                            numle (less than or equal to).
+                            numge (value is greater than or equal to).
+                            geo_in (IP geographic belong).
+                            geo_not_in (IP geographic not_in).
+                            Specifies different logical operators for matching fields. for details, see the matching field table above.
+                          type: string
+                        content:
+                          description: |-
+                            Specifies the match content.
+                            Specifies the match content.
+
+
+                            Currently, when the match field is COOKIE (COOKIE), match content is not required. all others are needed.
+                          type: string
+                        field:
+                          description: |-
+                            Specifies the matching field.
+                            Specifies the matching field.
+
+
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. the details are as follows:.
+                            <table><thead><tr><th>Matching Field</th> <th>Matching Parameter</th> <th>Logical Symbol</th> <th>Matching Content</th></tr></thead> <tbody><tr><td>IP (source IP)</td> <td>Parameters are not supported.</td> <td>ipmatch (match)<br/>ipnmatch (mismatch)</td> <td>Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.</td></tr> <tr><td>IPv6 (source IPv6)</td> <td>Parameters are not supported.</td> <td>ipmatch (match)<br/>ipnmatch (mismatch)</td> <td>A single IPv6 address is supported.</td></tr> <tr><td>Referer (referer)</td> <td>Parameters are not supported.</td> <td>empty (Content is empty.)<br/>null (do not exist)<br/>eq (equal to)<br/>neq (not equal to)<br/>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td> <td>Enter the content, with a maximum of 512 characters.</td></tr> <tr><td>URL (request path)</td> <td>Parameters are not supported.</td> <td>eq (equal to)<br/>neq (not equal to)<br/>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is
+                            less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td> <td>Enter the content starting with /, with a maximum of 512 characters.</td></tr> <tr><td>UserAgent (UserAgent)</td> <td>Parameters are not supported.</td><td>Same logical symbols as the matching field <font color="Red">Referer</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>HTTP_METHOD (HTTP request method)</td> <td>Parameters are not supported.</td> <td>eq (equal to)<br/>neq (not equal to)</td> <td>Enter the method name. The uppercase is recommended.</td></tr> <tr><td>QUERY_STRING (request string)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET (GET parameter value)</td> <td>Parameter entry is supported.</td> <td>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)</td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET_PARAMS_NAMES (GET parameter name)</td> <td>Parameters are not supported.</td> <td>exist (Parameter exists.)<br/>nexist (Parameter does not exist.)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>POST (POST parameter value)</td> <td>Parameter entry is supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET_POST_NAMES (POST parameter name)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>POST_BODY (complete body)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the body content with a maximum of 512 characters.</td></tr> <tr><td>COOKIE (cookie)</td> <td>Parameters are not supported.</td> <td>empty (Content is empty.)<br/>null (do not exist)<br/>rematch (regular expression matching)</td> <td><font color="Red">Unsupported currently</font></td></tr> <tr><td>GET_COOKIES_NAMES (cookie parameter name)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>ARGS_COOKIE (cookie parameter value)</td> <td>Parameter entry is supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td> <td>Enter the content512 characters limit</td></tr><tr><td>GET_HEADERS_NAMES (Header parameter name)</td><td>parameter not supported</td><td>exsit (parameter exists)<br/>nexsit (parameter does not exist)<br/>len_eq (LENGTH equal)<br/>len_gt (LENGTH greater than)<br/>len_lt (LENGTH less than)<br/>strprefix (prefix match)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td><td>enter CONTENT, lowercase is recommended, up to 512 characters</td></tr><tr><td>ARGS_Header (Header parameter value)</td><td>support parameter entry</td><td>contains (include)<br/>ncontains (does not include)<br/>len_eq (LENGTH equal)<br/>len_gt (LENGTH greater than)<br/>len_lt (LENGTH less than)<br/>strprefix (prefix match)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td><td>enter CONTENT, up to 512 characters</td></tr><tr><td>CONTENT_LENGTH (CONTENT-LENGTH)</td><td>support parameter entry</td><td>numgt (value greater than)<br/>numlt (value smaller than)<br/>numeq (value equal to)<br/></td><td>enter an integer between 0-9999999999999</td></tr><tr><td>IP_GEO (source IP geolocation)</td><td>support parameter entry</td><td>GEO_in (belong)<br/>GEO_not_in (not_in)<br/></td><td>enter CONTENT, up to 10240 characters, format: serialized JSON, format: [{"Country":"china","Region":"guangdong","City":"shenzhen"}]</td></tr><tr><td>CAPTCHA_RISK (CAPTCHA RISK)</td><td>parameter not supported</td><td>eq (equal)<br/>neq (not equal to)<br/>belong (belong)<br/>not_belong (not belong to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter RISK level value, value range 0-255</td></tr><tr><td>CAPTCHA_DEVICE_RISK (CAPTCHA DEVICE RISK)</td><td>parameter not supported</td><td>eq (equal)<br/>neq (not equal to)<br/>belong (belong)<br/>not_belong (not belong to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter DEVICE RISK code, valid values: 101, 201, 301, 401, 501, 601, 701</td></tr><tr><td>CAPTCHAR_SCORE (CAPTCHA RISK assessment SCORE)</td><td>parameter not supported</td><td>numeq (value equal to)<br/>numgt (value greater than)<br/>numlt (value smaller than)<br/>numle (less than or equal to)<br/>numge (value is greater than or equal to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter assessment SCORE, value range 0-100</td></tr>.
+                            </tbody></table>.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Allowlist type. valid values: 0 (allowlisting by specific rule ID), 1 (allowlisting by rule type).
+                      Allowlist type. valid values: 0 (allowlisting by specific rule ID), 1 (allowlisting by rule type).
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.domain is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.domain)
+                || (has(self.initProvider) && has(self.initProvider.domain))'
+            - message: spec.forProvider.expireTime is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.expireTime)
+                || (has(self.initProvider) && has(self.initProvider.expireTime))'
+            - message: spec.forProvider.ids is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.ids)
+                || (has(self.initProvider) && has(self.initProvider.ids))'
+            - message: spec.forProvider.jobDateTime is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.jobDateTime)
+                || (has(self.initProvider) && has(self.initProvider.jobDateTime))'
+            - message: spec.forProvider.jobType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.jobType)
+                || (has(self.initProvider) && has(self.initProvider.jobType))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.strategies is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.strategies)
+                || (has(self.initProvider) && has(self.initProvider.strategies))'
+            - message: spec.forProvider.type is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.type)
+                || (has(self.initProvider) && has(self.initProvider.type))'
+          status:
+            description: OwaspWhiteRuleStatus defines the observed state of OwaspWhiteRule.
+            properties:
+              atProvider:
+                properties:
+                  domain:
+                    description: |-
+                      Domain name.
+                      Domain name.
+                    type: string
+                  expireTime:
+                    description: |-
+                      If the JobDateTime field is not set, this field is used. 0 means permanent, other values indicate the cutoff time for scheduled effect (unit: seconds).
+                      If the JobDateTime field is not set, this field is used. 0 means permanent, other values indicate the cutoff time for scheduled effect (unit: seconds).
+                    type: number
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  ids:
+                    description: |-
+                      ID list of allowlisted rules.
+                      ID list of allowlisted rules.
+                    items:
+                      type: number
+                    type: array
+                    x-kubernetes-list-type: set
+                  jobDateTime:
+                    description: |-
+                      Scheduled task configuration.
+                      Scheduled task configuration.
+                    items:
+                      properties:
+                        cron:
+                          description: |-
+                            Time parameter for periodic execution.
+                            Time parameter for periodic execution.
+                          items:
+                            properties:
+                              days:
+                                description: |-
+                                  Execution day of each month.
+                                  Execution day of each month.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                              endTime:
+                                description: |-
+                                  End time.
+                                  End time.
+                                type: string
+                              startTime:
+                                description: |-
+                                  Start time.
+                                  Start time.
+                                type: string
+                              wDays:
+                                description: |-
+                                  Execution day of each week.
+                                  Execution day of each week.
+                                items:
+                                  type: number
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timeTZone:
+                          description: |-
+                            Specifies the time zone.
+                            Specifies the time zone.
+                          type: string
+                        timed:
+                          description: |-
+                            Time parameter for scheduled execution.
+                            Time parameter for scheduled execution.
+                          items:
+                            properties:
+                              endDateTime:
+                                description: |-
+                                  End timestamp, in seconds.
+                                  End timestamp, in seconds.
+                                type: number
+                              startDateTime:
+                                description: |-
+                                  Start timestamp, in seconds.
+                                  Start timestamp, in seconds.
+                                type: number
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  jobType:
+                    description: |-
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                      Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+                    type: string
+                  name:
+                    description: |-
+                      Rule name.
+                      Rule name.
+                    type: string
+                  ruleId:
+                    description: |-
+                      Rule ID.
+                      Rule ID.
+                    type: number
+                  status:
+                    description: |-
+                      Rule status. valid values: 0 (disabled), 1 (enabled). enabled by default.
+                      Rule status. valid values: 0 (disabled), 1 (enabled). enabled by default.
+                    type: number
+                  strategies:
+                    description: |-
+                      Rule-Based matching policy list.
+                      Rule-Based matching policy list.
+                    items:
+                      properties:
+                        arg:
+                          description: |-
+                            Specifies the matching parameter.
+                            Specifies the matching parameter.
+
+
+                            Configuration parameters are divided into two data types: parameter not supported and support parameters.
+                            When the match field is one of the following four, the matching parameter can be entered, otherwise not supported.
+                            GET (get parameter value).
+                            POST (post parameter value).
+                            ARGS_COOKIE (COOKIE parameter value).
+                            ARGS_HEADER (HEADER parameter value).
+                          type: string
+                        caseNotSensitive:
+                          description: |-
+                            Case-Sensitive.
+                            Case-Insensitive.
+                          type: number
+                        compareFunc:
+                          description: |-
+                            Specifies the logic symbol.
+                            Specifies the logic symbol.
+
+
+                            Logical symbols are divided into the following types:.
+                            Empty (content is empty).
+                            null (not found).
+                            Eq (equal to).
+                            neq (not equal to).
+                            contains (contain).
+                            ncontains (do not contain).
+                            strprefix (prefix matching).
+                            strsuffix (suffix matching).
+                            Len_eq (length equals to).
+                            Len_gt (length greater than).
+                            Len_lt (length less than).
+                            ipmatch (belong).
+                            ipnmatch (not_in).
+                            numgt (value greater than).
+                            NumValue smaller than].
+                            Value equal to.
+                            numneq (value not equal to).
+                            numle (less than or equal to).
+                            numge (value is greater than or equal to).
+                            geo_in (IP geographic belong).
+                            geo_not_in (IP geographic not_in).
+                            Specifies different logical operators for matching fields. for details, see the matching field table above.
+                          type: string
+                        content:
+                          description: |-
+                            Specifies the match content.
+                            Specifies the match content.
+
+
+                            Currently, when the match field is COOKIE (COOKIE), match content is not required. all others are needed.
+                          type: string
+                        field:
+                          description: |-
+                            Specifies the matching field.
+                            Specifies the matching field.
+
+
+                            Different matching fields result in different matching parameters, logical operators, and matching contents. the details are as follows:.
+                            <table><thead><tr><th>Matching Field</th> <th>Matching Parameter</th> <th>Logical Symbol</th> <th>Matching Content</th></tr></thead> <tbody><tr><td>IP (source IP)</td> <td>Parameters are not supported.</td> <td>ipmatch (match)<br/>ipnmatch (mismatch)</td> <td>Multiple IP addresses are separated by commas. A maximum of 20 IP addresses are allowed.</td></tr> <tr><td>IPv6 (source IPv6)</td> <td>Parameters are not supported.</td> <td>ipmatch (match)<br/>ipnmatch (mismatch)</td> <td>A single IPv6 address is supported.</td></tr> <tr><td>Referer (referer)</td> <td>Parameters are not supported.</td> <td>empty (Content is empty.)<br/>null (do not exist)<br/>eq (equal to)<br/>neq (not equal to)<br/>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td> <td>Enter the content, with a maximum of 512 characters.</td></tr> <tr><td>URL (request path)</td> <td>Parameters are not supported.</td> <td>eq (equal to)<br/>neq (not equal to)<br/>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is
+                            less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td> <td>Enter the content starting with /, with a maximum of 512 characters.</td></tr> <tr><td>UserAgent (UserAgent)</td> <td>Parameters are not supported.</td><td>Same logical symbols as the matching field <font color="Red">Referer</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>HTTP_METHOD (HTTP request method)</td> <td>Parameters are not supported.</td> <td>eq (equal to)<br/>neq (not equal to)</td> <td>Enter the method name. The uppercase is recommended.</td></tr> <tr><td>QUERY_STRING (request string)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET (GET parameter value)</td> <td>Parameter entry is supported.</td> <td>contains (contain)<br/>ncontains (do not contain)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)</td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET_PARAMS_NAMES (GET parameter name)</td> <td>Parameters are not supported.</td> <td>exist (Parameter exists.)<br/>nexist (Parameter does not exist.)<br/>len_eq (length equals to)<br/>len_gt (length is greater than)<br/>len_lt (length is less than)<br/>strprefix (prefix matching)<br/>strsuffix (suffix matching)</td><td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>POST (POST parameter value)</td> <td>Parameter entry is supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>GET_POST_NAMES (POST parameter name)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>POST_BODY (complete body)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">Request Path</font></td><td>Enter the body content with a maximum of 512 characters.</td></tr> <tr><td>COOKIE (cookie)</td> <td>Parameters are not supported.</td> <td>empty (Content is empty.)<br/>null (do not exist)<br/>rematch (regular expression matching)</td> <td><font color="Red">Unsupported currently</font></td></tr> <tr><td>GET_COOKIES_NAMES (cookie parameter name)</td> <td>Parameters are not supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Name</font></td> <td>Enter the content with a maximum of 512 characters.</td></tr> <tr><td>ARGS_COOKIE (cookie parameter value)</td> <td>Parameter entry is supported.</td> <td>Same logical symbol as the matching field <font color="Red">GET Parameter Value</font></td> <td>Enter the content512 characters limit</td></tr><tr><td>GET_HEADERS_NAMES (Header parameter name)</td><td>parameter not supported</td><td>exsit (parameter exists)<br/>nexsit (parameter does not exist)<br/>len_eq (LENGTH equal)<br/>len_gt (LENGTH greater than)<br/>len_lt (LENGTH less than)<br/>strprefix (prefix match)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td><td>enter CONTENT, lowercase is recommended, up to 512 characters</td></tr><tr><td>ARGS_Header (Header parameter value)</td><td>support parameter entry</td><td>contains (include)<br/>ncontains (does not include)<br/>len_eq (LENGTH equal)<br/>len_gt (LENGTH greater than)<br/>len_lt (LENGTH less than)<br/>strprefix (prefix match)<br/>strsuffix (suffix matching)<br/>rematch (regular expression matching)</td><td>enter CONTENT, up to 512 characters</td></tr><tr><td>CONTENT_LENGTH (CONTENT-LENGTH)</td><td>support parameter entry</td><td>numgt (value greater than)<br/>numlt (value smaller than)<br/>numeq (value equal to)<br/></td><td>enter an integer between 0-9999999999999</td></tr><tr><td>IP_GEO (source IP geolocation)</td><td>support parameter entry</td><td>GEO_in (belong)<br/>GEO_not_in (not_in)<br/></td><td>enter CONTENT, up to 10240 characters, format: serialized JSON, format: [{"Country":"china","Region":"guangdong","City":"shenzhen"}]</td></tr><tr><td>CAPTCHA_RISK (CAPTCHA RISK)</td><td>parameter not supported</td><td>eq (equal)<br/>neq (not equal to)<br/>belong (belong)<br/>not_belong (not belong to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter RISK level value, value range 0-255</td></tr><tr><td>CAPTCHA_DEVICE_RISK (CAPTCHA DEVICE RISK)</td><td>parameter not supported</td><td>eq (equal)<br/>neq (not equal to)<br/>belong (belong)<br/>not_belong (not belong to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter DEVICE RISK code, valid values: 101, 201, 301, 401, 501, 601, 701</td></tr><tr><td>CAPTCHAR_SCORE (CAPTCHA RISK assessment SCORE)</td><td>parameter not supported</td><td>numeq (value equal to)<br/>numgt (value greater than)<br/>numlt (value smaller than)<br/>numle (less than or equal to)<br/>numge (value is greater than or equal to)<br/>null (nonexistent)<br/>exist (exist)</td><td>enter assessment SCORE, value range 0-100</td></tr>.
+                            </tbody></table>.
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Allowlist type. valid values: 0 (allowlisting by specific rule ID), 1 (allowlisting by rule type).
+                      Allowlist type. valid values: 0 (allowlisting by specific rule ID), 1 (allowlisting by rule type).
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

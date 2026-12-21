@@ -1,0 +1,39 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: EditMediaOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/editmediaoperation
+  labels:
+    testing.upbound.io/example-name: operation
+  name: operation
+spec:
+  forProvider:
+    fileInfos:
+    - endTimeOffset: 120
+      inputInfo:
+      - cosInputInfo:
+        - bucket: ${data.tencentcloud_cos_bucket_object.object.bucket}
+          object: ${data.tencentcloud_cos_bucket_object.object.key}
+          region: '%s'
+        type: COS
+      startTimeOffset: 60
+    outputObjectPath: /output
+    outputStorage:
+    - cosOutputStorage:
+      - bucket: private-bucket-${local.app_id}
+        region: '%s'
+      type: COS
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/editmediaoperation
+  labels:
+    testing.upbound.io/example-name: output
+  name: output
+spec:
+  forProvider:
+    bucket: tf-bucket-mps-output-${local.app_id}

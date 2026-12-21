@@ -1,0 +1,18 @@
+apiVersion: dbbrain.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityAuditLogExportTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbbrain/v1alpha1/securityauditlogexporttask
+  labels:
+    testing.upbound.io/example-name: task
+  name: task
+spec:
+  forProvider:
+    dangerLevels:
+    - 0
+    - 1
+    - 2
+    endTime: "2020-12-28 01:00:00"
+    product: mysql
+    secAuditGroupId: sec_audit_group_id
+    startTime: "2020-12-28 00:00:00"

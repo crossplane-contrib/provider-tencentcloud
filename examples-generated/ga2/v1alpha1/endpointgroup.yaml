@@ -1,0 +1,93 @@
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: EndpointGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/endpointgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endpointGroupConfiguration:
+    - checkType: TCP
+      connectTimeout: 2
+      description: tf example endpoint group
+      enableHealthCheck: true
+      endpointConfigurations:
+      - endpointService: 1.1.1.1
+        endpointType: CustomPublicIp
+        weight: 50
+      - endpointService: example.com
+        endpointType: CustomDomain
+        weight: 90
+      endpointGroupRegion: ap-guangzhou
+      healthCheckInterval: 30
+      healthyThreshold: 3
+      name: tf-example
+      portOverrides:
+      - endpointPort: 90
+        listenerPort: 80
+      unhealthyThreshold: 3
+    endpointGroupType: DEFAULT
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    listenerId: ${tencentcloud_ga2_listener.example.listener_id}
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: AccelerateArea
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/endpointgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accelerateRegion: ap-guangzhou
+    bandwidth: 10
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    ipVersion: IPv4
+    ispType: BGP
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalAccelerator
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/endpointgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: tf example global accelerator
+    instanceChargeType: POSTPAID
+    name: tf-example
+    tags:
+      createdBy: Terraform
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: Listener
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/endpointgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clientAffinity: Open
+    description: tf example listener
+    getRealIpType: ProxyProtocol
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    idleTimeout: 900
+    listenerType: Standard
+    name: tf-example-tcp
+    portRanges:
+    - fromPort: 80
+      toPort: 80
+    protocol: TCP

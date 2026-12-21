@@ -1,0 +1,18 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: CcBlackWhiteIP
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/ccblackwhiteip
+  labels:
+    testing.upbound.io/example-name: cc_black_white_ip
+  name: cc-black-white-ip
+spec:
+  forProvider:
+    blackWhiteIp:
+    - ip: 1.2.3.5
+      mask: 0
+    domain: t.baidu.com
+    instanceId: bgpip-xxxxxx
+    ip: xxx.xxx.xxx.xxx
+    protocol: http
+    type: black

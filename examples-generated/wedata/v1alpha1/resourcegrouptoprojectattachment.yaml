@@ -1,0 +1,12 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: ResourceGroupToProjectAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/resourcegrouptoprojectattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    projectId: "2983848457986924544"
+    resourceGroupId: "20250909161820129828"

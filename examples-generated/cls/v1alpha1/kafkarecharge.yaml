@@ -1,0 +1,61 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: KafkaRecharge
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/kafkarecharge
+  labels:
+    testing.upbound.io/example-name: kafka_recharge
+  name: kafka-recharge
+spec:
+  forProvider:
+    isEncryptionAddr: true
+    kafkaInstance: ckafka-qzoeaqx8
+    kafkaType: 0
+    logRechargeRule:
+    - defaultTimeSwitch: true
+      encodingFormat: 0
+      rechargeType: json_log
+    name: tf-example-recharge
+    offset: -2
+    topicId: ${tencentcloud_cls_topic.topic.id}
+    userKafkaTopics: recharge
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Logset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/kafkarecharge
+  labels:
+    testing.upbound.io/example-name: logset
+  name: logset
+spec:
+  forProvider:
+    logsetName: tf-example-logset
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Topic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/kafkarecharge
+  labels:
+    testing.upbound.io/example-name: topic
+  name: topic
+spec:
+  forProvider:
+    autoSplit: false
+    logsetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: logset
+    maxSplitPartitions: 20
+    partitionCount: 1
+    period: 10
+    storageType: hot
+    tags:
+      test: test
+    topicName: tf-example-topic

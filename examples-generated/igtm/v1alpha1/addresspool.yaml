@@ -1,0 +1,19 @@
+apiVersion: igtm.tencentcloud.crossplane.io/v1alpha1
+kind: AddressPool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: igtm/v1alpha1/addresspool
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addressSet:
+    - addr: 1.1.1.1
+      isEnable: ENABLED
+      weight: 90
+    - addr: 2.2.2.2
+      isEnable: DISABLED
+      weight: 50
+    poolName: tf-example
+    trafficStrategy: WEIGHT

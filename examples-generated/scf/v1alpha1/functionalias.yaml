@@ -1,0 +1,19 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionAlias
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/functionalias
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: weight test
+    functionName: keep-1676351130
+    functionVersion: $LATEST
+    name: weight
+    namespace: default
+    routingConfig:
+    - additionalVersionWeights:
+      - version: "2"
+        weight: 0.4

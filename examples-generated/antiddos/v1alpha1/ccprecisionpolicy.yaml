@@ -1,0 +1,24 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: CcPrecisionPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/ccprecisionpolicy
+  labels:
+    testing.upbound.io/example-name: cc_precision_policy
+  name: cc-precision-policy
+spec:
+  forProvider:
+    domain: t.baidu.com
+    instanceId: bgpip-0000078h
+    ip: 212.64.62.191
+    policyAction: drop
+    policyList:
+    - fieldName: cgi
+      fieldType: value
+      value: a.com
+      valueOperator: equal
+    - fieldName: ua
+      fieldType: value
+      value: test
+      valueOperator: equal
+    protocol: http

@@ -1,0 +1,12 @@
+apiVersion: fwm.tencentcloud.crossplane.io/v1alpha1
+kind: RuleGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fwm/v1alpha1/rulegroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    groupName: tf-example
+    product: enterprise_sg

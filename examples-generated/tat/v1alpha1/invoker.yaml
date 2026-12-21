@@ -1,0 +1,19 @@
+apiVersion: tat.tencentcloud.crossplane.io/v1alpha1
+kind: Invoker
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tat/v1alpha1/invoker
+  labels:
+    testing.upbound.io/example-name: invoker
+  name: invoker
+spec:
+  forProvider:
+    commandId: cmd-6fydo27j
+    instanceIds:
+    - ins-3c7q2ebs
+    name: pwd-1
+    scheduleSettings:
+    - invokeTime: "2099-11-17T16:00:00Z"
+      policy: ONCE
+    type: SCHEDULE
+    username: root

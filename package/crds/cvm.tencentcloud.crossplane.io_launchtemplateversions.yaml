@@ -1,0 +1,1758 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: launchtemplateversions.cvm.tencentcloud.crossplane.io
+spec:
+  group: cvm.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: LaunchTemplateVersion
+    listKind: LaunchTemplateVersionList
+    plural: launchtemplateversions
+    singular: launchtemplateversion
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: LaunchTemplateVersion is the Schema for the LaunchTemplateVersions
+          API. Provides a resource to create a cvm launch_template_version
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: LaunchTemplateVersionSpec defines the desired state of LaunchTemplateVersion
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  actionTimer:
+                    description: |-
+                      Scheduled tasks. You can use this parameter to specify scheduled tasks for the instance. Only scheduled termination is supported.
+                      Scheduled tasks. You can use this parameter to specify scheduled tasks for the instance. Only scheduled termination is supported.
+                    items:
+                      properties:
+                        actionTime:
+                          description: |-
+                            Execution time, displayed according to ISO8601 standard, and UTC time is used. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-05-29T11:26:40Z, the execution must be at least 5 minutes later than the current time.
+                            Execution time, displayed according to ISO8601 standard, and UTC time is used. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-05-29T11:26:40Z, the execution must be at least 5 minutes later than the current time.
+                          type: string
+                        externals:
+                          description: |-
+                            Additional data.
+                            Additional data.
+                          items:
+                            properties:
+                              releaseAddress:
+                                description: |-
+                                  Release address.
+                                  Release address.
+                                type: boolean
+                              storageBlockAttr:
+                                description: |-
+                                  Information on local HDD storage.
+                                  Information on local HDD storage.
+                                items:
+                                  properties:
+                                    maxSize:
+                                      description: |-
+                                        Maximum capacity of local HDD storage.
+                                        Maximum capacity of local HDD storage.
+                                      type: number
+                                    minSize:
+                                      description: |-
+                                        Minimum capacity of local HDD storage.
+                                        Minimum capacity of local HDD storage.
+                                      type: number
+                                    type:
+                                      description: |-
+                                        Local HDD storage type. Value: LOCAL_PRO.
+                                        Local HDD storage type. Value: LOCAL_PRO.
+                                      type: string
+                                  type: object
+                                type: array
+                              unsupportNetworks:
+                                description: |-
+                                  Not supported network.
+                                  Not supported network.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timerAction:
+                          description: |-
+                            Timer name. Currently TerminateInstances is the only supported value.
+                            Timer name. Currently TerminateInstances is the only supported value.
+                          type: string
+                      type: object
+                    type: array
+                  camRoleName:
+                    description: |-
+                      The role name of CAM.
+                      The role name of CAM.
+                    type: string
+                  clientToken:
+                    description: |-
+                      A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idem-potency of the request cannot be guaranteed.
+                      A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idem-potency of the request cannot be guaranteed.
+                    type: string
+                  dataDisks:
+                    description: |-
+                      The configuration information of instance data disks. If this parameter is not specified, no data disk will be purchased by default.
+                      The configuration information of instance data disks. If this parameter is not specified, no data disk will be purchased by default.
+                    items:
+                      properties:
+                        cdcId:
+                          description: |-
+                            ID of the dedicated cluster to which the instance belongs.
+                            ID of the dedicated cluster to which the instance belongs.
+                          type: string
+                        deleteWithInstance:
+                          description: |-
+                            Whether to terminate the data disk when its CVM is terminated. Default value: true.
+                            Whether to terminate the data disk when its CVM is terminated. Default value: `true`.
+                          type: boolean
+                        diskSize:
+                          description: |-
+                            System disk size; unit: GB; default value: 50 GB.
+                            Data disk size (in GB). The minimum adjustment increment is 10 GB. The value range varies by data disk type.
+                          type: number
+                        diskType:
+                          description: |-
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                            The type of data disk.
+                          type: string
+                        encrypt:
+                          description: |-
+                            Specifies whether the data disk is encrypted.
+                            Specifies whether the data disk is encrypted.
+                          type: boolean
+                        kmsKeyId:
+                          description: |-
+                            ID of the custom CMK in the format of UUID or kms-abcd1234.
+                            ID of the custom CMK in the format of UUID or `kms-abcd1234`.
+                          type: string
+                        snapshotId:
+                          description: |-
+                            Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk. Note: This field may return null, indicating that no valid value is found.
+                            Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk. Note: This field may return null, indicating that no valid value is found.
+                          type: string
+                        throughputPerformance:
+                          description: |-
+                            Cloud disk performance in MB/s.
+                            Cloud disk performance in MB/s.
+                          type: number
+                      type: object
+                    type: array
+                  disableApiTermination:
+                    description: |-
+                      Whether the termination protection is enabled. TRUE: Enable instance protection, which means that this instance can not be deleted by an API action.FALSE: Do not enable the instance protection. Default value: FALSE.
+                      Whether the termination protection is enabled. `TRUE`: Enable instance protection, which means that this instance can not be deleted by an API action.`FALSE`: Do not enable the instance protection. Default value: `FALSE`.
+                    type: boolean
+                  disasterRecoverGroupIds:
+                    description: |-
+                      Placement group ID. You can only specify one.
+                      Placement group ID. You can only specify one.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  dryRun:
+                    description: |-
+                      Whether the request is a dry run only.
+                      Whether the request is a dry run only.
+                    type: boolean
+                  enhancedService:
+                    description: |-
+                      Enhanced service. You can use this parameter to specify whether to enable services such as Anti-DDoS and Cloud Monitor. If this parameter is not specified, Cloud Monitor and Anti-DDoS are enabled for public images by default.
+                      Enhanced service. You can use this parameter to specify whether to enable services such as Anti-DDoS and Cloud Monitor. If this parameter is not specified, Cloud Monitor and Anti-DDoS are enabled for public images by default.
+                    items:
+                      properties:
+                        automationService:
+                          description: |-
+                            Whether to enable the TAT service. If this parameter is not specified, the TAT service is enabled for public images and disabled for other images by default.
+                            Whether to enable the TAT service. If this parameter is not specified, the TAT service is enabled for public images and disabled for other images by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable the TAT service.
+                                type: boolean
+                            type: object
+                          type: array
+                        monitorService:
+                          description: |-
+                            Enables cloud monitor service. If this parameter is not specified, the cloud monitor service will be enabled by default.
+                            Enables cloud monitor service. If this parameter is not specified, the cloud monitor service will be enabled by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable Cloud Monitor.
+                                type: boolean
+                            type: object
+                          type: array
+                        securityService:
+                          description: |-
+                            Enables cloud security service. If this parameter is not specified, the cloud security service will be enabled by default.
+                            Enables cloud security service. If this parameter is not specified, the cloud security service will be enabled by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable Cloud Security.
+                                type: boolean
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  hostName:
+                    description: |-
+                      Hostname of a CVM.
+                      Hostname of a CVM.
+                    type: string
+                  hpcClusterId:
+                    description: |-
+                      HPC cluster ID. The HPC cluster must and can only be specified for a high-performance computing instance.
+                      HPC cluster ID. The HPC cluster must and can only be specified for a high-performance computing instance.
+                    type: string
+                  imageId:
+                    description: |-
+                      Image ID.
+                      Image ID.
+                    type: string
+                  instanceChargePrepaid:
+                    description: |-
+                      Describes the billing method of an instance.
+                      Describes the billing method of an instance.
+                    items:
+                      properties:
+                        period:
+                          description: |-
+                            Subscription period; unit: month; valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.
+                            Subscription period; unit: month; valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.
+                          type: number
+                        renewFlag:
+                          description: |-
+                            Auto renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically <br><br>Default value: NOTIFY_AND_MANUAL_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+                            Auto renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically &lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_MANUAL_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+                          type: string
+                      type: object
+                    type: array
+                  instanceChargeType:
+                    description: |-
+                      The charge type of instance.
+                      The charge type of instance.
+                    type: string
+                  instanceCount:
+                    description: |-
+                      The number of instances to be purchased.
+                      The number of instances to be purchased.
+                    type: number
+                  instanceMarketOptions:
+                    description: |-
+                      Options related to bidding requests.
+                      Options related to bidding requests.
+                    items:
+                      properties:
+                        marketType:
+                          description: |-
+                            Market option type. Currently spot is the only supported value.
+                            Market option type. Currently spot is the only supported value.
+                          type: string
+                        spotOptions:
+                          description: |-
+                            Options related to bidding.
+                            Options related to bidding.
+                          items:
+                            properties:
+                              maxPrice:
+                                description: |-
+                                  Bidding price.
+                                  Bidding price.
+                                type: string
+                              spotInstanceType:
+                                description: |-
+                                  Bidding request type. Currently only one-time is supported.
+                                  Bidding request type. Currently only one-time is supported.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  instanceName:
+                    description: |-
+                      Instance name to be displayed.
+                      Instance name to be displayed.
+                    type: string
+                  instanceType:
+                    description: |-
+                      The type of the instance. If this parameter is not specified, the system will dynamically specify the default model according to the resource sales in the current region.
+                      The type of the instance. If this parameter is not specified, the system will dynamically specify the default model according to the resource sales in the current region.
+                    type: string
+                  internetAccessible:
+                    description: |-
+                      Describes the accessibility of an instance in the public network, including its network billing method, maximum bandwidth, etc.
+                      Describes the accessibility of an instance in the public network, including its network billing method, maximum bandwidth, etc.
+                    items:
+                      properties:
+                        bandwidthPackageId:
+                          description: |-
+                            Bandwidth package ID.
+                            Bandwidth package ID.
+                          type: string
+                        internetChargeType:
+                          description: |-
+                            Network connection billing plan.
+                            Network connection billing plan.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            The maximum outbound bandwidth of the public network, in Mbps. The default value is 0 Mbps.
+                            The maximum outbound bandwidth of the public network, in Mbps. The default value is 0 Mbps.
+                          type: number
+                        publicIpAssigned:
+                          description: |-
+                            Whether to assign a public IP.
+                            Whether to assign a public IP.
+                          type: boolean
+                      type: object
+                    type: array
+                  launchTemplateId:
+                    description: |-
+                      Instance launch template ID. This parameter is used as a basis for creating new template versions.
+                      Instance launch template ID. This parameter is used as a basis for creating new template versions.
+                    type: string
+                  launchTemplateVersion:
+                    description: |-
+                      This parameter, when specified, is used to create instance launch templates. If this parameter is not specified, the default version will be used.
+                      This parameter, when specified, is used to create instance launch templates. If this parameter is not specified, the default version will be used.
+                    type: number
+                  launchTemplateVersionDescription:
+                    description: |-
+                      Description of instance launch template versions. This parameter can contain 2-256 characters.
+                      Description of instance launch template versions. This parameter can contain 2-256 characters.
+                    type: string
+                  loginSettings:
+                    description: |-
+                      Describes login settings of an instance.
+                      Describes login settings of an instance.
+                    items:
+                      properties:
+                        keepImageLogin:
+                          description: |-
+                            Whether to keep the original settings of an image.
+                            Whether to keep the original settings of an image.
+                          type: string
+                        keyIds:
+                          description: |-
+                            List of key IDs. After an instance is associated with a key, you can access the instance with the private key in the key pair.
+                            List of key IDs. After an instance is associated with a key, you can access the instance with the private key in the key pair.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        password:
+                          description: |-
+                            Login password of the instance.
+                            Login password of the instance.
+                          type: string
+                      type: object
+                    type: array
+                  placement:
+                    description: |-
+                      Location of the instance. You can use this parameter to specify the attributes of the instance, such as its availability zone, project, and CDH (for dedicated CVMs).
+                      Location of the instance. You can use this parameter to specify the attributes of the instance, such as its availability zone, project, and CDH (for dedicated CVMs).
+                    items:
+                      properties:
+                        hostIds:
+                          description: |-
+                            ID list of CDHs from which the instance can be created. If you have purchased CDHs and specify this parameter, the instances you purchase will be randomly deployed on the CDHs.
+                            ID list of CDHs from which the instance can be created. If you have purchased CDHs and specify this parameter, the instances you purchase will be randomly deployed on the CDHs.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        hostIps:
+                          description: |-
+                            IPs of the hosts to create CVMs.
+                            IPs of the hosts to create CVMs.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        projectId:
+                          description: |-
+                            ID of the project to which the instance belongs. This parameter can be obtained from the projectId returned by DescribeProject. If this is left empty, the default project is used.
+                            ID of the project to which the instance belongs. This parameter can be obtained from the projectId returned by DescribeProject. If this is left empty, the default project is used.
+                          type: number
+                        zone:
+                          description: |-
+                            ID of the availability zone where the instance resides. You can call the DescribeZones API and obtain the ID in the returned Zone field.
+                            ID of the availability zone where the instance resides. You can call the DescribeZones API and obtain the ID in the returned Zone field.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroupIds:
+                    description: |-
+                      Security groups to which the instance belongs. If this parameter is not specified, the instance will be associated with default security groups.
+                      Security groups to which the instance belongs. If this parameter is not specified, the instance will be associated with default security groups.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  systemDisk:
+                    description: |-
+                      System disk configuration information of the instance. If this parameter is not specified, it is assigned according to the system default.
+                      System disk configuration information of the instance. If this parameter is not specified, it is assigned according to the system default.
+                    items:
+                      properties:
+                        cdcId:
+                          description: |-
+                            ID of the dedicated cluster to which the instance belongs.
+                            ID of the dedicated cluster to which the instance belongs.
+                          type: string
+                        diskSize:
+                          description: |-
+                            System disk size; unit: GB; default value: 50 GB.
+                            System disk size; unit: GB; default value: 50 GB.
+                          type: number
+                        diskType:
+                          description: |-
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                          type: string
+                      type: object
+                    type: array
+                  tagSpecification:
+                    description: |-
+                      Description of tags associated with resource instances during instance creation.
+                      Description of tags associated with resource instances during instance creation.
+                    items:
+                      properties:
+                        resourceType:
+                          description: |-
+                            The type of resource that the tag is bound to.
+                            The type of resource that the tag is bound to.
+                          type: string
+                        tags:
+                          description: |-
+                            List of tags.
+                            List of tags.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Tag key.
+                                  Tag key.
+                                type: string
+                              value:
+                                description: |-
+                                  Tag value.
+                                  Tag value.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  userData:
+                    description: |-
+                      User data provided to the instance. This parameter needs to be encoded in base64 format with the maximum size of 16 KB.
+                      User data provided to the instance. This parameter needs to be encoded in base64 format with the maximum size of 16 KB.
+                    type: string
+                  virtualPrivateCloud:
+                    description: |-
+                      Describes information on VPC, including subnets, IP addresses, etc.
+                      Describes information on VPC, including subnets, IP addresses, etc.
+                    items:
+                      properties:
+                        asVpcGateway:
+                          description: |-
+                            Whether to use a CVM instance as a public gateway. The public gateway is only available when the instance has a public IP and resides in a VPC.
+                            Whether to use a CVM instance as a public gateway. The public gateway is only available when the instance has a public IP and resides in a VPC.
+                          type: boolean
+                        ipv6AddressCount:
+                          description: |-
+                            Number of IPv6 addresses randomly generated for the ENI.
+                            Number of IPv6 addresses randomly generated for the ENI.
+                          type: number
+                        privateIpAddresses:
+                          description: |-
+                            Array of VPC subnet IPs. You can use this parameter when creating instances or modifying VPC attributes of instances. Currently you can specify multiple IPs in one subnet only when creating multiple instances at the same time.
+                            Array of VPC subnet IPs. You can use this parameter when creating instances or modifying VPC attributes of instances. Currently you can specify multiple IPs in one subnet only when creating multiple instances at the same time.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        subnetId:
+                          description: |-
+                            VPC subnet ID in the format subnet-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                            VPC subnet ID in the format subnet-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                          type: string
+                        vpcId:
+                          description: |-
+                            VPC ID in the format of vpc-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                            VPC ID in the format of vpc-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  actionTimer:
+                    description: |-
+                      Scheduled tasks. You can use this parameter to specify scheduled tasks for the instance. Only scheduled termination is supported.
+                      Scheduled tasks. You can use this parameter to specify scheduled tasks for the instance. Only scheduled termination is supported.
+                    items:
+                      properties:
+                        actionTime:
+                          description: |-
+                            Execution time, displayed according to ISO8601 standard, and UTC time is used. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-05-29T11:26:40Z, the execution must be at least 5 minutes later than the current time.
+                            Execution time, displayed according to ISO8601 standard, and UTC time is used. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-05-29T11:26:40Z, the execution must be at least 5 minutes later than the current time.
+                          type: string
+                        externals:
+                          description: |-
+                            Additional data.
+                            Additional data.
+                          items:
+                            properties:
+                              releaseAddress:
+                                description: |-
+                                  Release address.
+                                  Release address.
+                                type: boolean
+                              storageBlockAttr:
+                                description: |-
+                                  Information on local HDD storage.
+                                  Information on local HDD storage.
+                                items:
+                                  properties:
+                                    maxSize:
+                                      description: |-
+                                        Maximum capacity of local HDD storage.
+                                        Maximum capacity of local HDD storage.
+                                      type: number
+                                    minSize:
+                                      description: |-
+                                        Minimum capacity of local HDD storage.
+                                        Minimum capacity of local HDD storage.
+                                      type: number
+                                    type:
+                                      description: |-
+                                        Local HDD storage type. Value: LOCAL_PRO.
+                                        Local HDD storage type. Value: LOCAL_PRO.
+                                      type: string
+                                  type: object
+                                type: array
+                              unsupportNetworks:
+                                description: |-
+                                  Not supported network.
+                                  Not supported network.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timerAction:
+                          description: |-
+                            Timer name. Currently TerminateInstances is the only supported value.
+                            Timer name. Currently TerminateInstances is the only supported value.
+                          type: string
+                      type: object
+                    type: array
+                  camRoleName:
+                    description: |-
+                      The role name of CAM.
+                      The role name of CAM.
+                    type: string
+                  clientToken:
+                    description: |-
+                      A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idem-potency of the request cannot be guaranteed.
+                      A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idem-potency of the request cannot be guaranteed.
+                    type: string
+                  dataDisks:
+                    description: |-
+                      The configuration information of instance data disks. If this parameter is not specified, no data disk will be purchased by default.
+                      The configuration information of instance data disks. If this parameter is not specified, no data disk will be purchased by default.
+                    items:
+                      properties:
+                        cdcId:
+                          description: |-
+                            ID of the dedicated cluster to which the instance belongs.
+                            ID of the dedicated cluster to which the instance belongs.
+                          type: string
+                        deleteWithInstance:
+                          description: |-
+                            Whether to terminate the data disk when its CVM is terminated. Default value: true.
+                            Whether to terminate the data disk when its CVM is terminated. Default value: `true`.
+                          type: boolean
+                        diskSize:
+                          description: |-
+                            System disk size; unit: GB; default value: 50 GB.
+                            Data disk size (in GB). The minimum adjustment increment is 10 GB. The value range varies by data disk type.
+                          type: number
+                        diskType:
+                          description: |-
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                            The type of data disk.
+                          type: string
+                        encrypt:
+                          description: |-
+                            Specifies whether the data disk is encrypted.
+                            Specifies whether the data disk is encrypted.
+                          type: boolean
+                        kmsKeyId:
+                          description: |-
+                            ID of the custom CMK in the format of UUID or kms-abcd1234.
+                            ID of the custom CMK in the format of UUID or `kms-abcd1234`.
+                          type: string
+                        snapshotId:
+                          description: |-
+                            Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk. Note: This field may return null, indicating that no valid value is found.
+                            Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk. Note: This field may return null, indicating that no valid value is found.
+                          type: string
+                        throughputPerformance:
+                          description: |-
+                            Cloud disk performance in MB/s.
+                            Cloud disk performance in MB/s.
+                          type: number
+                      type: object
+                    type: array
+                  disableApiTermination:
+                    description: |-
+                      Whether the termination protection is enabled. TRUE: Enable instance protection, which means that this instance can not be deleted by an API action.FALSE: Do not enable the instance protection. Default value: FALSE.
+                      Whether the termination protection is enabled. `TRUE`: Enable instance protection, which means that this instance can not be deleted by an API action.`FALSE`: Do not enable the instance protection. Default value: `FALSE`.
+                    type: boolean
+                  disasterRecoverGroupIds:
+                    description: |-
+                      Placement group ID. You can only specify one.
+                      Placement group ID. You can only specify one.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  dryRun:
+                    description: |-
+                      Whether the request is a dry run only.
+                      Whether the request is a dry run only.
+                    type: boolean
+                  enhancedService:
+                    description: |-
+                      Enhanced service. You can use this parameter to specify whether to enable services such as Anti-DDoS and Cloud Monitor. If this parameter is not specified, Cloud Monitor and Anti-DDoS are enabled for public images by default.
+                      Enhanced service. You can use this parameter to specify whether to enable services such as Anti-DDoS and Cloud Monitor. If this parameter is not specified, Cloud Monitor and Anti-DDoS are enabled for public images by default.
+                    items:
+                      properties:
+                        automationService:
+                          description: |-
+                            Whether to enable the TAT service. If this parameter is not specified, the TAT service is enabled for public images and disabled for other images by default.
+                            Whether to enable the TAT service. If this parameter is not specified, the TAT service is enabled for public images and disabled for other images by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable the TAT service.
+                                type: boolean
+                            type: object
+                          type: array
+                        monitorService:
+                          description: |-
+                            Enables cloud monitor service. If this parameter is not specified, the cloud monitor service will be enabled by default.
+                            Enables cloud monitor service. If this parameter is not specified, the cloud monitor service will be enabled by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable Cloud Monitor.
+                                type: boolean
+                            type: object
+                          type: array
+                        securityService:
+                          description: |-
+                            Enables cloud security service. If this parameter is not specified, the cloud security service will be enabled by default.
+                            Enables cloud security service. If this parameter is not specified, the cloud security service will be enabled by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable Cloud Security.
+                                type: boolean
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  hostName:
+                    description: |-
+                      Hostname of a CVM.
+                      Hostname of a CVM.
+                    type: string
+                  hpcClusterId:
+                    description: |-
+                      HPC cluster ID. The HPC cluster must and can only be specified for a high-performance computing instance.
+                      HPC cluster ID. The HPC cluster must and can only be specified for a high-performance computing instance.
+                    type: string
+                  imageId:
+                    description: |-
+                      Image ID.
+                      Image ID.
+                    type: string
+                  instanceChargePrepaid:
+                    description: |-
+                      Describes the billing method of an instance.
+                      Describes the billing method of an instance.
+                    items:
+                      properties:
+                        period:
+                          description: |-
+                            Subscription period; unit: month; valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.
+                            Subscription period; unit: month; valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.
+                          type: number
+                        renewFlag:
+                          description: |-
+                            Auto renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically <br><br>Default value: NOTIFY_AND_MANUAL_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+                            Auto renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically &lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_MANUAL_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+                          type: string
+                      type: object
+                    type: array
+                  instanceChargeType:
+                    description: |-
+                      The charge type of instance.
+                      The charge type of instance.
+                    type: string
+                  instanceCount:
+                    description: |-
+                      The number of instances to be purchased.
+                      The number of instances to be purchased.
+                    type: number
+                  instanceMarketOptions:
+                    description: |-
+                      Options related to bidding requests.
+                      Options related to bidding requests.
+                    items:
+                      properties:
+                        marketType:
+                          description: |-
+                            Market option type. Currently spot is the only supported value.
+                            Market option type. Currently spot is the only supported value.
+                          type: string
+                        spotOptions:
+                          description: |-
+                            Options related to bidding.
+                            Options related to bidding.
+                          items:
+                            properties:
+                              maxPrice:
+                                description: |-
+                                  Bidding price.
+                                  Bidding price.
+                                type: string
+                              spotInstanceType:
+                                description: |-
+                                  Bidding request type. Currently only one-time is supported.
+                                  Bidding request type. Currently only one-time is supported.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  instanceName:
+                    description: |-
+                      Instance name to be displayed.
+                      Instance name to be displayed.
+                    type: string
+                  instanceType:
+                    description: |-
+                      The type of the instance. If this parameter is not specified, the system will dynamically specify the default model according to the resource sales in the current region.
+                      The type of the instance. If this parameter is not specified, the system will dynamically specify the default model according to the resource sales in the current region.
+                    type: string
+                  internetAccessible:
+                    description: |-
+                      Describes the accessibility of an instance in the public network, including its network billing method, maximum bandwidth, etc.
+                      Describes the accessibility of an instance in the public network, including its network billing method, maximum bandwidth, etc.
+                    items:
+                      properties:
+                        bandwidthPackageId:
+                          description: |-
+                            Bandwidth package ID.
+                            Bandwidth package ID.
+                          type: string
+                        internetChargeType:
+                          description: |-
+                            Network connection billing plan.
+                            Network connection billing plan.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            The maximum outbound bandwidth of the public network, in Mbps. The default value is 0 Mbps.
+                            The maximum outbound bandwidth of the public network, in Mbps. The default value is 0 Mbps.
+                          type: number
+                        publicIpAssigned:
+                          description: |-
+                            Whether to assign a public IP.
+                            Whether to assign a public IP.
+                          type: boolean
+                      type: object
+                    type: array
+                  launchTemplateId:
+                    description: |-
+                      Instance launch template ID. This parameter is used as a basis for creating new template versions.
+                      Instance launch template ID. This parameter is used as a basis for creating new template versions.
+                    type: string
+                  launchTemplateVersion:
+                    description: |-
+                      This parameter, when specified, is used to create instance launch templates. If this parameter is not specified, the default version will be used.
+                      This parameter, when specified, is used to create instance launch templates. If this parameter is not specified, the default version will be used.
+                    type: number
+                  launchTemplateVersionDescription:
+                    description: |-
+                      Description of instance launch template versions. This parameter can contain 2-256 characters.
+                      Description of instance launch template versions. This parameter can contain 2-256 characters.
+                    type: string
+                  loginSettings:
+                    description: |-
+                      Describes login settings of an instance.
+                      Describes login settings of an instance.
+                    items:
+                      properties:
+                        keepImageLogin:
+                          description: |-
+                            Whether to keep the original settings of an image.
+                            Whether to keep the original settings of an image.
+                          type: string
+                        keyIds:
+                          description: |-
+                            List of key IDs. After an instance is associated with a key, you can access the instance with the private key in the key pair.
+                            List of key IDs. After an instance is associated with a key, you can access the instance with the private key in the key pair.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        password:
+                          description: |-
+                            Login password of the instance.
+                            Login password of the instance.
+                          type: string
+                      type: object
+                    type: array
+                  placement:
+                    description: |-
+                      Location of the instance. You can use this parameter to specify the attributes of the instance, such as its availability zone, project, and CDH (for dedicated CVMs).
+                      Location of the instance. You can use this parameter to specify the attributes of the instance, such as its availability zone, project, and CDH (for dedicated CVMs).
+                    items:
+                      properties:
+                        hostIds:
+                          description: |-
+                            ID list of CDHs from which the instance can be created. If you have purchased CDHs and specify this parameter, the instances you purchase will be randomly deployed on the CDHs.
+                            ID list of CDHs from which the instance can be created. If you have purchased CDHs and specify this parameter, the instances you purchase will be randomly deployed on the CDHs.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        hostIps:
+                          description: |-
+                            IPs of the hosts to create CVMs.
+                            IPs of the hosts to create CVMs.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        projectId:
+                          description: |-
+                            ID of the project to which the instance belongs. This parameter can be obtained from the projectId returned by DescribeProject. If this is left empty, the default project is used.
+                            ID of the project to which the instance belongs. This parameter can be obtained from the projectId returned by DescribeProject. If this is left empty, the default project is used.
+                          type: number
+                        zone:
+                          description: |-
+                            ID of the availability zone where the instance resides. You can call the DescribeZones API and obtain the ID in the returned Zone field.
+                            ID of the availability zone where the instance resides. You can call the DescribeZones API and obtain the ID in the returned Zone field.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroupIds:
+                    description: |-
+                      Security groups to which the instance belongs. If this parameter is not specified, the instance will be associated with default security groups.
+                      Security groups to which the instance belongs. If this parameter is not specified, the instance will be associated with default security groups.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  systemDisk:
+                    description: |-
+                      System disk configuration information of the instance. If this parameter is not specified, it is assigned according to the system default.
+                      System disk configuration information of the instance. If this parameter is not specified, it is assigned according to the system default.
+                    items:
+                      properties:
+                        cdcId:
+                          description: |-
+                            ID of the dedicated cluster to which the instance belongs.
+                            ID of the dedicated cluster to which the instance belongs.
+                          type: string
+                        diskSize:
+                          description: |-
+                            System disk size; unit: GB; default value: 50 GB.
+                            System disk size; unit: GB; default value: 50 GB.
+                          type: number
+                        diskType:
+                          description: |-
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                          type: string
+                      type: object
+                    type: array
+                  tagSpecification:
+                    description: |-
+                      Description of tags associated with resource instances during instance creation.
+                      Description of tags associated with resource instances during instance creation.
+                    items:
+                      properties:
+                        resourceType:
+                          description: |-
+                            The type of resource that the tag is bound to.
+                            The type of resource that the tag is bound to.
+                          type: string
+                        tags:
+                          description: |-
+                            List of tags.
+                            List of tags.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Tag key.
+                                  Tag key.
+                                type: string
+                              value:
+                                description: |-
+                                  Tag value.
+                                  Tag value.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  userData:
+                    description: |-
+                      User data provided to the instance. This parameter needs to be encoded in base64 format with the maximum size of 16 KB.
+                      User data provided to the instance. This parameter needs to be encoded in base64 format with the maximum size of 16 KB.
+                    type: string
+                  virtualPrivateCloud:
+                    description: |-
+                      Describes information on VPC, including subnets, IP addresses, etc.
+                      Describes information on VPC, including subnets, IP addresses, etc.
+                    items:
+                      properties:
+                        asVpcGateway:
+                          description: |-
+                            Whether to use a CVM instance as a public gateway. The public gateway is only available when the instance has a public IP and resides in a VPC.
+                            Whether to use a CVM instance as a public gateway. The public gateway is only available when the instance has a public IP and resides in a VPC.
+                          type: boolean
+                        ipv6AddressCount:
+                          description: |-
+                            Number of IPv6 addresses randomly generated for the ENI.
+                            Number of IPv6 addresses randomly generated for the ENI.
+                          type: number
+                        privateIpAddresses:
+                          description: |-
+                            Array of VPC subnet IPs. You can use this parameter when creating instances or modifying VPC attributes of instances. Currently you can specify multiple IPs in one subnet only when creating multiple instances at the same time.
+                            Array of VPC subnet IPs. You can use this parameter when creating instances or modifying VPC attributes of instances. Currently you can specify multiple IPs in one subnet only when creating multiple instances at the same time.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        subnetId:
+                          description: |-
+                            VPC subnet ID in the format subnet-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                            VPC subnet ID in the format subnet-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                          type: string
+                        vpcId:
+                          description: |-
+                            VPC ID in the format of vpc-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                            VPC ID in the format of vpc-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.launchTemplateId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.launchTemplateId)
+                || (has(self.initProvider) && has(self.initProvider.launchTemplateId))'
+            - message: spec.forProvider.placement is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.placement)
+                || (has(self.initProvider) && has(self.initProvider.placement))'
+          status:
+            description: LaunchTemplateVersionStatus defines the observed state of
+              LaunchTemplateVersion.
+            properties:
+              atProvider:
+                properties:
+                  actionTimer:
+                    description: |-
+                      Scheduled tasks. You can use this parameter to specify scheduled tasks for the instance. Only scheduled termination is supported.
+                      Scheduled tasks. You can use this parameter to specify scheduled tasks for the instance. Only scheduled termination is supported.
+                    items:
+                      properties:
+                        actionTime:
+                          description: |-
+                            Execution time, displayed according to ISO8601 standard, and UTC time is used. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-05-29T11:26:40Z, the execution must be at least 5 minutes later than the current time.
+                            Execution time, displayed according to ISO8601 standard, and UTC time is used. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-05-29T11:26:40Z, the execution must be at least 5 minutes later than the current time.
+                          type: string
+                        externals:
+                          description: |-
+                            Additional data.
+                            Additional data.
+                          items:
+                            properties:
+                              releaseAddress:
+                                description: |-
+                                  Release address.
+                                  Release address.
+                                type: boolean
+                              storageBlockAttr:
+                                description: |-
+                                  Information on local HDD storage.
+                                  Information on local HDD storage.
+                                items:
+                                  properties:
+                                    maxSize:
+                                      description: |-
+                                        Maximum capacity of local HDD storage.
+                                        Maximum capacity of local HDD storage.
+                                      type: number
+                                    minSize:
+                                      description: |-
+                                        Minimum capacity of local HDD storage.
+                                        Minimum capacity of local HDD storage.
+                                      type: number
+                                    type:
+                                      description: |-
+                                        Local HDD storage type. Value: LOCAL_PRO.
+                                        Local HDD storage type. Value: LOCAL_PRO.
+                                      type: string
+                                  type: object
+                                type: array
+                              unsupportNetworks:
+                                description: |-
+                                  Not supported network.
+                                  Not supported network.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        timerAction:
+                          description: |-
+                            Timer name. Currently TerminateInstances is the only supported value.
+                            Timer name. Currently TerminateInstances is the only supported value.
+                          type: string
+                      type: object
+                    type: array
+                  camRoleName:
+                    description: |-
+                      The role name of CAM.
+                      The role name of CAM.
+                    type: string
+                  clientToken:
+                    description: |-
+                      A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idem-potency of the request cannot be guaranteed.
+                      A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idem-potency of the request cannot be guaranteed.
+                    type: string
+                  dataDisks:
+                    description: |-
+                      The configuration information of instance data disks. If this parameter is not specified, no data disk will be purchased by default.
+                      The configuration information of instance data disks. If this parameter is not specified, no data disk will be purchased by default.
+                    items:
+                      properties:
+                        cdcId:
+                          description: |-
+                            ID of the dedicated cluster to which the instance belongs.
+                            ID of the dedicated cluster to which the instance belongs.
+                          type: string
+                        deleteWithInstance:
+                          description: |-
+                            Whether to terminate the data disk when its CVM is terminated. Default value: true.
+                            Whether to terminate the data disk when its CVM is terminated. Default value: `true`.
+                          type: boolean
+                        diskId:
+                          description: |-
+                            System disk ID. System disks whose type is LOCAL_BASIC or LOCAL_SSD do not have an ID and do not support this parameter. It is only used as a response parameter for APIs such as DescribeInstances, and cannot be used as a request parameter for APIs such as RunInstances.
+                            System disk ID. System disks whose type is LOCAL_BASIC or LOCAL_SSD do not have an ID and do not support this parameter. It is only used as a response parameter for APIs such as DescribeInstances, and cannot be used as a request parameter for APIs such as RunInstances.
+                          type: string
+                        diskSize:
+                          description: |-
+                            System disk size; unit: GB; default value: 50 GB.
+                            Data disk size (in GB). The minimum adjustment increment is 10 GB. The value range varies by data disk type.
+                          type: number
+                        diskType:
+                          description: |-
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                            The type of data disk.
+                          type: string
+                        encrypt:
+                          description: |-
+                            Specifies whether the data disk is encrypted.
+                            Specifies whether the data disk is encrypted.
+                          type: boolean
+                        kmsKeyId:
+                          description: |-
+                            ID of the custom CMK in the format of UUID or kms-abcd1234.
+                            ID of the custom CMK in the format of UUID or `kms-abcd1234`.
+                          type: string
+                        snapshotId:
+                          description: |-
+                            Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk. Note: This field may return null, indicating that no valid value is found.
+                            Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk. Note: This field may return null, indicating that no valid value is found.
+                          type: string
+                        throughputPerformance:
+                          description: |-
+                            Cloud disk performance in MB/s.
+                            Cloud disk performance in MB/s.
+                          type: number
+                      type: object
+                    type: array
+                  disableApiTermination:
+                    description: |-
+                      Whether the termination protection is enabled. TRUE: Enable instance protection, which means that this instance can not be deleted by an API action.FALSE: Do not enable the instance protection. Default value: FALSE.
+                      Whether the termination protection is enabled. `TRUE`: Enable instance protection, which means that this instance can not be deleted by an API action.`FALSE`: Do not enable the instance protection. Default value: `FALSE`.
+                    type: boolean
+                  disasterRecoverGroupIds:
+                    description: |-
+                      Placement group ID. You can only specify one.
+                      Placement group ID. You can only specify one.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  dryRun:
+                    description: |-
+                      Whether the request is a dry run only.
+                      Whether the request is a dry run only.
+                    type: boolean
+                  enhancedService:
+                    description: |-
+                      Enhanced service. You can use this parameter to specify whether to enable services such as Anti-DDoS and Cloud Monitor. If this parameter is not specified, Cloud Monitor and Anti-DDoS are enabled for public images by default.
+                      Enhanced service. You can use this parameter to specify whether to enable services such as Anti-DDoS and Cloud Monitor. If this parameter is not specified, Cloud Monitor and Anti-DDoS are enabled for public images by default.
+                    items:
+                      properties:
+                        automationService:
+                          description: |-
+                            Whether to enable the TAT service. If this parameter is not specified, the TAT service is enabled for public images and disabled for other images by default.
+                            Whether to enable the TAT service. If this parameter is not specified, the TAT service is enabled for public images and disabled for other images by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable the TAT service.
+                                type: boolean
+                            type: object
+                          type: array
+                        monitorService:
+                          description: |-
+                            Enables cloud monitor service. If this parameter is not specified, the cloud monitor service will be enabled by default.
+                            Enables cloud monitor service. If this parameter is not specified, the cloud monitor service will be enabled by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable Cloud Monitor.
+                                type: boolean
+                            type: object
+                          type: array
+                        securityService:
+                          description: |-
+                            Enables cloud security service. If this parameter is not specified, the cloud security service will be enabled by default.
+                            Enables cloud security service. If this parameter is not specified, the cloud security service will be enabled by default.
+                          items:
+                            properties:
+                              enabled:
+                                description: |-
+                                  Whether to enable the TAT service.
+                                  Whether to enable Cloud Security.
+                                type: boolean
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  hostName:
+                    description: |-
+                      Hostname of a CVM.
+                      Hostname of a CVM.
+                    type: string
+                  hpcClusterId:
+                    description: |-
+                      HPC cluster ID. The HPC cluster must and can only be specified for a high-performance computing instance.
+                      HPC cluster ID. The HPC cluster must and can only be specified for a high-performance computing instance.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  imageId:
+                    description: |-
+                      Image ID.
+                      Image ID.
+                    type: string
+                  instanceChargePrepaid:
+                    description: |-
+                      Describes the billing method of an instance.
+                      Describes the billing method of an instance.
+                    items:
+                      properties:
+                        period:
+                          description: |-
+                            Subscription period; unit: month; valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.
+                            Subscription period; unit: month; valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.
+                          type: number
+                        renewFlag:
+                          description: |-
+                            Auto renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically <br><br>Default value: NOTIFY_AND_MANUAL_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+                            Auto renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically &lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_MANUAL_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+                          type: string
+                      type: object
+                    type: array
+                  instanceChargeType:
+                    description: |-
+                      The charge type of instance.
+                      The charge type of instance.
+                    type: string
+                  instanceCount:
+                    description: |-
+                      The number of instances to be purchased.
+                      The number of instances to be purchased.
+                    type: number
+                  instanceMarketOptions:
+                    description: |-
+                      Options related to bidding requests.
+                      Options related to bidding requests.
+                    items:
+                      properties:
+                        marketType:
+                          description: |-
+                            Market option type. Currently spot is the only supported value.
+                            Market option type. Currently spot is the only supported value.
+                          type: string
+                        spotOptions:
+                          description: |-
+                            Options related to bidding.
+                            Options related to bidding.
+                          items:
+                            properties:
+                              maxPrice:
+                                description: |-
+                                  Bidding price.
+                                  Bidding price.
+                                type: string
+                              spotInstanceType:
+                                description: |-
+                                  Bidding request type. Currently only one-time is supported.
+                                  Bidding request type. Currently only one-time is supported.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  instanceName:
+                    description: |-
+                      Instance name to be displayed.
+                      Instance name to be displayed.
+                    type: string
+                  instanceType:
+                    description: |-
+                      The type of the instance. If this parameter is not specified, the system will dynamically specify the default model according to the resource sales in the current region.
+                      The type of the instance. If this parameter is not specified, the system will dynamically specify the default model according to the resource sales in the current region.
+                    type: string
+                  internetAccessible:
+                    description: |-
+                      Describes the accessibility of an instance in the public network, including its network billing method, maximum bandwidth, etc.
+                      Describes the accessibility of an instance in the public network, including its network billing method, maximum bandwidth, etc.
+                    items:
+                      properties:
+                        bandwidthPackageId:
+                          description: |-
+                            Bandwidth package ID.
+                            Bandwidth package ID.
+                          type: string
+                        internetChargeType:
+                          description: |-
+                            Network connection billing plan.
+                            Network connection billing plan.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            The maximum outbound bandwidth of the public network, in Mbps. The default value is 0 Mbps.
+                            The maximum outbound bandwidth of the public network, in Mbps. The default value is 0 Mbps.
+                          type: number
+                        publicIpAssigned:
+                          description: |-
+                            Whether to assign a public IP.
+                            Whether to assign a public IP.
+                          type: boolean
+                      type: object
+                    type: array
+                  launchTemplateId:
+                    description: |-
+                      Instance launch template ID. This parameter is used as a basis for creating new template versions.
+                      Instance launch template ID. This parameter is used as a basis for creating new template versions.
+                    type: string
+                  launchTemplateVersion:
+                    description: |-
+                      This parameter, when specified, is used to create instance launch templates. If this parameter is not specified, the default version will be used.
+                      This parameter, when specified, is used to create instance launch templates. If this parameter is not specified, the default version will be used.
+                    type: number
+                  launchTemplateVersionDescription:
+                    description: |-
+                      Description of instance launch template versions. This parameter can contain 2-256 characters.
+                      Description of instance launch template versions. This parameter can contain 2-256 characters.
+                    type: string
+                  loginSettings:
+                    description: |-
+                      Describes login settings of an instance.
+                      Describes login settings of an instance.
+                    items:
+                      properties:
+                        keepImageLogin:
+                          description: |-
+                            Whether to keep the original settings of an image.
+                            Whether to keep the original settings of an image.
+                          type: string
+                        keyIds:
+                          description: |-
+                            List of key IDs. After an instance is associated with a key, you can access the instance with the private key in the key pair.
+                            List of key IDs. After an instance is associated with a key, you can access the instance with the private key in the key pair.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        password:
+                          description: |-
+                            Login password of the instance.
+                            Login password of the instance.
+                          type: string
+                      type: object
+                    type: array
+                  placement:
+                    description: |-
+                      Location of the instance. You can use this parameter to specify the attributes of the instance, such as its availability zone, project, and CDH (for dedicated CVMs).
+                      Location of the instance. You can use this parameter to specify the attributes of the instance, such as its availability zone, project, and CDH (for dedicated CVMs).
+                    items:
+                      properties:
+                        hostIds:
+                          description: |-
+                            ID list of CDHs from which the instance can be created. If you have purchased CDHs and specify this parameter, the instances you purchase will be randomly deployed on the CDHs.
+                            ID list of CDHs from which the instance can be created. If you have purchased CDHs and specify this parameter, the instances you purchase will be randomly deployed on the CDHs.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        hostIps:
+                          description: |-
+                            IPs of the hosts to create CVMs.
+                            IPs of the hosts to create CVMs.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        projectId:
+                          description: |-
+                            ID of the project to which the instance belongs. This parameter can be obtained from the projectId returned by DescribeProject. If this is left empty, the default project is used.
+                            ID of the project to which the instance belongs. This parameter can be obtained from the projectId returned by DescribeProject. If this is left empty, the default project is used.
+                          type: number
+                        zone:
+                          description: |-
+                            ID of the availability zone where the instance resides. You can call the DescribeZones API and obtain the ID in the returned Zone field.
+                            ID of the availability zone where the instance resides. You can call the DescribeZones API and obtain the ID in the returned Zone field.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroupIds:
+                    description: |-
+                      Security groups to which the instance belongs. If this parameter is not specified, the instance will be associated with default security groups.
+                      Security groups to which the instance belongs. If this parameter is not specified, the instance will be associated with default security groups.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  systemDisk:
+                    description: |-
+                      System disk configuration information of the instance. If this parameter is not specified, it is assigned according to the system default.
+                      System disk configuration information of the instance. If this parameter is not specified, it is assigned according to the system default.
+                    items:
+                      properties:
+                        cdcId:
+                          description: |-
+                            ID of the dedicated cluster to which the instance belongs.
+                            ID of the dedicated cluster to which the instance belongs.
+                          type: string
+                        diskId:
+                          description: |-
+                            System disk ID. System disks whose type is LOCAL_BASIC or LOCAL_SSD do not have an ID and do not support this parameter. It is only used as a response parameter for APIs such as DescribeInstances, and cannot be used as a request parameter for APIs such as RunInstances.
+                            System disk ID. System disks whose type is LOCAL_BASIC or LOCAL_SSD do not have an ID and do not support this parameter. It is only used as a response parameter for APIs such as DescribeInstances, and cannot be used as a request parameter for APIs such as RunInstances.
+                          type: string
+                        diskSize:
+                          description: |-
+                            System disk size; unit: GB; default value: 50 GB.
+                            System disk size; unit: GB; default value: 50 GB.
+                          type: number
+                        diskType:
+                          description: |-
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                            The type of system disk. Default value: the type of hard disk currently in stock.
+                          type: string
+                      type: object
+                    type: array
+                  tagSpecification:
+                    description: |-
+                      Description of tags associated with resource instances during instance creation.
+                      Description of tags associated with resource instances during instance creation.
+                    items:
+                      properties:
+                        resourceType:
+                          description: |-
+                            The type of resource that the tag is bound to.
+                            The type of resource that the tag is bound to.
+                          type: string
+                        tags:
+                          description: |-
+                            List of tags.
+                            List of tags.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Tag key.
+                                  Tag key.
+                                type: string
+                              value:
+                                description: |-
+                                  Tag value.
+                                  Tag value.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  userData:
+                    description: |-
+                      User data provided to the instance. This parameter needs to be encoded in base64 format with the maximum size of 16 KB.
+                      User data provided to the instance. This parameter needs to be encoded in base64 format with the maximum size of 16 KB.
+                    type: string
+                  virtualPrivateCloud:
+                    description: |-
+                      Describes information on VPC, including subnets, IP addresses, etc.
+                      Describes information on VPC, including subnets, IP addresses, etc.
+                    items:
+                      properties:
+                        asVpcGateway:
+                          description: |-
+                            Whether to use a CVM instance as a public gateway. The public gateway is only available when the instance has a public IP and resides in a VPC.
+                            Whether to use a CVM instance as a public gateway. The public gateway is only available when the instance has a public IP and resides in a VPC.
+                          type: boolean
+                        ipv6AddressCount:
+                          description: |-
+                            Number of IPv6 addresses randomly generated for the ENI.
+                            Number of IPv6 addresses randomly generated for the ENI.
+                          type: number
+                        privateIpAddresses:
+                          description: |-
+                            Array of VPC subnet IPs. You can use this parameter when creating instances or modifying VPC attributes of instances. Currently you can specify multiple IPs in one subnet only when creating multiple instances at the same time.
+                            Array of VPC subnet IPs. You can use this parameter when creating instances or modifying VPC attributes of instances. Currently you can specify multiple IPs in one subnet only when creating multiple instances at the same time.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        subnetId:
+                          description: |-
+                            VPC subnet ID in the format subnet-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                            VPC subnet ID in the format subnet-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                          type: string
+                        vpcId:
+                          description: |-
+                            VPC ID in the format of vpc-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                            VPC ID in the format of vpc-xxx, if you specify DEFAULT for both VpcId and SubnetId when creating an instance, the default VPC will be used.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

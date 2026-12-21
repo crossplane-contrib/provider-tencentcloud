@@ -1,0 +1,17 @@
+apiVersion: batch.tencentcloud.crossplane.io/v1alpha1
+kind: ApplyAccountBaselines
+metadata:
+  annotations:
+    meta.upbound.io/example-id: batch/v1alpha1/applyaccountbaselines
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    baselineConfigItems:
+    - configuration: '{"Images":[{"Region":"ap-guangzhou","ImageId":"img-mcdsiqrx","ImageName":"demo1"},
+        {"Region":"ap-guangzhou","ImageId":"img-esxgkots","ImageName":"demo2"}]}'
+      identifier: TCC-AF_SHARE_IMAGE
+    memberUinList:
+    - 10037652245
+    - 10037652240

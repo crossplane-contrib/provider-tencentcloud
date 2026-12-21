@@ -1,0 +1,157 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateJob
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRetryTimeRangeMinutes: 0
+    dstInfo:
+    - accessType: cdb
+      databaseType: cynosdbmysql
+      info:
+      - instanceId: ${tencentcloud_cynosdb_cluster.example.id}
+        passwordSecretRef:
+          key: example-key
+          name: example-secret
+          namespace: upbound-system
+        user: root
+      nodeType: simple
+      region: ap-guangzhou
+    migrateOption:
+    - databaseTable:
+      - databases:
+        - dbMode: partial
+          dbName: db_name
+          tableMode: partial
+          tables:
+          - newTableName: new_table_name
+            tableEditMode: rename
+            tableName: table_name
+        objectMode: partial
+    runMode: immediate
+    serviceId: ${tencentcloud_dts_migrate_service.example.id}
+    srcInfo:
+    - accessType: cdb
+      databaseType: mysql
+      info:
+      - instanceId: ${tencentcloud_mysql_instance.example.id}
+        passwordSecretRef:
+          key: example-key
+          name: example-secret
+          namespace: upbound-system
+        user: root
+      nodeType: simple
+      region: ap-guangzhou
+
+---
+
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availableZone: ap-guangzhou-6
+    clusterName: tf-example
+    dbMode: NORMAL
+    dbType: MYSQL
+    dbVersion: "5.7"
+    forceDelete: true
+    instanceCpuCore: 2
+    instanceMaintainDuration: 7200
+    instanceMaintainStartTime: 3600
+    instanceMaintainWeekdays:
+    - Fri
+    - Mon
+    - Sat
+    - Sun
+    - Thu
+    - Wed
+    - Tue
+    instanceMemorySize: 4
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    port: 3306
+    roGroupSg:
+    - sg-e6a8xxib
+    rwGroupSg:
+    - sg-e6a8xxib
+    slaveZone: ap-guangzhou-7
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: MigrateService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dstDatabaseType: cynosdbmysql
+    dstRegion: ap-guangzhou
+    instanceClass: small
+    jobName: tf-example
+    srcDatabaseType: mysql
+    srcRegion: ap-guangzhou
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform
+
+---
+
+apiVersion: mysql.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/migratejob
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availabilityZone: ap-guangzhou-7
+    chargeType: POSTPAID
+    engineVersion: "5.7"
+    instanceName: tf-example
+    internetService: 1
+    intranetPort: 3306
+    memSize: 128000
+    parameters:
+      character_set_server: utf8
+      max_connections: "1000"
+    rootPasswordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    securityGroups:
+    - sg-e6a8xxib
+    slaveDeployMode: 0
+    slaveSyncMode: 1
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      createBy: Terraform
+    volumeSize: 250
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

@@ -130,53 +130,6 @@ type OriginGroupParameters struct {
 	ZoneIDSelector *v1.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
-type PrivateParametersInitParameters struct {
-
-	// OriginGroup Name.
-	// Private authentication parameter name, the values are:
-	// - `AccessKeyId`: Authentication parameter Access Key ID.
-	// - `SecretAccessKey`: Authentication parameter Secret Access Key.
-	// - `SignatureVersion`: Authentication version, v2 or v4.
-	// - `Region`: Bucket region.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// Private authentication parameter value.
-	// Private authentication parameter value.
-	Value *string `json:"value,omitempty" tf:"value,omitempty"`
-}
-
-type PrivateParametersObservation struct {
-
-	// OriginGroup Name.
-	// Private authentication parameter name, the values are:
-	// - `AccessKeyId`: Authentication parameter Access Key ID.
-	// - `SecretAccessKey`: Authentication parameter Secret Access Key.
-	// - `SignatureVersion`: Authentication version, v2 or v4.
-	// - `Region`: Bucket region.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// Private authentication parameter value.
-	// Private authentication parameter value.
-	Value *string `json:"value,omitempty" tf:"value,omitempty"`
-}
-
-type PrivateParametersParameters struct {
-
-	// OriginGroup Name.
-	// Private authentication parameter name, the values are:
-	// - `AccessKeyId`: Authentication parameter Access Key ID.
-	// - `SecretAccessKey`: Authentication parameter Secret Access Key.
-	// - `SignatureVersion`: Authentication version, v2 or v4.
-	// - `Region`: Bucket region.
-	// +kubebuilder:validation:Optional
-	Name *string `json:"name" tf:"name,omitempty"`
-
-	// Private authentication parameter value.
-	// Private authentication parameter value.
-	// +kubebuilder:validation:Optional
-	Value *string `json:"value" tf:"value,omitempty"`
-}
-
 type RecordsInitParameters struct {
 
 	// Whether to use private authentication, it takes effect when the origin site type RecordType=COS/AWS_S3, the values are:
@@ -187,7 +140,7 @@ type RecordsInitParameters struct {
 
 	// Parameters for private authentication. Only valid when Private is true.
 	// Parameters for private authentication. Only valid when `Private` is `true`.
-	PrivateParameters []PrivateParametersInitParameters `json:"privateParameters,omitempty" tf:"private_parameters,omitempty"`
+	PrivateParameters []RecordsPrivateParametersInitParameters `json:"privateParameters,omitempty" tf:"private_parameters,omitempty"`
 
 	// Origin site record value, does not include port information, can be: IPv4, IPv6, domain name format.
 	// Origin site record value, does not include port information, can be: IPv4, IPv6, domain name format.
@@ -219,7 +172,7 @@ type RecordsObservation struct {
 
 	// Parameters for private authentication. Only valid when Private is true.
 	// Parameters for private authentication. Only valid when `Private` is `true`.
-	PrivateParameters []PrivateParametersObservation `json:"privateParameters,omitempty" tf:"private_parameters,omitempty"`
+	PrivateParameters []RecordsPrivateParametersObservation `json:"privateParameters,omitempty" tf:"private_parameters,omitempty"`
 
 	// Origin site record value, does not include port information, can be: IPv4, IPv6, domain name format.
 	// Origin site record value, does not include port information, can be: IPv4, IPv6, domain name format.
@@ -253,7 +206,7 @@ type RecordsParameters struct {
 	// Parameters for private authentication. Only valid when Private is true.
 	// Parameters for private authentication. Only valid when `Private` is `true`.
 	// +kubebuilder:validation:Optional
-	PrivateParameters []PrivateParametersParameters `json:"privateParameters,omitempty" tf:"private_parameters,omitempty"`
+	PrivateParameters []RecordsPrivateParametersParameters `json:"privateParameters,omitempty" tf:"private_parameters,omitempty"`
 
 	// Origin site record value, does not include port information, can be: IPv4, IPv6, domain name format.
 	// Origin site record value, does not include port information, can be: IPv4, IPv6, domain name format.
@@ -279,10 +232,60 @@ type RecordsParameters struct {
 	Weight *float64 `json:"weight,omitempty" tf:"weight,omitempty"`
 }
 
+type RecordsPrivateParametersInitParameters struct {
+
+	// OriginGroup Name.
+	// Private authentication parameter name, the values are:
+	// - `AccessKeyId`: Authentication parameter Access Key ID.
+	// - `SecretAccessKey`: Authentication parameter Secret Access Key.
+	// - `SignatureVersion`: Authentication version, v2 or v4.
+	// - `Region`: Bucket region.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Private authentication parameter value.
+	// Private authentication parameter value.
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
+}
+
+type RecordsPrivateParametersObservation struct {
+
+	// OriginGroup Name.
+	// Private authentication parameter name, the values are:
+	// - `AccessKeyId`: Authentication parameter Access Key ID.
+	// - `SecretAccessKey`: Authentication parameter Secret Access Key.
+	// - `SignatureVersion`: Authentication version, v2 or v4.
+	// - `Region`: Bucket region.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Private authentication parameter value.
+	// Private authentication parameter value.
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
+}
+
+type RecordsPrivateParametersParameters struct {
+
+	// OriginGroup Name.
+	// Private authentication parameter name, the values are:
+	// - `AccessKeyId`: Authentication parameter Access Key ID.
+	// - `SecretAccessKey`: Authentication parameter Secret Access Key.
+	// - `SignatureVersion`: Authentication version, v2 or v4.
+	// - `Region`: Bucket region.
+	// +kubebuilder:validation:Optional
+	Name *string `json:"name" tf:"name,omitempty"`
+
+	// Private authentication parameter value.
+	// Private authentication parameter value.
+	// +kubebuilder:validation:Optional
+	Value *string `json:"value" tf:"value,omitempty"`
+}
+
 type ReferencesInitParameters struct {
 }
 
 type ReferencesObservation struct {
+
+	// The alias zone name of the referenced instance.
+	AliasZoneName *string `json:"aliasZoneName,omitempty" tf:"alias_zone_name,omitempty"`
 
 	// The instance ID of the reference type.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
@@ -292,6 +295,12 @@ type ReferencesObservation struct {
 
 	// Reference service type, the values are:
 	InstanceType *string `json:"instanceType,omitempty" tf:"instance_type,omitempty"`
+
+	// Site ID.
+	ZoneID *string `json:"zoneId,omitempty" tf:"zone_id,omitempty"`
+
+	// The zone name of the referenced instance.
+	ZoneName *string `json:"zoneName,omitempty" tf:"zone_name,omitempty"`
 }
 
 type ReferencesParameters struct {
@@ -324,7 +333,7 @@ type OriginGroupStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// OriginGroup is the Schema for the OriginGroups API. Provides a resource to create a teo origin_group
+// OriginGroup is the Schema for the OriginGroups API. Provides a resource to create a TEO origin_group
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

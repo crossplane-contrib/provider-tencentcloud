@@ -1,0 +1,43 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: ProcessLiveStreamOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/processlivestreamoperation
+  labels:
+    testing.upbound.io/example-name: operation
+  name: operation
+spec:
+  forProvider:
+    aiContentReviewTask:
+    - definition: 10
+    aiRecognitionTask:
+    - definition: 10
+    outputDir: /output/
+    outputStorage:
+    - cosOutputStorage:
+      - bucket: private-bucket-${local.app_id}
+        region: '%s'
+      type: COS
+    taskNotifyConfig:
+    - cmqModel: Queue
+      cmqRegion: gz
+      notifyType: CMQ
+      queueName: test
+      topicName: test
+    url: http://www.abc.com/abc.m3u8
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/processlivestreamoperation
+  labels:
+    testing.upbound.io/example-name: output
+  name: output
+spec:
+  forProvider:
+    acl: public-read
+    bucket: tf-bucket-mps-process-live-stream-output-${local.app_id}
+    forceClean: true

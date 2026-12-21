@@ -1,0 +1,18 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: ExternalSAMLIdentityProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/externalsamlidentityprovider
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    anotherX509Certificate: |
+      -----BEGIN CERTIFICATE-----
+      MIIC8DCCAdigAwIBAgIQPCotiH/l8K1K6kBgL4mBfzANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQD
+      ......
+      qs39KP9jOtSzEzc1YhiX
+      -----END CERTIFICATE-----
+    encodedMetadataDocument: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz......RGVzY3JpcHRvcj4=
+    zoneId: z-1os7c9znogct

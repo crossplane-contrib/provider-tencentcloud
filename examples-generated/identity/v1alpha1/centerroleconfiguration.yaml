@@ -1,0 +1,13 @@
+apiVersion: identity.tencentcloud.crossplane.io/v1alpha1
+kind: CenterRoleConfiguration
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/centerroleconfiguration
+  labels:
+    testing.upbound.io/example-name: identity_center_role_configuration
+  name: identity-center-role-configuration
+spec:
+  forProvider:
+    description: test
+    roleConfigurationName: tf-test
+    zoneId: z-xxxxxx

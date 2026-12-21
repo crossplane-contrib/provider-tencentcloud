@@ -1,0 +1,12 @@
+apiVersion: tencentcloud.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tencentcloud/v1alpha1/project
+  labels:
+    testing.upbound.io/example-name: project
+  name: project
+spec:
+  forProvider:
+    info: for terraform test
+    projectName: terraform-test

@@ -1,0 +1,13 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: UserSAMLConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/usersamlconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    auxiliaryDomain: xxx.com
+    samlMetadataDocument: |
+      <?xml version="1.0" encoding="utf-8"?></EntityDescriptor>

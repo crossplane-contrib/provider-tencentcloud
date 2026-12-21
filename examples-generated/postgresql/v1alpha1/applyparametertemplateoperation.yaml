@@ -1,0 +1,12 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: ApplyParameterTemplateOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/applyparametertemplateoperation
+  labels:
+    testing.upbound.io/example-name: apply_parameter_template_operation
+  name: apply-parameter-template-operation
+spec:
+  forProvider:
+    dbInstanceId: postgres-xxxxxx
+    templateId: xxxxxx

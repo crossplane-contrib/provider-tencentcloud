@@ -1,0 +1,13 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: TriggerJobSavepoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/triggerjobsavepoint
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: description.
+    jobId: cql-4xwincyn
+    workSpaceId: space-2idq8wbr

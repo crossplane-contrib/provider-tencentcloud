@@ -1,0 +1,11 @@
+apiVersion: private.tencentcloud.crossplane.io/v1alpha1
+kind: DNSAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: private/v1alpha1/dnsaccount
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountUin: "100123456789"

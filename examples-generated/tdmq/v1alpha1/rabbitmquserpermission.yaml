@@ -1,0 +1,79 @@
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RabbitmqUserPermission
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquserpermission
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    configRegexp: .*
+    instanceId: ${tencentcloud_tdmq_rabbitmq_vip_instance.example.id}
+    readRegexp: .*
+    user: tf-example-user
+    virtualHost: ${tencentcloud_tdmq_rabbitmq_virtual_host.example.virtual_host}
+    writeRegexp: .*
+
+---
+
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RabbitmqUser
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquserpermission
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: test user
+    instanceId: ${tencentcloud_tdmq_rabbitmq_vip_instance.example.id}
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    tags:
+    - management
+    user: tf-example-user
+
+---
+
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RabbitmqVipInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquserpermission
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewFlag: true
+    clusterName: tf-example-rabbitmq
+    enableCreateDefaultHaMirrorQueue: false
+    nodeNum: 1
+    nodeSpec: rabbit-vip-basic-1
+    storageSize: 200
+    subnetId: ${var.subnet_id}
+    timeSpan: 1
+    vpcId: ${var.vpc_id}
+    zoneIds:
+    - ${var.availability_zone}
+
+---
+
+apiVersion: tdmq.tencentcloud.crossplane.io/v1alpha1
+kind: RabbitmqVirtualHost
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tdmq/v1alpha1/rabbitmquserpermission
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: test virtual host
+    instanceId: ${tencentcloud_tdmq_rabbitmq_vip_instance.example.id}
+    traceFlag: false
+    virtualHost: tf-example-vhost

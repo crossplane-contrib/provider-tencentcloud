@@ -4,8 +4,8 @@ metadata:
   annotations:
     meta.upbound.io/example-id: dcdb/v1alpha1/dcdbaccount
   labels:
-    testing.upbound.io/example-name: account
-  name: account
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
     description: this is a test account
@@ -20,3 +20,35 @@ spec:
       namespace: upbound-system
     readOnly: 0
     userName: mysql
+
+---
+
+apiVersion: dcdb.tencentcloud.crossplane.io/v1alpha1
+kind: HourdbInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dcdb/v1alpha1/dcdbaccount
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dbVersionId: "8.0"
+    instanceName: tf-example
+    resourceTags:
+    - tagKey: tagKey
+      tagValue: tagValue
+    securityGroupId: sg-4z20n68d
+    shardCount: "2"
+    shardMemory: "4"
+    shardNodeCount: "2"
+    shardStorage: "100"
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    zones:
+    - ap-guangzhou-6
+    - ap-guangzhou-7

@@ -1,0 +1,23 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/application
+  labels:
+    testing.upbound.io/example-name: application
+  name: application
+spec:
+  forProvider:
+    applicationDesc: This is my application
+    applicationName: my-app
+    applicationRuntimeType: Java
+    applicationType: C
+    ignoreCreateImageRepository: true
+    microserviceType: M
+    serviceConfigList:
+    - healthCheck:
+      - path: /health
+      name: my-service
+      ports:
+      - protocol: HTTP
+        targetPort: 8080

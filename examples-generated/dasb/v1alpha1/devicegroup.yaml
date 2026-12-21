@@ -1,0 +1,12 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: DeviceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/devicegroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    departmentId: "1.2"
+    name: tf_example

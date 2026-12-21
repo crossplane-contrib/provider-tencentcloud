@@ -1,0 +1,18 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: AntiInfoLeak
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/antiinfoleak
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actionType: 0
+    domain: tf.example.com
+    name: tf_example
+    status: 1
+    strategies:
+    - content: phone
+      field: information
+    uri: /anti_info_leak_url

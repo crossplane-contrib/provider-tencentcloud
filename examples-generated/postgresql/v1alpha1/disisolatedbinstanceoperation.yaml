@@ -1,0 +1,14 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: DisisolateDBInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/disisolatedbinstanceoperation
+  labels:
+    testing.upbound.io/example-name: disisolate_db_instance_operation
+  name: disisolate-db-instance-operation
+spec:
+  forProvider:
+    autoVoucher: false
+    dbInstanceIdSet:
+    - ${local.pgsql_id}
+    period: 1

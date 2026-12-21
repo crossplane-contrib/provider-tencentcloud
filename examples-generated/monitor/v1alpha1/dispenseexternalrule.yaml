@@ -1,0 +1,42 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: DispenseExternalRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/dispenseexternalrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dispenseConditions:
+      dispenseFilters:
+      - expression: =
+        key: InstanceId
+        values:
+        - ins-p97oyxt7
+      - expression: in
+        key: InstanceId
+        values:
+        - ins-p97oyxt7,ins-ly4ibb5w
+      extMetric: AtsEnabled
+    dispenseRegions:
+    - gz
+    extMetrics:
+    - AccOuttraffic
+    - Acs
+    - ActiveMtu
+    - AtsEnabled
+    - BaseCpuUsage
+    - BondingMode
+    - Cnp802pPrio
+    - CbsVolumeFsUsage
+    extNamespace: QCE/CVM
+    name: tf-example
+    period:
+    - 60
+    producer:
+      brokers: 13.132.191.101:8080
+      protocolType: 1
+      topic: topic-demo
+      type: Kafka
+    status: 1

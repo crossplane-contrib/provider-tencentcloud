@@ -1,0 +1,33 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaVideoMontageTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediavideomontagetemplate
+  labels:
+    testing.upbound.io/example-name: media_video_montage_template
+  name: media-video-montage-template
+spec:
+  forProvider:
+    audio:
+    - bitrate: "128"
+      channels: "4"
+      codec: aac
+      remove: "false"
+      samplerate: "44100"
+    audioMix:
+    - audioSource: https://terraform-ci-xxxxx.cos.ap-guangzhou.myqcloud.com/mp3%2Fnizhan-test.mp3
+      mixMode: Once
+      replace: "true"
+    bucket: terraform-ci-xxxxx
+    container:
+    - format: mp4
+    duration: "10.5"
+    name: video_montage_template
+    video:
+    - bitrate: "1000"
+      codec: H.264
+      crf: ""
+      fps: "25"
+      height: ""
+      remove: ""
+      width: "1280"

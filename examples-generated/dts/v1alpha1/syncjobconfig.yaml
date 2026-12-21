@@ -1,0 +1,56 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dynamicObjects:
+    - advancedObjects:
+      - procedure
+      - function
+      databases:
+      - dbMode: All
+        dbName: db1
+        functionMode: All
+        procedureMode: All
+        tableMode: All
+        viewMode: All
+      mode: Partial
+    dynamicOptions:
+    - conflictHandleType: ReportError
+      ddlOptions:
+      - ddlObject: Database
+        ddlValue:
+        - Create
+        - Drop
+        - Alter
+      - ddlObject: Table
+        ddlValue:
+        - Alter
+        - Create
+        - Drop
+        - Rename
+        - Truncate
+      - ddlObject: View
+        ddlValue:
+        - Create
+        - Drop
+      - ddlObject: Index
+        ddlValue:
+        - Create
+        - Drop
+      dealOfExistSameTable: ReportErrorAfterCheck
+      kafkaOption:
+      - dataOption:
+        - key: skipLargeMessage
+          value: "off"
+      opTypes:
+      - Insert
+      - Update
+      - Delete
+      - PartialDDL
+    jobId: sync-6zm6nj70

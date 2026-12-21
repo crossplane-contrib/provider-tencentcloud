@@ -1,0 +1,15 @@
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: RollbackInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/rollbackinstance
+  labels:
+    testing.upbound.io/example-name: rollback_instance
+  name: rollback-instance
+spec:
+  forProvider:
+    instanceId: mssql-qelbzgwf
+    renameRestore:
+    - newName: rollback_pubsub_db3
+      oldName: keep_pubsub_db2
+    time: "2023-05-23 01:00:00"

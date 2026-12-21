@@ -1,0 +1,14 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: Job
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/job
+  labels:
+    testing.upbound.io/example-name: job
+  name: job
+spec:
+  forProvider:
+    jobOwner: username
+    note: desc
+    projectId: project-45vw7v82
+    scenarioId: scenario-22q19f3k

@@ -1,0 +1,29 @@
+apiVersion: mongodb.tencentcloud.crossplane.io/v1alpha1
+kind: AuditLogFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mongodb/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endTime: "2026-06-01 10:39:20"
+    filter:
+    - affectRows: 10
+      atype:
+      - insert
+      - update
+      execTime: 100
+      host:
+      - 10.0.0.1
+      param:
+      - keyword
+      result:
+      - ok
+      user:
+      - admin
+    instanceId: cmgo-5aqo4yf7
+    order: ASC
+    orderBy: timestamp
+    startTime: "2026-06-01 10:29:20"

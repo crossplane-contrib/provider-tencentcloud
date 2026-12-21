@@ -1,0 +1,22 @@
+apiVersion: audit.tencentcloud.crossplane.io/v1alpha1
+kind: Track
+metadata:
+  annotations:
+    meta.upbound.io/example-id: audit/v1alpha1/track
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actionType: Read
+    eventNames:
+    - '*'
+    name: terraform_track
+    resourceType: '*'
+    status: 1
+    storage:
+    - storageName: db90b92c-91d2-46b0-94ac-debbbb21dc4e
+      storagePrefix: cloudaudit
+      storageRegion: ap-guangzhou
+      storageType: cls
+    trackForAllMembers: 0

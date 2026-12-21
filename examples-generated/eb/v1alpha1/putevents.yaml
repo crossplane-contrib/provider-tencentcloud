@@ -1,0 +1,45 @@
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: PutEvents
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/putevents
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    eventBusId: ${tencentcloud_eb_event_bus.example.id}
+    eventList:
+    - data: |-
+        ${jsonencode(
+              {
+                "topic" : "test-topic",
+                "Partition" : 1,
+                "offset" : 37,
+                "msgKey" : "test",
+                "msgBody" : "Hello from Ckafka again!"
+              }
+            )}
+      source: ckafka.cloud.tencent
+      subject: qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456
+      time: 1691572461939
+      type: connector:ckafka
+
+---
+
+apiVersion: eb.tencentcloud.crossplane.io/v1alpha1
+kind: EventBus
+metadata:
+  annotations:
+    meta.upbound.io/example-id: eb/v1alpha1/putevents
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Event bus description.
+    enableStore: false
+    eventBusName: tf-example
+    saveDays: 1
+    tags:
+      createdBy: terraform

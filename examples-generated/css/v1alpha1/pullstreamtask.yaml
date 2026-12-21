@@ -1,0 +1,20 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PullStreamTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/pullstreamtask
+  labels:
+    testing.upbound.io/example-name: pull_stream_task
+  name: pull-stream-task
+spec:
+  forProvider:
+    appName: app_name
+    comment: comment.
+    domainName: domain_name
+    endTime: "2022-11-16T22:09:28Z"
+    operator: admin
+    sourceType: source_type
+    sourceUrls:
+    - source_urls
+    startTime: "2022-11-16T22:09:28Z"
+    streamName: stream_name

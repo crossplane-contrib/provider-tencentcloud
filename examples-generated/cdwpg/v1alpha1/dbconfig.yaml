@@ -1,0 +1,15 @@
+apiVersion: cdwpg.tencentcloud.crossplane.io/v1alpha1
+kind: Dbconfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdwpg/v1alpha1/dbconfig
+  labels:
+    testing.upbound.io/example-name: cdwpg_dbconfig
+  name: cdwpg-dbconfig
+spec:
+  forProvider:
+    instanceId: cdwpg-ua8wkqrt
+    nodeConfigParams:
+    - nodeType: cn
+      parameterName: log_min_duration_statement
+      parameterValue: "10001"

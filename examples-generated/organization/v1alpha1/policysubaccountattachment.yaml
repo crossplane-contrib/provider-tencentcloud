@@ -1,0 +1,13 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: PolicySubAccountAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/policysubaccountattachment
+  labels:
+    testing.upbound.io/example-name: policy_sub_account_attachment
+  name: policy-sub-account-attachment
+spec:
+  forProvider:
+    memberUin: 100028582828
+    orgSubAccountUin: 100028223737
+    policyId: 144256499

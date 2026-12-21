@@ -1,0 +1,13 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: EdgeFirewallSwitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/edgefirewallswitch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: 0
+    publicIp: ${data.tencentcloud_cfw_edge_fw_switches.example.data[0].public_ip}
+    switchMode: 1

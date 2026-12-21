@@ -1,0 +1,15 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: PurgeTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/purgetask
+  labels:
+    testing.upbound.io/example-name: purge_url_example
+  name: purge-url-example
+spec:
+  forProvider:
+    targets:
+    - https://example.com/path1
+    - https://example.com/path2
+    type: purge_url
+    zoneId: zone-2qtuhspy7cr6

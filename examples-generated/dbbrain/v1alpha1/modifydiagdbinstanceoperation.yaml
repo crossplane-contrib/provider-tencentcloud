@@ -1,0 +1,16 @@
+apiVersion: dbbrain.tencentcloud.crossplane.io/v1alpha1
+kind: ModifyDiagDBInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dbbrain/v1alpha1/modifydiagdbinstanceoperation
+  labels:
+    testing.upbound.io/example-name: "on"
+  name: "on"
+spec:
+  forProvider:
+    instanceConfs:
+    - dailyInspection: "Yes"
+      overviewDisplay: "Yes"
+    instanceIds:
+    - '%s'
+    product: mysql

@@ -1,0 +1,13 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationPublicConfigRelease
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/applicationpublicconfigrelease
+  labels:
+    testing.upbound.io/example-name: application_public_config_release
+  name: application-public-config-release
+spec:
+  forProvider:
+    configId: dcfg-p-123456
+    namespaceId: namespace-123456
+    releaseDesc: product version

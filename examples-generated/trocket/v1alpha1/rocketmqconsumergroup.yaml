@@ -1,0 +1,75 @@
+apiVersion: trocket.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqConsumerGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqconsumergroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    consumeEnable: false
+    consumeMessageOrderly: true
+    consumerGroup: tf-example
+    instanceId: ${tencentcloud_trocket_rocketmq_instance.example.id}
+    maxRetryTimes: 20
+    remark: remark.
+    tags:
+      createBy: Terraform
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqconsumergroup
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 10.0.1.0/24
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: trocket.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqconsumergroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceType: BASIC
+    name: tf-example
+    remark: remark.
+    skuCode: basic_2k
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    tags:
+      tag_key: createBy
+      tag_value: Terraform
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqconsumergroup
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

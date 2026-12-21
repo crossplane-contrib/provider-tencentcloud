@@ -1,0 +1,75 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L7AccRuleV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l7accrulev2
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    branches:
+    - actions:
+      - cacheParameters:
+        - customTime:
+          - cacheTime: 2592000
+            ignoreCacheControl: "off"
+            switch: "on"
+        name: Cache
+      - cacheKeyParameters:
+        - fullUrlCache: "on"
+          ignoreCase: "off"
+          queryString:
+          - switch: "off"
+            values: []
+        name: CacheKey
+      - modifyRequestHeaderParameters:
+        - headerActions:
+          - action: set
+            name: EO-Client-OS
+            value: '*'
+          - action: add
+            name: O-Client-Browser
+            value: '*'
+          - action: del
+            name: Eo-Client-Device
+        name: ModifyRequestHeader
+      - contentCompressionParameters:
+        - switch: "on"
+        name: ContentCompression
+      - name: Vary
+        varyParameters:
+        - switch: "on"
+      - name: OriginAuthentication
+        originAuthenticationParameters:
+        - requestProperties:
+          - name: Authorization
+            type: Header
+            value: Bearer token123
+      condition: ${http.request.host} in ['www.example.com']
+      subRules:
+      - branches:
+        - actions:
+          - cacheParameters:
+            - noCache:
+              - switch: "on"
+            name: Cache
+          condition: lower(${http.request.file_extension}) in ['php', 'jsp', 'asp',
+            'aspx']
+        description:
+        - 1-1
+      - branches:
+        - actions:
+          - maxAgeParameters:
+            - cacheTime: 3600
+              followOrigin: "off"
+            name: MaxAge
+          condition: ${http.request.file_extension} in ['jpg', 'png', 'gif', 'bmp',
+            'svg', 'webp']
+        description:
+        - 1-2
+    description:
+    - description
+    ruleName: Web Acceleration
+    status: enable
+    zoneId: zone-3fkff38fyw8s

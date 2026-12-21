@@ -7,7 +7,97 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Account) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AccountPrivileges) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AuditLogFile) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AuditService) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BinlogSaveDays) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClsDelivery) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Cluster) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ClusterDatabases) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClusterPasswordComplexity) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClusterResourcePackagesAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClusterSlaveZone) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClusterTransparentEncrypt) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClusterV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExportInstanceErrorLogs) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ExportInstanceSlowQueries) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstanceParam) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IsolateInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LibraDBInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ParamTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Proxy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ProxyEndPoint) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReadOnlyInstanceExclusiveAccess) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ReadonlyInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReloadProxyNode) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ResourcePackage) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RollBackCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SSL) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UpgradeProxyVersion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Wan) Hub() {}

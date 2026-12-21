@@ -1,0 +1,26 @@
+apiVersion: dlc.tencentcloud.crossplane.io/v1alpha1
+kind: StandardEngineResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dlc/v1alpha1/standardengineresourcegroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoLaunch: 0
+    autoPause: 0
+    autoPauseTime: 10
+    dataEngineName: tf-engine
+    dynamicConfigPairs:
+    - configItem: key
+      configValue: value
+    engineResourceGroupName: tf-example
+    maxConcurrency: 5
+    resourceGroupScene: SparkSQL
+    runningState: true
+    sparkSize: 16
+    sparkSpecMode: fast
+    staticConfigPairs:
+    - configItem: key
+      configValue: value

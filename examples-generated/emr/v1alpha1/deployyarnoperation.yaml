@@ -1,0 +1,11 @@
+apiVersion: emr.tencentcloud.crossplane.io/v1alpha1
+kind: DeployYarnOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: emr/v1alpha1/deployyarnoperation
+  labels:
+    testing.upbound.io/example-name: emr_yarn
+  name: emr-yarn
+spec:
+  forProvider:
+    instanceId: emr-xxxxxx

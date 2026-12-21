@@ -1,0 +1,85 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: AlertChannel
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/alertchannel
+  labels:
+    testing.upbound.io/example-name: alert_channel
+  name: alert-channel
+spec:
+  forProvider:
+    ampConsumerId: Consumer-vvy1xxxxxx
+    noticeId: ${tencentcloud_monitor_alarm_notice.example.id}
+    projectId: ${tencentcloud_pts_project.project.id}
+
+---
+
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: AlarmNotice
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/alertchannel
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: test_alarm_notice_1
+    noticeLanguage: zh-CN
+    noticeType: ALL
+    urlNotices:
+    - endTime: 0
+      startTime: 1
+      url: https://www.mytest.com/validate
+      weekday:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+    userNotices:
+    - endTime: 1
+      groupIds: []
+      needPhoneArriveNotice: 1
+      noticeWay:
+      - EMAIL
+      - SMS
+      - WECHAT
+      phoneCallType: CIRCLE
+      phoneCircleInterval: 50
+      phoneCircleTimes: 2
+      phoneInnerInterval: 60
+      phoneOrder:
+      - 10001
+      receiverType: USER
+      startTime: 0
+      userIds:
+      - 10001
+      weekday:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+
+---
+
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/alertchannel
+  labels:
+    testing.upbound.io/example-name: project
+  name: project
+spec:
+  forProvider:
+    description: desc
+    name: ptsObjectName
+    tags:
+    - tagKey: createdBy
+      tagValue: terraform

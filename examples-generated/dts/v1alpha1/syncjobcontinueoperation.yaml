@@ -1,0 +1,11 @@
+apiVersion: dts.tencentcloud.crossplane.io/v1alpha1
+kind: SyncJobContinueOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dts/v1alpha1/syncjobcontinueoperation
+  labels:
+    testing.upbound.io/example-name: sync_job_continue_operation
+  name: sync-job-continue-operation
+spec:
+  forProvider:
+    jobId: sync-werwfs23

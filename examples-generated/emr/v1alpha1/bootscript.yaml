@@ -1,0 +1,17 @@
+apiVersion: emr.tencentcloud.crossplane.io/v1alpha1
+kind: BootScript
+metadata:
+  annotations:
+    meta.upbound.io/example-id: emr/v1alpha1/bootscript
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bootType: resourceAfter
+    instanceId: emr-qe336v2e
+    preExecutedFileSettings:
+    - bucket: tf-1309115522
+      cosFileName: demo
+      path: demo.py
+      region: ap-guangzhou

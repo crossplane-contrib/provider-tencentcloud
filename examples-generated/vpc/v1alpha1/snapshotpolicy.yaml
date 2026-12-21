@@ -1,0 +1,38 @@
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/snapshotpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupPolicies:
+    - backupDay: monday
+      backupTime: "00:00:00"
+    - backupDay: tuesday
+      backupTime: "01:00:00"
+    - backupDay: wednesday
+      backupTime: "02:00:00"
+    backupType: time
+    cosBucket: private-bucket-${local.app_id}
+    cosRegion: ap-guangzhou
+    createNewCos: false
+    keepTime: 2
+    snapshotPolicyName: tf-example
+
+---
+
+apiVersion: cos.tencentcloud.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vpc/v1alpha1/snapshotpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    acl: private
+    bucket: tf-example-1308919341

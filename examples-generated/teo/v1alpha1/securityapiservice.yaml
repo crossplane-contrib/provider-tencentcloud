@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: SecurityAPIService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/securityapiservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiServices:
+    - basePath: /api/v1
+      name: tf-example
+    zoneId: zone-3fkff38fyw8s

@@ -1,0 +1,42 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: LaunchTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/launchtemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dataDisks:
+    - diskSize: 200
+      diskType: CLOUD_PREMIUM
+    enhancedService:
+    - automationService:
+      - enabled: true
+      monitorService:
+      - enabled: true
+      securityService:
+      - enabled: true
+    hostName: root
+    imageId: ${data.tencentcloud_images.example.images.0.image_id}
+    instanceChargeType: POSTPAID_BY_HOUR
+    instanceCount: 1
+    instanceName: instanceName
+    instanceType: S5.SMALL1
+    internetAccessible:
+    - internetChargeType: TRAFFIC_POSTPAID_BY_HOUR
+      publicIpAssigned: false
+    launchTemplateName: tf-example
+    launchTemplateVersionDescription: CentOS 8.2
+    placement:
+    - projectId: 0
+      zone: ap-guangzhou-6
+    securityGroupIds:
+    - sg-4z20n68d
+    systemDisk:
+    - diskSize: 50
+      diskType: CLOUD_PREMIUM
+    virtualPrivateCloud:
+    - subnetId: subnet-5l1ya4my
+      vpcId: vpc-0m6078eb

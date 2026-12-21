@@ -1,0 +1,26 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: LoadBalancer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/loadbalancer
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    failoverPolicy: OtherOriginGroup
+    healthChecker:
+    - criticalThreshold: 2
+      healthThreshold: 3
+      interval: 30
+      timeout: 5
+      type: ICMP Ping
+    name: tf-example
+    originGroups:
+    - originGroupId: og-3pfz5626nmbb
+      priority: priority_1
+    - originGroupId: og-3pfz1ztltzo0
+      priority: priority_2
+    steeringPolicy: Pritory
+    type: HTTP
+    zoneId: zone-3fkff38fyw8s

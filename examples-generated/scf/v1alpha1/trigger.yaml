@@ -1,0 +1,83 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: Trigger
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/trigger
+  labels:
+    testing.upbound.io/example-name: http
+  name: http
+spec:
+  forProvider:
+    enable: OPEN
+    functionName: ci-test-function
+    namespace: ${tencentcloud_scf_function.foo.namespace}
+    qualifier: ${tencentcloud_scf_function_version.function_version.function_version}
+    triggerDesc: |-
+      ${jsonencode({
+          ApiGwCompatible = true
+          AuthType        = "NONE"
+          CorsConfig = {
+            Credentials = false
+            Enable      = false
+            MaxAge      = 0
+          }
+          EnableSimpleMode = false
+          NetConfig = {
+            EnableExtranet = false
+            EnableIntranet = true
+          }
+        })}
+    type: http
+
+---
+
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: Function
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/trigger
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    asyncRunEnable: "FALSE"
+    cosBucketName: tf-test-1308726196
+    cosBucketRegion: ap-guangzhou
+    cosObjectName: /tf-test.zip
+    description: helloworld-tftest
+    dnsCache: false
+    enableEipConfig: false
+    enablePublicNet: true
+    environment: {}
+    funcType: Event
+    handler: index.main_handler
+    intranetConfig:
+    - ipFixed: DISABLE
+    l5Enable: false
+    memSize: 128
+    name: helloworld-tf
+    namespace: default
+    role: null
+    runtime: Python3.9
+    subnetId: null
+    tags: {}
+    timeout: 3
+    vpcId: null
+    zipFile: null
+
+---
+
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/trigger
+  labels:
+    testing.upbound.io/example-name: function_version
+  name: function-version
+spec:
+  forProvider:
+    description: tftest1
+    functionName: helloworld-tf
+    namespace: default

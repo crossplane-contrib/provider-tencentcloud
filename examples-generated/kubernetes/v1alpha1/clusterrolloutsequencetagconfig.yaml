@@ -1,0 +1,16 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ClusterRollOutSequenceTagConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/clusterrolloutsequencetagconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterId: cls-6ml650mu
+    tags:
+    - key: Env
+      value: Test
+    - key: Protection-Level
+      value: Medium

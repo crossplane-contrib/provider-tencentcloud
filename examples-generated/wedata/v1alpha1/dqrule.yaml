@@ -1,0 +1,28 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: DqRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/dqrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    alarmLevel: 1
+    compareRule:
+    - items:
+      - compareType: 1
+        operator: ==
+        valueList:
+        - value: "100"
+          valueType: 3
+    conditionType: 1
+    description: description.
+    name: tf_example
+    projectId: "1948767646355341312"
+    ruleGroupId: 312
+    ruleTemplateId: 1
+    sourceObjectDataTypeName: table
+    sourceObjectValue: 表
+    tableId: N85hbsh5QQ2VLHL2iOUVeQ
+    type: 1

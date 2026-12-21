@@ -1,0 +1,28 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: Function
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/function
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    className: tf_class_example
+    clusterIdentifier: emr-m6u3qgk0
+    comment: V1
+    dbName: tf_db_example
+    description: description.
+    example: example info.
+    kind: ANALYSIS
+    name: tf_example
+    paramDesc: param info.
+    projectId: "1612982498218618880"
+    resourceList:
+    - id: 5b28bcdf-a0e6-4022-927d-927d399c4593
+      name: untitled3-1.0-SNAPSHOT.jar
+      path: /wedata-demo-1314991481/untitled3-1.0-SNAPSHOT.jar
+      type: cos
+    returnDesc: return value info.
+    type: HIVE
+    usage: usage info.

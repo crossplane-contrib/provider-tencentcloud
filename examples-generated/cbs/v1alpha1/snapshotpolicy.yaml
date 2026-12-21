@@ -4,14 +4,16 @@ metadata:
   annotations:
     meta.upbound.io/example-id: cbs/v1alpha1/snapshotpolicy
   labels:
-    testing.upbound.io/example-name: snapshot_policy
-  name: snapshot-policy
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
+    isActivated: true
+    isPermanent: false
     repeatHours:
     - 1
     repeatWeekdays:
     - 1
     - 4
     retentionDays: 7
-    snapshotPolicyName: mysnapshotpolicyname
+    snapshotPolicyName: tf-example

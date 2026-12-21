@@ -13,42 +13,7 @@ import (
 	v1 "github.com/crossplane/crossplane-runtime/apis/common/v1"
 )
 
-type AnonymousAccessInitParameters struct {
-
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	Conditions []ConditionsInitParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
-
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	Operations []*string `json:"operations,omitempty" tf:"operations,omitempty"`
-}
-
-type AnonymousAccessObservation struct {
-
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	Conditions []ConditionsObservation `json:"conditions,omitempty" tf:"conditions,omitempty"`
-
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	Operations []*string `json:"operations,omitempty" tf:"operations,omitempty"`
-}
-
-type AnonymousAccessParameters struct {
-
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// +kubebuilder:validation:Optional
-	Conditions []ConditionsParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
-
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
-	// +kubebuilder:validation:Optional
-	Operations []*string `json:"operations,omitempty" tf:"operations,omitempty"`
-}
-
-type ConditionsInitParameters struct {
+type ExtendsAnonymousAccessConditionsInitParameters struct {
 
 	// Condition attribute, currently only VpcID is supported.
 	// Condition attribute, currently only VpcID is supported.
@@ -63,7 +28,7 @@ type ConditionsInitParameters struct {
 	Rule *float64 `json:"rule,omitempty" tf:"rule,omitempty"`
 }
 
-type ConditionsObservation struct {
+type ExtendsAnonymousAccessConditionsObservation struct {
 
 	// Condition attribute, currently only VpcID is supported.
 	// Condition attribute, currently only VpcID is supported.
@@ -78,7 +43,7 @@ type ConditionsObservation struct {
 	Rule *float64 `json:"rule,omitempty" tf:"rule,omitempty"`
 }
 
-type ConditionsParameters struct {
+type ExtendsAnonymousAccessConditionsParameters struct {
 
 	// Condition attribute, currently only VpcID is supported.
 	// Condition attribute, currently only VpcID is supported.
@@ -96,52 +61,134 @@ type ConditionsParameters struct {
 	Rule *float64 `json:"rule,omitempty" tf:"rule,omitempty"`
 }
 
-type ExtendsInitParameters struct {
+type TopicCustomKMSInfoInitParameters struct {
 
-	// Log topic authentication free configuration information.
-	// Log topic authentication free configuration information.
-	AnonymousAccess []AnonymousAccessInitParameters `json:"anonymousAccess,omitempty" tf:"anonymous_access,omitempty"`
+	// KMS key ID.
+	// KMS key ID.
+	KMSKeyID *string `json:"kmsKeyId,omitempty" tf:"kms_key_id,omitempty"`
+
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: ap-guangzhou.
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+	KMSRegion *string `json:"kmsRegion,omitempty" tf:"kms_region,omitempty"`
 }
 
-type ExtendsObservation struct {
+type TopicCustomKMSInfoObservation struct {
 
-	// Log topic authentication free configuration information.
-	// Log topic authentication free configuration information.
-	AnonymousAccess []AnonymousAccessObservation `json:"anonymousAccess,omitempty" tf:"anonymous_access,omitempty"`
+	// KMS key ID.
+	// KMS key ID.
+	KMSKeyID *string `json:"kmsKeyId,omitempty" tf:"kms_key_id,omitempty"`
+
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: ap-guangzhou.
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+	KMSRegion *string `json:"kmsRegion,omitempty" tf:"kms_region,omitempty"`
 }
 
-type ExtendsParameters struct {
+type TopicCustomKMSInfoParameters struct {
+
+	// KMS key ID.
+	// KMS key ID.
+	// +kubebuilder:validation:Optional
+	KMSKeyID *string `json:"kmsKeyId" tf:"kms_key_id,omitempty"`
+
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: ap-guangzhou.
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+	// +kubebuilder:validation:Optional
+	KMSRegion *string `json:"kmsRegion" tf:"kms_region,omitempty"`
+}
+
+type TopicExtendsAnonymousAccessInitParameters struct {
+
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	Conditions []ExtendsAnonymousAccessConditionsInitParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
+
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	Operations []*string `json:"operations,omitempty" tf:"operations,omitempty"`
+}
+
+type TopicExtendsAnonymousAccessObservation struct {
+
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	Conditions []ExtendsAnonymousAccessConditionsObservation `json:"conditions,omitempty" tf:"conditions,omitempty"`
+
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	Operations []*string `json:"operations,omitempty" tf:"operations,omitempty"`
+}
+
+type TopicExtendsAnonymousAccessParameters struct {
+
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// +kubebuilder:validation:Optional
+	Conditions []ExtendsAnonymousAccessConditionsParameters `json:"conditions,omitempty" tf:"conditions,omitempty"`
+
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	// +kubebuilder:validation:Optional
+	Operations []*string `json:"operations,omitempty" tf:"operations,omitempty"`
+}
+
+type TopicExtendsInitParameters struct {
+
+	// Log topic authentication free configuration information.
+	// Log topic authentication free configuration information.
+	AnonymousAccess []TopicExtendsAnonymousAccessInitParameters `json:"anonymousAccess,omitempty" tf:"anonymous_access,omitempty"`
+}
+
+type TopicExtendsObservation struct {
+
+	// Log topic authentication free configuration information.
+	// Log topic authentication free configuration information.
+	AnonymousAccess []TopicExtendsAnonymousAccessObservation `json:"anonymousAccess,omitempty" tf:"anonymous_access,omitempty"`
+}
+
+type TopicExtendsParameters struct {
 
 	// Log topic authentication free configuration information.
 	// Log topic authentication free configuration information.
 	// +kubebuilder:validation:Optional
-	AnonymousAccess []AnonymousAccessParameters `json:"anonymousAccess,omitempty" tf:"anonymous_access,omitempty"`
+	AnonymousAccess []TopicExtendsAnonymousAccessParameters `json:"anonymousAccess,omitempty" tf:"anonymous_access,omitempty"`
 }
 
 type TopicInitParameters struct {
 
 	// Whether to enable automatic split. Default value: true.
-	// Whether to enable automatic split. Default value: true.
+	// Whether to enable automatic split. Default value: `true`.
 	AutoSplit *bool `json:"autoSplit,omitempty" tf:"auto_split,omitempty"`
 
-	// Log Topic Description.
-	// Log Topic Description.
+	// Topic type. 0: log topic (default), 1: metric topic.
+	// Topic type. `0`: log topic (default), `1`: metric topic.
+	BizType *float64 `json:"bizType,omitempty" tf:"biz_type,omitempty"`
+
+	// User-defined KMS key information. If empty, the default key (alias KMS-CLS) is used.
+	// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used.
+	CustomKMSInfo []TopicCustomKMSInfoInitParameters `json:"customKmsInfo,omitempty" tf:"custom_kms_info,omitempty"`
+
+	// Log topic description.
+	// Log topic description.
 	Describes *string `json:"describes,omitempty" tf:"describes,omitempty"`
 
-	// Log Subject Extension Information.
-	// Log Subject Extension Information.
-	Extends []ExtendsInitParameters `json:"extends,omitempty" tf:"extends,omitempty"`
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. 0 or not passed: no encryption; 1: kms-cls cloud product key encryption. Once enabled, it cannot be disabled. Supported regions: ap-beijing, ap-guangzhou, ap-shanghai, ap-singapore, ap-bangkok, ap-jakarta, eu-frankfurt, ap-seoul, ap-tokyo.
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. `0` or not passed: no encryption; `1`: kms-cls cloud product key encryption. Once enabled, it cannot be disabled. Supported regions: ap-beijing, ap-guangzhou, ap-shanghai, ap-singapore, ap-bangkok, ap-jakarta, eu-frankfurt, ap-seoul, ap-tokyo.
+	Encryption *float64 `json:"encryption,omitempty" tf:"encryption,omitempty"`
 
-	// 0: Turn off log sinking. Non 0: The number of days of standard storage after enabling log settling. HotPeriod needs to be greater than or equal to 7 and less than Period. Only effective when StorageType is hot.
-	// 0: Turn off log sinking. Non 0: The number of days of standard storage after enabling log settling. HotPeriod needs to be greater than or equal to 7 and less than Period. Only effective when StorageType is hot.
+	// Topic extension information.
+	// Topic extension information.
+	Extends []TopicExtendsInitParameters `json:"extends,omitempty" tf:"extends,omitempty"`
+
+	// 0: turn off log settling. Non-0: the number of days of standard storage after enabling log settling. HotPeriod must be greater than or equal to 7 and less than Period. Only effective when storage_type is hot. Not supported for metric topics.
+	// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. HotPeriod must be greater than or equal to 7 and less than Period. Only effective when `storage_type` is `hot`. Not supported for metric topics.
 	HotPeriod *float64 `json:"hotPeriod,omitempty" tf:"hot_period,omitempty"`
 
-	// No authentication switch. False: closed; True: Enable. The default is false. After activation, anonymous access to the log topic will be supported for specified operations.
-	// No authentication switch. False: closed; True: Enable. The default is false. After activation, anonymous access to the log topic will be supported for specified operations.
+	// Free authentication switch. false: closed (default); true: enabled. When enabled, anonymous access to the log topic will be supported for specified operations. Not supported for metric topics.
+	// Free authentication switch. `false`: closed (default); `true`: enabled. When enabled, anonymous access to the log topic will be supported for specified operations. Not supported for metric topics.
 	IsWebTracking *bool `json:"isWebTracking,omitempty" tf:"is_web_tracking,omitempty"`
 
-	// Logset ID.
-	// Logset ID.
+	// Logset ID. Get the logset ID via DescribeLogsets API.
+	// Logset ID. Get the logset ID via `DescribeLogsets` API.
 	// +crossplane:generate:reference:type=Logset
 	LogsetID *string `json:"logsetId,omitempty" tf:"logset_id,omitempty"`
 
@@ -153,116 +200,143 @@ type TopicInitParameters struct {
 	// +kubebuilder:validation:Optional
 	LogsetIDSelector *v1.Selector `json:"logsetIdSelector,omitempty" tf:"-"`
 
-	// Maximum number of partitions to split into for this topic if automatic split is enabled. Default value: 50.
-	// Maximum number of partitions to split into for this topic if automatic split is enabled. Default value: 50.
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: 50.
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
 	MaxSplitPartitions *float64 `json:"maxSplitPartitions,omitempty" tf:"max_split_partitions,omitempty"`
 
-	// Number of log topic partitions. Default value: 1. Maximum value: 10.
-	// Number of log topic partitions. Default value: 1. Maximum value: 10.
+	// Number of log topic partitions. Default: 1, maximum: 10.
+	// Number of log topic partitions. Default: 1, maximum: 10.
 	PartitionCount *float64 `json:"partitionCount,omitempty" tf:"partition_count,omitempty"`
 
-	// Lifecycle in days. Value range: 1~366. Default value: 30.
-	// Lifecycle in days. Value range: 1~366. Default value: 30.
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value 3640 means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value 3640 means permanent retention. Metric topic: 1 to 3600 days, value 3640 means permanent retention.
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
 	Period *float64 `json:"period,omitempty" tf:"period,omitempty"`
 
-	// Log topic storage class. Valid values: hot: real-time storage; cold: offline storage. Default value: hot. If cold is passed in, please contact the customer service to add the log topic to the allowlist first.
-	// Log topic storage class. Valid values: hot: real-time storage; cold: offline storage. Default value: hot. If cold is passed in, please contact the customer service to add the log topic to the allowlist first.
+	// Log topic storage type. Valid values: hot: standard storage; cold: infrequent storage. Default value: hot. Not supported for metric topics.
+	// Log topic storage type. Valid values: `hot`: standard storage; `cold`: infrequent storage. Default value: `hot`. Not supported for metric topics.
 	StorageType *string `json:"storageType,omitempty" tf:"storage_type,omitempty"`
 
-	// Tag description list. Up to 10 tag key-value pairs are supported and must be unique.
-	// Tag description list. Up to 10 tag key-value pairs are supported and must be unique.
+	// Tag description list. Up to 10 tag key-value pairs are supported, and the same resource can only be bound to the same tag key.
+	// Tag description list. Up to 10 tag key-value pairs are supported, and the same resource can only be bound to the same tag key.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// Log topic name.
-	// Log topic name.
+	// Log topic name. Constraints: cannot be an empty string, cannot contain the | character, and cannot use the following reserved names: cls_service_log, loglistener_status, loglistener_alarm, loglistener_business, cls_service_metric.
+	// Log topic name. Constraints: cannot be an empty string, cannot contain the `|` character, and cannot use the following reserved names: `cls_service_log`, `loglistener_status`, `loglistener_alarm`, `loglistener_business`, `cls_service_metric`.
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 }
 
 type TopicObservation struct {
 
 	// Whether to enable automatic split. Default value: true.
-	// Whether to enable automatic split. Default value: true.
+	// Whether to enable automatic split. Default value: `true`.
 	AutoSplit *bool `json:"autoSplit,omitempty" tf:"auto_split,omitempty"`
 
-	// Log Topic Description.
-	// Log Topic Description.
+	// Topic type. 0: log topic (default), 1: metric topic.
+	// Topic type. `0`: log topic (default), `1`: metric topic.
+	BizType *float64 `json:"bizType,omitempty" tf:"biz_type,omitempty"`
+
+	// User-defined KMS key information. If empty, the default key (alias KMS-CLS) is used.
+	// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used.
+	CustomKMSInfo []TopicCustomKMSInfoObservation `json:"customKmsInfo,omitempty" tf:"custom_kms_info,omitempty"`
+
+	// Log topic description.
+	// Log topic description.
 	Describes *string `json:"describes,omitempty" tf:"describes,omitempty"`
 
-	// Log Subject Extension Information.
-	// Log Subject Extension Information.
-	Extends []ExtendsObservation `json:"extends,omitempty" tf:"extends,omitempty"`
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. 0 or not passed: no encryption; 1: kms-cls cloud product key encryption. Once enabled, it cannot be disabled. Supported regions: ap-beijing, ap-guangzhou, ap-shanghai, ap-singapore, ap-bangkok, ap-jakarta, eu-frankfurt, ap-seoul, ap-tokyo.
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. `0` or not passed: no encryption; `1`: kms-cls cloud product key encryption. Once enabled, it cannot be disabled. Supported regions: ap-beijing, ap-guangzhou, ap-shanghai, ap-singapore, ap-bangkok, ap-jakarta, eu-frankfurt, ap-seoul, ap-tokyo.
+	Encryption *float64 `json:"encryption,omitempty" tf:"encryption,omitempty"`
 
-	// 0: Turn off log sinking. Non 0: The number of days of standard storage after enabling log settling. HotPeriod needs to be greater than or equal to 7 and less than Period. Only effective when StorageType is hot.
-	// 0: Turn off log sinking. Non 0: The number of days of standard storage after enabling log settling. HotPeriod needs to be greater than or equal to 7 and less than Period. Only effective when StorageType is hot.
+	// Topic extension information.
+	// Topic extension information.
+	Extends []TopicExtendsObservation `json:"extends,omitempty" tf:"extends,omitempty"`
+
+	// 0: turn off log settling. Non-0: the number of days of standard storage after enabling log settling. HotPeriod must be greater than or equal to 7 and less than Period. Only effective when storage_type is hot. Not supported for metric topics.
+	// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. HotPeriod must be greater than or equal to 7 and less than Period. Only effective when `storage_type` is `hot`. Not supported for metric topics.
 	HotPeriod *float64 `json:"hotPeriod,omitempty" tf:"hot_period,omitempty"`
 
 	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// No authentication switch. False: closed; True: Enable. The default is false. After activation, anonymous access to the log topic will be supported for specified operations.
-	// No authentication switch. False: closed; True: Enable. The default is false. After activation, anonymous access to the log topic will be supported for specified operations.
+	// Free authentication switch. false: closed (default); true: enabled. When enabled, anonymous access to the log topic will be supported for specified operations. Not supported for metric topics.
+	// Free authentication switch. `false`: closed (default); `true`: enabled. When enabled, anonymous access to the log topic will be supported for specified operations. Not supported for metric topics.
 	IsWebTracking *bool `json:"isWebTracking,omitempty" tf:"is_web_tracking,omitempty"`
 
-	// Logset ID.
-	// Logset ID.
+	// Logset ID. Get the logset ID via DescribeLogsets API.
+	// Logset ID. Get the logset ID via `DescribeLogsets` API.
 	LogsetID *string `json:"logsetId,omitempty" tf:"logset_id,omitempty"`
 
-	// Maximum number of partitions to split into for this topic if automatic split is enabled. Default value: 50.
-	// Maximum number of partitions to split into for this topic if automatic split is enabled. Default value: 50.
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: 50.
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
 	MaxSplitPartitions *float64 `json:"maxSplitPartitions,omitempty" tf:"max_split_partitions,omitempty"`
 
-	// Number of log topic partitions. Default value: 1. Maximum value: 10.
-	// Number of log topic partitions. Default value: 1. Maximum value: 10.
+	// Number of log topic partitions. Default: 1, maximum: 10.
+	// Number of log topic partitions. Default: 1, maximum: 10.
 	PartitionCount *float64 `json:"partitionCount,omitempty" tf:"partition_count,omitempty"`
 
-	// Lifecycle in days. Value range: 1~366. Default value: 30.
-	// Lifecycle in days. Value range: 1~366. Default value: 30.
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value 3640 means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value 3640 means permanent retention. Metric topic: 1 to 3600 days, value 3640 means permanent retention.
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
 	Period *float64 `json:"period,omitempty" tf:"period,omitempty"`
 
-	// Log topic storage class. Valid values: hot: real-time storage; cold: offline storage. Default value: hot. If cold is passed in, please contact the customer service to add the log topic to the allowlist first.
-	// Log topic storage class. Valid values: hot: real-time storage; cold: offline storage. Default value: hot. If cold is passed in, please contact the customer service to add the log topic to the allowlist first.
+	// Log topic storage type. Valid values: hot: standard storage; cold: infrequent storage. Default value: hot. Not supported for metric topics.
+	// Log topic storage type. Valid values: `hot`: standard storage; `cold`: infrequent storage. Default value: `hot`. Not supported for metric topics.
 	StorageType *string `json:"storageType,omitempty" tf:"storage_type,omitempty"`
 
-	// Tag description list. Up to 10 tag key-value pairs are supported and must be unique.
-	// Tag description list. Up to 10 tag key-value pairs are supported and must be unique.
+	// Tag description list. Up to 10 tag key-value pairs are supported, and the same resource can only be bound to the same tag key.
+	// Tag description list. Up to 10 tag key-value pairs are supported, and the same resource can only be bound to the same tag key.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// Log topic name.
-	// Log topic name.
+	// Log topic name. Constraints: cannot be an empty string, cannot contain the | character, and cannot use the following reserved names: cls_service_log, loglistener_status, loglistener_alarm, loglistener_business, cls_service_metric.
+	// Log topic name. Constraints: cannot be an empty string, cannot contain the `|` character, and cannot use the following reserved names: `cls_service_log`, `loglistener_status`, `loglistener_alarm`, `loglistener_business`, `cls_service_metric`.
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 }
 
 type TopicParameters struct {
 
 	// Whether to enable automatic split. Default value: true.
-	// Whether to enable automatic split. Default value: true.
+	// Whether to enable automatic split. Default value: `true`.
 	// +kubebuilder:validation:Optional
 	AutoSplit *bool `json:"autoSplit,omitempty" tf:"auto_split,omitempty"`
 
-	// Log Topic Description.
-	// Log Topic Description.
+	// Topic type. 0: log topic (default), 1: metric topic.
+	// Topic type. `0`: log topic (default), `1`: metric topic.
+	// +kubebuilder:validation:Optional
+	BizType *float64 `json:"bizType,omitempty" tf:"biz_type,omitempty"`
+
+	// User-defined KMS key information. If empty, the default key (alias KMS-CLS) is used.
+	// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used.
+	// +kubebuilder:validation:Optional
+	CustomKMSInfo []TopicCustomKMSInfoParameters `json:"customKmsInfo,omitempty" tf:"custom_kms_info,omitempty"`
+
+	// Log topic description.
+	// Log topic description.
 	// +kubebuilder:validation:Optional
 	Describes *string `json:"describes,omitempty" tf:"describes,omitempty"`
 
-	// Log Subject Extension Information.
-	// Log Subject Extension Information.
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. 0 or not passed: no encryption; 1: kms-cls cloud product key encryption. Once enabled, it cannot be disabled. Supported regions: ap-beijing, ap-guangzhou, ap-shanghai, ap-singapore, ap-bangkok, ap-jakarta, eu-frankfurt, ap-seoul, ap-tokyo.
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. `0` or not passed: no encryption; `1`: kms-cls cloud product key encryption. Once enabled, it cannot be disabled. Supported regions: ap-beijing, ap-guangzhou, ap-shanghai, ap-singapore, ap-bangkok, ap-jakarta, eu-frankfurt, ap-seoul, ap-tokyo.
 	// +kubebuilder:validation:Optional
-	Extends []ExtendsParameters `json:"extends,omitempty" tf:"extends,omitempty"`
+	Encryption *float64 `json:"encryption,omitempty" tf:"encryption,omitempty"`
 
-	// 0: Turn off log sinking. Non 0: The number of days of standard storage after enabling log settling. HotPeriod needs to be greater than or equal to 7 and less than Period. Only effective when StorageType is hot.
-	// 0: Turn off log sinking. Non 0: The number of days of standard storage after enabling log settling. HotPeriod needs to be greater than or equal to 7 and less than Period. Only effective when StorageType is hot.
+	// Topic extension information.
+	// Topic extension information.
+	// +kubebuilder:validation:Optional
+	Extends []TopicExtendsParameters `json:"extends,omitempty" tf:"extends,omitempty"`
+
+	// 0: turn off log settling. Non-0: the number of days of standard storage after enabling log settling. HotPeriod must be greater than or equal to 7 and less than Period. Only effective when storage_type is hot. Not supported for metric topics.
+	// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. HotPeriod must be greater than or equal to 7 and less than Period. Only effective when `storage_type` is `hot`. Not supported for metric topics.
 	// +kubebuilder:validation:Optional
 	HotPeriod *float64 `json:"hotPeriod,omitempty" tf:"hot_period,omitempty"`
 
-	// No authentication switch. False: closed; True: Enable. The default is false. After activation, anonymous access to the log topic will be supported for specified operations.
-	// No authentication switch. False: closed; True: Enable. The default is false. After activation, anonymous access to the log topic will be supported for specified operations.
+	// Free authentication switch. false: closed (default); true: enabled. When enabled, anonymous access to the log topic will be supported for specified operations. Not supported for metric topics.
+	// Free authentication switch. `false`: closed (default); `true`: enabled. When enabled, anonymous access to the log topic will be supported for specified operations. Not supported for metric topics.
 	// +kubebuilder:validation:Optional
 	IsWebTracking *bool `json:"isWebTracking,omitempty" tf:"is_web_tracking,omitempty"`
 
-	// Logset ID.
-	// Logset ID.
+	// Logset ID. Get the logset ID via DescribeLogsets API.
+	// Logset ID. Get the logset ID via `DescribeLogsets` API.
 	// +crossplane:generate:reference:type=Logset
 	// +kubebuilder:validation:Optional
 	LogsetID *string `json:"logsetId,omitempty" tf:"logset_id,omitempty"`
@@ -275,34 +349,34 @@ type TopicParameters struct {
 	// +kubebuilder:validation:Optional
 	LogsetIDSelector *v1.Selector `json:"logsetIdSelector,omitempty" tf:"-"`
 
-	// Maximum number of partitions to split into for this topic if automatic split is enabled. Default value: 50.
-	// Maximum number of partitions to split into for this topic if automatic split is enabled. Default value: 50.
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: 50.
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
 	// +kubebuilder:validation:Optional
 	MaxSplitPartitions *float64 `json:"maxSplitPartitions,omitempty" tf:"max_split_partitions,omitempty"`
 
-	// Number of log topic partitions. Default value: 1. Maximum value: 10.
-	// Number of log topic partitions. Default value: 1. Maximum value: 10.
+	// Number of log topic partitions. Default: 1, maximum: 10.
+	// Number of log topic partitions. Default: 1, maximum: 10.
 	// +kubebuilder:validation:Optional
 	PartitionCount *float64 `json:"partitionCount,omitempty" tf:"partition_count,omitempty"`
 
-	// Lifecycle in days. Value range: 1~366. Default value: 30.
-	// Lifecycle in days. Value range: 1~366. Default value: 30.
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value 3640 means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value 3640 means permanent retention. Metric topic: 1 to 3600 days, value 3640 means permanent retention.
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
 	// +kubebuilder:validation:Optional
 	Period *float64 `json:"period,omitempty" tf:"period,omitempty"`
 
-	// Log topic storage class. Valid values: hot: real-time storage; cold: offline storage. Default value: hot. If cold is passed in, please contact the customer service to add the log topic to the allowlist first.
-	// Log topic storage class. Valid values: hot: real-time storage; cold: offline storage. Default value: hot. If cold is passed in, please contact the customer service to add the log topic to the allowlist first.
+	// Log topic storage type. Valid values: hot: standard storage; cold: infrequent storage. Default value: hot. Not supported for metric topics.
+	// Log topic storage type. Valid values: `hot`: standard storage; `cold`: infrequent storage. Default value: `hot`. Not supported for metric topics.
 	// +kubebuilder:validation:Optional
 	StorageType *string `json:"storageType,omitempty" tf:"storage_type,omitempty"`
 
-	// Tag description list. Up to 10 tag key-value pairs are supported and must be unique.
-	// Tag description list. Up to 10 tag key-value pairs are supported and must be unique.
+	// Tag description list. Up to 10 tag key-value pairs are supported, and the same resource can only be bound to the same tag key.
+	// Tag description list. Up to 10 tag key-value pairs are supported, and the same resource can only be bound to the same tag key.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// Log topic name.
-	// Log topic name.
+	// Log topic name. Constraints: cannot be an empty string, cannot contain the | character, and cannot use the following reserved names: cls_service_log, loglistener_status, loglistener_alarm, loglistener_business, cls_service_metric.
+	// Log topic name. Constraints: cannot be an empty string, cannot contain the `|` character, and cannot use the following reserved names: `cls_service_log`, `loglistener_status`, `loglistener_alarm`, `loglistener_business`, `cls_service_metric`.
 	// +kubebuilder:validation:Optional
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 }

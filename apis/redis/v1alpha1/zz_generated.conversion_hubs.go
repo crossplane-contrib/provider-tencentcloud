@@ -7,7 +7,76 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Account) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AuditLog) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *BackupConfig) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *BackupDownloadRestriction) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupEncrypt) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClearInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ConnectionConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Instance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstancePasswordPolicyConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LogDelivery) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *MaintenanceWindow) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Param) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ParamTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReadOnly) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RenewInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReplicaReadonly) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ReplicateAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityGroupAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SSL) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StartupInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SwitchMaster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UpgradeCacheVersionOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UpgradeMultiZoneOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UpgradeProxyVersionOperation) Hub() {}

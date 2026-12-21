@@ -10,16 +10,49 @@ package v1alpha1
 func (tr *MariadbAccount) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AccountPrivileges) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BackupTime) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *CancelDcnJob) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *DedicatedclusterDBInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EncryptAttributes) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *FlushBinlog) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *HourDBInstance) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *Instance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InstanceConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *LogFileRetentionPeriod) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *OperateHourDBInstance) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Parameters) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *RenewInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *SecurityGroups) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SwitchHa) Hub() {}

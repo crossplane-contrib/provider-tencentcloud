@@ -1,0 +1,15 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: MultiPathGateway
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/multipathgateway
+  labels:
+    testing.upbound.io/example-name: cloud
+  name: cloud
+spec:
+  forProvider:
+    gatewayName: test-cloud-gw
+    gatewayType: cloud
+    regionId: ap-guangzhou
+    status: online
+    zoneId: zone-359h792djt7h

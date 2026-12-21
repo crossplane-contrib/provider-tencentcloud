@@ -1,0 +1,50 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: DlcDeliver
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/dlcdeliver
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    deliverType: 0
+    dlcInfo:
+    - fieldInfos:
+      - clsField: info
+        disable: false
+        dlcField: info
+        dlcFieldType: string
+      - clsField: int_key
+        disable: false
+        dlcField: int_key
+        dlcFieldType: int
+      - clsField: bool_key
+        disable: false
+        dlcField: bool_key
+        dlcFieldType: boolean
+      - clsField: float_key
+        disable: false
+        dlcField: float_key
+        dlcFieldType: float
+      - clsField: double_key
+        disable: false
+        dlcField: double_key
+        dlcFieldType: double
+      partitionExtra:
+      - timeFormat: /%Y/%m/%d/%H
+        timeZone: UTC+08:00
+      partitionInfos:
+      - clsField: __TIMESTAMP__
+        dlcField: date_key
+        dlcFieldType: date
+      tableInfo:
+      - dataDirectory: DataLakeCategary
+        databaseName: tf_example_db
+        tableName: tf_example_table
+    hasServicesLog: 2
+    interval: 300
+    maxSize: 128
+    name: tf-example
+    startTime: 1775118742
+    topicId: 0b2e4b58-38aa-4178-9227-c98236d2e100

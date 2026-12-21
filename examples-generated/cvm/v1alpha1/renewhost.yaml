@@ -1,0 +1,14 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: RenewHost
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/renewhost
+  labels:
+    testing.upbound.io/example-name: renew_host
+  name: renew-host
+spec:
+  forProvider:
+    hostChargePrepaid:
+    - period: 1
+      renewFlag: NOTIFY_AND_MANUAL_RENEW
+    hostId: xxxxxx

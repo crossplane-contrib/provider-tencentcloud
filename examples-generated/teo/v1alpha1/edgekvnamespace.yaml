@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: EdgeKvNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/edgekvnamespace
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    namespace: example-namespace
+    remark: This is an example namespace
+    zoneId: zone-2o3h21ed2t68

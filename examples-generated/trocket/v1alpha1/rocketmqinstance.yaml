@@ -1,0 +1,54 @@
+apiVersion: trocket.tencentcloud.crossplane.io/v1alpha1
+kind: RocketmqInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceType: PRO
+    name: tf-example
+    remark: remark
+    skuCode: pro_4k
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    tags:
+      tag_key: rocketmq
+      tag_value: 5.x
+    vpcId: ${tencentcloud_vpc.vpc.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqinstance
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ap-guangzhou-6
+    cidrBlock: 10.0.20.0/28
+    isMulticast: false
+    name: subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: trocket/v1alpha1/rocketmqinstance
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: vpc

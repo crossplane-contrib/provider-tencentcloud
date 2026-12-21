@@ -1,0 +1,13 @@
+apiVersion: postgres.tencentcloud.crossplane.io/v1alpha1
+kind: AuditLogFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgres/v1alpha1/auditlogfile
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endTime: "2026-03-25 01:00:00"
+    instanceId: postgres-ckwcgdf1
+    startTime: "2026-03-25 00:00:00"

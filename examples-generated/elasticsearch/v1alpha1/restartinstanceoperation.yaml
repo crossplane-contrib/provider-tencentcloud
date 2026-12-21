@@ -1,0 +1,11 @@
+apiVersion: elasticsearch.tencentcloud.crossplane.io/v1alpha1
+kind: RestartInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: elasticsearch/v1alpha1/restartinstanceoperation
+  labels:
+    testing.upbound.io/example-name: restart_instance_operation
+  name: restart-instance-operation
+spec:
+  forProvider:
+    instanceId: es-xxxxxx

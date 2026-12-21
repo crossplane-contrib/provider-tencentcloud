@@ -1,0 +1,16 @@
+apiVersion: ccn.tencentcloud.crossplane.io/v1alpha1
+kind: InstancesResetAttach
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ccn/v1alpha1/instancesresetattach
+  labels:
+    testing.upbound.io/example-name: ccn_instances_reset_attach
+  name: ccn-instances-reset-attach
+spec:
+  forProvider:
+    ccnId: ccn-39lqkygf
+    ccnUin: "100022975249"
+    instances:
+    - instanceId: vpc-j9yhbzpn
+      instanceRegion: ap-guangzhou
+      instanceType: VPC

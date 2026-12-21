@@ -1,0 +1,16 @@
+apiVersion: api.tencentcloud.crossplane.io/v1alpha1
+kind: GatewayAPIDoc
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/gatewayapidoc
+  labels:
+    testing.upbound.io/example-name: my_api_doc
+  name: my-api-doc
+spec:
+  forProvider:
+    apiDocName: doc_test1
+    apiIds:
+    - api-test1
+    - api-test2
+    environment: release
+    serviceId: service_test1

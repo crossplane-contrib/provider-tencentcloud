@@ -16,6 +16,9 @@ func (tr *CcHttpsPolicy) Hub() {}
 func (tr *CcPolicyV2) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *DdosIPAttachmentV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *DdosPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.

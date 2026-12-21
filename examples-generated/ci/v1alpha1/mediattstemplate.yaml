@@ -1,0 +1,17 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaTtsTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediattstemplate
+  labels:
+    testing.upbound.io/example-name: media_tts_template
+  name: media-tts-template
+spec:
+  forProvider:
+    bucket: terraform-ci-xxxxxx
+    codec: pcm
+    mode: Asyc
+    name: tts_template
+    speed: "100"
+    voiceType: ruxue
+    volume: "0"

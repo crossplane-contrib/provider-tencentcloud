@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: CertificateConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/certificateconfig
+  labels:
+    testing.upbound.io/example-name: certificate
+  name: certificate
+spec:
+  forProvider:
+    host: test.tencentcloud-terraform-provider.cn
+    mode: eofreecert
+    zoneId: zone-2o1t24kgy362

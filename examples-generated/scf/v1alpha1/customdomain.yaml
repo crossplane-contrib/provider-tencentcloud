@@ -1,0 +1,19 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: CustomDomain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/customdomain
+  labels:
+    testing.upbound.io/example-name: scf_custom_domain
+  name: scf-custom-domain
+spec:
+  forProvider:
+    domain: xxxxxx
+    endpointsConfig:
+    - functionName: xxxxxx
+      namespace: default
+      pathMatch: /aa/*
+      qualifier: $LATEST
+    protocol: HTTP
+    wafConfig:
+    - wafOpen: CLOSE

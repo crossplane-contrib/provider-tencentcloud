@@ -1,0 +1,146 @@
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: ForwardingRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/forwardingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    forwardingPolicyId: ${tencentcloud_ga2_forwarding_policy.example.forwarding_policy_id}
+    globalAcceleratorId: ${tencentcloud_ga2_accelerate_area.example.global_accelerator_id}
+    hideResponseHeaders:
+    - key: HideKey
+      value: ""
+    listenerId: ${tencentcloud_ga2_listener.example.listener_id}
+    responseHeaders:
+    - key: ShowKey
+      value: ShowValue
+    ruleActions:
+    - ruleActionType: ForwardGroup
+      ruleActionValue: ${tencentcloud_ga2_endpoint_group.example.endpoint_group_id}
+    ruleConditions:
+    - ruleConditionType: Path
+      ruleConditionValue:
+      - /path
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: AccelerateArea
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/forwardingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accelerateRegion: ap-guangzhou
+    bandwidth: 10
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    ipVersion: IPv4
+    ispType: BGP
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: EndpointGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/forwardingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endpointGroupConfiguration:
+    - checkDomain: check.com
+      checkMethod: GET
+      checkPath: /path
+      checkType: HTTP
+      connectTimeout: 2
+      description: tf example endpoint group
+      enableHealthCheck: true
+      endpointConfigurations:
+      - endpointService: 1.1.1.1
+        endpointType: CustomPublicIp
+        weight: 10
+      - endpointService: example.com
+        endpointType: CustomDomain
+        weight: 20
+      endpointGroupRegion: ap-guangzhou
+      forwardProtocol: HTTP
+      healthCheckInterval: 30
+      healthyThreshold: 3
+      name: tf-example
+      portOverrides:
+      - endpointPort: 9090
+        listenerPort: 90
+      statusMask:
+      - http_2xx
+      - http_3xx
+      - http_4xx
+      unhealthyThreshold: 3
+    endpointGroupType: VIRTUAL
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    listenerId: ${tencentcloud_ga2_listener.example.listener_id}
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: ForwardingPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/forwardingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    host: example.com
+    listenerId: ${tencentcloud_ga2_listener.example.listener_id}
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: GlobalAccelerator
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/forwardingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: tf example global accelerator
+    instanceChargeType: POSTPAID
+    name: tf-example
+    tags:
+      createdBy: Terraform
+
+---
+
+apiVersion: ga2.tencentcloud.crossplane.io/v1alpha1
+kind: Listener
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ga2/v1alpha1/forwardingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: tf example listener
+    globalAcceleratorId: ${tencentcloud_ga2_global_accelerator.example.id}
+    idleTimeout: 15
+    listenerType: Standard
+    name: tf-example-http
+    portRanges:
+    - fromPort: 90
+      toPort: 90
+    protocol: HTTP
+    requestTimeout: 60
+    xForwardedForRealIp: true

@@ -1,0 +1,11 @@
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: CompleteExpansion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/completeexpansion
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: ${tencentcloud_sqlserver_instance.example.id}

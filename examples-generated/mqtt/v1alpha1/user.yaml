@@ -1,0 +1,17 @@
+apiVersion: mqtt.tencentcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mqtt/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: mqtt-zxjwkr98
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    remark: Remark.
+    username: tf-example

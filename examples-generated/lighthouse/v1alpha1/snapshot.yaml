@@ -1,0 +1,12 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: Snapshot
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/snapshot
+  labels:
+    testing.upbound.io/example-name: snapshot
+  name: snapshot
+spec:
+  forProvider:
+    instanceId: lhins-acd1234
+    snapshotName: snap_20200903

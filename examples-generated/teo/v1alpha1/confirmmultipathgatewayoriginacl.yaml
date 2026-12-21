@@ -1,0 +1,13 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: ConfirmMultiPathGatewayOriginACL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/confirmmultipathgatewayoriginacl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    gatewayId: gw-abc12345
+    originAclVersion: 2
+    zoneId: zone-3edjdliiw3he

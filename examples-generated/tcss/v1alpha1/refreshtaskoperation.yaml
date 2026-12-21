@@ -1,0 +1,10 @@
+apiVersion: tcss.tencentcloud.crossplane.io/v1alpha1
+kind: RefreshTaskOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcss/v1alpha1/refreshtaskoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider: {}

@@ -7,13 +7,49 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Batch) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Bucket) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *BucketDomainCertificateAttachment) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *BucketGenerateInventoryImmediatelyOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BucketInventory) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *BucketObject) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *BucketPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BucketReferer) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BucketVersion) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ObjectAbortMultipartUploadOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ObjectCopyOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ObjectDownloadOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ObjectRestoreOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *VectorBucket) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *VectorBucketPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *VectorIndex) Hub() {}

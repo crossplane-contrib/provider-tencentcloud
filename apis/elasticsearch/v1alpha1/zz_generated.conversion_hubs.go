@@ -7,4 +7,43 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Diagnose) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DiagnoseInstance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Index) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Instance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Logstash) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LogstashPipeline) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartKibanaOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartLogstashInstanceOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RestartNodesOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StartLogstashPipelineOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StopLogstashPipelineOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UpdatePluginsOperation) Hub() {}

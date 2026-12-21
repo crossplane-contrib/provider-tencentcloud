@@ -1,0 +1,13 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: Blueprint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/blueprint
+  labels:
+    testing.upbound.io/example-name: blueprint
+  name: blueprint
+spec:
+  forProvider:
+    blueprintName: blueprint_name_test
+    description: blueprint_description_test
+    instanceId: lhins-xxxxxx

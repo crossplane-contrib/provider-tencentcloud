@@ -1,0 +1,10 @@
+apiVersion: advisor.tencentcloud.crossplane.io/v1alpha1
+kind: AuthorizationOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: advisor/v1alpha1/authorizationoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider: {}

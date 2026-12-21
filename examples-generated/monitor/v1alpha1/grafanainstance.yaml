@@ -4,18 +4,18 @@ metadata:
   annotations:
     meta.upbound.io/example-id: monitor/v1alpha1/grafanainstance
   labels:
-    testing.upbound.io/example-name: foo
-  name: foo
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
     enableInternet: false
     grafanaInitPassword: "1234567890"
-    instanceName: test-grafana
+    instanceName: tf-example
     isDestroy: true
     subnetIds:
     - ${tencentcloud_subnet.subnet.id}
     tags:
-      createdBy: test
+      createdBy: Terraform
     vpcIdSelector:
       matchLabels:
         testing.upbound.io/example-name: vpc

@@ -1,0 +1,71 @@
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: BackupConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/backupconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupTimeBeg: 7200
+    backupTimeEnd: 21600
+    clusterId: ${tencentcloud_cynosdb_cluster.example.id}
+    logicBackupConfig:
+    - logicBackupEnable: "ON"
+      logicBackupTimeBeg: 7200
+      logicBackupTimeEnd: 21600
+      logicCrossRegions:
+      - ap-shanghai
+      logicCrossRegionsEnable: "ON"
+      logicReserveDuration: 604800
+    reserveDuration: 604800
+
+---
+
+apiVersion: cynosdb.tencentcloud.crossplane.io/v1alpha1
+kind: Cluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cynosdb/v1alpha1/backupconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    availableZone: ap-guangzhou-6
+    clusterName: tf-example
+    dbMode: NORMAL
+    dbType: MYSQL
+    dbVersion: "5.7"
+    forceDelete: true
+    instanceCpuCore: 2
+    instanceMaintainDuration: 7200
+    instanceMaintainStartTime: 10800
+    instanceMaintainWeekdays:
+    - Fri
+    - Mon
+    - Sat
+    - Sun
+    - Thu
+    - Wed
+    - Tue
+    instanceMemorySize: 4
+    paramItems:
+    - currentValue: utf8mb4
+      name: character_set_server
+    - currentValue: "1"
+      name: lower_case_table_names
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    port: 3306
+    subnetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      createBy: terraform
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

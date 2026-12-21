@@ -1,0 +1,14 @@
+apiVersion: postgres.tencentcloud.crossplane.io/v1alpha1
+kind: AuditService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgres/v1alpha1/auditservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    auditType: complex
+    hotLogExpireDay: 7
+    instanceId: postgres-ckwcgdf1
+    logExpireDay: 30

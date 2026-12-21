@@ -7,4 +7,22 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *AutoScaleStrategy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BootScript) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *EmrCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ClusterV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DeployYarnOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *UserManager) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Yarn) Hub() {}

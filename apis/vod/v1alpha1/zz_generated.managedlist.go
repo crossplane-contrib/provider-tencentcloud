@@ -16,6 +16,33 @@ func (l *AdaptiveDynamicStreamingTemplateList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this AigcAPITokenList.
+func (l *AigcAPITokenList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this AigcQuotaList.
+func (l *AigcQuotaList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this EventConfigList.
+func (l *EventConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ImageSpriteTemplateList.
 func (l *ImageSpriteTemplateList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -27,6 +54,15 @@ func (l *ImageSpriteTemplateList) GetItems() []resource.Managed {
 
 // GetItems of this ProcedureTemplateList.
 func (l *ProcedureTemplateList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SampleSnapshotTemplateList.
+func (l *SampleSnapshotTemplateList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -54,6 +90,24 @@ func (l *SubApplicationList) GetItems() []resource.Managed {
 
 // GetItems of this SuperPlayerConfigList.
 func (l *SuperPlayerConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TranscodeTemplateList.
+func (l *TranscodeTemplateList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this WatermarkTemplateList.
+func (l *WatermarkTemplateList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

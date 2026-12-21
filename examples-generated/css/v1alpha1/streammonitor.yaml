@@ -1,0 +1,33 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: StreamMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/streammonitor
+  labels:
+    testing.upbound.io/example-name: stream_monitor
+  name: stream-monitor
+spec:
+  forProvider:
+    aiAsrInputIndexList:
+    - 1
+    aiFormatDiagnose: 1
+    aiOcrInputIndexList:
+    - 1
+    allowMonitorReport: 1
+    asrLanguage: 1
+    checkStreamBroken: 1
+    checkStreamLowFrameRate: 1
+    inputList:
+    - inputApp: live
+      inputDomain: 177154.push.tlivecloud.com
+      inputStreamName: ppp
+    monitorName: test
+    notifyPolicy:
+    - callbackUrl: http://example.com/test
+      notifyPolicyType: 1
+    ocrLanguage: 1
+    outputInfo:
+    - outputDomain: test122.jingxhu.top
+      outputStreamHeight: 1080
+      outputStreamName: afc7847d-1fe1-43bc-b1e4-20d86303c393
+      outputStreamWidth: 1920

@@ -1,0 +1,13 @@
+apiVersion: scf.tencentcloud.crossplane.io/v1alpha1
+kind: FunctionVersion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scf/v1alpha1/functionversion
+  labels:
+    testing.upbound.io/example-name: function_version
+  name: function-version
+spec:
+  forProvider:
+    description: for-terraform-test
+    functionName: keep-1676351130
+    namespace: default

@@ -1,0 +1,925 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: consoles.cls.tencentcloud.crossplane.io
+spec:
+  group: cls.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Console
+    listKind: ConsoleList
+    plural: consoles
+    singular: console
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Console is the Schema for the Consoles API. Provides a resource
+          to create a CLS DataSight console.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ConsoleSpec defines the desired state of Console
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  accessControlRules:
+                    description: |-
+                      Access control rules. Required when login_mode is 2 (third-party authentication login) and AccessMode contains internal with Action ACCEPT rules.
+                      Access control rules. Required when `login_mode` is `2` (third-party authentication login) and AccessMode contains `internal` with Action ACCEPT rules.
+                    items:
+                      properties:
+                        accessMode:
+                          description: |-
+                            Access mode list. Valid values: public (public network), internal (intranet).
+                            Access mode for the rule. Valid values: `public`, `internal`.
+                          type: string
+                        action:
+                          description: |-
+                            Rule action. Valid values: ACCEPT, DROP.
+                            Rule action. Valid values: `ACCEPT`, `DROP`.
+                          type: string
+                        cidrBlocks:
+                          description: |-
+                            CIDR blocks or IPs, supporting IPv4 or IPv6.
+                            CIDR blocks or IPs, supporting IPv4 or IPv6.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  accessMode:
+                    description: |-
+                      Access mode list. Valid values: public (public network), internal (intranet).
+                      Access mode list. Valid values: `public` (public network), `internal` (intranet).
+                    items:
+                      type: string
+                    type: array
+                  accounts:
+                    description: |-
+                      User account information. Required when login_mode is 0 (account-password authentication).
+                      User account information. Required when `login_mode` is `0` (account-password authentication).
+                    items:
+                      properties:
+                        email:
+                          description: |-
+                            Email address used to send verification codes.
+                            Email address used to send verification codes.
+                          type: string
+                        passwordSecretRef:
+                          description: |-
+                            User password.
+                            User password.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        secretIdSecretRef:
+                          description: |-
+                            Tencent Cloud account SecretId.
+                            Tencent Cloud account SecretId.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        secretKeySecretRef:
+                          description: |-
+                            Tencent Cloud account SecretKey.
+                            Tencent Cloud account SecretKey.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        userName:
+                          description: |-
+                            User name.
+                            User name.
+                          type: string
+                      type: object
+                    type: array
+                  anonymousLogin:
+                    description: |-
+                      Anonymous login account information. Required when login_mode is 1 (anonymous login).
+                      Anonymous login account information. Required when `login_mode` is `1` (anonymous login).
+                    items:
+                      properties:
+                        secretIdSecretRef:
+                          description: |-
+                            Tencent Cloud account SecretId.
+                            Anonymous login account SecretId.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        secretKeySecretRef:
+                          description: |-
+                            Tencent Cloud account SecretKey.
+                            Anonymous login account SecretKey.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                      type: object
+                    type: array
+                  authRoles:
+                    description: |-
+                      Auth role information. Required when login_mode is 2 (third-party authentication login).
+                      Auth role information. Required when `login_mode` is `2` (third-party authentication login).
+                    items:
+                      properties:
+                        roleName:
+                          description: |-
+                            Auth role name.
+                            Auth role name.
+                          type: string
+                        secretIdSecretRef:
+                          description: |-
+                            Tencent Cloud account SecretId.
+                            SecretId for the auth role permission.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        secretKeySecretRef:
+                          description: |-
+                            Tencent Cloud account SecretKey.
+                            SecretKey for the auth role permission.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                      type: object
+                    type: array
+                  domainPrefix:
+                    description: |-
+                      Custom domain prefix.
+                      Custom domain prefix.
+                    type: string
+                  hideParams:
+                    description: |-
+                      Custom hidden parameters.
+                      Custom hidden parameters.
+                    items:
+                      type: string
+                    type: array
+                  intranetRegion:
+                    description: |-
+                      Intranet region.
+                      Intranet region.
+                    type: string
+                  intranetType:
+                    description: |-
+                      Intranet type. Default is 0.
+                      Intranet type. Default is 0.
+                    type: number
+                  loginMode:
+                    description: |-
+                      Login mode. Valid values: 0 (account-password authentication), 1 (anonymous login), 2 (third-party authentication login).
+                      Login mode. Valid values: `0` (account-password authentication), `1` (anonymous login), `2` (third-party authentication login).
+                    type: number
+                  menus:
+                    description: |-
+                      Custom display menus.
+                      Custom display menus.
+                    items:
+                      type: string
+                    type: array
+                  remarks:
+                    description: |-
+                      Remarks.
+                      Remarks.
+                    type: string
+                  subnetId:
+                    description: |-
+                      Intranet subnet ID.
+                      Intranet subnet ID.
+                    type: string
+                  tags:
+                    description: |-
+                      Tag bindings. ModifyConsole does not accept tags, so changing this field forces resource replacement.
+                      Tag bindings. ModifyConsole does not accept tags, so changing this field forces resource replacement.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  vpcId:
+                    description: |-
+                      Intranet VPC ID.
+                      Intranet VPC ID.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  accessControlRules:
+                    description: |-
+                      Access control rules. Required when login_mode is 2 (third-party authentication login) and AccessMode contains internal with Action ACCEPT rules.
+                      Access control rules. Required when `login_mode` is `2` (third-party authentication login) and AccessMode contains `internal` with Action ACCEPT rules.
+                    items:
+                      properties:
+                        accessMode:
+                          description: |-
+                            Access mode list. Valid values: public (public network), internal (intranet).
+                            Access mode for the rule. Valid values: `public`, `internal`.
+                          type: string
+                        action:
+                          description: |-
+                            Rule action. Valid values: ACCEPT, DROP.
+                            Rule action. Valid values: `ACCEPT`, `DROP`.
+                          type: string
+                        cidrBlocks:
+                          description: |-
+                            CIDR blocks or IPs, supporting IPv4 or IPv6.
+                            CIDR blocks or IPs, supporting IPv4 or IPv6.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  accessMode:
+                    description: |-
+                      Access mode list. Valid values: public (public network), internal (intranet).
+                      Access mode list. Valid values: `public` (public network), `internal` (intranet).
+                    items:
+                      type: string
+                    type: array
+                  accounts:
+                    description: |-
+                      User account information. Required when login_mode is 0 (account-password authentication).
+                      User account information. Required when `login_mode` is `0` (account-password authentication).
+                    items:
+                      properties:
+                        email:
+                          description: |-
+                            Email address used to send verification codes.
+                            Email address used to send verification codes.
+                          type: string
+                        userName:
+                          description: |-
+                            User name.
+                            User name.
+                          type: string
+                      type: object
+                    type: array
+                  anonymousLogin:
+                    description: |-
+                      Anonymous login account information. Required when login_mode is 1 (anonymous login).
+                      Anonymous login account information. Required when `login_mode` is `1` (anonymous login).
+                    items:
+                      type: object
+                    type: array
+                  authRoles:
+                    description: |-
+                      Auth role information. Required when login_mode is 2 (third-party authentication login).
+                      Auth role information. Required when `login_mode` is `2` (third-party authentication login).
+                    items:
+                      properties:
+                        roleName:
+                          description: |-
+                            Auth role name.
+                            Auth role name.
+                          type: string
+                      type: object
+                    type: array
+                  domainPrefix:
+                    description: |-
+                      Custom domain prefix.
+                      Custom domain prefix.
+                    type: string
+                  hideParams:
+                    description: |-
+                      Custom hidden parameters.
+                      Custom hidden parameters.
+                    items:
+                      type: string
+                    type: array
+                  intranetRegion:
+                    description: |-
+                      Intranet region.
+                      Intranet region.
+                    type: string
+                  intranetType:
+                    description: |-
+                      Intranet type. Default is 0.
+                      Intranet type. Default is 0.
+                    type: number
+                  loginMode:
+                    description: |-
+                      Login mode. Valid values: 0 (account-password authentication), 1 (anonymous login), 2 (third-party authentication login).
+                      Login mode. Valid values: `0` (account-password authentication), `1` (anonymous login), `2` (third-party authentication login).
+                    type: number
+                  menus:
+                    description: |-
+                      Custom display menus.
+                      Custom display menus.
+                    items:
+                      type: string
+                    type: array
+                  remarks:
+                    description: |-
+                      Remarks.
+                      Remarks.
+                    type: string
+                  subnetId:
+                    description: |-
+                      Intranet subnet ID.
+                      Intranet subnet ID.
+                    type: string
+                  tags:
+                    description: |-
+                      Tag bindings. ModifyConsole does not accept tags, so changing this field forces resource replacement.
+                      Tag bindings. ModifyConsole does not accept tags, so changing this field forces resource replacement.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  vpcId:
+                    description: |-
+                      Intranet VPC ID.
+                      Intranet VPC ID.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.accessMode is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.accessMode)
+                || (has(self.initProvider) && has(self.initProvider.accessMode))'
+            - message: spec.forProvider.domainPrefix is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.domainPrefix)
+                || (has(self.initProvider) && has(self.initProvider.domainPrefix))'
+            - message: spec.forProvider.loginMode is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.loginMode)
+                || (has(self.initProvider) && has(self.initProvider.loginMode))'
+          status:
+            description: ConsoleStatus defines the observed state of Console.
+            properties:
+              atProvider:
+                properties:
+                  accessControlRules:
+                    description: |-
+                      Access control rules. Required when login_mode is 2 (third-party authentication login) and AccessMode contains internal with Action ACCEPT rules.
+                      Access control rules. Required when `login_mode` is `2` (third-party authentication login) and AccessMode contains `internal` with Action ACCEPT rules.
+                    items:
+                      properties:
+                        accessMode:
+                          description: |-
+                            Access mode list. Valid values: public (public network), internal (intranet).
+                            Access mode for the rule. Valid values: `public`, `internal`.
+                          type: string
+                        action:
+                          description: |-
+                            Rule action. Valid values: ACCEPT, DROP.
+                            Rule action. Valid values: `ACCEPT`, `DROP`.
+                          type: string
+                        cidrBlocks:
+                          description: |-
+                            CIDR blocks or IPs, supporting IPv4 or IPv6.
+                            CIDR blocks or IPs, supporting IPv4 or IPv6.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  accessMode:
+                    description: |-
+                      Access mode list. Valid values: public (public network), internal (intranet).
+                      Access mode list. Valid values: `public` (public network), `internal` (intranet).
+                    items:
+                      type: string
+                    type: array
+                  accounts:
+                    description: |-
+                      User account information. Required when login_mode is 0 (account-password authentication).
+                      User account information. Required when `login_mode` is `0` (account-password authentication).
+                    items:
+                      properties:
+                        email:
+                          description: |-
+                            Email address used to send verification codes.
+                            Email address used to send verification codes.
+                          type: string
+                        userName:
+                          description: |-
+                            User name.
+                            User name.
+                          type: string
+                      type: object
+                    type: array
+                  anonymousLogin:
+                    description: |-
+                      Anonymous login account information. Required when login_mode is 1 (anonymous login).
+                      Anonymous login account information. Required when `login_mode` is `1` (anonymous login).
+                    items:
+                      properties:
+                        secretIdSecretRef:
+                          description: |-
+                            Tencent Cloud account SecretId.
+                            Anonymous login account SecretId.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        secretKeySecretRef:
+                          description: |-
+                            Tencent Cloud account SecretKey.
+                            Anonymous login account SecretKey.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                      type: object
+                    type: array
+                  authRoles:
+                    description: |-
+                      Auth role information. Required when login_mode is 2 (third-party authentication login).
+                      Auth role information. Required when `login_mode` is `2` (third-party authentication login).
+                    items:
+                      properties:
+                        roleName:
+                          description: |-
+                            Auth role name.
+                            Auth role name.
+                          type: string
+                      type: object
+                    type: array
+                  consoleId:
+                    description: |-
+                      DataSight console ID.
+                      DataSight console ID.
+                    type: string
+                  domain:
+                    description: |-
+                      Public network access domain.
+                      Public network access domain.
+                    type: string
+                  domainPrefix:
+                    description: |-
+                      Custom domain prefix.
+                      Custom domain prefix.
+                    type: string
+                  hideParams:
+                    description: |-
+                      Custom hidden parameters.
+                      Custom hidden parameters.
+                    items:
+                      type: string
+                    type: array
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  intranetDomain:
+                    description: |-
+                      Intranet access domain.
+                      Intranet access domain.
+                    type: string
+                  intranetRegion:
+                    description: |-
+                      Intranet region.
+                      Intranet region.
+                    type: string
+                  intranetType:
+                    description: |-
+                      Intranet type. Default is 0.
+                      Intranet type. Default is 0.
+                    type: number
+                  loginMode:
+                    description: |-
+                      Login mode. Valid values: 0 (account-password authentication), 1 (anonymous login), 2 (third-party authentication login).
+                      Login mode. Valid values: `0` (account-password authentication), `1` (anonymous login), `2` (third-party authentication login).
+                    type: number
+                  menus:
+                    description: |-
+                      Custom display menus.
+                      Custom display menus.
+                    items:
+                      type: string
+                    type: array
+                  remarks:
+                    description: |-
+                      Remarks.
+                      Remarks.
+                    type: string
+                  subnetId:
+                    description: |-
+                      Intranet subnet ID.
+                      Intranet subnet ID.
+                    type: string
+                  tags:
+                    description: |-
+                      Tag bindings. ModifyConsole does not accept tags, so changing this field forces resource replacement.
+                      Tag bindings. ModifyConsole does not accept tags, so changing this field forces resource replacement.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  vpcId:
+                    description: |-
+                      Intranet VPC ID.
+                      Intranet VPC ID.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,54 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: AddonConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/addonconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    addonName: cluster-autoscaler
+    clusterId: cls-5yezvaxo
+    rawValues: |-
+      ${jsonencode({
+          "autoDiscovery" : {
+            "labels" : [
+              {
+                "node.tke.cloud.tencent.com/autoscaling-enabled" : "true"
+              }
+            ]
+          },
+          "extraArgs" : {
+            "expander" : "random",
+            "ignore-daemonsets-utilization" : false,
+            "ignore-taint_1" : "tke.cloud.tencent.com/direct-eni-unavailable",
+            "ignore-taint_2" : "tke.cloud.tencent.com/eni-ip-unavailable",
+            "ignore-taint_3" : "tke.cloud.tencent.com/uninitialized",
+            "ignore-taint_4" : "tke.cloud.tencent.com/no-aia-ip",
+            "scale-down-unready-time" : "20m0s",
+            "scale-down-utilization-threshold" : 0.005,
+            "skip-nodes-with-local-storage" : true,
+            "scale-down-delay-after-add" : "10mm",
+            "scale-down-enabled" : true,
+            "scale-down-unneeded-time" : "10mm",
+            "skip-nodes-with-system-pods" : true
+            "max-empty-bulk-delete" : 11,
+            "max-nodes-total" : 5,
+            "max-total-unready-percentage" : 33,
+            "ok-total-unready-count" : 3,
+          },
+          "image" : {
+            "repository" : "ccr.ccs.tencentyun.com/tkeimages/cluster-autoscaler"
+          },
+          "resources" : {
+            "limits" : {
+              "cpu" : "2",
+              "memory" : "4Gi"
+            },
+            "requests" : {
+              "cpu" : "200m",
+              "memory" : "256Mi"
+            }
+          }
+        })}

@@ -25,8 +25,62 @@ func (l *AlarmPolicyList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this AlarmPolicySetDefaultList.
+func (l *AlarmPolicySetDefaultList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this BindingObjectList.
+func (l *BindingObjectList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this BindingReceiverList.
 func (l *BindingReceiverList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this DispenseExternalRuleList.
+func (l *DispenseExternalRuleList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ExternalClusterList.
+func (l *ExternalClusterList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this GrafanaDNSConfigList.
+func (l *GrafanaDNSConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this GrafanaEnvConfigList.
+func (l *GrafanaEnvConfigList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -79,6 +133,51 @@ func (l *GrafanaSSOAccountList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this GrafanaSsoCamConfigList.
+func (l *GrafanaSsoCamConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this GrafanaSsoConfigList.
+func (l *GrafanaSsoConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this GrafanaVersionUpgradeList.
+func (l *GrafanaVersionUpgradeList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this GrafanaWhitelistConfigList.
+func (l *GrafanaWhitelistConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this NoticeContentTmplList.
+func (l *NoticeContentTmplList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this PolicyBindingObjectList.
 func (l *PolicyBindingObjectList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -90,6 +189,15 @@ func (l *PolicyBindingObjectList) GetItems() []resource.Managed {
 
 // GetItems of this PolicyGroupList.
 func (l *PolicyGroupList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TmpAlertGroupList.
+func (l *TmpAlertGroupList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -124,8 +232,53 @@ func (l *TmpExporterIntegrationList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this TmpExporterIntegrationV2List.
+func (l *TmpExporterIntegrationV2List) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TmpGrafanaConfigList.
+func (l *TmpGrafanaConfigList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this TmpInstanceList.
 func (l *TmpInstanceList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TmpManageGrafanaAttachmentList.
+func (l *TmpManageGrafanaAttachmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TmpMultipleWritesList.
+func (l *TmpMultipleWritesList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TmpMultipleWritesListConfigList.
+func (l *TmpMultipleWritesListConfigList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -153,6 +306,15 @@ func (l *TmpScrapeJobList) GetItems() []resource.Managed {
 
 // GetItems of this TmpTkeAlertPolicyList.
 func (l *TmpTkeAlertPolicyList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TmpTkeBasicConfigList.
+func (l *TmpTkeBasicConfigList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

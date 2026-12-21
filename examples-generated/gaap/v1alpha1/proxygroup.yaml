@@ -1,0 +1,15 @@
+apiVersion: gaap.tencentcloud.crossplane.io/v1alpha1
+kind: ProxyGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: gaap/v1alpha1/proxygroup
+  labels:
+    testing.upbound.io/example-name: proxy_group
+  name: proxy-group
+spec:
+  forProvider:
+    groupName: tf-test-update
+    ipAddressVersion: IPv4
+    packageType: Thunder
+    projectId: 0
+    realServerRegion: Beijing

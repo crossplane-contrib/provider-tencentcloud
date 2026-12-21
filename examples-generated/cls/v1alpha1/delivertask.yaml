@@ -1,0 +1,90 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: DeliverTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/delivertask
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    compliance: 1
+    deliverRule:
+    - dataScope: 3
+    sourceTopicConfig:
+    - logsetId: ${tencentcloud_cls_logset.source_logset.id}
+      topicFilterType: 1
+      topics:
+      - topicId: ${tencentcloud_cls_topic.source_topic.id}
+    targetTopicConfig:
+    - accountType: 1
+      logsetId: ${tencentcloud_cls_logset.target_logset.id}
+      region: ap-guangzhou
+      topicId: ${tencentcloud_cls_topic.target_topic.id}
+    taskName: tf-example-deliver-task
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Logset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/delivertask
+  labels:
+    testing.upbound.io/example-name: source_logset
+  name: source-logset
+spec:
+  forProvider:
+    logsetName: tf-example-source-logset
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Logset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/delivertask
+  labels:
+    testing.upbound.io/example-name: target_logset
+  name: target-logset
+spec:
+  forProvider:
+    logsetName: tf-example-target-logset
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Topic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/delivertask
+  labels:
+    testing.upbound.io/example-name: source_topic
+  name: source-topic
+spec:
+  forProvider:
+    logsetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: source_logset
+    period: 10
+    storageType: hot
+    topicName: tf-example-source-topic
+
+---
+
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: Topic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/delivertask
+  labels:
+    testing.upbound.io/example-name: target_topic
+  name: target-topic
+spec:
+  forProvider:
+    logsetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: target_logset
+    period: 10
+    storageType: hot
+    topicName: tf-example-target-topic

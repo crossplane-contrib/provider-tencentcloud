@@ -1,0 +1,21 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: TimeWindow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/timewindow
+  labels:
+    testing.upbound.io/example-name: postgresql_time_window
+  name: postgresql-time-window
+spec:
+  forProvider:
+    dbInstanceId: postgres-45b0vlmr
+    maintainDuration: 2
+    maintainStartTime: "04:00"
+    maintainWeekDays:
+    - friday
+    - monday
+    - saturday
+    - sunday
+    - thursday
+    - tuesday
+    - wednesday

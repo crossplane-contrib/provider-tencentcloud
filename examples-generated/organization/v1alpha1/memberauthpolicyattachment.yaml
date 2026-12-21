@@ -1,0 +1,12 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: MemberAuthPolicyAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/memberauthpolicyattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    orgSubAccountUin: 100037718939
+    policyId: 252421751

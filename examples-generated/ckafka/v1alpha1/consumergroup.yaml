@@ -1,0 +1,14 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: ConsumerGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/consumergroup
+  labels:
+    testing.upbound.io/example-name: consumer_group
+  name: consumer-group
+spec:
+  forProvider:
+    groupName: GroupName
+    instanceId: InstanceId
+    topicNameList:
+    - xxxxxx

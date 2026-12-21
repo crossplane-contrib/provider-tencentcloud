@@ -10,10 +10,22 @@ package v1alpha1
 func (tr *AdaptiveDynamicStreamingTemplate) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AigcAPIToken) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AigcQuota) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EventConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ImageSpriteTemplate) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ProcedureTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SampleSnapshotTemplate) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *SnapshotByTimeOffsetTemplate) Hub() {}
@@ -23,3 +35,9 @@ func (tr *SubApplication) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *SuperPlayerConfig) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TranscodeTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *WatermarkTemplate) Hub() {}

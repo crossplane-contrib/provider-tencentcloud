@@ -1,0 +1,56 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: WatermarkRuleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/watermarkruleattachment
+  labels:
+    testing.upbound.io/example-name: watermark_rule_attachment
+  name: watermark-rule-attachment
+spec:
+  forProvider:
+    appName: ${tencentcloud_css_pull_stream_task.example.app_name}
+    domainName: ${tencentcloud_css_pull_stream_task.example.domain_name}
+    streamName: ${tencentcloud_css_pull_stream_task.example.stream_name}
+    templateId: ${tencentcloud_css_watermark.example.id}
+
+---
+
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PullStreamTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/watermarkruleattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    appName: live
+    comment: This is a e2e test case.
+    domainName: test.domain.com
+    endTime: "2023-09-27T17:28:21Z"
+    operator: tf_admin
+    sourceType: PullLivePushLive
+    sourceUrls:
+    - rtmp://xxx.com/live/stream
+    startTime: "2023-09-27T10:28:21Z"
+    streamName: tf_example_stream_name
+
+---
+
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: Watermark
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/watermarkruleattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    height: 0
+    pictureUrl: picture_url
+    watermarkName: watermark_name
+    width: 0
+    xPosition: 0
+    yPosition: 0

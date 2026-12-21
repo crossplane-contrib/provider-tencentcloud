@@ -1,0 +1,25 @@
+apiVersion: wedata.tencentcloud.crossplane.io/v1alpha1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: wedata/v1alpha1/resourcegroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoRenewEnabled: false
+    name: tf_example
+    purchasePeriod: 1
+    resourceRegion: ap-beijing-fsi
+    subnet: subnet-fz7rw5zq
+    type:
+    - integration:
+      - offlineDataSync:
+        - number: 2
+          specification: integrated
+        realTimeDataSync:
+        - number: 1
+          specification: i32c
+      resourceGroupType: Integration
+    vpcId: vpc-ds5rpnxh

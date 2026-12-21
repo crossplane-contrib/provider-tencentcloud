@@ -1,0 +1,19 @@
+apiVersion: tsf.tencentcloud.crossplane.io/v1alpha1
+kind: LaneRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tsf/v1alpha1/lanerule
+  labels:
+    testing.upbound.io/example-name: lane_rule
+  name: lane-rule
+spec:
+  forProvider:
+    enable: false
+    laneId: lane-abw5oo5a
+    remark: terraform-test
+    ruleName: terraform-rule-name
+    ruleTagList:
+    - tagName: xxx
+      tagOperator: EQUAL
+      tagValue: "222"
+    ruleTagRelationship: RELEATION_AND

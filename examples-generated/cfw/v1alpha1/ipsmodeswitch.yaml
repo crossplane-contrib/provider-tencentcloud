@@ -1,0 +1,11 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: IpsModeSwitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/ipsmodeswitch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    mode: 1

@@ -1,0 +1,53 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: OwaspWhiteRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/owaspwhiterule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: example.qcloud.com
+    expireTime: 0
+    ids:
+    - 10000000
+    - 20000000
+    - 30000000
+    - 40000000
+    - 90000000
+    - 110000000
+    - 190000000
+    - 200000000
+    - 210000000
+    - 220000000
+    - 230000000
+    - 240000000
+    - 250000000
+    - 260000000
+    - 270000000
+    - 280000000
+    - 290000000
+    - 300000000
+    - 310000000
+    - 320000000
+    - 330000000
+    - 340000000
+    - 350000000
+    - 360000000
+    - 370000000
+    jobDateTime:
+    - timeTZone: UTC+8
+      timed:
+      - endDateTime: 0
+        startDateTime: 0
+    jobType: TimedJob
+    name: tf-example
+    status: 1
+    strategies:
+    - arg: ""
+      caseNotSensitive: 0
+      compareFunc: ipmatch
+      content: 1.1.1.1
+      field: IP
+    type: 1

@@ -1,0 +1,12 @@
+apiVersion: clb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceSLAConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clb/v1alpha1/instanceslaconfig
+  labels:
+    testing.upbound.io/example-name: instance_sla_config
+  name: instance-sla-config
+spec:
+  forProvider:
+    loadBalancerId: lb-5dnrkgry
+    slaType: SLA

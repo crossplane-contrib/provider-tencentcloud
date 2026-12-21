@@ -1,0 +1,23 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: APISecSensitiveCustomRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/apisecsensitivecustomrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    domain: www.example.com
+    isPan: 1
+    level: "100"
+    matchCond:
+    - and
+    matchKey: key_match
+    matchValue:
+    - admin
+    - cookie
+    position:
+    - headers
+    ruleName: tf-example
+    status: 1

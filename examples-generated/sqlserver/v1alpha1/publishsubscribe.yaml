@@ -71,6 +71,86 @@ spec:
 
 ---
 
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: GeneralCloudInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/publishsubscribe
+  labels:
+    testing.upbound.io/example-name: example_pub
+  name: example-pub
+spec:
+  forProvider:
+    collation: Chinese_PRC_CI_AS
+    cpu: 2
+    dbVersion: 2008R2
+    instanceChargeType: POSTPAID
+    machineType: CLOUD_HSSD
+    memory: 4
+    name: tf-example-pub
+    projectId: 0
+    resourceTags:
+    - tagKey: test
+      tagValue: test
+    securityGroupList:
+    - ${tencentcloud_security_group.security_group.id}
+    span: 6
+    startTime: "00:00"
+    storage: 100
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    timeZone: China Standard Time
+    vpcId: ${tencentcloud_vpc.vpc.id}
+    weekly:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 6
+    - 7
+    zone: ${data.tencentcloud_availability_zones_by_product.zones.zones.4.name}
+
+---
+
+apiVersion: sqlserver.tencentcloud.crossplane.io/v1alpha1
+kind: GeneralCloudInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sqlserver/v1alpha1/publishsubscribe
+  labels:
+    testing.upbound.io/example-name: example_sub
+  name: example-sub
+spec:
+  forProvider:
+    collation: Chinese_PRC_CI_AS
+    cpu: 2
+    dbVersion: 2008R2
+    instanceChargeType: POSTPAID
+    machineType: CLOUD_HSSD
+    memory: 4
+    name: tf-example-sub
+    projectId: 0
+    resourceTags:
+    - tagKey: test
+      tagValue: test
+    securityGroupList:
+    - ${tencentcloud_security_group.security_group.id}
+    span: 6
+    startTime: "00:00"
+    storage: 100
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    timeZone: China Standard Time
+    vpcId: ${tencentcloud_vpc.vpc.id}
+    weekly:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 6
+    - 7
+    zone: ${data.tencentcloud_availability_zones_by_product.zones.zones.4.name}
+
+---
+
 apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
 kind: Subnet
 metadata:

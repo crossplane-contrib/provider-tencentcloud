@@ -15,60 +15,76 @@ import (
 
 type L4RuleV2InitParameters struct {
 
+	// Business of the resource that the layer 4 rule works for. Valid values: bgpip and net.
 	// Business of the resource that the layer 4 rule works for. Valid values: `bgpip` and `net`.
 	Business *string `json:"business,omitempty" tf:"business,omitempty"`
 
 	// Resource id.
+	// Resource id.
 	ResourceID *string `json:"resourceId,omitempty" tf:"resource_id,omitempty"`
 
+	// A list of layer 4 rules. Each element contains the following attributes:
 	// A list of layer 4 rules. Each element contains the following attributes:
 	Rules []RulesInitParameters `json:"rules,omitempty" tf:"rules,omitempty"`
 
 	// Resource vpn.
+	// Resource vpn.
 	VPN *string `json:"vpn,omitempty" tf:"vpn,omitempty"`
 
+	// The virtual port of the layer 4 rule.
 	// The virtual port of the layer 4 rule.
 	VirtualPort *float64 `json:"virtualPort,omitempty" tf:"virtual_port,omitempty"`
 }
 
 type L4RuleV2Observation struct {
 
+	// Business of the resource that the layer 4 rule works for. Valid values: bgpip and net.
 	// Business of the resource that the layer 4 rule works for. Valid values: `bgpip` and `net`.
 	Business *string `json:"business,omitempty" tf:"business,omitempty"`
 
+	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// Resource id.
 	// Resource id.
 	ResourceID *string `json:"resourceId,omitempty" tf:"resource_id,omitempty"`
 
 	// A list of layer 4 rules. Each element contains the following attributes:
+	// A list of layer 4 rules. Each element contains the following attributes:
 	Rules []RulesObservation `json:"rules,omitempty" tf:"rules,omitempty"`
 
 	// Resource vpn.
+	// Resource vpn.
 	VPN *string `json:"vpn,omitempty" tf:"vpn,omitempty"`
 
+	// The virtual port of the layer 4 rule.
 	// The virtual port of the layer 4 rule.
 	VirtualPort *float64 `json:"virtualPort,omitempty" tf:"virtual_port,omitempty"`
 }
 
 type L4RuleV2Parameters struct {
 
+	// Business of the resource that the layer 4 rule works for. Valid values: bgpip and net.
 	// Business of the resource that the layer 4 rule works for. Valid values: `bgpip` and `net`.
 	// +kubebuilder:validation:Optional
 	Business *string `json:"business,omitempty" tf:"business,omitempty"`
 
 	// Resource id.
+	// Resource id.
 	// +kubebuilder:validation:Optional
 	ResourceID *string `json:"resourceId,omitempty" tf:"resource_id,omitempty"`
 
+	// A list of layer 4 rules. Each element contains the following attributes:
 	// A list of layer 4 rules. Each element contains the following attributes:
 	// +kubebuilder:validation:Optional
 	Rules []RulesParameters `json:"rules,omitempty" tf:"rules,omitempty"`
 
 	// Resource vpn.
+	// Resource vpn.
 	// +kubebuilder:validation:Optional
 	VPN *string `json:"vpn,omitempty" tf:"vpn,omitempty"`
 
+	// The virtual port of the layer 4 rule.
 	// The virtual port of the layer 4 rule.
 	// +kubebuilder:validation:Optional
 	VirtualPort *float64 `json:"virtualPort,omitempty" tf:"virtual_port,omitempty"`
@@ -77,35 +93,46 @@ type L4RuleV2Parameters struct {
 type RulesInitParameters struct {
 
 	// session hold switch.
+	// session hold switch.
 	KeepEnable *bool `json:"keepEnable,omitempty" tf:"keep_enable,omitempty"`
 
 	// The keeptime of the layer 4 rule.
+	// The keeptime of the layer 4 rule.
 	Keeptime *float64 `json:"keeptime,omitempty" tf:"keeptime,omitempty"`
 
+	// LB type of the rule, 1 for weight cycling and 2 for IP hash.
 	// LB type of the rule, `1` for weight cycling and `2` for IP hash.
 	LBType *float64 `json:"lbType,omitempty" tf:"lb_type,omitempty"`
 
 	// Protocol of the rule.
+	// Protocol of the rule.
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
+	// Corresponding regional information.
 	// Corresponding regional information.
 	Region *float64 `json:"region,omitempty" tf:"region,omitempty"`
 
 	// Remove the watermark state.
+	// Remove the watermark state.
 	RemoveSwitch *bool `json:"removeSwitch,omitempty" tf:"remove_switch,omitempty"`
 
+	// Name of the rule.
 	// Name of the rule.
 	RuleName *string `json:"ruleName,omitempty" tf:"rule_name,omitempty"`
 
 	// Source list of the rule.
+	// Source list of the rule.
 	SourceList []RulesSourceListInitParameters `json:"sourceList,omitempty" tf:"source_list,omitempty"`
 
 	// The source port of the layer 4 rule.
+	// The source port of the layer 4 rule.
 	SourcePort *float64 `json:"sourcePort,omitempty" tf:"source_port,omitempty"`
 
+	// Source type, 1 for source of host, 2 for source of IP.
 	// Source type, `1` for source of host, `2` for source of IP.
 	SourceType *float64 `json:"sourceType,omitempty" tf:"source_type,omitempty"`
 
+	// The virtual port of the layer 4 rule.
 	// The virtual port of the layer 4 rule.
 	VirtualPort *float64 `json:"virtualPort,omitempty" tf:"virtual_port,omitempty"`
 }
@@ -113,35 +140,46 @@ type RulesInitParameters struct {
 type RulesObservation struct {
 
 	// session hold switch.
+	// session hold switch.
 	KeepEnable *bool `json:"keepEnable,omitempty" tf:"keep_enable,omitempty"`
 
 	// The keeptime of the layer 4 rule.
+	// The keeptime of the layer 4 rule.
 	Keeptime *float64 `json:"keeptime,omitempty" tf:"keeptime,omitempty"`
 
+	// LB type of the rule, 1 for weight cycling and 2 for IP hash.
 	// LB type of the rule, `1` for weight cycling and `2` for IP hash.
 	LBType *float64 `json:"lbType,omitempty" tf:"lb_type,omitempty"`
 
 	// Protocol of the rule.
+	// Protocol of the rule.
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
+	// Corresponding regional information.
 	// Corresponding regional information.
 	Region *float64 `json:"region,omitempty" tf:"region,omitempty"`
 
 	// Remove the watermark state.
+	// Remove the watermark state.
 	RemoveSwitch *bool `json:"removeSwitch,omitempty" tf:"remove_switch,omitempty"`
 
+	// Name of the rule.
 	// Name of the rule.
 	RuleName *string `json:"ruleName,omitempty" tf:"rule_name,omitempty"`
 
 	// Source list of the rule.
+	// Source list of the rule.
 	SourceList []RulesSourceListObservation `json:"sourceList,omitempty" tf:"source_list,omitempty"`
 
 	// The source port of the layer 4 rule.
+	// The source port of the layer 4 rule.
 	SourcePort *float64 `json:"sourcePort,omitempty" tf:"source_port,omitempty"`
 
+	// Source type, 1 for source of host, 2 for source of IP.
 	// Source type, `1` for source of host, `2` for source of IP.
 	SourceType *float64 `json:"sourceType,omitempty" tf:"source_type,omitempty"`
 
+	// The virtual port of the layer 4 rule.
 	// The virtual port of the layer 4 rule.
 	VirtualPort *float64 `json:"virtualPort,omitempty" tf:"virtual_port,omitempty"`
 }
@@ -149,45 +187,56 @@ type RulesObservation struct {
 type RulesParameters struct {
 
 	// session hold switch.
+	// session hold switch.
 	// +kubebuilder:validation:Optional
 	KeepEnable *bool `json:"keepEnable" tf:"keep_enable,omitempty"`
 
 	// The keeptime of the layer 4 rule.
+	// The keeptime of the layer 4 rule.
 	// +kubebuilder:validation:Optional
 	Keeptime *float64 `json:"keeptime" tf:"keeptime,omitempty"`
 
+	// LB type of the rule, 1 for weight cycling and 2 for IP hash.
 	// LB type of the rule, `1` for weight cycling and `2` for IP hash.
 	// +kubebuilder:validation:Optional
 	LBType *float64 `json:"lbType" tf:"lb_type,omitempty"`
 
 	// Protocol of the rule.
+	// Protocol of the rule.
 	// +kubebuilder:validation:Optional
 	Protocol *string `json:"protocol" tf:"protocol,omitempty"`
 
+	// Corresponding regional information.
 	// Corresponding regional information.
 	// +kubebuilder:validation:Optional
 	Region *float64 `json:"region" tf:"region,omitempty"`
 
 	// Remove the watermark state.
+	// Remove the watermark state.
 	// +kubebuilder:validation:Optional
 	RemoveSwitch *bool `json:"removeSwitch" tf:"remove_switch,omitempty"`
 
+	// Name of the rule.
 	// Name of the rule.
 	// +kubebuilder:validation:Optional
 	RuleName *string `json:"ruleName" tf:"rule_name,omitempty"`
 
 	// Source list of the rule.
+	// Source list of the rule.
 	// +kubebuilder:validation:Optional
 	SourceList []RulesSourceListParameters `json:"sourceList" tf:"source_list,omitempty"`
 
 	// The source port of the layer 4 rule.
+	// The source port of the layer 4 rule.
 	// +kubebuilder:validation:Optional
 	SourcePort *float64 `json:"sourcePort" tf:"source_port,omitempty"`
 
+	// Source type, 1 for source of host, 2 for source of IP.
 	// Source type, `1` for source of host, `2` for source of IP.
 	// +kubebuilder:validation:Optional
 	SourceType *float64 `json:"sourceType" tf:"source_type,omitempty"`
 
+	// The virtual port of the layer 4 rule.
 	// The virtual port of the layer 4 rule.
 	// +kubebuilder:validation:Optional
 	VirtualPort *float64 `json:"virtualPort" tf:"virtual_port,omitempty"`
@@ -196,8 +245,10 @@ type RulesParameters struct {
 type RulesSourceListInitParameters struct {
 
 	// Source IP or domain.
+	// Source IP or domain.
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
+	// Weight of the source.
 	// Weight of the source.
 	Weight *float64 `json:"weight,omitempty" tf:"weight,omitempty"`
 }
@@ -205,8 +256,10 @@ type RulesSourceListInitParameters struct {
 type RulesSourceListObservation struct {
 
 	// Source IP or domain.
+	// Source IP or domain.
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 
+	// Weight of the source.
 	// Weight of the source.
 	Weight *float64 `json:"weight,omitempty" tf:"weight,omitempty"`
 }
@@ -214,9 +267,11 @@ type RulesSourceListObservation struct {
 type RulesSourceListParameters struct {
 
 	// Source IP or domain.
+	// Source IP or domain.
 	// +kubebuilder:validation:Optional
 	Source *string `json:"source" tf:"source,omitempty"`
 
+	// Weight of the source.
 	// Weight of the source.
 	// +kubebuilder:validation:Optional
 	Weight *float64 `json:"weight" tf:"weight,omitempty"`
@@ -249,7 +304,7 @@ type L4RuleV2Status struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// L4RuleV2 is the Schema for the L4RuleV2s API. <no value>
+// L4RuleV2 is the Schema for the L4RuleV2s API. Use this resource to create dayu layer 4 rule
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

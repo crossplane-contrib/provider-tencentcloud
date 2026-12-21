@@ -1,0 +1,17 @@
+apiVersion: rum.tencentcloud.crossplane.io/v1alpha1
+kind: TawInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: rum/v1alpha1/tawinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    areaId: "1"
+    chargeType: "1"
+    dataRetentionDays: "30"
+    instanceDesc: desc.
+    instanceName: tf-example
+    tags:
+      createdBy: terraform

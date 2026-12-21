@@ -1,0 +1,12 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: AuthenticateDomainOwnerOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/authenticatedomainowneroperation
+  labels:
+    testing.upbound.io/example-name: dnsCheck
+  name: dnscheck
+spec:
+  forProvider:
+    domainName: your_domain_name
+    verifyType: dnsCheck

@@ -1,0 +1,15 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authType: 0
+    email: demo@tencent.com
+    phone: +86|18991162528
+    realName: Terraform
+    userName: tf-example

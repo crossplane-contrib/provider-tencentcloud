@@ -1,0 +1,14 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: OrgMemberEmail
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/orgmemberemail
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    countryCode: "86"
+    email: example@tencent.com
+    memberUin: 100033118139
+    phone: "18611111111"

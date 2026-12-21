@@ -1,0 +1,14 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PlayDomainCertAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/playdomaincertattachment
+  labels:
+    testing.upbound.io/example-name: play_domain_cert_attachment
+  name: play-domain-cert-attachment
+spec:
+  forProvider:
+    cloudCertId: ${data.tencentcloud_ssl_certificates.foo.certificates.0.id}
+    domainInfo:
+    - domainName: your_domain_name
+      status: 1

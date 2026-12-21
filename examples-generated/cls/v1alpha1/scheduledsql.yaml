@@ -1,0 +1,45 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: ScheduledSQL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/scheduledsql
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    dstResource:
+    - bizType: 1
+      customMetricLabels:
+      - key: cmlKey1
+        value: cmlValue1
+      - key: cmlKey2
+        value: cmlValue2
+      - key: cmlKey3
+        value: cmlValue3
+      customTime: __WindowStartTime__
+      metricLabels:
+      - lable1
+      - lable2
+      - lable3
+      metricNames:
+      - name1
+      - name2
+      - name3
+      region: ap-guangzhou
+      topicId: 3f5cc19d-f601-48b6-9671-9019b7b09bd0
+    enableFlag: 1
+    name: tf-example
+    processDelay: 60
+    processPeriod: 1
+    processStartTime: 1788417300000
+    processTimeWindow: '@m-1m,@m'
+    processType: 1
+    scheduledSqlContent: |-
+      verb:get AND responseStatus.code>=400
+      | select stageTimestamp, responseStatus.code, objectRef.resource, objectRef.name, objectRef.namespace, user.username, "annotations.authorization.k8s.io/decision" as auth_decision
+        order by stageTimestamp desc
+        limit 50
+    srcTopicId: 2360e4a2-2b9e-4640-9829-72bc5052c9dd
+    srcTopicRegion: ap-guangzhou
+    syntaxRule: 1

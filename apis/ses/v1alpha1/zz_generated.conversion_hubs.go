@@ -7,10 +7,25 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *BatchSendEmail) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *BlackListDelete) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Domain) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *EmailAddress) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *Receiver) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SendEmail) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Template) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *VerifyDomain) Hub() {}

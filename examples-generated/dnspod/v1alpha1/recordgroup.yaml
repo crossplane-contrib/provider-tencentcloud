@@ -1,0 +1,12 @@
+apiVersion: dnspod.tencentcloud.crossplane.io/v1alpha1
+kind: RecordGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dnspod/v1alpha1/recordgroup
+  labels:
+    testing.upbound.io/example-name: record_group
+  name: record-group
+spec:
+  forProvider:
+    domain: dnspod.cn
+    groupName: group_demo

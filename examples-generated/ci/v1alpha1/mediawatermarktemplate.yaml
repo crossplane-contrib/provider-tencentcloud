@@ -1,0 +1,26 @@
+apiVersion: ci.tencentcloud.crossplane.io/v1alpha1
+kind: MediaWatermarkTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ci/v1alpha1/mediawatermarktemplate
+  labels:
+    testing.upbound.io/example-name: media_watermark_template
+  name: media-watermark-template
+spec:
+  forProvider:
+    bucket: terraform-ci-1308919341
+    name: watermark_template
+    watermark:
+    - dx: "128"
+      dy: "128"
+      endTime: "100.5"
+      locMode: Absolute
+      pos: TopRight
+      startTime: "0"
+      text:
+      - fontColor: "0xF0F8F0"
+        fontSize: "30"
+        fontType: simfang.ttf
+        text: watermark-content
+        transparency: "30"
+      type: Text

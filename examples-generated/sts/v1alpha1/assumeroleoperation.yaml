@@ -1,0 +1,12 @@
+apiVersion: sts.tencentcloud.crossplane.io/v1alpha1
+kind: AssumeRoleOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: sts/v1alpha1/assumeroleoperation
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    roleArn: qcs::cam::uin/100000000000:roleName/tf-example
+    roleSessionName: tf-example

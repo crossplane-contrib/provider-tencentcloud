@@ -1,0 +1,12 @@
+apiVersion: rum.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceStatusConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: rum/v1alpha1/instancestatusconfig
+  labels:
+    testing.upbound.io/example-name: instance_status_config
+  name: instance-status-config
+spec:
+  forProvider:
+    instanceId: rum-pasZKEI3RLgakj
+    operate: stop

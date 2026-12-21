@@ -1,0 +1,39 @@
+apiVersion: monitor.tencentcloud.crossplane.io/v1alpha1
+kind: TmpMultipleWritesListConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: monitor/v1alpha1/tmpmultiplewriteslistconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: prom-gzg3f1em
+    remoteWrites:
+    - headers:
+      - key: Key
+        value: Value
+      url: http://172.16.0.111:9090/api/v1/prom/write
+      urlRelabelConfig: |-
+        ${trimspace(<<-EOT
+                # 添加 label
+                # - target_label: key
+                #  replacement: value
+                # 丢弃指标
+                #- source_labels: [__name__]
+                #  regex: kubelet_.+;
+                #  action: drop
+              EOT
+            )}
+    - headers:
+      - key: Key
+        value: Value
+      url: http://172.16.0.111:8080/api/v1/prom/write
+      urlRelabelConfig: |-
+        # 添加 label
+        #- target_label: key
+        #  replacement: value
+        # 丢弃指标
+        #- source_labels: [__name__]
+        #  regex: kubelet_.+;
+        #  action: drop

@@ -1,0 +1,12 @@
+apiVersion: bh.tencentcloud.crossplane.io/v1alpha1
+kind: ReconnectionSettingConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bh/v1alpha1/reconnectionsettingconfig
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    enable: true
+    reconnectionMaxCount: 5

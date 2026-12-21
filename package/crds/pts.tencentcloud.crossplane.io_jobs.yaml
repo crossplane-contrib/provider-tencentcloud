@@ -1,0 +1,753 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: jobs.pts.tencentcloud.crossplane.io
+spec:
+  group: pts.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Job
+    listKind: JobList
+    plural: jobs
+    singular: job
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Job is the Schema for the Jobs API. Provides a resource to create
+          a pts job
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: JobSpec defines the desired state of Job
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  debug:
+                    description: |-
+                      Whether to debug.
+                      Whether to debug.
+                    type: boolean
+                  jobOwner:
+                    description: |-
+                      Job owner.
+                      Job owner.
+                    type: string
+                  note:
+                    description: |-
+                      Note.
+                      Note.
+                    type: string
+                  projectId:
+                    description: |-
+                      Project ID.
+                      Project ID.
+                    type: string
+                  scenarioId:
+                    description: |-
+                      Pts scenario id.
+                      Pts scenario id.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  debug:
+                    description: |-
+                      Whether to debug.
+                      Whether to debug.
+                    type: boolean
+                  jobOwner:
+                    description: |-
+                      Job owner.
+                      Job owner.
+                    type: string
+                  note:
+                    description: |-
+                      Note.
+                      Note.
+                    type: string
+                  projectId:
+                    description: |-
+                      Project ID.
+                      Project ID.
+                    type: string
+                  scenarioId:
+                    description: |-
+                      Pts scenario id.
+                      Pts scenario id.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.jobOwner is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.jobOwner)
+                || (has(self.initProvider) && has(self.initProvider.jobOwner))'
+            - message: spec.forProvider.projectId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.projectId)
+                || (has(self.initProvider) && has(self.initProvider.projectId))'
+            - message: spec.forProvider.scenarioId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.scenarioId)
+                || (has(self.initProvider) && has(self.initProvider.scenarioId))'
+          status:
+            description: JobStatus defines the observed state of Job.
+            properties:
+              atProvider:
+                properties:
+                  abortReason:
+                    description: |-
+                      Cause of interruption.
+                      Cause of interruption.
+                    type: number
+                  createdAt:
+                    description: |-
+                      Creation time of the job.
+                      Creation time of the job.
+                    type: string
+                  cronId:
+                    description: |-
+                      Scheduled job ID.
+                      Scheduled job ID.
+                    type: string
+                  datasets:
+                    description: |-
+                      Dataset file for the job.
+                      Dataset file for the job.
+                    items:
+                      properties:
+                        fileId:
+                          description: ID of the resource.
+                          type: string
+                        headLines:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerColumns:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        headerInFile:
+                          type: boolean
+                        lineCount:
+                          type: number
+                        name:
+                          type: string
+                        size:
+                          type: number
+                        split:
+                          type: boolean
+                        tailLines:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: Scene Type.
+                          type: string
+                        updatedAt:
+                          type: string
+                      type: object
+                    type: array
+                  debug:
+                    description: |-
+                      Whether to debug.
+                      Whether to debug.
+                    type: boolean
+                  domainNameConfig:
+                    description: |-
+                      Domain name binding configuration.
+                      Domain name binding configuration.
+                    items:
+                      properties:
+                        dnsConfig:
+                          items:
+                            properties:
+                              nameservers:
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostAliases:
+                          items:
+                            properties:
+                              hostNames:
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              ip:
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  duration:
+                    description: |-
+                      Job duration.
+                      Job duration.
+                    type: number
+                  endTime:
+                    description: |-
+                      End time of the job.
+                      End time of the job.
+                    type: string
+                  errorRate:
+                    description: |-
+                      Percentage of error rate.
+                      Percentage of error rate.
+                    type: number
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  jobId:
+                    description: |-
+                      Job Id.
+                      Job Id.
+                    type: string
+                  jobOwner:
+                    description: |-
+                      Job owner.
+                      Job owner.
+                    type: string
+                  load:
+                    description: |-
+                      Pressure configuration of job.
+                      Pressure configuration of job.
+                    items:
+                      properties:
+                        geoRegionsLoadDistribution:
+                          items:
+                            properties:
+                              percentage:
+                                type: number
+                              region:
+                                type: string
+                              regionId:
+                                description: ID of the resource.
+                                type: number
+                            type: object
+                          type: array
+                        loadSpec:
+                          items:
+                            properties:
+                              concurrency:
+                                items:
+                                  properties:
+                                    gracefulStopSeconds:
+                                      type: number
+                                    iterationCount:
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: Maximum requests per second.
+                                      type: number
+                                    stages:
+                                      items:
+                                        properties:
+                                          durationSeconds:
+                                            type: number
+                                          targetVirtualUsers:
+                                            type: number
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              requestsPerSecond:
+                                description: Average number of requests per second.
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      type: number
+                                    gracefulStopSeconds:
+                                      type: number
+                                    maxRequestsPerSecond:
+                                      description: Maximum requests per second.
+                                      type: number
+                                    resources:
+                                      type: number
+                                    startRequestsPerSecond:
+                                      description: Average number of requests per
+                                        second.
+                                      type: number
+                                    targetRequestsPerSecond:
+                                      description: Average number of requests per
+                                        second.
+                                      type: number
+                                  type: object
+                                type: array
+                              scriptOrigin:
+                                items:
+                                  properties:
+                                    durationSeconds:
+                                      type: number
+                                    machineNumber:
+                                      type: number
+                                    machineSpecification:
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        vpcLoadDistribution:
+                          items:
+                            properties:
+                              region:
+                                type: string
+                              regionId:
+                                description: ID of the resource.
+                                type: number
+                              subnetIds:
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                              vpcId:
+                                description: ID of the resource.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  maxRequestsPerSecond:
+                    description: |-
+                      Maximum requests per second.
+                      Maximum requests per second.
+                    type: number
+                  maxVirtualUserCount:
+                    description: |-
+                      Maximum number of VU for the job.
+                      Maximum number of VU for the job.
+                    type: number
+                  note:
+                    description: |-
+                      Note.
+                      Note.
+                    type: string
+                  plugins:
+                    description: |-
+                      Expansion package file information.
+                      Expansion package file information.
+                    items:
+                      properties:
+                        fileId:
+                          description: ID of the resource.
+                          type: string
+                        name:
+                          type: string
+                        size:
+                          type: number
+                        type:
+                          description: Scene Type.
+                          type: string
+                        updatedAt:
+                          type: string
+                      type: object
+                    type: array
+                  projectId:
+                    description: |-
+                      Project ID.
+                      Project ID.
+                    type: string
+                  protocols:
+                    description: |-
+                      Protocol script information.
+                      Protocol script information.
+                    items:
+                      properties:
+                        fileId:
+                          description: ID of the resource.
+                          type: string
+                        name:
+                          type: string
+                        size:
+                          type: number
+                        type:
+                          description: Scene Type.
+                          type: string
+                        updatedAt:
+                          type: string
+                      type: object
+                    type: array
+                  requestFiles:
+                    description: |-
+                      Request file information.
+                      Request file information.
+                    items:
+                      properties:
+                        fileId:
+                          description: ID of the resource.
+                          type: string
+                        name:
+                          type: string
+                        size:
+                          type: number
+                        type:
+                          description: Scene Type.
+                          type: string
+                        updatedAt:
+                          type: string
+                      type: object
+                    type: array
+                  requestTotal:
+                    description: |-
+                      Total number of requests.
+                      Total number of requests.
+                    type: number
+                  requestsPerSecond:
+                    description: |-
+                      Average number of requests per second.
+                      Average number of requests per second.
+                    type: number
+                  responseTimeAverage:
+                    description: |-
+                      Average response time.
+                      Average response time.
+                    type: number
+                  responseTimeMax:
+                    description: |-
+                      Maximum response time.
+                      Maximum response time.
+                    type: number
+                  responseTimeMin:
+                    description: |-
+                      Minimum response time.
+                      Minimum response time.
+                    type: number
+                  responseTimeP90:
+                    description: |-
+                      90th percentile response time.
+                      90th percentile response time.
+                    type: number
+                  responseTimeP95:
+                    description: |-
+                      95th percentile response time.
+                      95th percentile response time.
+                    type: number
+                  responseTimeP99:
+                    description: |-
+                      99th percentile response time.
+                      99th percentile response time.
+                    type: number
+                  scenarioId:
+                    description: |-
+                      Pts scenario id.
+                      Pts scenario id.
+                    type: string
+                  startTime:
+                    description: |-
+                      Start time of the job.
+                      Start time of the job.
+                    type: string
+                  status:
+                    description: |-
+                      The running status of the task; 0: JobUnknown, 1: JobCreated, 2: JobPending, 3: JobPreparing, 4: JobSelectClustering, 5: JobCreateTasking, 6: JobSyncTasking, 11: JobRunning, 12: JobFinished, 13: JobPrepareException, 14: JobFinishException, 15: JobAborting, 16: JobAborted, 17: JobAbortException, 18: JobDeleted, 19: JobSelectClusterException, 20: JobCreateTaskException, 21: JobSyncTaskException.
+                      The running status of the task; `0`: JobUnknown, `1`: JobCreated, `2`: JobPending, `3`: JobPreparing, `4`: JobSelectClustering, `5`: JobCreateTasking, `6`: JobSyncTasking, `11`: JobRunning, `12`: JobFinished, `13`: JobPrepareException, `14`: JobFinishException, `15`: JobAborting, `16`: JobAborted, `17`: JobAbortException, `18`: JobDeleted, `19`: JobSelectClusterException, `20`: JobCreateTaskException, `21`: JobSyncTaskException.
+                    type: number
+                  testScripts:
+                    description: |-
+                      Test script information.
+                      Test script information.
+                    items:
+                      properties:
+                        encodedContent:
+                          type: string
+                        encodedHttpArchive:
+                          type: string
+                        loadWeight:
+                          type: number
+                        name:
+                          type: string
+                        size:
+                          type: number
+                        type:
+                          description: Scene Type.
+                          type: string
+                        updatedAt:
+                          type: string
+                      type: object
+                    type: array
+                  type:
+                    description: |-
+                      Scene Type.
+                      Scene Type.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

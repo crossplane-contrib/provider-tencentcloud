@@ -1,0 +1,20 @@
+apiVersion: ckafka.tencentcloud.crossplane.io/v1alpha1
+kind: Route
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ckafka/v1alpha1/route
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessType: 0
+    instanceId: ckafka-8j4ra928
+    publicNetwork: 3
+    securityGroupIds:
+    - sg-8ztqghor
+    - sg-rc9644tr
+    - sg-n8zf5ry9
+    subnetId: subnet-hhi88a58
+    vipType: 3
+    vpcId: vpc-i5yyodl9

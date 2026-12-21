@@ -1,0 +1,17 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: JobCopy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/jobcopy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    jobType: 2
+    sourceId: cql-0nob2hx8
+    sourceName: keep_jar
+    targetClusterId: cluster-1kcd524h
+    targetFolderId: folder-7ctl246z
+    targetName: tf_copy_example
+    workSpaceId: space-2idq8wbr

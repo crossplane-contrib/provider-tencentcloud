@@ -1,0 +1,12 @@
+apiVersion: oceanus.tencentcloud.crossplane.io/v1alpha1
+kind: WorkSpace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oceanus/v1alpha1/workspace
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: example description.
+    workSpaceName: tf_example

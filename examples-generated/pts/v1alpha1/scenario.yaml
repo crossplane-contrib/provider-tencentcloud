@@ -1,0 +1,73 @@
+apiVersion: pts.tencentcloud.crossplane.io/v1alpha1
+kind: Scenario
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pts/v1alpha1/scenario
+  labels:
+    testing.upbound.io/example-name: scenario
+  name: scenario
+spec:
+  forProvider:
+    domainNameConfig:
+    - {}
+    load:
+    - geoRegionsLoadDistribution:
+      - percentage: 100
+        region: ap-guangzhou
+        regionId: 1
+      loadSpec:
+      - concurrency:
+        - gracefulStopSeconds: 3
+          iterationCount: 0
+          maxRequestsPerSecond: 0
+          stages:
+          - durationSeconds: 120
+            targetVirtualUsers: 2
+          - durationSeconds: 120
+            targetVirtualUsers: 4
+          - durationSeconds: 120
+            targetVirtualUsers: 5
+          - durationSeconds: 240
+            targetVirtualUsers: 5
+    name: pts-js
+    projectId: project-45vw7v82
+    slaPolicy:
+    - {}
+    testScripts:
+    - encodedContent: |
+        // Send a http get request
+        import http from 'pts/http';
+        import { check, sleep } from 'pts';
+
+        export default function () {
+          // simple get request
+          const resp1 = http.get('http://httpbin.org/get');
+          console.log(resp1.body);
+          // if resp1.body is a json string, resp1.json() transfer json format body to a json object
+          console.log(resp1.json());
+          check('status is 200', () => resp1.statusCode === 200);
+
+          // sleep 1 second
+          sleep(1);
+
+          // get request with headers and parameters
+          const resp2 = http.get('http://httpbin.org/get', {
+            headers: {
+              Connection: 'keep-alive',
+              'User-Agent': 'pts-engine',
+            },
+            query: {
+              name1: 'value1',
+              name2: 'value2',
+            },
+          });
+
+          console.log(resp2.json().args.name1); // 'value1'
+          check('body.args.name1 equals value1', () => resp2.json().args.name1 === 'value1');
+        }
+      loadWeight: 100
+      name: script.js
+      size: 838
+      type: js
+      updatedAt: "2022-11-11T16:18:37+08:00"
+    type: pts-js

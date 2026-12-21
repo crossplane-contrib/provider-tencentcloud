@@ -1,0 +1,10 @@
+apiVersion: cfw.tencentcloud.crossplane.io/v1alpha1
+kind: SyncAsset
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cfw/v1alpha1/syncasset
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider: {}

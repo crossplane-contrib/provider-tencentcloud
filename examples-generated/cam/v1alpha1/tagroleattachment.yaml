@@ -1,0 +1,14 @@
+apiVersion: cam.tencentcloud.crossplane.io/v1alpha1
+kind: TagRoleAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cam/v1alpha1/tagroleattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    roleId: "4611686018441060141"
+    tags:
+    - key: tagKey
+      value: tagValue

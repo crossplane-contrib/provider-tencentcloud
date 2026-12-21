@@ -4,8 +4,8 @@ metadata:
   annotations:
     meta.upbound.io/example-id: tcmq/v1alpha1/subscribe
   labels:
-    testing.upbound.io/example-name: subscribe
-  name: subscribe
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
     endpointSelector:

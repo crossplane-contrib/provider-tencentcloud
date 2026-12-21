@@ -52,3 +52,17 @@ spec:
     period: 1
     renewFlag: NOTIFY_AND_AUTO_RENEW
     zone: ap-guangzhou-3
+
+---
+
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: FirewallTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: firewall_template
+  name: firewall-template
+spec:
+  forProvider:
+    templateName: empty-template

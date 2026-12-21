@@ -1,0 +1,64 @@
+apiVersion: clickhouse.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    chargeType: POSTPAID_BY_HOUR
+    ckDefaultUserPwdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    commonSpec:
+    - count: 3
+      diskSize: 300
+      specName: ${local.common_spec_name_4c16m}
+    dataSpec:
+    - count: 2
+      diskSize: 300
+      specName: ${local.data_spec_name_4c16m}
+    haFlag: true
+    instanceName: tf-example
+    productVersion: 21.8.12.29
+    subnetId: ${tencentcloud_subnet.subnet.id}
+    vpcId: ${tencentcloud_vpc.vpc.id}
+    zone: ${var.availability_zone}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: Subnet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: subnet
+  name: subnet
+spec:
+  forProvider:
+    availabilityZone: ${var.availability_zone}
+    cidrBlock: 10.0.0.0/16
+    isMulticast: false
+    name: cdwch-subnet
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: vpc
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/instance
+  labels:
+    testing.upbound.io/example-name: vpc
+  name: vpc
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: cdwch-vpc

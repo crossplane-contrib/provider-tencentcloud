@@ -1,0 +1,15 @@
+apiVersion: cvm.tencentcloud.crossplane.io/v1alpha1
+kind: RepairTaskControlOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cvm/v1alpha1/repairtaskcontroloperation
+  labels:
+    testing.upbound.io/example-name: demo
+  name: demo
+spec:
+  forProvider:
+    instanceIds:
+    - ins-xxxxxxxx
+    operate: AuthorizeRepair
+    product: CVM
+    taskId: rep-xxxxxxxx

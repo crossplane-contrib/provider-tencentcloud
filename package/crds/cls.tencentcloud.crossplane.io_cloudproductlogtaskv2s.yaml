@@ -1,0 +1,1025 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: cloudproductlogtaskv2s.cls.tencentcloud.crossplane.io
+spec:
+  group: cls.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: CloudProductLogTaskV2
+    listKind: CloudProductLogTaskV2List
+    plural: cloudproductlogtaskv2s
+    singular: cloudproductlogtaskv2
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: CloudProductLogTaskV2 is the Schema for the CloudProductLogTaskV2s
+          API. Provides a resource to create a cls cloud product log task
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CloudProductLogTaskV2Spec defines the desired state of CloudProductLogTaskV2
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  assumerName:
+                    description: |-
+                      Cloud product identification. Supported values: APIS, BH, CDB, CDS, CFS, CLB, CSIP, CWP, DCDB, DNSPod, EMR, HTTPDNS, KHL, llmsgw, MariaDB, MDP, MongoDB, PostgreSQL, TCSS, TDSQL-C, TDStore, TencentDB-Redis, TEO, TokenHub, TSE.
+                      Cloud product identification. Supported values: APIS, BH, CDB, CDS, CFS, CLB, CSIP, CWP, DCDB, DNSPod, EMR, HTTPDNS, KHL, llmsgw, MariaDB, MDP, MongoDB, PostgreSQL, TCSS, TDSQL-C, TDStore, TencentDB-Redis, TEO, TokenHub, TSE.
+                    type: string
+                  cloudProductRegion:
+                    description: |-
+                      Cloud product region. The input format varies by log type:
+                      Cloud product region. The input format varies by log type:
+                      - Short region code (e.g., `gz`, `sh`, `bj`): applies to APIS (all), CDB-AUDIT, TDSQL-C-AUDIT, TDMYSQL-SLOW, DCDB (all), MariaDB (all), PostgreSQL (all), MongoDB-AUDIT, TencentDB-Redis (all), EMR-OPERATION.
+                      - Long region code (e.g., `ap-guangzhou`, `ap-shanghai`): applies to CDS (all), MongoDB-SlowLog, MongoDB-ErrorLog, MongoDB-OperationLog, DNSPod-RESOLVELOG, HTTPDNS-RESOLVELOG, MDP-SSAI, CFS-AUDIT, TEO-INEFERENCE, CSIP, TCSS, TSE, CWP, KHL.
+                      - BH Polaris name: applies to BH (all), values: `overseas-polaris` (Hong Kong and overseas), `fsi-polaris` (finance zone), `general-polaris` (general zone), `intl-sg-prod` (international site).
+                    type: string
+                  clsRegion:
+                    description: |-
+                      CLS target region. Refer to the region list documentation for supported regions.
+                      CLS target region. Refer to the region list documentation for supported regions.
+                    type: string
+                  extend:
+                    description: |-
+                      Log configuration extension information, generally used to store additional log delivery configurations. Example: {"ServiceName":["HDFS","KNOX","YARN","ZOOKEEPER"],"Policy":0}.
+                      Log configuration extension information, generally used to store additional log delivery configurations. Example: `{"ServiceName":["HDFS","KNOX","YARN","ZOOKEEPER"],"Policy":0}`.
+                    type: string
+                  forceDelete:
+                    description: |-
+                      It has been deprecated from version 1.82.102. Please use is_delete_topic or is_delete_logset instead. Indicate whether to forcibly delete the corresponding logset and topic. If set to true, it will be forcibly deleted. Default is false.
+                      Indicate whether to forcibly delete the corresponding logset and topic. If set to true, it will be forcibly deleted. Default is false.
+                    type: boolean
+                  instanceId:
+                    description: |-
+                      Instance ID. Obtain it from the official documentation of the corresponding cloud product.
+                      Instance ID. Obtain it from the official documentation of the corresponding cloud product.
+                    type: string
+                  isDeleteLogset:
+                    description: |-
+                      Whether to delete the associated Logset when deleting the log collection task. This field only takes effect when force_delete is false. If the Logset has other Topics, it will not be deleted. Default is false.
+                      Whether to delete the associated Logset when deleting the log collection task. This field only takes effect when `force_delete` is false. If the Logset has other Topics, it will not be deleted. Default is false.
+                    type: boolean
+                  isDeleteTopic:
+                    description: |-
+                      Whether to delete the associated Topic when deleting the log collection task. This field only takes effect when force_delete is false. Default is false.
+                      Whether to delete the associated Topic when deleting the log collection task. This field only takes effect when `force_delete` is false. Default is false.
+                    type: boolean
+                  logType:
+                    description: |-
+                      Log type, must correspond to the assumer_name value. Mapping:
+                      Log type, must correspond to the `assumer_name` value. Mapping:
+                      - APIS: APIS-ACCESS
+                      - BH: BH-COMMANDLOG, BH-FILELOG
+                      - CDB: CDB-AUDIT
+                      - CDS: CDS-AUDIT, CDS-RISK
+                      - CFS: CFS-AUDIT
+                      - CLB: CMR-SPEND
+                      - CSIP: CSIP
+                      - CWP: CWP
+                      - DCDB: DCDB-AUDIT, DCDB-ERROR, DCDB-SLOW
+                      - DNSPod: DNSPod-RESOLVELOG
+                      - EMR: EMR-OPERATION
+                      - HTTPDNS: HTTPDNS-RESOLVELOG
+                      - MariaDB: MariaDB-AUDIT, MariaDB-ERROR, MariaDB-SLOW
+                      - MDP: MDP-SSAI
+                      - MongoDB: MongoDB-AUDIT, MongoDB-ErrorLog, MongoDB-OperationLog, MongoDB-SlowLog
+                      - PostgreSQL: PostgreSQL-AUDIT, PostgreSQL-ERROR, PostgreSQL-SLOW
+                      - TCSS: TCSS
+                      - TDSQL-C: TDSQL-C-AUDIT
+                      - TDStore: TDMYSQL-SLOW
+                      - TencentDB-Redis: Redis-AUDIT, Redis-ERROR, Redis-SLOW
+                      - TEO: TEO-INEFERENCE
+                      - llmsgw: llmsgw-mcp-security-alarm.
+                    type: string
+                  logsetId:
+                    description: |-
+                      Log set ID. Obtain it via the DescribeLogsets API.
+                      Log set ID. Obtain it via the DescribeLogsets API.
+                    type: string
+                  logsetName:
+                    description: |-
+                      Log set name, required when logset_id is not specified. If the log set does not exist, it will be created automatically.
+                      Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+                      Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  topicConfig:
+                    description: |-
+                      Log topic information. When creating a cloud product log task with topic_name specified, a log topic with these attributes will be created.
+                      Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
+                    items:
+                      properties:
+                        autoSplit:
+                          description: |-
+                            Whether to enable automatic split. Default value: true.
+                            Whether to enable automatic split. Default value: `true`.
+                          type: boolean
+                        billingMode:
+                          description: |-
+                            Billing mode. Valid values: 0 (pay by usage), 1 (pay by original log volume, currently only available for a small number of customers).
+                            Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+                          type: number
+                        customKmsInfo:
+                          description: |-
+                            User-defined KMS key information. If empty, the default key (alias KMS-CLS) is used. Only valid when encryption is 1.
+                            User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+                          items:
+                            properties:
+                              kmsKeyId:
+                                description: |-
+                                  KMS key ID.
+                                  KMS key ID.
+                                type: string
+                              kmsRegion:
+                                description: |-
+                                  KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: ap-guangzhou.
+                                  KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+                                type: string
+                            type: object
+                          type: array
+                        describes:
+                          description: |-
+                            Log topic description.
+                            Log topic description.
+                          type: string
+                        encryption:
+                          description: |-
+                            Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: 0 (no encryption), 1 (kms-cls cloud product key encryption). Default value: 0.
+                            Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+                          type: number
+                        extends:
+                          description: |-
+                            Topic extension information.
+                            Topic extension information.
+                          items:
+                            properties:
+                              anonymousAccess:
+                                description: |-
+                                  Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+                                  Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    conditions:
+                                      description: |-
+                                        Condition list.
+                                        Condition list.
+                                      items:
+                                        properties:
+                                          attributes:
+                                            description: |-
+                                              Condition attribute, currently only VpcID is supported.
+                                              Condition attribute, currently only VpcID is supported.
+                                            type: string
+                                          conditionValue:
+                                            description: |-
+                                              The value of the corresponding conditional attribute.
+                                              The value of the corresponding conditional attribute.
+                                            type: string
+                                          rule:
+                                            description: |-
+                                              Conditional rule, 1: equal, 2: not equal.
+                                              Conditional rule, `1`: equal, `2`: not equal.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    operations:
+                                      description: |-
+                                        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+                                        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        hotPeriod:
+                          description: |-
+                            0: turn off log settling. Non-0: the number of days of standard storage after enabling log settling. hot_period must be greater than or equal to 7 and less than period. Only effective when storage_type is hot. Not supported for metric topics.
+                            `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hot_period` must be greater than or equal to 7 and less than `period`. Only effective when `storage_type` is `hot`. Not supported for metric topics.
+                          type: number
+                        isSourceFrom:
+                          description: |-
+                            Whether to record the public network source IP and the server receiving time.
+                            Whether to record the public network source IP and the server receiving time.
+                          type: boolean
+                        isWebTracking:
+                          description: |-
+                            Free authentication switch. false: closed; true: enabled. Default value: false. When enabled, anonymous access to the log topic will be supported for specified operations.
+                            Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+                          type: boolean
+                        maxSplitPartitions:
+                          description: |-
+                            Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: 50.
+                            Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+                          type: number
+                        partitionCount:
+                          description: |-
+                            Number of log topic partitions. Default: 1, maximum: 10.
+                            Number of log topic partitions. Default: 1, maximum: 10.
+                          type: number
+                        period:
+                          description: |-
+                            Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value 3640 means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value 3640 means permanent retention. Metric topic: 1 to 3600 days, value 3640 means permanent retention.
+                            Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+                          type: number
+                        storageType:
+                          description: |-
+                            Log topic storage type. Valid values: hot (standard storage), cold (infrequent storage). Default value: hot. Not supported for metric topics.
+                            Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+                          type: string
+                        topicId:
+                          description: |-
+                            Log topic ID. Obtain it via the DescribeTopics API.
+                            Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+                          type: string
+                      type: object
+                    type: array
+                  topicId:
+                    description: |-
+                      Log topic ID. Obtain it via the DescribeTopics API.
+                      Log topic ID. Obtain it via the DescribeTopics API.
+                    type: string
+                  topicName:
+                    description: |-
+                      Log topic name, required when topic_id is not specified. If the log topic does not exist, it will be created automatically.
+                      Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  assumerName:
+                    description: |-
+                      Cloud product identification. Supported values: APIS, BH, CDB, CDS, CFS, CLB, CSIP, CWP, DCDB, DNSPod, EMR, HTTPDNS, KHL, llmsgw, MariaDB, MDP, MongoDB, PostgreSQL, TCSS, TDSQL-C, TDStore, TencentDB-Redis, TEO, TokenHub, TSE.
+                      Cloud product identification. Supported values: APIS, BH, CDB, CDS, CFS, CLB, CSIP, CWP, DCDB, DNSPod, EMR, HTTPDNS, KHL, llmsgw, MariaDB, MDP, MongoDB, PostgreSQL, TCSS, TDSQL-C, TDStore, TencentDB-Redis, TEO, TokenHub, TSE.
+                    type: string
+                  cloudProductRegion:
+                    description: |-
+                      Cloud product region. The input format varies by log type:
+                      Cloud product region. The input format varies by log type:
+                      - Short region code (e.g., `gz`, `sh`, `bj`): applies to APIS (all), CDB-AUDIT, TDSQL-C-AUDIT, TDMYSQL-SLOW, DCDB (all), MariaDB (all), PostgreSQL (all), MongoDB-AUDIT, TencentDB-Redis (all), EMR-OPERATION.
+                      - Long region code (e.g., `ap-guangzhou`, `ap-shanghai`): applies to CDS (all), MongoDB-SlowLog, MongoDB-ErrorLog, MongoDB-OperationLog, DNSPod-RESOLVELOG, HTTPDNS-RESOLVELOG, MDP-SSAI, CFS-AUDIT, TEO-INEFERENCE, CSIP, TCSS, TSE, CWP, KHL.
+                      - BH Polaris name: applies to BH (all), values: `overseas-polaris` (Hong Kong and overseas), `fsi-polaris` (finance zone), `general-polaris` (general zone), `intl-sg-prod` (international site).
+                    type: string
+                  clsRegion:
+                    description: |-
+                      CLS target region. Refer to the region list documentation for supported regions.
+                      CLS target region. Refer to the region list documentation for supported regions.
+                    type: string
+                  extend:
+                    description: |-
+                      Log configuration extension information, generally used to store additional log delivery configurations. Example: {"ServiceName":["HDFS","KNOX","YARN","ZOOKEEPER"],"Policy":0}.
+                      Log configuration extension information, generally used to store additional log delivery configurations. Example: `{"ServiceName":["HDFS","KNOX","YARN","ZOOKEEPER"],"Policy":0}`.
+                    type: string
+                  forceDelete:
+                    description: |-
+                      It has been deprecated from version 1.82.102. Please use is_delete_topic or is_delete_logset instead. Indicate whether to forcibly delete the corresponding logset and topic. If set to true, it will be forcibly deleted. Default is false.
+                      Indicate whether to forcibly delete the corresponding logset and topic. If set to true, it will be forcibly deleted. Default is false.
+                    type: boolean
+                  instanceId:
+                    description: |-
+                      Instance ID. Obtain it from the official documentation of the corresponding cloud product.
+                      Instance ID. Obtain it from the official documentation of the corresponding cloud product.
+                    type: string
+                  isDeleteLogset:
+                    description: |-
+                      Whether to delete the associated Logset when deleting the log collection task. This field only takes effect when force_delete is false. If the Logset has other Topics, it will not be deleted. Default is false.
+                      Whether to delete the associated Logset when deleting the log collection task. This field only takes effect when `force_delete` is false. If the Logset has other Topics, it will not be deleted. Default is false.
+                    type: boolean
+                  isDeleteTopic:
+                    description: |-
+                      Whether to delete the associated Topic when deleting the log collection task. This field only takes effect when force_delete is false. Default is false.
+                      Whether to delete the associated Topic when deleting the log collection task. This field only takes effect when `force_delete` is false. Default is false.
+                    type: boolean
+                  logType:
+                    description: |-
+                      Log type, must correspond to the assumer_name value. Mapping:
+                      Log type, must correspond to the `assumer_name` value. Mapping:
+                      - APIS: APIS-ACCESS
+                      - BH: BH-COMMANDLOG, BH-FILELOG
+                      - CDB: CDB-AUDIT
+                      - CDS: CDS-AUDIT, CDS-RISK
+                      - CFS: CFS-AUDIT
+                      - CLB: CMR-SPEND
+                      - CSIP: CSIP
+                      - CWP: CWP
+                      - DCDB: DCDB-AUDIT, DCDB-ERROR, DCDB-SLOW
+                      - DNSPod: DNSPod-RESOLVELOG
+                      - EMR: EMR-OPERATION
+                      - HTTPDNS: HTTPDNS-RESOLVELOG
+                      - MariaDB: MariaDB-AUDIT, MariaDB-ERROR, MariaDB-SLOW
+                      - MDP: MDP-SSAI
+                      - MongoDB: MongoDB-AUDIT, MongoDB-ErrorLog, MongoDB-OperationLog, MongoDB-SlowLog
+                      - PostgreSQL: PostgreSQL-AUDIT, PostgreSQL-ERROR, PostgreSQL-SLOW
+                      - TCSS: TCSS
+                      - TDSQL-C: TDSQL-C-AUDIT
+                      - TDStore: TDMYSQL-SLOW
+                      - TencentDB-Redis: Redis-AUDIT, Redis-ERROR, Redis-SLOW
+                      - TEO: TEO-INEFERENCE
+                      - llmsgw: llmsgw-mcp-security-alarm.
+                    type: string
+                  logsetId:
+                    description: |-
+                      Log set ID. Obtain it via the DescribeLogsets API.
+                      Log set ID. Obtain it via the DescribeLogsets API.
+                    type: string
+                  logsetName:
+                    description: |-
+                      Log set name, required when logset_id is not specified. If the log set does not exist, it will be created automatically.
+                      Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+                      Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  topicConfig:
+                    description: |-
+                      Log topic information. When creating a cloud product log task with topic_name specified, a log topic with these attributes will be created.
+                      Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
+                    items:
+                      properties:
+                        autoSplit:
+                          description: |-
+                            Whether to enable automatic split. Default value: true.
+                            Whether to enable automatic split. Default value: `true`.
+                          type: boolean
+                        billingMode:
+                          description: |-
+                            Billing mode. Valid values: 0 (pay by usage), 1 (pay by original log volume, currently only available for a small number of customers).
+                            Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+                          type: number
+                        customKmsInfo:
+                          description: |-
+                            User-defined KMS key information. If empty, the default key (alias KMS-CLS) is used. Only valid when encryption is 1.
+                            User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+                          items:
+                            properties:
+                              kmsKeyId:
+                                description: |-
+                                  KMS key ID.
+                                  KMS key ID.
+                                type: string
+                              kmsRegion:
+                                description: |-
+                                  KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: ap-guangzhou.
+                                  KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+                                type: string
+                            type: object
+                          type: array
+                        describes:
+                          description: |-
+                            Log topic description.
+                            Log topic description.
+                          type: string
+                        encryption:
+                          description: |-
+                            Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: 0 (no encryption), 1 (kms-cls cloud product key encryption). Default value: 0.
+                            Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+                          type: number
+                        extends:
+                          description: |-
+                            Topic extension information.
+                            Topic extension information.
+                          items:
+                            properties:
+                              anonymousAccess:
+                                description: |-
+                                  Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+                                  Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    conditions:
+                                      description: |-
+                                        Condition list.
+                                        Condition list.
+                                      items:
+                                        properties:
+                                          attributes:
+                                            description: |-
+                                              Condition attribute, currently only VpcID is supported.
+                                              Condition attribute, currently only VpcID is supported.
+                                            type: string
+                                          conditionValue:
+                                            description: |-
+                                              The value of the corresponding conditional attribute.
+                                              The value of the corresponding conditional attribute.
+                                            type: string
+                                          rule:
+                                            description: |-
+                                              Conditional rule, 1: equal, 2: not equal.
+                                              Conditional rule, `1`: equal, `2`: not equal.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    operations:
+                                      description: |-
+                                        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+                                        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        hotPeriod:
+                          description: |-
+                            0: turn off log settling. Non-0: the number of days of standard storage after enabling log settling. hot_period must be greater than or equal to 7 and less than period. Only effective when storage_type is hot. Not supported for metric topics.
+                            `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hot_period` must be greater than or equal to 7 and less than `period`. Only effective when `storage_type` is `hot`. Not supported for metric topics.
+                          type: number
+                        isSourceFrom:
+                          description: |-
+                            Whether to record the public network source IP and the server receiving time.
+                            Whether to record the public network source IP and the server receiving time.
+                          type: boolean
+                        isWebTracking:
+                          description: |-
+                            Free authentication switch. false: closed; true: enabled. Default value: false. When enabled, anonymous access to the log topic will be supported for specified operations.
+                            Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+                          type: boolean
+                        maxSplitPartitions:
+                          description: |-
+                            Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: 50.
+                            Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+                          type: number
+                        partitionCount:
+                          description: |-
+                            Number of log topic partitions. Default: 1, maximum: 10.
+                            Number of log topic partitions. Default: 1, maximum: 10.
+                          type: number
+                        period:
+                          description: |-
+                            Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value 3640 means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value 3640 means permanent retention. Metric topic: 1 to 3600 days, value 3640 means permanent retention.
+                            Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+                          type: number
+                        storageType:
+                          description: |-
+                            Log topic storage type. Valid values: hot (standard storage), cold (infrequent storage). Default value: hot. Not supported for metric topics.
+                            Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+                          type: string
+                        topicId:
+                          description: |-
+                            Log topic ID. Obtain it via the DescribeTopics API.
+                            Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+                          type: string
+                      type: object
+                    type: array
+                  topicId:
+                    description: |-
+                      Log topic ID. Obtain it via the DescribeTopics API.
+                      Log topic ID. Obtain it via the DescribeTopics API.
+                    type: string
+                  topicName:
+                    description: |-
+                      Log topic name, required when topic_id is not specified. If the log topic does not exist, it will be created automatically.
+                      Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.assumerName is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.assumerName)
+                || (has(self.initProvider) && has(self.initProvider.assumerName))'
+            - message: spec.forProvider.cloudProductRegion is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.cloudProductRegion)
+                || (has(self.initProvider) && has(self.initProvider.cloudProductRegion))'
+            - message: spec.forProvider.clsRegion is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.clsRegion)
+                || (has(self.initProvider) && has(self.initProvider.clsRegion))'
+            - message: spec.forProvider.instanceId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.instanceId)
+                || (has(self.initProvider) && has(self.initProvider.instanceId))'
+            - message: spec.forProvider.logType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.logType)
+                || (has(self.initProvider) && has(self.initProvider.logType))'
+          status:
+            description: CloudProductLogTaskV2Status defines the observed state of
+              CloudProductLogTaskV2.
+            properties:
+              atProvider:
+                properties:
+                  assumerName:
+                    description: |-
+                      Cloud product identification. Supported values: APIS, BH, CDB, CDS, CFS, CLB, CSIP, CWP, DCDB, DNSPod, EMR, HTTPDNS, KHL, llmsgw, MariaDB, MDP, MongoDB, PostgreSQL, TCSS, TDSQL-C, TDStore, TencentDB-Redis, TEO, TokenHub, TSE.
+                      Cloud product identification. Supported values: APIS, BH, CDB, CDS, CFS, CLB, CSIP, CWP, DCDB, DNSPod, EMR, HTTPDNS, KHL, llmsgw, MariaDB, MDP, MongoDB, PostgreSQL, TCSS, TDSQL-C, TDStore, TencentDB-Redis, TEO, TokenHub, TSE.
+                    type: string
+                  cloudProductRegion:
+                    description: |-
+                      Cloud product region. The input format varies by log type:
+                      Cloud product region. The input format varies by log type:
+                      - Short region code (e.g., `gz`, `sh`, `bj`): applies to APIS (all), CDB-AUDIT, TDSQL-C-AUDIT, TDMYSQL-SLOW, DCDB (all), MariaDB (all), PostgreSQL (all), MongoDB-AUDIT, TencentDB-Redis (all), EMR-OPERATION.
+                      - Long region code (e.g., `ap-guangzhou`, `ap-shanghai`): applies to CDS (all), MongoDB-SlowLog, MongoDB-ErrorLog, MongoDB-OperationLog, DNSPod-RESOLVELOG, HTTPDNS-RESOLVELOG, MDP-SSAI, CFS-AUDIT, TEO-INEFERENCE, CSIP, TCSS, TSE, CWP, KHL.
+                      - BH Polaris name: applies to BH (all), values: `overseas-polaris` (Hong Kong and overseas), `fsi-polaris` (finance zone), `general-polaris` (general zone), `intl-sg-prod` (international site).
+                    type: string
+                  clsRegion:
+                    description: |-
+                      CLS target region. Refer to the region list documentation for supported regions.
+                      CLS target region. Refer to the region list documentation for supported regions.
+                    type: string
+                  extend:
+                    description: |-
+                      Log configuration extension information, generally used to store additional log delivery configurations. Example: {"ServiceName":["HDFS","KNOX","YARN","ZOOKEEPER"],"Policy":0}.
+                      Log configuration extension information, generally used to store additional log delivery configurations. Example: `{"ServiceName":["HDFS","KNOX","YARN","ZOOKEEPER"],"Policy":0}`.
+                    type: string
+                  forceDelete:
+                    description: |-
+                      It has been deprecated from version 1.82.102. Please use is_delete_topic or is_delete_logset instead. Indicate whether to forcibly delete the corresponding logset and topic. If set to true, it will be forcibly deleted. Default is false.
+                      Indicate whether to forcibly delete the corresponding logset and topic. If set to true, it will be forcibly deleted. Default is false.
+                    type: boolean
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Instance ID. Obtain it from the official documentation of the corresponding cloud product.
+                      Instance ID. Obtain it from the official documentation of the corresponding cloud product.
+                    type: string
+                  isDeleteLogset:
+                    description: |-
+                      Whether to delete the associated Logset when deleting the log collection task. This field only takes effect when force_delete is false. If the Logset has other Topics, it will not be deleted. Default is false.
+                      Whether to delete the associated Logset when deleting the log collection task. This field only takes effect when `force_delete` is false. If the Logset has other Topics, it will not be deleted. Default is false.
+                    type: boolean
+                  isDeleteTopic:
+                    description: |-
+                      Whether to delete the associated Topic when deleting the log collection task. This field only takes effect when force_delete is false. Default is false.
+                      Whether to delete the associated Topic when deleting the log collection task. This field only takes effect when `force_delete` is false. Default is false.
+                    type: boolean
+                  logType:
+                    description: |-
+                      Log type, must correspond to the assumer_name value. Mapping:
+                      Log type, must correspond to the `assumer_name` value. Mapping:
+                      - APIS: APIS-ACCESS
+                      - BH: BH-COMMANDLOG, BH-FILELOG
+                      - CDB: CDB-AUDIT
+                      - CDS: CDS-AUDIT, CDS-RISK
+                      - CFS: CFS-AUDIT
+                      - CLB: CMR-SPEND
+                      - CSIP: CSIP
+                      - CWP: CWP
+                      - DCDB: DCDB-AUDIT, DCDB-ERROR, DCDB-SLOW
+                      - DNSPod: DNSPod-RESOLVELOG
+                      - EMR: EMR-OPERATION
+                      - HTTPDNS: HTTPDNS-RESOLVELOG
+                      - MariaDB: MariaDB-AUDIT, MariaDB-ERROR, MariaDB-SLOW
+                      - MDP: MDP-SSAI
+                      - MongoDB: MongoDB-AUDIT, MongoDB-ErrorLog, MongoDB-OperationLog, MongoDB-SlowLog
+                      - PostgreSQL: PostgreSQL-AUDIT, PostgreSQL-ERROR, PostgreSQL-SLOW
+                      - TCSS: TCSS
+                      - TDSQL-C: TDSQL-C-AUDIT
+                      - TDStore: TDMYSQL-SLOW
+                      - TencentDB-Redis: Redis-AUDIT, Redis-ERROR, Redis-SLOW
+                      - TEO: TEO-INEFERENCE
+                      - llmsgw: llmsgw-mcp-security-alarm.
+                    type: string
+                  logsetId:
+                    description: |-
+                      Log set ID. Obtain it via the DescribeLogsets API.
+                      Log set ID. Obtain it via the DescribeLogsets API.
+                    type: string
+                  logsetName:
+                    description: |-
+                      Log set name, required when logset_id is not specified. If the log set does not exist, it will be created automatically.
+                      Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+                      Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  topicConfig:
+                    description: |-
+                      Log topic information. When creating a cloud product log task with topic_name specified, a log topic with these attributes will be created.
+                      Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
+                    items:
+                      properties:
+                        autoSplit:
+                          description: |-
+                            Whether to enable automatic split. Default value: true.
+                            Whether to enable automatic split. Default value: `true`.
+                          type: boolean
+                        billingMode:
+                          description: |-
+                            Billing mode. Valid values: 0 (pay by usage), 1 (pay by original log volume, currently only available for a small number of customers).
+                            Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+                          type: number
+                        customKmsInfo:
+                          description: |-
+                            User-defined KMS key information. If empty, the default key (alias KMS-CLS) is used. Only valid when encryption is 1.
+                            User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+                          items:
+                            properties:
+                              kmsKeyId:
+                                description: |-
+                                  KMS key ID.
+                                  KMS key ID.
+                                type: string
+                              kmsRegion:
+                                description: |-
+                                  KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: ap-guangzhou.
+                                  KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+                                type: string
+                            type: object
+                          type: array
+                        describes:
+                          description: |-
+                            Log topic description.
+                            Log topic description.
+                          type: string
+                        encryption:
+                          description: |-
+                            Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: 0 (no encryption), 1 (kms-cls cloud product key encryption). Default value: 0.
+                            Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+                          type: number
+                        extends:
+                          description: |-
+                            Topic extension information.
+                            Topic extension information.
+                          items:
+                            properties:
+                              anonymousAccess:
+                                description: |-
+                                  Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+                                  Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+                                items:
+                                  properties:
+                                    conditions:
+                                      description: |-
+                                        Condition list.
+                                        Condition list.
+                                      items:
+                                        properties:
+                                          attributes:
+                                            description: |-
+                                              Condition attribute, currently only VpcID is supported.
+                                              Condition attribute, currently only VpcID is supported.
+                                            type: string
+                                          conditionValue:
+                                            description: |-
+                                              The value of the corresponding conditional attribute.
+                                              The value of the corresponding conditional attribute.
+                                            type: string
+                                          rule:
+                                            description: |-
+                                              Conditional rule, 1: equal, 2: not equal.
+                                              Conditional rule, `1`: equal, `2`: not equal.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    operations:
+                                      description: |-
+                                        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+                                        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+                                      items:
+                                        type: string
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        hotPeriod:
+                          description: |-
+                            0: turn off log settling. Non-0: the number of days of standard storage after enabling log settling. hot_period must be greater than or equal to 7 and less than period. Only effective when storage_type is hot. Not supported for metric topics.
+                            `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hot_period` must be greater than or equal to 7 and less than `period`. Only effective when `storage_type` is `hot`. Not supported for metric topics.
+                          type: number
+                        isSourceFrom:
+                          description: |-
+                            Whether to record the public network source IP and the server receiving time.
+                            Whether to record the public network source IP and the server receiving time.
+                          type: boolean
+                        isWebTracking:
+                          description: |-
+                            Free authentication switch. false: closed; true: enabled. Default value: false. When enabled, anonymous access to the log topic will be supported for specified operations.
+                            Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+                          type: boolean
+                        maxSplitPartitions:
+                          description: |-
+                            Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: 50.
+                            Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+                          type: number
+                        partitionCount:
+                          description: |-
+                            Number of log topic partitions. Default: 1, maximum: 10.
+                            Number of log topic partitions. Default: 1, maximum: 10.
+                          type: number
+                        period:
+                          description: |-
+                            Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value 3640 means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value 3640 means permanent retention. Metric topic: 1 to 3600 days, value 3640 means permanent retention.
+                            Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+                          type: number
+                        storageType:
+                          description: |-
+                            Log topic storage type. Valid values: hot (standard storage), cold (infrequent storage). Default value: hot. Not supported for metric topics.
+                            Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+                          type: string
+                        topicId:
+                          description: |-
+                            Log topic ID. Obtain it via the DescribeTopics API.
+                            Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+                          type: string
+                      type: object
+                    type: array
+                  topicId:
+                    description: |-
+                      Log topic ID. Obtain it via the DescribeTopics API.
+                      Log topic ID. Obtain it via the DescribeTopics API.
+                    type: string
+                  topicName:
+                    description: |-
+                      Log topic name, required when topic_id is not specified. If the log topic does not exist, it will be created automatically.
+                      Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

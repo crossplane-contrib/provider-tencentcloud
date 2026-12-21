@@ -1,0 +1,15 @@
+apiVersion: redis.tencentcloud.crossplane.io/v1alpha1
+kind: AuditLog
+metadata:
+  annotations:
+    meta.upbound.io/example-id: redis/v1alpha1/auditlog
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    degradeStrategy: 500
+    highLogExpireDay: 7
+    instanceId: crs-6eqwe3lt
+    logExpireDay: 7
+    logSubType: all

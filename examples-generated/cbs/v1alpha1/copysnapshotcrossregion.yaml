@@ -1,0 +1,13 @@
+apiVersion: cbs.tencentcloud.crossplane.io/v1alpha1
+kind: CopySnapshotCrossRegion
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cbs/v1alpha1/copysnapshotcrossregion
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    destinationRegion: ap-beijing
+    snapshotId: snap-07ttd84z
+    snapshotName: tf-example-copy-snapshot

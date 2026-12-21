@@ -1,0 +1,19 @@
+apiVersion: antiddos.tencentcloud.crossplane.io/v1alpha1
+kind: PortACLConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: antiddos/v1alpha1/portaclconfig
+  labels:
+    testing.upbound.io/example-name: port_acl_config
+  name: port-acl-config
+spec:
+  forProvider:
+    aclConfig:
+    - action: drop
+      dPortEnd: 23
+      dPortStart: 22
+      forwardProtocol: all
+      priority: 2
+      sPortEnd: 23
+      sPortStart: 22
+    instanceId: bgp-xxxxxx

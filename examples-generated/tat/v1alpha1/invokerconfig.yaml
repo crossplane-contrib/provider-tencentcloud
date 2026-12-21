@@ -1,0 +1,12 @@
+apiVersion: tat.tencentcloud.crossplane.io/v1alpha1
+kind: InvokerConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tat/v1alpha1/invokerconfig
+  labels:
+    testing.upbound.io/example-name: invoker_config
+  name: invoker-config
+spec:
+  forProvider:
+    invokerId: ivk-cas4upyf
+    invokerStatus: "on"

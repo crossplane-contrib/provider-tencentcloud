@@ -8,3 +8,9 @@ package v1alpha1
 
 // Hub marks this type as a conversion hub.
 func (tr *Dcx) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Project) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Tag) Hub() {}

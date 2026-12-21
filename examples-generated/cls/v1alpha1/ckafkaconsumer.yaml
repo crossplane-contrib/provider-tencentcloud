@@ -1,0 +1,31 @@
+apiVersion: cls.tencentcloud.crossplane.io/v1alpha1
+kind: CkafkaConsumer
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cls/v1alpha1/ckafkaconsumer
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ckafka:
+    - instanceId: ckafka-qzoeaqx8
+      instanceName: ckafka-instance
+      topicId: topic-c6tm4kpm
+      topicName: name
+      vip: 172.16.112.23
+      vport: "9092"
+    compression: 0
+    content:
+    - enableTag: true
+      jsonType: 1
+      metaFields:
+      - __FILENAME__
+      - __HOSTNAME__
+      - __PKGID__
+      - __SOURCE__
+      - __TIMESTAMP__
+      tagJsonNotTiled: true
+      timestampAccuracy: 2
+    needContent: true
+    topicId: 7e34a3a7-635e-4da8-9005-88106c1fde69

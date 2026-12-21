@@ -1,0 +1,16 @@
+apiVersion: mariadb.tencentcloud.crossplane.io/v1alpha1
+kind: InstanceConfig
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mariadb/v1alpha1/instanceconfig
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    extranetAccess: 0
+    instanceId: tdsql-9vqvls95
+    rsAccessStrategy: 1
+    subnet_id: subnet-3ku415by
+    vip: 127.0.0.1
+    vpc_id: vpc-ii1jfbhl

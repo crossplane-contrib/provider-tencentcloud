@@ -1,0 +1,17 @@
+apiVersion: bi.tencentcloud.crossplane.io/v1alpha1
+kind: UserRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: bi/v1alpha1/userrole
+  labels:
+    testing.upbound.io/example-name: user_role
+  name: user-role
+spec:
+  forProvider:
+    areaCode: "+83"
+    email: 1055000000@qq.com
+    phoneNumber: "13470010000"
+    roleIdList:
+    - 10629359
+    userId: "100032767426"
+    userName: keep-iac-test

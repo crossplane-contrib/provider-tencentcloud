@@ -1,0 +1,133 @@
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: ACL
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    acTemplateIdSet: []
+    accountSet:
+    - ${tencentcloud_dasb_device_account.example.id}
+    allowAccessCredential: true
+    allowAnyAccount: false
+    allowClipFileDown: true
+    allowClipFileUp: true
+    allowClipTextDown: true
+    allowClipTextUp: true
+    allowDiskFileDown: true
+    allowDiskFileUp: true
+    allowDiskRedirect: true
+    allowFileDel: true
+    allowFileDown: true
+    allowFileUp: true
+    allowShellFileDown: true
+    allowShellFileUp: true
+    cmdTemplateIdSet:
+    - ${tencentcloud_dasb_cmd_template.example.id}
+    deviceGroupIdSet:
+    - ${tencentcloud_dasb_device_group.example.id}
+    deviceIdSet:
+    - ${tencentcloud_dasb_device.example.id}
+    maxFileDownSize: 0
+    maxFileUpSize: 0
+    name: tf_example
+    userGroupIdSet:
+    - ${tencentcloud_dasb_user_group.example.id}
+    userIdSet:
+    - ${tencentcloud_dasb_user.example.id}
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: CmdTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cmdList: rm -rf*
+    name: tf_example
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: Device
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    ip: 192.168.0.1
+    name: tf_example
+    osName: Linux
+    port: 80
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: DeviceAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    account: root
+    deviceId: ${tencentcloud_dasb_device.example.id}
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: DeviceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf_example
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authType: 0
+    email: demo@tencent.com
+    phone: +86|18345678782
+    realName: terraform
+    userName: tf_example
+
+---
+
+apiVersion: dasb.tencentcloud.crossplane.io/v1alpha1
+kind: UserGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dasb/v1alpha1/acl
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: tf_example

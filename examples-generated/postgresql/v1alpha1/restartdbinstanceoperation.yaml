@@ -1,0 +1,11 @@
+apiVersion: postgresql.tencentcloud.crossplane.io/v1alpha1
+kind: RestartDBInstanceOperation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgresql/v1alpha1/restartdbinstanceoperation
+  labels:
+    testing.upbound.io/example-name: restart_db_instance_operation
+  name: restart-db-instance-operation
+spec:
+  forProvider:
+    dbInstanceId: ${local.pgsql_id}

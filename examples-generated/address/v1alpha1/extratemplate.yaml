@@ -1,0 +1,21 @@
+apiVersion: address.tencentcloud.crossplane.io/v1alpha1
+kind: ExtraTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: address/v1alpha1/extratemplate
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    addressesExtra:
+    - address: 10.0.0.1
+      description: create by terraform
+    - address: 10.0.1.0/24
+      description: delete by terraform
+    - address: 10.0.0.1-10.0.0.100
+      description: modify by terraform
+    name: demo
+    tags:
+      createBy: terraform
+      deleteBy: terraform

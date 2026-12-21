@@ -1,0 +1,12 @@
+apiVersion: vcube.tencentcloud.crossplane.io/v1alpha1
+kind: ApplicationAndVideo
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vcube/v1alpha1/applicationandvideo
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    appName: tf-example
+    bundleId: com.example.appName

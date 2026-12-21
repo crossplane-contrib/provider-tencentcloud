@@ -1,0 +1,800 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: generalcloudinstances.sqlserver.tencentcloud.crossplane.io
+spec:
+  group: sqlserver.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: GeneralCloudInstance
+    listKind: GeneralCloudInstanceList
+    plural: generalcloudinstances
+    singular: generalcloudinstance
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: GeneralCloudInstance is the Schema for the GeneralCloudInstances
+          API. Provides a resource to create a sqlserver general_cloud_instance
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: GeneralCloudInstanceSpec defines the desired state of GeneralCloudInstance
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  autoRenewFlag:
+                    description: |-
+                      Automatic renewal flag: 0-normal renewal 1-automatic renewal, the default is 1 automatic renewal. Valid only when purchasing a prepaid instance. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                      Automatic renewal flag: 0-normal renewal 1-automatic renewal, the default is 1 automatic renewal. Valid only when purchasing a prepaid instance. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                    type: number
+                  collation:
+                    description: |-
+                      System character set collation, default: Chinese_PRC_CI_AS.
+                      System character set collation, default: Chinese_PRC_CI_AS.
+                    type: string
+                  cpu:
+                    description: |-
+                      Cpu, unit: CORE.
+                      Cpu, unit: CORE.
+                    type: number
+                  dbVersion:
+                    description: |-
+                      sqlserver version, currently all supported versions are: 2008R2 (SQL Server 2008 R2 Enterprise), 2012SP3 (SQL Server 2012 Enterprise), 201202 (SQL Server 2012 Standard), 2014SP2 (SQL Server 2014 Enterprise), 201402 (SQL Server 2014 Standard), 2016SP1 (SQL Server 2016 Enterprise), 201602 (SQL Server 2016 Standard), 2017 (SQL Server 2017 Enterprise), 201702 (SQL Server 2017 Standard), 2019 (SQL Server 2019 Enterprise), 201902 (SQL Server 2019 Standard). Each region supports different versions for sale, and the version information that can be sold in each region can be pulled through the DescribeProductConfig interface. If left blank, the default version is 2008R2.
+                      sqlserver version, currently all supported versions are: 2008R2 (SQL Server 2008 R2 Enterprise), 2012SP3 (SQL Server 2012 Enterprise), 201202 (SQL Server 2012 Standard), 2014SP2 (SQL Server 2014 Enterprise), 201402 (SQL Server 2014 Standard), 2016SP1 (SQL Server 2016 Enterprise), 201602 (SQL Server 2016 Standard), 2017 (SQL Server 2017 Enterprise), 201702 (SQL Server 2017 Standard), 2019 (SQL Server 2019 Enterprise), 201902 (SQL Server 2019 Standard). Each region supports different versions for sale, and the version information that can be sold in each region can be pulled through the DescribeProductConfig interface. If left blank, the default version is 2008R2.
+                    type: string
+                  diskEncryptFlag:
+                    description: |-
+                      Disk encryption identification, 0-not encrypted, 1-encrypted.
+                      Disk encryption identification, 0-not encrypted, 1-encrypted.
+                    type: number
+                  drZones:
+                    description: |-
+                      The standby node availability area is empty by default. When MultiNodes = true, the primary node and standby node availability areas cannot all be the same. The minimum number of standby availability areas set is 2, and the maximum number is no more than 5.
+                      The standby node availability area is empty by default. When MultiNodes = true, the primary node and standby node availability areas cannot all be the same. The minimum number of standby availability areas set is 2, and the maximum number is no more than 5.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  haType:
+                    description: |-
+                      It has been deprecated from version 1.81.2. Upgrade the high-availability architecture of sqlserver, upgrade from mirror disaster recovery to always on cluster disaster recovery, only support 2017 and above and support always on high-availability instances, do not support downgrading to mirror disaster recovery, CLUSTER-upgrade to always on capacity Disaster, if not filled, the high-availability architecture will not be modified.
+                      Upgrade the high-availability architecture of sqlserver, upgrade from mirror disaster recovery to always on cluster disaster recovery, only support 2017 and above and support always on high-availability instances, do not support downgrading to mirror disaster recovery, CLUSTER-upgrade to always on capacity Disaster, if not filled, the high-availability architecture will not be modified.
+                    type: string
+                  instanceChargeType:
+                    description: |-
+                      Payment mode, the value supports PREPAID (prepaid), POSTPAID (postpaid).
+                      Payment mode, the value supports PREPAID (prepaid), POSTPAID (postpaid).
+                    type: string
+                  machineType:
+                    description: |-
+                      The host disk type of the purchased instance, CLOUD_HSSD-enhanced SSD cloud disk for virtual machines, CLOUD_TSSD-extremely fast SSD cloud disk for virtual machines, CLOUD_BSSD-universal SSD cloud disk for virtual machines.
+                      The host disk type of the purchased instance, CLOUD_HSSD-enhanced SSD cloud disk for virtual machines, CLOUD_TSSD-extremely fast SSD cloud disk for virtual machines, CLOUD_BSSD-universal SSD cloud disk for virtual machines.
+                    type: string
+                  memory:
+                    description: |-
+                      Memory, unit: GB.
+                      Memory, unit: GB.
+                    type: number
+                  multiNodes:
+                    description: |-
+                      Whether it is a multi-node architecture instance, the default value is false. When MultiNodes = true, the parameter MultiZones must be true.
+                      Whether it is a multi-node architecture instance, the default value is false. When MultiNodes = true, the parameter MultiZones must be true.
+                    type: boolean
+                  multiZones:
+                    description: |-
+                      Whether to deploy across availability zones, the default value is false.
+                      Whether to deploy across availability zones, the default value is false.
+                    type: boolean
+                  name:
+                    description: |-
+                      Name of the SQL Server instance.
+                      Name of the SQL Server instance.
+                    type: string
+                  period:
+                    description: |-
+                      Purchase instance period, the default value is 1, which means one month. The value cannot exceed 48. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                      Purchase instance period, the default value is 1, which means one month. The value cannot exceed 48. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                    type: number
+                  projectId:
+                    description: |-
+                      project ID.
+                      project ID.
+                    type: number
+                  resourceTags:
+                    description: |-
+                      A collection of tags bound to the new instance.
+                      A collection of tags bound to the new instance.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            tag key.
+                            tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            tag value.
+                            tag value.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroupList:
+                    description: |-
+                      Security group list, fill in the security group ID in the form of sg-xxx.
+                      Security group list, fill in the security group ID in the form of sg-xxx.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  span:
+                    description: |-
+                      Maintainable time window configuration, duration, unit: hour.
+                      Maintainable time window configuration, duration, unit: hour.
+                    type: number
+                  startTime:
+                    description: |-
+                      Maintainable time window configuration, daily maintainable start time.
+                      Maintainable time window configuration, daily maintainable start time.
+                    type: string
+                  storage:
+                    description: |-
+                      instance disk storage, unit: GB.
+                      instance disk storage, unit: GB.
+                    type: number
+                  subnetId:
+                    description: |-
+                      VPC subnet ID, in the form of subnet-bdoe83fa; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                      VPC subnet ID, in the form of subnet-bdoe83fa; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                    type: string
+                  timeZone:
+                    description: |-
+                      System time zone, default: China Standard Time.
+                      System time zone, default: China Standard Time.
+                    type: string
+                  vpcId:
+                    description: |-
+                      VPC network ID, in the form of vpc-dsp338hz; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                      VPC network ID, in the form of vpc-dsp338hz; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                    type: string
+                  weekly:
+                    description: |-
+                      Maintainable time window configuration, in weeks, indicates the days of the week that allow maintenance, 1-7 represent Monday to weekend respectively.
+                      Maintainable time window configuration, in weeks, indicates the days of the week that allow maintenance, 1-7 represent Monday to weekend respectively.
+                    items:
+                      type: number
+                    type: array
+                    x-kubernetes-list-type: set
+                  zone:
+                    description: |-
+                      Instance AZ, such as ap-guangzhou-1 (Guangzhou Zone 1). Purchasable AZs for an instance can be obtained through the DescribeZones API.
+                      Instance AZ, such as ap-guangzhou-1 (Guangzhou Zone 1). Purchasable AZs for an instance can be obtained through the DescribeZones API.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  autoRenewFlag:
+                    description: |-
+                      Automatic renewal flag: 0-normal renewal 1-automatic renewal, the default is 1 automatic renewal. Valid only when purchasing a prepaid instance. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                      Automatic renewal flag: 0-normal renewal 1-automatic renewal, the default is 1 automatic renewal. Valid only when purchasing a prepaid instance. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                    type: number
+                  collation:
+                    description: |-
+                      System character set collation, default: Chinese_PRC_CI_AS.
+                      System character set collation, default: Chinese_PRC_CI_AS.
+                    type: string
+                  cpu:
+                    description: |-
+                      Cpu, unit: CORE.
+                      Cpu, unit: CORE.
+                    type: number
+                  dbVersion:
+                    description: |-
+                      sqlserver version, currently all supported versions are: 2008R2 (SQL Server 2008 R2 Enterprise), 2012SP3 (SQL Server 2012 Enterprise), 201202 (SQL Server 2012 Standard), 2014SP2 (SQL Server 2014 Enterprise), 201402 (SQL Server 2014 Standard), 2016SP1 (SQL Server 2016 Enterprise), 201602 (SQL Server 2016 Standard), 2017 (SQL Server 2017 Enterprise), 201702 (SQL Server 2017 Standard), 2019 (SQL Server 2019 Enterprise), 201902 (SQL Server 2019 Standard). Each region supports different versions for sale, and the version information that can be sold in each region can be pulled through the DescribeProductConfig interface. If left blank, the default version is 2008R2.
+                      sqlserver version, currently all supported versions are: 2008R2 (SQL Server 2008 R2 Enterprise), 2012SP3 (SQL Server 2012 Enterprise), 201202 (SQL Server 2012 Standard), 2014SP2 (SQL Server 2014 Enterprise), 201402 (SQL Server 2014 Standard), 2016SP1 (SQL Server 2016 Enterprise), 201602 (SQL Server 2016 Standard), 2017 (SQL Server 2017 Enterprise), 201702 (SQL Server 2017 Standard), 2019 (SQL Server 2019 Enterprise), 201902 (SQL Server 2019 Standard). Each region supports different versions for sale, and the version information that can be sold in each region can be pulled through the DescribeProductConfig interface. If left blank, the default version is 2008R2.
+                    type: string
+                  diskEncryptFlag:
+                    description: |-
+                      Disk encryption identification, 0-not encrypted, 1-encrypted.
+                      Disk encryption identification, 0-not encrypted, 1-encrypted.
+                    type: number
+                  drZones:
+                    description: |-
+                      The standby node availability area is empty by default. When MultiNodes = true, the primary node and standby node availability areas cannot all be the same. The minimum number of standby availability areas set is 2, and the maximum number is no more than 5.
+                      The standby node availability area is empty by default. When MultiNodes = true, the primary node and standby node availability areas cannot all be the same. The minimum number of standby availability areas set is 2, and the maximum number is no more than 5.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  haType:
+                    description: |-
+                      It has been deprecated from version 1.81.2. Upgrade the high-availability architecture of sqlserver, upgrade from mirror disaster recovery to always on cluster disaster recovery, only support 2017 and above and support always on high-availability instances, do not support downgrading to mirror disaster recovery, CLUSTER-upgrade to always on capacity Disaster, if not filled, the high-availability architecture will not be modified.
+                      Upgrade the high-availability architecture of sqlserver, upgrade from mirror disaster recovery to always on cluster disaster recovery, only support 2017 and above and support always on high-availability instances, do not support downgrading to mirror disaster recovery, CLUSTER-upgrade to always on capacity Disaster, if not filled, the high-availability architecture will not be modified.
+                    type: string
+                  instanceChargeType:
+                    description: |-
+                      Payment mode, the value supports PREPAID (prepaid), POSTPAID (postpaid).
+                      Payment mode, the value supports PREPAID (prepaid), POSTPAID (postpaid).
+                    type: string
+                  machineType:
+                    description: |-
+                      The host disk type of the purchased instance, CLOUD_HSSD-enhanced SSD cloud disk for virtual machines, CLOUD_TSSD-extremely fast SSD cloud disk for virtual machines, CLOUD_BSSD-universal SSD cloud disk for virtual machines.
+                      The host disk type of the purchased instance, CLOUD_HSSD-enhanced SSD cloud disk for virtual machines, CLOUD_TSSD-extremely fast SSD cloud disk for virtual machines, CLOUD_BSSD-universal SSD cloud disk for virtual machines.
+                    type: string
+                  memory:
+                    description: |-
+                      Memory, unit: GB.
+                      Memory, unit: GB.
+                    type: number
+                  multiNodes:
+                    description: |-
+                      Whether it is a multi-node architecture instance, the default value is false. When MultiNodes = true, the parameter MultiZones must be true.
+                      Whether it is a multi-node architecture instance, the default value is false. When MultiNodes = true, the parameter MultiZones must be true.
+                    type: boolean
+                  multiZones:
+                    description: |-
+                      Whether to deploy across availability zones, the default value is false.
+                      Whether to deploy across availability zones, the default value is false.
+                    type: boolean
+                  name:
+                    description: |-
+                      Name of the SQL Server instance.
+                      Name of the SQL Server instance.
+                    type: string
+                  period:
+                    description: |-
+                      Purchase instance period, the default value is 1, which means one month. The value cannot exceed 48. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                      Purchase instance period, the default value is 1, which means one month. The value cannot exceed 48. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                    type: number
+                  projectId:
+                    description: |-
+                      project ID.
+                      project ID.
+                    type: number
+                  resourceTags:
+                    description: |-
+                      A collection of tags bound to the new instance.
+                      A collection of tags bound to the new instance.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            tag key.
+                            tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            tag value.
+                            tag value.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroupList:
+                    description: |-
+                      Security group list, fill in the security group ID in the form of sg-xxx.
+                      Security group list, fill in the security group ID in the form of sg-xxx.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  span:
+                    description: |-
+                      Maintainable time window configuration, duration, unit: hour.
+                      Maintainable time window configuration, duration, unit: hour.
+                    type: number
+                  startTime:
+                    description: |-
+                      Maintainable time window configuration, daily maintainable start time.
+                      Maintainable time window configuration, daily maintainable start time.
+                    type: string
+                  storage:
+                    description: |-
+                      instance disk storage, unit: GB.
+                      instance disk storage, unit: GB.
+                    type: number
+                  subnetId:
+                    description: |-
+                      VPC subnet ID, in the form of subnet-bdoe83fa; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                      VPC subnet ID, in the form of subnet-bdoe83fa; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                    type: string
+                  timeZone:
+                    description: |-
+                      System time zone, default: China Standard Time.
+                      System time zone, default: China Standard Time.
+                    type: string
+                  vpcId:
+                    description: |-
+                      VPC network ID, in the form of vpc-dsp338hz; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                      VPC network ID, in the form of vpc-dsp338hz; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                    type: string
+                  weekly:
+                    description: |-
+                      Maintainable time window configuration, in weeks, indicates the days of the week that allow maintenance, 1-7 represent Monday to weekend respectively.
+                      Maintainable time window configuration, in weeks, indicates the days of the week that allow maintenance, 1-7 represent Monday to weekend respectively.
+                    items:
+                      type: number
+                    type: array
+                    x-kubernetes-list-type: set
+                  zone:
+                    description: |-
+                      Instance AZ, such as ap-guangzhou-1 (Guangzhou Zone 1). Purchasable AZs for an instance can be obtained through the DescribeZones API.
+                      Instance AZ, such as ap-guangzhou-1 (Guangzhou Zone 1). Purchasable AZs for an instance can be obtained through the DescribeZones API.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.cpu is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.cpu)
+                || (has(self.initProvider) && has(self.initProvider.cpu))'
+            - message: spec.forProvider.machineType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.machineType)
+                || (has(self.initProvider) && has(self.initProvider.machineType))'
+            - message: spec.forProvider.memory is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.memory)
+                || (has(self.initProvider) && has(self.initProvider.memory))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.storage is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.storage)
+                || (has(self.initProvider) && has(self.initProvider.storage))'
+            - message: spec.forProvider.zone is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.zone)
+                || (has(self.initProvider) && has(self.initProvider.zone))'
+          status:
+            description: GeneralCloudInstanceStatus defines the observed state of
+              GeneralCloudInstance.
+            properties:
+              atProvider:
+                properties:
+                  autoRenewFlag:
+                    description: |-
+                      Automatic renewal flag: 0-normal renewal 1-automatic renewal, the default is 1 automatic renewal. Valid only when purchasing a prepaid instance. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                      Automatic renewal flag: 0-normal renewal 1-automatic renewal, the default is 1 automatic renewal. Valid only when purchasing a prepaid instance. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                    type: number
+                  collation:
+                    description: |-
+                      System character set collation, default: Chinese_PRC_CI_AS.
+                      System character set collation, default: Chinese_PRC_CI_AS.
+                    type: string
+                  cpu:
+                    description: |-
+                      Cpu, unit: CORE.
+                      Cpu, unit: CORE.
+                    type: number
+                  dbVersion:
+                    description: |-
+                      sqlserver version, currently all supported versions are: 2008R2 (SQL Server 2008 R2 Enterprise), 2012SP3 (SQL Server 2012 Enterprise), 201202 (SQL Server 2012 Standard), 2014SP2 (SQL Server 2014 Enterprise), 201402 (SQL Server 2014 Standard), 2016SP1 (SQL Server 2016 Enterprise), 201602 (SQL Server 2016 Standard), 2017 (SQL Server 2017 Enterprise), 201702 (SQL Server 2017 Standard), 2019 (SQL Server 2019 Enterprise), 201902 (SQL Server 2019 Standard). Each region supports different versions for sale, and the version information that can be sold in each region can be pulled through the DescribeProductConfig interface. If left blank, the default version is 2008R2.
+                      sqlserver version, currently all supported versions are: 2008R2 (SQL Server 2008 R2 Enterprise), 2012SP3 (SQL Server 2012 Enterprise), 201202 (SQL Server 2012 Standard), 2014SP2 (SQL Server 2014 Enterprise), 201402 (SQL Server 2014 Standard), 2016SP1 (SQL Server 2016 Enterprise), 201602 (SQL Server 2016 Standard), 2017 (SQL Server 2017 Enterprise), 201702 (SQL Server 2017 Standard), 2019 (SQL Server 2019 Enterprise), 201902 (SQL Server 2019 Standard). Each region supports different versions for sale, and the version information that can be sold in each region can be pulled through the DescribeProductConfig interface. If left blank, the default version is 2008R2.
+                    type: string
+                  diskEncryptFlag:
+                    description: |-
+                      Disk encryption identification, 0-not encrypted, 1-encrypted.
+                      Disk encryption identification, 0-not encrypted, 1-encrypted.
+                    type: number
+                  dnsPodDomain:
+                    description: |-
+                      Internet address domain name.
+                      Internet address domain name.
+                    type: string
+                  drZones:
+                    description: |-
+                      The standby node availability area is empty by default. When MultiNodes = true, the primary node and standby node availability areas cannot all be the same. The minimum number of standby availability areas set is 2, and the maximum number is no more than 5.
+                      The standby node availability area is empty by default. When MultiNodes = true, the primary node and standby node availability areas cannot all be the same. The minimum number of standby availability areas set is 2, and the maximum number is no more than 5.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  haType:
+                    description: |-
+                      It has been deprecated from version 1.81.2. Upgrade the high-availability architecture of sqlserver, upgrade from mirror disaster recovery to always on cluster disaster recovery, only support 2017 and above and support always on high-availability instances, do not support downgrading to mirror disaster recovery, CLUSTER-upgrade to always on capacity Disaster, if not filled, the high-availability architecture will not be modified.
+                      Upgrade the high-availability architecture of sqlserver, upgrade from mirror disaster recovery to always on cluster disaster recovery, only support 2017 and above and support always on high-availability instances, do not support downgrading to mirror disaster recovery, CLUSTER-upgrade to always on capacity Disaster, if not filled, the high-availability architecture will not be modified.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  instanceChargeType:
+                    description: |-
+                      Payment mode, the value supports PREPAID (prepaid), POSTPAID (postpaid).
+                      Payment mode, the value supports PREPAID (prepaid), POSTPAID (postpaid).
+                    type: string
+                  instanceId:
+                    description: |-
+                      Instance ID.
+                      Instance ID.
+                    type: string
+                  machineType:
+                    description: |-
+                      The host disk type of the purchased instance, CLOUD_HSSD-enhanced SSD cloud disk for virtual machines, CLOUD_TSSD-extremely fast SSD cloud disk for virtual machines, CLOUD_BSSD-universal SSD cloud disk for virtual machines.
+                      The host disk type of the purchased instance, CLOUD_HSSD-enhanced SSD cloud disk for virtual machines, CLOUD_TSSD-extremely fast SSD cloud disk for virtual machines, CLOUD_BSSD-universal SSD cloud disk for virtual machines.
+                    type: string
+                  memory:
+                    description: |-
+                      Memory, unit: GB.
+                      Memory, unit: GB.
+                    type: number
+                  multiNodes:
+                    description: |-
+                      Whether it is a multi-node architecture instance, the default value is false. When MultiNodes = true, the parameter MultiZones must be true.
+                      Whether it is a multi-node architecture instance, the default value is false. When MultiNodes = true, the parameter MultiZones must be true.
+                    type: boolean
+                  multiZones:
+                    description: |-
+                      Whether to deploy across availability zones, the default value is false.
+                      Whether to deploy across availability zones, the default value is false.
+                    type: boolean
+                  name:
+                    description: |-
+                      Name of the SQL Server instance.
+                      Name of the SQL Server instance.
+                    type: string
+                  period:
+                    description: |-
+                      Purchase instance period, the default value is 1, which means one month. The value cannot exceed 48. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                      Purchase instance period, the default value is 1, which means one month. The value cannot exceed 48. Valid only when the 'instance_charge_type' parameter value is 'PREPAID'.
+                    type: number
+                  projectId:
+                    description: |-
+                      project ID.
+                      project ID.
+                    type: number
+                  resourceTags:
+                    description: |-
+                      A collection of tags bound to the new instance.
+                      A collection of tags bound to the new instance.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            tag key.
+                            tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            tag value.
+                            tag value.
+                          type: string
+                      type: object
+                    type: array
+                  securityGroupList:
+                    description: |-
+                      Security group list, fill in the security group ID in the form of sg-xxx.
+                      Security group list, fill in the security group ID in the form of sg-xxx.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  span:
+                    description: |-
+                      Maintainable time window configuration, duration, unit: hour.
+                      Maintainable time window configuration, duration, unit: hour.
+                    type: number
+                  startTime:
+                    description: |-
+                      Maintainable time window configuration, daily maintainable start time.
+                      Maintainable time window configuration, daily maintainable start time.
+                    type: string
+                  storage:
+                    description: |-
+                      instance disk storage, unit: GB.
+                      instance disk storage, unit: GB.
+                    type: number
+                  subnetId:
+                    description: |-
+                      VPC subnet ID, in the form of subnet-bdoe83fa; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                      VPC subnet ID, in the form of subnet-bdoe83fa; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                    type: string
+                  tgwWanVport:
+                    description: |-
+                      External port number.
+                      External port number.
+                    type: number
+                  timeZone:
+                    description: |-
+                      System time zone, default: China Standard Time.
+                      System time zone, default: China Standard Time.
+                    type: string
+                  uid:
+                    description: |-
+                      Unique UID of the instance.
+                      Unique UID of the instance.
+                    type: string
+                  vpcId:
+                    description: |-
+                      VPC network ID, in the form of vpc-dsp338hz; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                      VPC network ID, in the form of vpc-dsp338hz; SubnetId and VpcId need to be set at the same time or not set at the same time.
+                    type: string
+                  weekly:
+                    description: |-
+                      Maintainable time window configuration, in weeks, indicates the days of the week that allow maintenance, 1-7 represent Monday to weekend respectively.
+                      Maintainable time window configuration, in weeks, indicates the days of the week that allow maintenance, 1-7 represent Monday to weekend respectively.
+                    items:
+                      type: number
+                    type: array
+                    x-kubernetes-list-type: set
+                  zone:
+                    description: |-
+                      Instance AZ, such as ap-guangzhou-1 (Guangzhou Zone 1). Purchasable AZs for an instance can be obtained through the DescribeZones API.
+                      Instance AZ, such as ap-guangzhou-1 (Guangzhou Zone 1). Purchasable AZs for an instance can be obtained through the DescribeZones API.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

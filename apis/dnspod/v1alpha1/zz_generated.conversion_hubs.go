@@ -7,7 +7,40 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *CustomLine) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DomainAlias) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *DomainInstance) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *DomainLock) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DownloadSnapshotOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LineGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ModifyDomainOwnerOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ModifyRecordGroupOperation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PackageDomain) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PackageOrder) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Record) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *RecordGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SnapshotConfig) Hub() {}

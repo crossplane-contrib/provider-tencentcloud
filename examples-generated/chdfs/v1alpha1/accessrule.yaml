@@ -1,0 +1,15 @@
+apiVersion: chdfs.tencentcloud.crossplane.io/v1alpha1
+kind: AccessRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: chdfs/v1alpha1/accessrule
+  labels:
+    testing.upbound.io/example-name: access_rule
+  name: access-rule
+spec:
+  forProvider:
+    accessGroupId: ag-bvmzrbsm
+    accessRule:
+    - accessMode: 2
+      address: 10.0.1.1
+      priority: 12

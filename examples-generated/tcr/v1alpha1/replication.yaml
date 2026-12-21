@@ -1,0 +1,97 @@
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: Replication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/replication
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: remark.
+    destinationRegionId: 1
+    destinationRegistryId: ${tencentcloud_tcr_instance.example_sh.id}
+    rule:
+    - deletion: true
+      destNamespace: example
+      filters:
+      - type: name
+        value: ${join("/", [tencentcloud_tcr_namespace.example_gz.name, "**"])}
+      name: tf-example
+      override: true
+    sourceRegistryId: ${tencentcloud_tcr_instance.example_gz.id}
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/replication
+  labels:
+    testing.upbound.io/example-name: example_gz
+  name: example-gz
+spec:
+  forProvider:
+    instanceType: premium
+    name: tf-example-tcr-gz
+    tags:
+      createdBy: terraform
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/replication
+  labels:
+    testing.upbound.io/example-name: example_sh
+  name: example-sh
+spec:
+  forProvider:
+    deleteBucket: true
+    instanceType: premium
+    name: tf-example-tcr-sh
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: TcrNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/replication
+  labels:
+    testing.upbound.io/example-name: example_gz
+  name: example-gz
+spec:
+  forProvider:
+    cveWhitelistItems:
+    - cveId: cve-xxxxx
+    instanceId: ${tencentcloud_tcr_instance.example_gz.id}
+    isAutoScan: true
+    isPreventVul: true
+    isPublic: true
+    name: tf_example_ns_gz
+    severity: medium
+
+---
+
+apiVersion: tcr.tencentcloud.crossplane.io/v1alpha1
+kind: TcrNamespace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tcr/v1alpha1/replication
+  labels:
+    testing.upbound.io/example-name: example_sh
+  name: example-sh
+spec:
+  forProvider:
+    cveWhitelistItems:
+    - cveId: cve-xxxxx
+    instanceId: ${tencentcloud_tcr_instance.example_sh.id}
+    isAutoScan: true
+    isPreventVul: true
+    isPublic: true
+    name: tf_example_ns_sh
+    severity: medium

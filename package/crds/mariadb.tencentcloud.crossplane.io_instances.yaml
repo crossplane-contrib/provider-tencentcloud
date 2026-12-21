@@ -1,0 +1,875 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: instances.mariadb.tencentcloud.crossplane.io
+spec:
+  group: mariadb.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Instance
+    listKind: InstanceList
+    plural: instances
+    singular: instance
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Instance is the Schema for the Instances API. Provides a resource
+          to create a MariaDB instance(prepaid)
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: InstanceSpec defines the desired state of Instance
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  autoRenewFlag:
+                    description: |-
+                      Automatic renewal flag, 1: automatic renewal, 2: no automatic renewal.
+                      Automatic renewal flag, 1: automatic renewal, 2: no automatic renewal.
+                    type: number
+                  autoVoucher:
+                    description: |-
+                      Whether to automatically use the voucher for payment, the default is not used.
+                      Whether to automatically use the voucher for payment, the default is not used.
+                    type: boolean
+                  dbVersionId:
+                    description: |-
+                      Database engine version, currently available: 8.0.18, 10.1.9, 5.7.17. If not passed, the default is Percona 5.7.17.
+                      Database engine version, currently available: 8.0.18, 10.1.9, 5.7.17. If not passed, the default is Percona 5.7.17.
+                    type: string
+                  dcnInstanceId:
+                    description: |-
+                      DCN source instance ID.
+                      DCN source instance ID.
+                    type: string
+                  dcnRegion:
+                    description: |-
+                      DCN source region.
+                      DCN source region.
+                    type: string
+                  initParams:
+                    description: |-
+                      Parameter list. The optional values of this interface are: character_set_server (character set, required) enum: utf8,latin1,gbk,utf8mb4,gb18030, lower_case_table_names (table name case sensitive, required, 0 - sensitive; 1 - insensitive), innodb_page_size (innodb data page, Default 16K), sync_mode (sync mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous can degenerate. The default is strong synchronous can degenerate).
+                      Parameter list. The optional values of this interface are: character_set_server (character set, required) enum: utf8,latin1,gbk,utf8mb4,gb18030, lower_case_table_names (table name case sensitive, required, 0 - sensitive; 1 - insensitive), innodb_page_size (innodb data page, Default 16K), sync_mode (sync mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous can degenerate. The default is strong synchronous can degenerate).
+                    items:
+                      properties:
+                        param:
+                          description: |-
+                            parameter name.
+                            parameter name.
+                          type: string
+                        value:
+                          description: |-
+                            parameter value.
+                            parameter value.
+                          type: string
+                      type: object
+                    type: array
+                  instanceName:
+                    description: |-
+                      Instance name, you can set the name of the instance independently through this field.
+                      Instance name, you can set the name of the instance independently through this field.
+                    type: string
+                  ipv6Flag:
+                    description: |-
+                      Whether IPv6 is supported.
+                      Whether IPv6 is supported.
+                    type: number
+                  memory:
+                    description: |-
+                      Memory size, unit: GB, can be obtained by querying instance specifications through DescribeDBInstanceSpecs.
+                      Memory size, unit: GB, can be obtained by querying instance specifications through DescribeDBInstanceSpecs.
+                    type: number
+                  nodeCount:
+                    description: |-
+                      Number of nodes, 2 is one master and one slave, 3 is one master and two slaves.
+                      Number of nodes, 2 is one master and one slave, 3 is one master and two slaves.
+                    type: number
+                  period:
+                    description: |-
+                      The duration of the purchase, unit: month.
+                      The duration of the purchase, unit: month.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
+                      Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Security group ID list.
+                      Security group ID list.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  storage:
+                    description: |-
+                      Storage size, unit: GB. You can query instance specifications through DescribeDBInstanceSpecs to obtain the lower and upper limits of disk specifications corresponding to different memory sizes.
+                      Storage size, unit: GB. You can query instance specifications through DescribeDBInstanceSpecs to obtain the lower and upper limits of disk specifications corresponding to different memory sizes.
+                    type: number
+                  subnetId:
+                    description: |-
+                      Virtual private network subnet ID, required when VpcId is not empty.
+                      Virtual private network subnet ID, required when VpcId is not empty.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      tag list.
+                      tag list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  vip:
+                    description: |-
+                      Intranet IP address.
+                      Intranet IP address.
+                    type: string
+                  voucherIds:
+                    description: |-
+                      A list of voucher IDs. Currently, only one voucher can be specified.
+                      A list of voucher IDs. Currently, only one voucher can be specified.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  vpcId:
+                    description: |-
+                      Virtual private network ID, if not passed, it means that it is created as a basic network.
+                      Virtual private network ID, if not passed, it means that it is created as a basic network.
+                    type: string
+                  zones:
+                    description: |-
+                      Instance node availability zone distribution, up to two availability zones can be filled. When the shard specification is one master and two slaves, two of the nodes are in the first availability zone.
+                      Instance node availability zone distribution, up to two availability zones can be filled. When the shard specification is one master and two slaves, two of the nodes are in the first availability zone.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  autoRenewFlag:
+                    description: |-
+                      Automatic renewal flag, 1: automatic renewal, 2: no automatic renewal.
+                      Automatic renewal flag, 1: automatic renewal, 2: no automatic renewal.
+                    type: number
+                  autoVoucher:
+                    description: |-
+                      Whether to automatically use the voucher for payment, the default is not used.
+                      Whether to automatically use the voucher for payment, the default is not used.
+                    type: boolean
+                  dbVersionId:
+                    description: |-
+                      Database engine version, currently available: 8.0.18, 10.1.9, 5.7.17. If not passed, the default is Percona 5.7.17.
+                      Database engine version, currently available: 8.0.18, 10.1.9, 5.7.17. If not passed, the default is Percona 5.7.17.
+                    type: string
+                  dcnInstanceId:
+                    description: |-
+                      DCN source instance ID.
+                      DCN source instance ID.
+                    type: string
+                  dcnRegion:
+                    description: |-
+                      DCN source region.
+                      DCN source region.
+                    type: string
+                  initParams:
+                    description: |-
+                      Parameter list. The optional values of this interface are: character_set_server (character set, required) enum: utf8,latin1,gbk,utf8mb4,gb18030, lower_case_table_names (table name case sensitive, required, 0 - sensitive; 1 - insensitive), innodb_page_size (innodb data page, Default 16K), sync_mode (sync mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous can degenerate. The default is strong synchronous can degenerate).
+                      Parameter list. The optional values of this interface are: character_set_server (character set, required) enum: utf8,latin1,gbk,utf8mb4,gb18030, lower_case_table_names (table name case sensitive, required, 0 - sensitive; 1 - insensitive), innodb_page_size (innodb data page, Default 16K), sync_mode (sync mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous can degenerate. The default is strong synchronous can degenerate).
+                    items:
+                      properties:
+                        param:
+                          description: |-
+                            parameter name.
+                            parameter name.
+                          type: string
+                        value:
+                          description: |-
+                            parameter value.
+                            parameter value.
+                          type: string
+                      type: object
+                    type: array
+                  instanceName:
+                    description: |-
+                      Instance name, you can set the name of the instance independently through this field.
+                      Instance name, you can set the name of the instance independently through this field.
+                    type: string
+                  ipv6Flag:
+                    description: |-
+                      Whether IPv6 is supported.
+                      Whether IPv6 is supported.
+                    type: number
+                  memory:
+                    description: |-
+                      Memory size, unit: GB, can be obtained by querying instance specifications through DescribeDBInstanceSpecs.
+                      Memory size, unit: GB, can be obtained by querying instance specifications through DescribeDBInstanceSpecs.
+                    type: number
+                  nodeCount:
+                    description: |-
+                      Number of nodes, 2 is one master and one slave, 3 is one master and two slaves.
+                      Number of nodes, 2 is one master and one slave, 3 is one master and two slaves.
+                    type: number
+                  period:
+                    description: |-
+                      The duration of the purchase, unit: month.
+                      The duration of the purchase, unit: month.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
+                      Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Security group ID list.
+                      Security group ID list.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  storage:
+                    description: |-
+                      Storage size, unit: GB. You can query instance specifications through DescribeDBInstanceSpecs to obtain the lower and upper limits of disk specifications corresponding to different memory sizes.
+                      Storage size, unit: GB. You can query instance specifications through DescribeDBInstanceSpecs to obtain the lower and upper limits of disk specifications corresponding to different memory sizes.
+                    type: number
+                  subnetId:
+                    description: |-
+                      Virtual private network subnet ID, required when VpcId is not empty.
+                      Virtual private network subnet ID, required when VpcId is not empty.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      tag list.
+                      tag list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  vip:
+                    description: |-
+                      Intranet IP address.
+                      Intranet IP address.
+                    type: string
+                  voucherIds:
+                    description: |-
+                      A list of voucher IDs. Currently, only one voucher can be specified.
+                      A list of voucher IDs. Currently, only one voucher can be specified.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  vpcId:
+                    description: |-
+                      Virtual private network ID, if not passed, it means that it is created as a basic network.
+                      Virtual private network ID, if not passed, it means that it is created as a basic network.
+                    type: string
+                  zones:
+                    description: |-
+                      Instance node availability zone distribution, up to two availability zones can be filled. When the shard specification is one master and two slaves, two of the nodes are in the first availability zone.
+                      Instance node availability zone distribution, up to two availability zones can be filled. When the shard specification is one master and two slaves, two of the nodes are in the first availability zone.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.memory is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.memory)
+                || (has(self.initProvider) && has(self.initProvider.memory))'
+            - message: spec.forProvider.nodeCount is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.nodeCount)
+                || (has(self.initProvider) && has(self.initProvider.nodeCount))'
+            - message: spec.forProvider.storage is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.storage)
+                || (has(self.initProvider) && has(self.initProvider.storage))'
+            - message: spec.forProvider.zones is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.zones)
+                || (has(self.initProvider) && has(self.initProvider.zones))'
+          status:
+            description: InstanceStatus defines the observed state of Instance.
+            properties:
+              atProvider:
+                properties:
+                  appId:
+                    description: |-
+                      ID of the application to which the instance belongs.
+                      ID of the application to which the instance belongs.
+                    type: number
+                  autoRenewFlag:
+                    description: |-
+                      Automatic renewal flag, 1: automatic renewal, 2: no automatic renewal.
+                      Automatic renewal flag, 1: automatic renewal, 2: no automatic renewal.
+                    type: number
+                  autoVoucher:
+                    description: |-
+                      Whether to automatically use the voucher for payment, the default is not used.
+                      Whether to automatically use the voucher for payment, the default is not used.
+                    type: boolean
+                  cpu:
+                    description: |-
+                      Number of CPU cores of the instance.
+                      Number of CPU cores of the instance.
+                    type: number
+                  createTime:
+                    description: |-
+                      Instance creation time, the format is 2006-01-02 15:04:05.
+                      Instance creation time, the format is 2006-01-02 15:04:05.
+                    type: string
+                  dbEngine:
+                    description: |-
+                      Database Engine.
+                      Database Engine.
+                    type: string
+                  dbVersionId:
+                    description: |-
+                      Database engine version, currently available: 8.0.18, 10.1.9, 5.7.17. If not passed, the default is Percona 5.7.17.
+                      Database engine version, currently available: 8.0.18, 10.1.9, 5.7.17. If not passed, the default is Percona 5.7.17.
+                    type: string
+                  dcnDstNum:
+                    description: |-
+                      Number of DCN disaster recovery instances.
+                      Number of DCN disaster recovery instances.
+                    type: number
+                  dcnFlag:
+                    description: |-
+                      DCN flag, 0-none, 1-primary instance, 2-disaster backup instance.
+                      DCN flag, 0-none, 1-primary instance, 2-disaster backup instance.
+                    type: number
+                  dcnInstanceId:
+                    description: |-
+                      DCN source instance ID.
+                      DCN source instance ID.
+                    type: string
+                  dcnRegion:
+                    description: |-
+                      DCN source region.
+                      DCN source region.
+                    type: string
+                  dcnStatus:
+                    description: |-
+                      DCN status, 0-none, 1-creating, 2-synchronizing, 3-disconnected.
+                      DCN status, 0-none, 1-creating, 2-synchronizing, 3-disconnected.
+                    type: number
+                  exclusterId:
+                    description: |-
+                      Exclusive cluster ID, if it is empty, it means a normal instance.
+                      Exclusive cluster ID, if it is empty, it means a normal instance.
+                    type: string
+                  id:
+                    description: ID of the resource.
+                    type: string
+                  initParams:
+                    description: |-
+                      Parameter list. The optional values of this interface are: character_set_server (character set, required) enum: utf8,latin1,gbk,utf8mb4,gb18030, lower_case_table_names (table name case sensitive, required, 0 - sensitive; 1 - insensitive), innodb_page_size (innodb data page, Default 16K), sync_mode (sync mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous can degenerate. The default is strong synchronous can degenerate).
+                      Parameter list. The optional values of this interface are: character_set_server (character set, required) enum: utf8,latin1,gbk,utf8mb4,gb18030, lower_case_table_names (table name case sensitive, required, 0 - sensitive; 1 - insensitive), innodb_page_size (innodb data page, Default 16K), sync_mode (sync mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous can degenerate. The default is strong synchronous can degenerate).
+                    items:
+                      properties:
+                        param:
+                          description: |-
+                            parameter name.
+                            parameter name.
+                          type: string
+                        value:
+                          description: |-
+                            parameter value.
+                            parameter value.
+                          type: string
+                      type: object
+                    type: array
+                  instanceId:
+                    description: |-
+                      Instance ID, uniquely identifies a TDSQL instance.
+                      Instance ID, uniquely identifies a TDSQL instance.
+                    type: string
+                  instanceName:
+                    description: |-
+                      Instance name, you can set the name of the instance independently through this field.
+                      Instance name, you can set the name of the instance independently through this field.
+                    type: string
+                  instanceType:
+                    description: |-
+                      1: primary instance (exclusive), 2: primary instance, 3: disaster recovery instance, 4: disaster recovery instance (exclusive type).
+                      1: primary instance (exclusive), 2: primary instance, 3: disaster recovery instance, 4: disaster recovery instance (exclusive type).
+                    type: number
+                  ipv6Flag:
+                    description: |-
+                      Whether IPv6 is supported.
+                      Whether IPv6 is supported.
+                    type: number
+                  isAuditSupported:
+                    description: |-
+                      Whether the instance supports auditing. 1-supported; 0-not supported.
+                      Whether the instance supports auditing. 1-supported; 0-not supported.
+                    type: number
+                  isEncryptSupported:
+                    description: |-
+                      Whether data encryption is supported. 1-supported; 0-not supported.
+                      Whether data encryption is supported. 1-supported; 0-not supported.
+                    type: number
+                  isTmp:
+                    description: |-
+                      Whether it is a temporary instance, 0 means no, non-zero means yes.
+                      Whether it is a temporary instance, 0 means no, non-zero means yes.
+                    type: number
+                  locker:
+                    description: |-
+                      Asynchronous task process ID when the instance is in an asynchronous task.
+                      Asynchronous task process ID when the instance is in an asynchronous task.
+                    type: number
+                  machine:
+                    description: |-
+                      Machine Model.
+                      Machine Model.
+                    type: string
+                  memory:
+                    description: |-
+                      Memory size, unit: GB, can be obtained by querying instance specifications through DescribeDBInstanceSpecs.
+                      Memory size, unit: GB, can be obtained by querying instance specifications through DescribeDBInstanceSpecs.
+                    type: number
+                  nodeCount:
+                    description: |-
+                      Number of nodes, 2 is one master and one slave, 3 is one master and two slaves.
+                      Number of nodes, 2 is one master and one slave, 3 is one master and two slaves.
+                    type: number
+                  paymode:
+                    description: |-
+                      Payment Mode.
+                      Payment Mode.
+                    type: string
+                  period:
+                    description: |-
+                      The duration of the purchase, unit: month.
+                      The duration of the purchase, unit: month.
+                    type: number
+                  periodEndTime:
+                    description: |-
+                      Instance expiration time, the format is 2006-01-02 15:04:05.
+                      Instance expiration time, the format is 2006-01-02 15:04:05.
+                    type: string
+                  pid:
+                    description: |-
+                      Product Type ID.
+                      Product Type ID.
+                    type: number
+                  projectId:
+                    description: |-
+                      Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
+                      Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
+                    type: number
+                  qps:
+                    description: |-
+                      Maximum Qps value.
+                      Maximum Qps value.
+                    type: number
+                  region:
+                    description: |-
+                      The name of the region where the instance is located, such as ap-shanghai.
+                      The name of the region where the instance is located, such as ap-shanghai.
+                    type: string
+                  securityGroupIds:
+                    description: |-
+                      Security group ID list.
+                      Security group ID list.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  status:
+                    description: |-
+                      Instance status: 0 creating, 1 process processing, 2 running, 3 instance not initialized, -1 instance isolated, 4 instance initializing, 5 instance deleting, 6 instance restarting, 7 data migration.
+                      Instance status: 0 creating, 1 process processing, 2 running, 3 instance not initialized, -1 instance isolated, 4 instance initializing, 5 instance deleting, 6 instance restarting, 7 data migration.
+                    type: number
+                  statusDesc:
+                    description: |-
+                      Description of the current running state of the instance.
+                      Description of the current running state of the instance.
+                    type: string
+                  storage:
+                    description: |-
+                      Storage size, unit: GB. You can query instance specifications through DescribeDBInstanceSpecs to obtain the lower and upper limits of disk specifications corresponding to different memory sizes.
+                      Storage size, unit: GB. You can query instance specifications through DescribeDBInstanceSpecs to obtain the lower and upper limits of disk specifications corresponding to different memory sizes.
+                    type: number
+                  subnetId:
+                    description: |-
+                      Virtual private network subnet ID, required when VpcId is not empty.
+                      Virtual private network subnet ID, required when VpcId is not empty.
+                    type: string
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      tag list.
+                      tag list.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  tdsqlVersion:
+                    description: |-
+                      TDSQL version information.
+                      TDSQL version information.
+                    type: string
+                  uin:
+                    description: |-
+                      The account to which the instance belongs.
+                      The account to which the instance belongs.
+                    type: string
+                  updateTime:
+                    description: |-
+                      The last update time of the instance in the format of 2006-01-02 15:04:05.
+                      The last update time of the instance in the format of 2006-01-02 15:04:05.
+                    type: string
+                  vip:
+                    description: |-
+                      Intranet IP address.
+                      Intranet IP address.
+                    type: string
+                  vipv6:
+                    description: |-
+                      Intranet IPv6.
+                      Intranet IPv6.
+                    type: string
+                  voucherIds:
+                    description: |-
+                      A list of voucher IDs. Currently, only one voucher can be specified.
+                      A list of voucher IDs. Currently, only one voucher can be specified.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  vpcId:
+                    description: |-
+                      Virtual private network ID, if not passed, it means that it is created as a basic network.
+                      Virtual private network ID, if not passed, it means that it is created as a basic network.
+                    type: string
+                  vport:
+                    description: |-
+                      Intranet port.
+                      Intranet port.
+                    type: number
+                  wanDomain:
+                    description: |-
+                      The domain name accessed from the external network, which can be resolved by the public network.
+                      The domain name accessed from the external network, which can be resolved by the public network.
+                    type: string
+                  wanPort:
+                    description: |-
+                      Internet port.
+                      Internet port.
+                    type: number
+                  wanPortIpv6:
+                    description: |-
+                      Internet IPv6 port.
+                      Internet IPv6 port.
+                    type: number
+                  wanStatus:
+                    description: |-
+                      External network status, 0-unopened; 1-opened; 2-closed; 3-opening.
+                      External network status, 0-unopened; 1-opened; 2-closed; 3-opening.
+                    type: number
+                  wanStatusIpv6:
+                    description: |-
+                      Internet IPv6 status.
+                      Internet IPv6 status.
+                    type: number
+                  wanVip:
+                    description: |-
+                      Extranet IP address, accessible from the public network.
+                      Extranet IP address, accessible from the public network.
+                    type: string
+                  wanVipv6:
+                    description: |-
+                      Internet IPv6.
+                      Internet IPv6.
+                    type: string
+                  zones:
+                    description: |-
+                      Instance node availability zone distribution, up to two availability zones can be filled. When the shard specification is one master and two slaves, two of the nodes are in the first availability zone.
+                      Instance node availability zone distribution, up to two availability zones can be filled. When the shard specification is one master and two slaves, two of the nodes are in the first availability zone.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

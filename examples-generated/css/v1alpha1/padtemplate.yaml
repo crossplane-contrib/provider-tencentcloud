@@ -1,0 +1,16 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: PadTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/padtemplate
+  labels:
+    testing.upbound.io/example-name: pad_template
+  name: pad-template
+spec:
+  forProvider:
+    description: pad template
+    maxDuration: 120000
+    templateName: tf-pad
+    type: 1
+    url: https://livewatermark-1251132611.cos.ap-guangzhou.myqcloud.com/1308919341/watermark_img_1698736540399_1441698123618_.pic.jpg
+    waitDuration: 2000

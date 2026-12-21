@@ -15,28 +15,34 @@ import (
 
 type SecurityGroupRuleAddressTemplateInitParameters struct {
 
+	// Address template group ID, conflicts with template_id.
 	// Address template group ID, conflicts with `template_id`.
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
 
+	// Address template ID, conflicts with group_id.
 	// Address template ID, conflicts with `group_id`.
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
 }
 
 type SecurityGroupRuleAddressTemplateObservation struct {
 
+	// Address template group ID, conflicts with template_id.
 	// Address template group ID, conflicts with `template_id`.
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
 
+	// Address template ID, conflicts with group_id.
 	// Address template ID, conflicts with `group_id`.
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
 }
 
 type SecurityGroupRuleAddressTemplateParameters struct {
 
+	// Address template group ID, conflicts with template_id.
 	// Address template group ID, conflicts with `template_id`.
 	// +kubebuilder:validation:Optional
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
 
+	// Address template ID, conflicts with group_id.
 	// Address template ID, conflicts with `group_id`.
 	// +kubebuilder:validation:Optional
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
@@ -44,30 +50,39 @@ type SecurityGroupRuleAddressTemplateParameters struct {
 
 type SecurityGroupRuleInitParameters struct {
 
+	// ID of the address template, and confilicts with source_sgid and cidr_ip.
 	// ID of the address template, and confilicts with `source_sgid` and `cidr_ip`.
 	AddressTemplate []SecurityGroupRuleAddressTemplateInitParameters `json:"addressTemplate,omitempty" tf:"address_template,omitempty"`
 
+	// An IP address network or segment, and conflict with source_sgid and address_template.
 	// An IP address network or segment, and conflict with `source_sgid` and `address_template`.
 	CidrIP *string `json:"cidrIp,omitempty" tf:"cidr_ip,omitempty"`
 
 	// Description of the security group rule.
+	// Description of the security group rule.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// Type of IP protocol. Valid values: TCP, UDP, ICMP, ICMPv6 and ALL. Default to all types protocol, and conflicts with protocol_template.
 	// Type of IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and conflicts with `protocol_template`.
 	IPProtocol *string `json:"ipProtocol,omitempty" tf:"ip_protocol,omitempty"`
 
+	// Rule policy of security group. Valid values: ACCEPT and DROP.
 	// Rule policy of security group. Valid values: `ACCEPT` and `DROP`.
 	Policy *string `json:"policy,omitempty" tf:"policy,omitempty"`
 
 	// The security group rule index number, the value of which dynamically changes as the security group rule changes.
+	// The security group rule index number, the value of which dynamically changes as the security group rule changes.
 	PolicyIndex *float64 `json:"policyIndex,omitempty" tf:"policy_index,omitempty"`
 
+	// Range of the port. The available value can be one, multiple or one segment. E.g. 80, 80,90 and 80-90. Default to all ports, and confilicts with protocol_template.
 	// Range of the port. The available value can be one, multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default to all ports, and confilicts with `protocol_template`.
 	PortRange *string `json:"portRange,omitempty" tf:"port_range,omitempty"`
 
+	// ID of the address template, and conflict with ip_protocol, port_range.
 	// ID of the address template, and conflict with `ip_protocol`, `port_range`.
 	ProtocolTemplate []SecurityGroupRuleProtocolTemplateInitParameters `json:"protocolTemplate,omitempty" tf:"protocol_template,omitempty"`
 
+	// ID of the security group to be queried.
 	// ID of the security group to be queried.
 	// +crossplane:generate:reference:type=SecurityGroup
 	SecurityGroupID *string `json:"securityGroupId,omitempty" tf:"security_group_id,omitempty"`
@@ -80,85 +95,108 @@ type SecurityGroupRuleInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SecurityGroupIDSelector *v1.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
+	// ID of the nested security group, and conflicts with cidr_ip and address_template.
 	// ID of the nested security group, and conflicts with `cidr_ip` and `address_template`.
 	SourceSgid *string `json:"sourceSgid,omitempty" tf:"source_sgid,omitempty"`
 
+	// Type of the security group rule. Valid values: ingress and egress.
 	// Type of the security group rule. Valid values: `ingress` and `egress`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type SecurityGroupRuleObservation struct {
 
+	// ID of the address template, and confilicts with source_sgid and cidr_ip.
 	// ID of the address template, and confilicts with `source_sgid` and `cidr_ip`.
 	AddressTemplate []SecurityGroupRuleAddressTemplateObservation `json:"addressTemplate,omitempty" tf:"address_template,omitempty"`
 
+	// An IP address network or segment, and conflict with source_sgid and address_template.
 	// An IP address network or segment, and conflict with `source_sgid` and `address_template`.
 	CidrIP *string `json:"cidrIp,omitempty" tf:"cidr_ip,omitempty"`
 
 	// Description of the security group rule.
+	// Description of the security group rule.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// Type of IP protocol. Valid values: TCP, UDP, ICMP, ICMPv6 and ALL. Default to all types protocol, and conflicts with protocol_template.
 	// Type of IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and conflicts with `protocol_template`.
 	IPProtocol *string `json:"ipProtocol,omitempty" tf:"ip_protocol,omitempty"`
 
+	// Rule policy of security group. Valid values: ACCEPT and DROP.
 	// Rule policy of security group. Valid values: `ACCEPT` and `DROP`.
 	Policy *string `json:"policy,omitempty" tf:"policy,omitempty"`
 
 	// The security group rule index number, the value of which dynamically changes as the security group rule changes.
+	// The security group rule index number, the value of which dynamically changes as the security group rule changes.
 	PolicyIndex *float64 `json:"policyIndex,omitempty" tf:"policy_index,omitempty"`
 
+	// Range of the port. The available value can be one, multiple or one segment. E.g. 80, 80,90 and 80-90. Default to all ports, and confilicts with protocol_template.
 	// Range of the port. The available value can be one, multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default to all ports, and confilicts with `protocol_template`.
 	PortRange *string `json:"portRange,omitempty" tf:"port_range,omitempty"`
 
+	// ID of the address template, and conflict with ip_protocol, port_range.
 	// ID of the address template, and conflict with `ip_protocol`, `port_range`.
 	ProtocolTemplate []SecurityGroupRuleProtocolTemplateObservation `json:"protocolTemplate,omitempty" tf:"protocol_template,omitempty"`
 
 	// ID of the security group to be queried.
+	// ID of the security group to be queried.
 	SecurityGroupID *string `json:"securityGroupId,omitempty" tf:"security_group_id,omitempty"`
 
+	// ID of the nested security group, and conflicts with cidr_ip and address_template.
 	// ID of the nested security group, and conflicts with `cidr_ip` and `address_template`.
 	SourceSgid *string `json:"sourceSgid,omitempty" tf:"source_sgid,omitempty"`
 
+	// Type of the security group rule. Valid values: ingress and egress.
 	// Type of the security group rule. Valid values: `ingress` and `egress`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type SecurityGroupRuleParameters struct {
 
+	// ID of the address template, and confilicts with source_sgid and cidr_ip.
 	// ID of the address template, and confilicts with `source_sgid` and `cidr_ip`.
 	// +kubebuilder:validation:Optional
 	AddressTemplate []SecurityGroupRuleAddressTemplateParameters `json:"addressTemplate,omitempty" tf:"address_template,omitempty"`
 
+	// An IP address network or segment, and conflict with source_sgid and address_template.
 	// An IP address network or segment, and conflict with `source_sgid` and `address_template`.
 	// +kubebuilder:validation:Optional
 	CidrIP *string `json:"cidrIp,omitempty" tf:"cidr_ip,omitempty"`
 
 	// Description of the security group rule.
+	// Description of the security group rule.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// Type of IP protocol. Valid values: TCP, UDP, ICMP, ICMPv6 and ALL. Default to all types protocol, and conflicts with protocol_template.
 	// Type of IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ICMPv6` and `ALL`. Default to all types protocol, and conflicts with `protocol_template`.
 	// +kubebuilder:validation:Optional
 	IPProtocol *string `json:"ipProtocol,omitempty" tf:"ip_protocol,omitempty"`
 
+	// Rule policy of security group. Valid values: ACCEPT and DROP.
 	// Rule policy of security group. Valid values: `ACCEPT` and `DROP`.
 	// +kubebuilder:validation:Optional
 	Policy *string `json:"policy,omitempty" tf:"policy,omitempty"`
 
 	// The security group rule index number, the value of which dynamically changes as the security group rule changes.
+	// The security group rule index number, the value of which dynamically changes as the security group rule changes.
 	// +kubebuilder:validation:Optional
 	PolicyIndex *float64 `json:"policyIndex,omitempty" tf:"policy_index,omitempty"`
 
+	// Range of the port. The available value can be one, multiple or one segment. E.g. 80, 80,90 and 80-90. Default to all ports, and confilicts with protocol_template.
 	// Range of the port. The available value can be one, multiple or one segment. E.g. `80`, `80,90` and `80-90`. Default to all ports, and confilicts with `protocol_template`.
 	// +kubebuilder:validation:Optional
 	PortRange *string `json:"portRange,omitempty" tf:"port_range,omitempty"`
 
+	// ID of the address template, and conflict with ip_protocol, port_range.
 	// ID of the address template, and conflict with `ip_protocol`, `port_range`.
 	// +kubebuilder:validation:Optional
 	ProtocolTemplate []SecurityGroupRuleProtocolTemplateParameters `json:"protocolTemplate,omitempty" tf:"protocol_template,omitempty"`
 
+	// ID of the security group to be queried.
 	// ID of the security group to be queried.
 	// +crossplane:generate:reference:type=SecurityGroup
 	// +kubebuilder:validation:Optional
@@ -172,10 +210,12 @@ type SecurityGroupRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	SecurityGroupIDSelector *v1.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
+	// ID of the nested security group, and conflicts with cidr_ip and address_template.
 	// ID of the nested security group, and conflicts with `cidr_ip` and `address_template`.
 	// +kubebuilder:validation:Optional
 	SourceSgid *string `json:"sourceSgid,omitempty" tf:"source_sgid,omitempty"`
 
+	// Type of the security group rule. Valid values: ingress and egress.
 	// Type of the security group rule. Valid values: `ingress` and `egress`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -183,28 +223,34 @@ type SecurityGroupRuleParameters struct {
 
 type SecurityGroupRuleProtocolTemplateInitParameters struct {
 
+	// Address template group ID, conflicts with template_id.
 	// Address template group ID, conflicts with `template_id`.
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
 
+	// Address template ID, conflicts with group_id.
 	// Address template ID, conflicts with `group_id`.
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
 }
 
 type SecurityGroupRuleProtocolTemplateObservation struct {
 
+	// Address template group ID, conflicts with template_id.
 	// Address template group ID, conflicts with `template_id`.
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
 
+	// Address template ID, conflicts with group_id.
 	// Address template ID, conflicts with `group_id`.
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
 }
 
 type SecurityGroupRuleProtocolTemplateParameters struct {
 
+	// Address template group ID, conflicts with template_id.
 	// Address template group ID, conflicts with `template_id`.
 	// +kubebuilder:validation:Optional
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
 
+	// Address template ID, conflicts with group_id.
 	// Address template ID, conflicts with `group_id`.
 	// +kubebuilder:validation:Optional
 	TemplateID *string `json:"templateId,omitempty" tf:"template_id,omitempty"`
@@ -237,7 +283,7 @@ type SecurityGroupRuleStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// SecurityGroupRule is the Schema for the SecurityGroupRules API. <no value>
+// SecurityGroupRule is the Schema for the SecurityGroupRules API. Provides a resource to create security group rule.
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

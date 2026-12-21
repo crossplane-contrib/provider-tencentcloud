@@ -1,0 +1,216 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: L7AccRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/l7accrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    rules:
+    - branches:
+      - actions:
+        - cacheParameters:
+          - customTime:
+            - cacheTime: 2592000
+              ignoreCacheControl: "off"
+              switch: "on"
+          name: Cache
+        - cacheKeyParameters:
+          - fullUrlCache: "on"
+            ignoreCase: "off"
+            queryString:
+            - action: null
+              switch: "off"
+              values: []
+            scheme: null
+          name: CacheKey
+        condition: ${http.request.host} in ['aaa.makn.cn']
+        subRules:
+        - branches:
+          - actions:
+            - cacheParameters:
+              - noCache:
+                - switch: "on"
+              name: Cache
+            condition: lower(${http.request.file_extension}) in ['php', 'jsp', 'asp',
+              'aspx']
+          description:
+          - 1-1
+        - branches:
+          - actions:
+            - maxAgeParameters:
+              - cacheTime: 3600
+                followOrigin: "off"
+              name: MaxAge
+            condition: ${http.request.file_extension} in ['jpg', 'png', 'gif', 'bmp',
+              'svg', 'webp']
+          description:
+          - 1-2
+      description:
+      - "1"
+      ruleName: Web Acceleration
+    - branches:
+      - condition: ${http.request.host} in ['aaa.makn.cn']
+        subRules:
+        - branches:
+          - actions:
+            - cacheParameters:
+              - customTime:
+                - cacheTime: 1
+                  ignoreCacheControl: "off"
+                  switch: "on"
+              name: Cache
+            condition: ${http.request.file_extension} in ['m3u8', 'mpd']
+          - actions:
+            - cacheParameters:
+              - customTime:
+                - cacheTime: 86400
+                  ignoreCacheControl: "off"
+                  switch: "on"
+              name: Cache
+            condition: ${http.request.file_extension} in ['ts', 'mp4', 'm4a', 'm4s']
+          - actions:
+            - cacheParameters:
+              - followOrigin:
+                - defaultCache: "on"
+                  defaultCacheStrategy: "on"
+                  defaultCacheTime: 0
+                  switch: "on"
+              name: Cache
+            condition: '*'
+          description:
+          - 2-1
+      description:
+      - "2"
+      ruleName: Live Video Streaming
+    - branches:
+      - actions:
+        - cacheParameters:
+          - customTime:
+            - cacheTime: 2592000
+              ignoreCacheControl: "off"
+              switch: "on"
+          name: Cache
+        - cacheKeyParameters:
+          - fullUrlCache: "off"
+            ignoreCase: null
+            queryString:
+            - action: null
+              switch: "off"
+              values: []
+            scheme: null
+          name: CacheKey
+        - name: RangeOriginPull
+          rangeOriginPullParameters:
+          - switch: "on"
+        condition: ${http.request.host} in ['aaa.makn.cn']
+        subRules:
+        - branches:
+          - actions:
+            - cacheParameters:
+              - noCache:
+                - switch: "on"
+              name: Cache
+            condition: ${http.request.file_extension} in ['php', 'jsp', 'asp', 'aspx']
+          description:
+          - 3-1
+      description:
+      - "3"
+      ruleName: Large File Download
+    - branches:
+      - actions:
+        - cacheParameters:
+          - customTime:
+            - cacheTime: 2592000
+              ignoreCacheControl: "off"
+              switch: "on"
+          name: Cache
+        - cacheKeyParameters:
+          - fullUrlCache: "off"
+            ignoreCase: "off"
+            queryString:
+            - action: null
+              switch: "off"
+              values: []
+            scheme: null
+          name: CacheKey
+        - name: RangeOriginPull
+          rangeOriginPullParameters:
+          - switch: "on"
+        condition: ${http.request.host} in ['aaa.makn.cn']
+        subRules:
+        - branches:
+          - actions:
+            - cacheParameters:
+              - noCache:
+                - switch: "on"
+              name: Cache
+            condition: ${http.request.file_extension} in ['php', 'jsp', 'asp', 'aspx']
+          description:
+          - 4-1
+      description:
+      - "4"
+      ruleName: Video On Demand
+    - branches:
+      - actions:
+        - cacheParameters:
+          - noCache:
+            - switch: "on"
+          name: Cache
+        - name: SmartRouting
+          smartRoutingParameters:
+          - switch: "off"
+        condition: ${http.request.host} in ['aaa.makn.cn']
+      description:
+      - "5"
+      ruleName: API Acceleration
+    - branches:
+      - condition: ${http.request.host} in ['aaa.makn.cn']
+        subRules:
+        - branches:
+          - actions:
+            - cacheParameters:
+              - customTime:
+                - cacheTime: 604800
+                  ignoreCacheControl: "off"
+                  switch: "on"
+              name: Cache
+            condition: ${http.request.file_extension} in ['gif', 'png', 'bmp', 'jpeg',
+              'tif', 'tiff', 'zip', 'exe', 'wmv', 'swf', 'mp3', 'wma', 'rar', 'css',
+              'flv', 'mp4', 'txt', 'ico', 'js']
+          - actions:
+            - cacheParameters:
+              - noCache:
+                - switch: "on"
+              name: Cache
+            condition: ${http.request.uri.path} in ['/']
+          - actions:
+            - cacheParameters:
+              - noCache:
+                - switch: "on"
+              name: Cache
+            condition: ${http.request.file_extension} in ['aspx', 'jsp', 'php', 'asp',
+              'do', 'dwr', 'cgi', 'fcgi', 'action', 'ashx', 'axd']
+          - actions:
+            - cacheParameters:
+              - noCache:
+                - switch: "on"
+              name: Cache
+            condition: ${http.request.uri.path} in ['/wp-admin/']
+          - actions:
+            - cacheParameters:
+              - followOrigin:
+                - defaultCache: "on"
+                  defaultCacheStrategy: "on"
+                  defaultCacheTime: 0
+                  switch: "on"
+              name: Cache
+            condition: '*'
+          description:
+          - 6-1
+      description:
+      - "6"
+      ruleName: WordPress Site
+    zoneId: zone-36bjhygh1bxe

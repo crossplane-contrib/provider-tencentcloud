@@ -1,0 +1,13 @@
+apiVersion: lighthouse.tencentcloud.crossplane.io/v1alpha1
+kind: ShareBlueprintAcrossAccountAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: lighthouse/v1alpha1/shareblueprintacrossaccountattachment
+  labels:
+    testing.upbound.io/example-name: share_blueprint_across_account_attachment
+  name: share-blueprint-across-account-attachment
+spec:
+  forProvider:
+    accountIds:
+    - "100012345678"
+    blueprintId: lhbp-xxxxxx

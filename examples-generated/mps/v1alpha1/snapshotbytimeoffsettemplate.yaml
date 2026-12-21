@@ -1,0 +1,16 @@
+apiVersion: mps.tencentcloud.crossplane.io/v1alpha1
+kind: SnapshotByTimeoffsetTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mps/v1alpha1/snapshotbytimeoffsettemplate
+  labels:
+    testing.upbound.io/example-name: snapshot_by_timeoffset_template
+  name: snapshot-by-timeoffset-template
+spec:
+  forProvider:
+    fillType: stretch
+    format: jpg
+    height: 128
+    name: terraform-test
+    resolutionAdaptive: open
+    width: 140

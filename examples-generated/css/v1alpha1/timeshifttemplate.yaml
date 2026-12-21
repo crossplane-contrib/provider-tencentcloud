@@ -1,0 +1,17 @@
+apiVersion: css.tencentcloud.crossplane.io/v1alpha1
+kind: TimeshiftTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: css/v1alpha1/timeshifttemplate
+  labels:
+    testing.upbound.io/example-name: timeshift_template
+  name: timeshift-template
+spec:
+  forProvider:
+    area: Mainland
+    description: timeshift template
+    duration: 604800
+    itemDuration: 5
+    removeWatermark: true
+    templateName: tf-test
+    transcodeTemplateIds: []
