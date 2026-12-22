@@ -73,3 +73,18 @@ make build
 
 For filing bugs, suggesting improvements, or requesting new features, please
 open an [issue](https://github.com/crossplane-contrib/provider-tencentcloud/issues).
+
+### Authenticate on TKE with a CAM role
+
+Enable Pod Identity on TKE and configure a Kubernetes ServiceAccount for the
+provider with the intended CAM role. The CAM role's OIDC trust must allow the
+provider ServiceAccount. Configure the Crossplane Provider's
+`DeploymentRuntimeConfig` to use that ServiceAccount. Verify that TKE injects
+`TKE_REGION`, `TKE_PROVIDER_ID`, `TKE_ROLE_ARN` and
+`TKE_WEB_IDENTITY_TOKEN_FILE` into the provider container.
+
+Apply [the injected-identity ProviderConfig](examples/providerconfig/tke-pod-identity.yaml)
+and set `spec.providerConfigRef.name: tke-pod-identity` on a managed resource in
+the same Tencent Cloud region as the TKE cluster. The provider exchanges the
+projected token for temporary CAM credentials. All ProviderConfigs using
+`InjectedIdentity` in a provider deployment use that pod's identity.
