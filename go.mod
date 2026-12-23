@@ -9,6 +9,8 @@ require (
 	github.com/crossplane/upjet v1.2.3
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.30.0
 	github.com/pkg/errors v0.9.1
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.231
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts v1.1.11
 	gopkg.in/alecthomas/kingpin.v2 v2.2.6
 	k8s.io/apimachinery v0.29.1
 	k8s.io/client-go v0.29.1

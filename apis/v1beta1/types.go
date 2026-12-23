@@ -14,6 +14,18 @@ import (
 type ProviderConfigSpec struct {
 	// Credentials required to authenticate to this provider.
 	Credentials ProviderCredentials `json:"credentials"`
+
+	// AssumeRole selects the target CAM role to assume using TKE Pod Identity.
+	// When omitted, the provider uses the pod's role directly.
+	// +optional
+	AssumeRole *AssumeRole `json:"assumeRole,omitempty"`
+}
+
+// AssumeRole describes the second hop from the pod's CAM role to a target role.
+type AssumeRole struct {
+	// RoleARN is the Tencent Cloud CAM role to assume.
+	// +kubebuilder:validation:Pattern=`^qcs::cam::uin/[0-9]+:roleName/[A-Za-z0-9+=,.@_-]+$`
+	RoleARN string `json:"roleARN"`
 }
 
 // ProviderCredentials required to authenticate.

@@ -51,6 +51,18 @@ spec:
           spec:
             description: A ProviderConfigSpec defines the desired state of a ProviderConfig.
             properties:
+              assumeRole:
+                description: |-
+                  AssumeRole selects the target CAM role to assume using TKE Pod Identity.
+                  When omitted, the provider uses the pod's role directly.
+                properties:
+                  roleARN:
+                    description: RoleARN is the Tencent Cloud CAM role to assume.
+                    pattern: ^qcs::cam::uin/[0-9]+:roleName/[A-Za-z0-9+=,.@_-]+$
+                    type: string
+                required:
+                - roleARN
+                type: object
               credentials:
                 description: Credentials required to authenticate to this provider.
                 properties:

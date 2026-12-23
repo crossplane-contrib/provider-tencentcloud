@@ -29,12 +29,14 @@ const (
 	errUnmarshalCredentials = "cannot unmarshal tencentcloud credentials as JSON"
 	keySecretID             = "secret_id"
 	keySecretKey            = "secret_key"
+	keySecurityToken        = "security_token"
 	keyRegion               = "region"
 )
 
 // TerraformSetupBuilder builds Terraform a terraform.SetupFn function which
 // returns Terraform provider setup configuration
 func TerraformSetupBuilder(version, providerSource, providerVersion string) terraform.SetupFn {
+	targetRoles := &targetRoleCredentials{sessions: make(map[string]targetRoleSession)}
 	return func(ctx context.Context, client client.Client, mg resource.Managed) (terraform.Setup, error) {
 		ps := terraform.Setup{
 			Version: version,
@@ -56,6 +58,12 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 		t := resource.NewProviderConfigUsageTracker(client, &v1beta1.ProviderConfigUsage{})
 		if err := t.Track(ctx, mg); err != nil {
 			return ps, errors.Wrap(err, errTrackUsage)
+		}
+
+		if pc.Spec.AssumeRole != nil {
+			configuration, err := assumedRoleConfiguration(ctx, pc.Spec, targetRoles.get)
+			ps.Configuration = configuration
+			return ps, err
 		}
 
 		configuration, err := providerConfiguration(ctx, client, pc.Spec.Credentials)
