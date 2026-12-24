@@ -40,6 +40,9 @@ func (tr *AttackWhiteRule) Hub() {}
 func (tr *AutoDenyRules) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *BlockPage) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *BotIDRule) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -110,6 +113,9 @@ func (tr *ProtectionMode) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *RateLimit) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ResponsePage) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *SaasDomain) Hub() {}

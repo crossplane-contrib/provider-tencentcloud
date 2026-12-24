@@ -73,6 +73,26 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  addressType:
+                    description: |-
+                      SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+                      SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+                    type: number
+                  certId:
+                    description: |-
+                      Certificate ID of the SSL certificate service. Required when CertSource=1.
+                      Certificate ID of the SSL certificate service. Required when CertSource=1.
+                    type: string
+                  certSource:
+                    description: |-
+                      Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+                      Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+                    type: number
+                  encryptionMode:
+                    description: |-
+                      Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+                      Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+                    type: string
                   instanceId:
                     description: |-
                       The ID of instance.
@@ -82,6 +102,11 @@ spec:
                     description: |-
                       The SSL configuration status of the instance: enabled,disabled.
                       The SSL configuration status of the instance: `enabled`,`disabled`.
+                    type: string
+                  sslMinVersion:
+                    description: |-
+                      Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+                      Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
                     type: string
                 type: object
               initProvider:
@@ -97,6 +122,26 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  addressType:
+                    description: |-
+                      SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+                      SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+                    type: number
+                  certId:
+                    description: |-
+                      Certificate ID of the SSL certificate service. Required when CertSource=1.
+                      Certificate ID of the SSL certificate service. Required when CertSource=1.
+                    type: string
+                  certSource:
+                    description: |-
+                      Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+                      Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+                    type: number
+                  encryptionMode:
+                    description: |-
+                      Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+                      Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+                    type: string
                   instanceId:
                     description: |-
                       The ID of instance.
@@ -106,6 +151,11 @@ spec:
                     description: |-
                       The SSL configuration status of the instance: enabled,disabled.
                       The SSL configuration status of the instance: `enabled`,`disabled`.
+                    type: string
+                  sslMinVersion:
+                    description: |-
+                      Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+                      Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
                     type: string
                 type: object
               managementPolicies:
@@ -289,6 +339,26 @@ spec:
             properties:
               atProvider:
                 properties:
+                  addressType:
+                    description: |-
+                      SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+                      SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+                    type: number
+                  certId:
+                    description: |-
+                      Certificate ID of the SSL certificate service. Required when CertSource=1.
+                      Certificate ID of the SSL certificate service. Required when CertSource=1.
+                    type: string
+                  certSource:
+                    description: |-
+                      Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+                      Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+                    type: number
+                  encryptionMode:
+                    description: |-
+                      Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+                      Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+                    type: string
                   id:
                     description: ID of the resource.
                     type: string
@@ -301,6 +371,11 @@ spec:
                     description: |-
                       The SSL configuration status of the instance: enabled,disabled.
                       The SSL configuration status of the instance: `enabled`,`disabled`.
+                    type: string
+                  sslMinVersion:
+                    description: |-
+                      Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+                      Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
                     type: string
                 type: object
               conditions:

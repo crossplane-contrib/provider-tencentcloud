@@ -1,0 +1,33 @@
+apiVersion: kubernetes.tencentcloud.crossplane.io/v1alpha1
+kind: ImageCache
+metadata:
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/imagecache
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    imageCacheName: tf-example-image-cache
+    imageCacheSize: 20
+    imageRegistryCredentials:
+    - name: tf-example-credential
+      passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      server: harbor.example.com
+      username: tf-example-user
+    images:
+    - nginx:1.27-alpine
+    retentionDays: 7
+    securityGroupIds:
+    - sg-12345678
+    subnetId: subnet-12345678
+    tags:
+    - key: created_by
+      value: terraform
+    timeouts:
+    - create: 30m
+      update: 30m
+    vpcId: vpc-12345678

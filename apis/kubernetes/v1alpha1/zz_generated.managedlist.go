@@ -142,6 +142,15 @@ func (l *HealthCheckPolicyList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ImageCacheList.
+func (l *ImageCacheList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this LogConfigList.
 func (l *LogConfigList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

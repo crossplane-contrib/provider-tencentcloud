@@ -29,3 +29,6 @@ func (tr *RenewInstance) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Route) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SystemMaintenanceTimeConfig) Hub() {}

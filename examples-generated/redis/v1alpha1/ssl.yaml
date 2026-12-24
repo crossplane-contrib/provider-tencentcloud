@@ -9,7 +9,7 @@ metadata:
 spec:
   forProvider:
     instanceId: ${tencentcloud_redis_instance.example.id}
-    sslConfig: disabled
+    sslConfig: enabled
 
 ---
 

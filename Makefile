@@ -8,7 +8,7 @@ export TERRAFORM_VERSION ?= 1.2.1
 
 export TERRAFORM_PROVIDER_SOURCE ?= tencentcloudstack/tencentcloud
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/tencentcloudstack/terraform-provider-tencentcloud
-export TERRAFORM_PROVIDER_VERSION ?= 1.83.50
+export TERRAFORM_PROVIDER_VERSION ?= 1.83.51
 export TERRAFORM_PROVIDER_DOWNLOAD_NAME ?= terraform-provider-tencentcloud
 export TERRAFORM_PROVIDER_DOWNLOAD_URL_PREFIX ?= $(TERRAFORM_PROVIDER_REPO)/releases/download/v$(TERRAFORM_PROVIDER_VERSION)
 export TERRAFORM_NATIVE_PROVIDER_BINARY ?= $(TERRAFORM_PROVIDER_DOWNLOAD_NAME)_v$(TERRAFORM_PROVIDER_VERSION)
@@ -242,11 +242,13 @@ schema-version-diff:
 	./scripts/version_diff.py config/generated.lst "$(WORK_DIR)/schema.json.$${PREV_PROVIDER_VERSION}" config/schema.json
 	@$(OK) Checking for native state schema version changes
 
-# Usage: make changelog [VERSION=0.8.9] [CHANGELOG_BASE=v0.8.7]
-CHANGELOG_VERSION ?= $(VERSION)
+# Usage: make changelog [CHANGELOG_VERSION=0.8.9] [CHANGELOG_BASE=v0.8.8]
+# By default, generates the changelog for the latest release tag compared to
+# the previous release tag.
+CHANGELOG_VERSION ?=
 changelog:
 	@$(INFO) generating changelog
-	@python3 scripts/generate_changelog.py --version "$(CHANGELOG_VERSION)" $(if $(CHANGELOG_BASE),--base "$(CHANGELOG_BASE)",) --output CHANGELOG.md
+	@python3 scripts/generate_changelog.py $(if $(CHANGELOG_VERSION),--version "$(CHANGELOG_VERSION)",) $(if $(CHANGELOG_BASE),--base "$(CHANGELOG_BASE)",) --output CHANGELOG.md
 	@$(OK) generating changelog
 
 .PHONY: cobertura submodules fallthrough run crds.clean changelog

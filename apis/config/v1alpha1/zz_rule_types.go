@@ -57,11 +57,11 @@ type RuleInitParameters struct {
 
 	// Tag scope list; rule only applies to resources with the specified tags.
 	// Tag scope list; rule only applies to resources with the specified tags.
-	TagsScope []TagsScopeInitParameters `json:"tagsScope,omitempty" tf:"tags_scope,omitempty"`
+	TagsScope []RuleTagsScopeInitParameters `json:"tagsScope,omitempty" tf:"tags_scope,omitempty"`
 
 	// Trigger type list, up to 2 entries.
 	// Trigger type list, up to 2 entries.
-	TriggerType []TriggerTypeInitParameters `json:"triggerType,omitempty" tf:"trigger_type,omitempty"`
+	TriggerType []RuleTriggerTypeInitParameters `json:"triggerType,omitempty" tf:"trigger_type,omitempty"`
 }
 
 type RuleInputParameterInitParameters struct {
@@ -175,11 +175,11 @@ type RuleObservation struct {
 
 	// Tag scope list; rule only applies to resources with the specified tags.
 	// Tag scope list; rule only applies to resources with the specified tags.
-	TagsScope []TagsScopeObservation `json:"tagsScope,omitempty" tf:"tags_scope,omitempty"`
+	TagsScope []RuleTagsScopeObservation `json:"tagsScope,omitempty" tf:"tags_scope,omitempty"`
 
 	// Trigger type list, up to 2 entries.
 	// Trigger type list, up to 2 entries.
-	TriggerType []TriggerTypeObservation `json:"triggerType,omitempty" tf:"trigger_type,omitempty"`
+	TriggerType []RuleTriggerTypeObservation `json:"triggerType,omitempty" tf:"trigger_type,omitempty"`
 }
 
 type RuleParameters struct {
@@ -237,15 +237,15 @@ type RuleParameters struct {
 	// Tag scope list; rule only applies to resources with the specified tags.
 	// Tag scope list; rule only applies to resources with the specified tags.
 	// +kubebuilder:validation:Optional
-	TagsScope []TagsScopeParameters `json:"tagsScope,omitempty" tf:"tags_scope,omitempty"`
+	TagsScope []RuleTagsScopeParameters `json:"tagsScope,omitempty" tf:"tags_scope,omitempty"`
 
 	// Trigger type list, up to 2 entries.
 	// Trigger type list, up to 2 entries.
 	// +kubebuilder:validation:Optional
-	TriggerType []TriggerTypeParameters `json:"triggerType,omitempty" tf:"trigger_type,omitempty"`
+	TriggerType []RuleTriggerTypeParameters `json:"triggerType,omitempty" tf:"trigger_type,omitempty"`
 }
 
-type TagsScopeInitParameters struct {
+type RuleTagsScopeInitParameters struct {
 
 	// Tag key.
 	// Tag key.
@@ -256,7 +256,7 @@ type TagsScopeInitParameters struct {
 	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
 }
 
-type TagsScopeObservation struct {
+type RuleTagsScopeObservation struct {
 
 	// Tag key.
 	// Tag key.
@@ -267,7 +267,7 @@ type TagsScopeObservation struct {
 	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
 }
 
-type TagsScopeParameters struct {
+type RuleTagsScopeParameters struct {
 
 	// Tag key.
 	// Tag key.
@@ -280,7 +280,7 @@ type TagsScopeParameters struct {
 	TagValue *string `json:"tagValue" tf:"tag_value,omitempty"`
 }
 
-type TriggerTypeInitParameters struct {
+type RuleTriggerTypeInitParameters struct {
 
 	// Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.
 	// Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.
@@ -291,7 +291,7 @@ type TriggerTypeInitParameters struct {
 	MessageType *string `json:"messageType,omitempty" tf:"message_type,omitempty"`
 }
 
-type TriggerTypeObservation struct {
+type RuleTriggerTypeObservation struct {
 
 	// Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.
 	// Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.
@@ -302,7 +302,7 @@ type TriggerTypeObservation struct {
 	MessageType *string `json:"messageType,omitempty" tf:"message_type,omitempty"`
 }
 
-type TriggerTypeParameters struct {
+type RuleTriggerTypeParameters struct {
 
 	// Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.
 	// Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.

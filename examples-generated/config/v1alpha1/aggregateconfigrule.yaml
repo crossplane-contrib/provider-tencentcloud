@@ -1,0 +1,24 @@
+apiVersion: config.tencentcloud.crossplane.io/v1alpha1
+kind: AggregateConfigRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: config/v1alpha1/aggregateconfigrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountGroupId: ca-Zp9EiU7Pa4Vy0lFFm8XM
+    description: remark.
+    identifier: cam-user-administrator-access-attached-check
+    identifierType: SYSTEM
+    regionScope:
+    - ap-guangzhou
+    resourceType:
+    - QCS::CAM::User
+    riskLevel: 1
+    ruleName: tf-example
+    triggerType:
+    - messageType: ConfigurationItemChangeNotification
+    - maximumExecutionFrequency: Twelve_Hours
+      messageType: ScheduledNotification

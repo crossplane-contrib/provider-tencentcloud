@@ -12249,6 +12249,35 @@ resources:
             vpc_id: '- (Optional, String) Vpc id.'
             vport: '- Virtual port.'
         importStatements: []
+    tencentcloud_ckafka_system_maintenance_time_config:
+        subCategory: Cloud Kafka(ckafka)
+        description: Provides a resource to manage the CKafka system maintenance time configuration on an instance. Create and update both call the CreateSystemMaintenanceTime API, read calls DescribeInstanceAttributes. Destroying this resource only removes it from state; the cloud-side configuration lives and dies with its instance.
+        name: tencentcloud_ckafka_system_maintenance_time_config
+        title: tencentcloud_ckafka_system_maintenance_time_config
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "duration": 10,
+                  "instance_id": "ckafka-7k5nbnem",
+                  "start_time": "2026-12-24 00:00:00",
+                  "week": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+        argumentDocs:
+            duration: '- (Required, Int) Duration of the maintenance window in hours, 1-24 hours.'
+            id: '- ID of the system maintenance time configuration, same as the locator attribute.'
+            instance_id: '- (Required, String) ckafka cluster instance Id.'
+            start_time: '- (Required, String) Start time of the daily maintenance window.'
+            week: '- (Required, List) Maintenance days of a week. The first element represents Monday; 0 means no maintenance and 1 means maintenance.'
+        importStatements: []
     tencentcloud_ckafka_topic:
         subCategory: Cloud Kafka(ckafka)
         description: Use this resource to create ckafka topic.
@@ -17176,6 +17205,121 @@ resources:
             rule_name: '- (Required, String) Rule name.'
             status: '- (Optional, String) Compliance pack status. Valid values: ACTIVE (enabled) and UN_ACTIVE (disabled). A pack is created as ACTIVE; set UN_ACTIVE to disable it.'
             type: '- (Optional, String) Parameter type. Required: Require, optional: Optional.'
+            value: '- (Optional, String) Parameter value.'
+        importStatements: []
+    tencentcloud_config_aggregate_config_rule:
+        subCategory: Config
+        description: Provides a resource to create a TencentCloud Config aggregate config rule under an account group.
+        name: tencentcloud_config_aggregate_config_rule
+        title: tencentcloud_config_aggregate_config_rule
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "account_group_id": "ca-Zp9EiU7Pa4Vy0lFFm8XM",
+                  "description": "remark.",
+                  "identifier": "cam-user-administrator-access-attached-check",
+                  "identifier_type": "SYSTEM",
+                  "region_scope": [
+                    "ap-guangzhou"
+                  ],
+                  "resource_type": [
+                    "QCS::CAM::User"
+                  ],
+                  "risk_level": 1,
+                  "rule_name": "tf-example",
+                  "trigger_type": [
+                    {
+                      "message_type": "ConfigurationItemChangeNotification"
+                    },
+                    {
+                      "maximum_execution_frequency": "Twelve_Hours",
+                      "message_type": "ScheduledNotification"
+                    }
+                  ]
+                }
+            - name: example
+              manifest: |-
+                {
+                  "account_group_id": "ca-Zp9EiU7Pa4Vy0lFFm8XM",
+                  "description": "remark.",
+                  "identifier": "ap-guangzhou:wecom-smartsheet-mcp",
+                  "identifier_type": "CUSTOMIZE",
+                  "input_parameter": [
+                    {
+                      "parameter_key": "rule1",
+                      "value": "10"
+                    },
+                    {
+                      "parameter_key": "rule2",
+                      "value": "true"
+                    },
+                    {
+                      "parameter_key": "rule3",
+                      "value": "disable"
+                    }
+                  ],
+                  "region_scope": [
+                    "ap-guangzhou",
+                    "ap-shanghai"
+                  ],
+                  "resource_type": [
+                    "QCS::VPC::Havip",
+                    "QCS::VPC::Eipv6",
+                    "QCS::CVM::Host",
+                    "QCS::CVM::Image",
+                    "QCS::CBS::Snapshot"
+                  ],
+                  "risk_level": 1,
+                  "rule_name": "tf-example",
+                  "trigger_type": [
+                    {
+                      "message_type": "ConfigurationItemChangeNotification"
+                    },
+                    {
+                      "maximum_execution_frequency": "TwentyFour_Hours",
+                      "message_type": "ScheduledNotification"
+                    }
+                  ]
+                }
+        argumentDocs:
+            account_group_id: '- (Required, String) Account group ID. The aggregate rule is created under this account group.'
+            account_group_name: '- Account group name.'
+            annotation: '- Non-compliance annotation.'
+            compliance_pack_id: '- Compliance pack ID.'
+            compliance_pack_name: '- Compliance pack name.'
+            compliance_result: '- Compliance result.'
+            config_rule: '- Rule detail returned by the cloud.'
+            config_rule_id: '- Rule ID.'
+            config_rule_invoked_time: '- Last rule evaluation time.'
+            create_time: '- Creation time.'
+            description: '- (Optional, String) Rule description.'
+            exclude_resource_ids_scope: '- (Optional, Set) Resource ID list excluded from rule evaluation.'
+            id: '- Resource identifier in the form <account_group_id>#<rule_id>.'
+            identifier: '- (Required, String) Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).'
+            identifier_type: '- (Required, String) Rule template type. Valid values: SYSTEM (system preset), CUSTOMIZE (custom).'
+            input_parameter: '- (Optional, List) Rule input parameter list.'
+            labels: '- Rule labels.'
+            manage_input_parameter: '- Managed parameter detail.'
+            manage_trigger_type: '- Trigger types supported by preset rules.'
+            maximum_execution_frequency: '- (Optional, String) Maximum execution frequency, only for ScheduledNotification. e.g. TwentyFour_Hours.'
+            message_type: '- (Required, String) Trigger message type. Valid values: ScheduledNotification (periodic), ConfigurationItemChangeNotification (change).'
+            parameter_key: '- (Required, String) Parameter key.'
+            region_scope: '- (Optional, Set) Region scope list; the rule only applies to resources in the specified regions.'
+            regions_scope: '- Region scope.'
+            resource_type: '- (Required, Set) List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.'
+            risk_level: '- (Required, Int) Risk level. Valid values: 1 (high risk), 2 (medium risk), 3 (low risk).'
+            rule_id: '- Config rule ID. Returned by the cloud after creation and refreshed by Read.'
+            rule_name: '- (Required, String) Rule name.'
+            rule_owner_id: '- Rule owner user ID.'
+            service_function: '- Corresponding cloud function.'
+            source_condition: '- Rule trigger conditions.'
+            status: '- Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.'
+            tag_key: '- (Optional, String) Tag key.'
+            tag_value: '- (Optional, String) Tag value.'
+            tags_scope: '- (Optional, List) Tag scope list; the rule only applies to resources with the specified tags.'
+            trigger_type: '- (Required, List) Trigger type list, up to 2 entries.'
+            type: '- (Optional, String) Parameter type: Require or Optional.'
             value: '- (Optional, String) Parameter value.'
         importStatements: []
     tencentcloud_config_aggregator:
@@ -37467,6 +37611,89 @@ resources:
             name: '- (Required, String, ForceNew) Health Check Policy Name.'
             rules: '- (Required, List) Health check policy rule list.'
         importStatements: []
+    tencentcloud_kubernetes_image_cache:
+        subCategory: Tencent Kubernetes Engine(TKE)
+        description: Provides a resource to manage a Kubernetes image cache.
+        name: tencentcloud_kubernetes_image_cache
+        title: tencentcloud_kubernetes_image_cache
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "image_cache_name": "tf-example-image-cache",
+                  "image_cache_size": 20,
+                  "image_registry_credentials": [
+                    {
+                      "name": "tf-example-credential",
+                      "password": "tf-example-password",
+                      "server": "harbor.example.com",
+                      "username": "tf-example-user"
+                    }
+                  ],
+                  "images": [
+                    "nginx:1.27-alpine"
+                  ],
+                  "retention_days": 7,
+                  "security_group_ids": [
+                    "sg-12345678"
+                  ],
+                  "subnet_id": "subnet-12345678",
+                  "tags": [
+                    {
+                      "key": "created_by",
+                      "value": "terraform"
+                    }
+                  ],
+                  "timeouts": [
+                    {
+                      "create": "30m",
+                      "update": "30m"
+                    }
+                  ],
+                  "vpc_id": "vpc-12345678"
+                }
+        argumentDocs:
+            auto_create_eip: '- (Optional, Bool) Whether to automatically create an EIP for the container instance. Default value: false. If it is set to true, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.'
+            auto_create_eip_attribute: '- (Optional, Object) Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.'
+            creation_time: '- Creation time of the image cache.'
+            delete_policy: '- (Required, String) Whether the EIP is released after the container instance is deleted. Never means it is not released; any other value, including an empty string, means it is released.'
+            events: '- Events recorded for the image cache, e.g. the failure reason when the status is Failed.'
+            existed_eip_id: '- (Optional, String) An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.'
+            expire_date_time: '- Expiration time of the image cache.'
+            first_timestamp: '- Time the event first occurred.'
+            id: '- ID of the image cache.'
+            image_cache_id: '- ID of the image cache the event belongs to.'
+            image_cache_name: '- (Optional, String) Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.'
+            image_cache_size: '- (Optional, Int) Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in Cloud Disk Types. UpdateImageCache accepts it as well, so a change is applied in place.'
+            image_cache_type: '- Type of the image cache.'
+            image_registry_credentials: '- (Optional, List) Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).'
+            images: '- (Required, Set) Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.'
+            internet_max_bandwidth_out: '- (Optional, Int) Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.'
+            internet_service_provider: '- (Optional, String) EIP line type. Default value: BGP. Optional values for users who have been whitelisted for static single-line IPs: CMCC (China Mobile), CTCC (China Telecom), CUCC (China Unicom). Note: static single-line IPs are supported in only some regions.'
+            key: '- (Optional, String) Tag key.'
+            last_matched_time: '- Time the image cache was last matched.'
+            last_timestamp: '- Time the event last occurred.'
+            message: '- Detailed message of the event.'
+            name: '- (Optional, String) Name of the image registry credential.'
+            password: '- (Optional, String) Password.'
+            reason: '- Short reason of the event.'
+            registry_http_end_point_list: '- (Optional, Set) Use the HTTP protocol when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.'
+            registry_skip_verify_list: '- (Optional, Set) Do not verify the certificate when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.'
+            resolve_config: '- (Optional, String) DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.'
+            retention_days: '- (Optional, Int) Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.'
+            security_group_ids: '- (Optional, Set) Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.'
+            server: '- (Optional, String) Address of the image registry.'
+            snapshot_id: '- ID of the snapshot the image cache is built from.'
+            snapshotter: '- Snapshotter type the image cache uses.'
+            status: '- Status of the image cache. Possible values: Pending (creating), Ready (created successfully), Failed (creation failed), Updating (updating), UpdateFailed (update failed). Only a Ready image cache can be used.'
+            subnet_id: '- (Required, String) ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.'
+            tags: '- (Optional, List) Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update operations.'
+            type: '- Event type, Normal or Warning.'
+            username: '- (Optional, String) User name.'
+            value: '- (Optional, String) Tag value.'
+            vpc_id: '- (Required, String) ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.'
+        importStatements: []
     tencentcloud_kubernetes_log_config:
         subCategory: Tencent Kubernetes Engine(TKE)
         description: Provides a resource to create a TKE kubernetes log config
@@ -56199,7 +56426,7 @@ resources:
               manifest: |-
                 {
                   "instance_id": "${tencentcloud_redis_instance.example.id}",
-                  "ssl_config": "disabled"
+                  "ssl_config": "enabled"
                 }
               references:
                 instance_id: tencentcloud_redis_instance.example.id
@@ -56281,9 +56508,14 @@ resources:
                       "name": "tf_redis_vpc"
                     }
         argumentDocs:
+            address_type: '- (Optional, Int) SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.'
+            cert_id: '- (Optional, String) Certificate ID of the SSL certificate service. Required when CertSource=1.'
+            cert_source: '- (Optional, Int) Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.'
+            encryption_mode: '- (Optional, String) Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.'
             id: '- ID of the resource.'
-            instance_id: '- (Required, String) The ID of instance.'
+            instance_id: '- (Required, String, ForceNew) The ID of instance.'
             ssl_config: '- (Required, String) The SSL configuration status of the instance: enabled,disabled.'
+            ssl_min_version: '- (Optional, String) Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.'
         importStatements: []
     tencentcloud_redis_startup_instance_operation:
         subCategory: TencentDB for Redis(crs)
@@ -68597,6 +68829,27 @@ resources:
             value: '- (Required, String) Custom header value.'
             zone_id: '- (Required, String, ForceNew) Site ID.'
         importStatements: []
+    tencentcloud_teo_log_store:
+        subCategory: TencentCloud EdgeOne(TEO)
+        description: Provides a resource to manage a TEO log store.
+        name: tencentcloud_teo_log_store
+        title: tencentcloud_teo_log_store
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "area": "mainland",
+                  "log_type": "l7-access-logs",
+                  "retention_days": 31,
+                  "zone_id": "zone-3qcox8or8ccl"
+                }
+        argumentDocs:
+            area: '- (Required, String) Data region. Valid values: mainland: Chinese mainland; overseas: Global (excluding the Chinese mainland).'
+            id: '- ID of the resource.'
+            log_type: '- (Required, String) Log type. Valid values: l7-access-logs: Layer-7 access logs; web-attack: Managed rule logs.'
+            retention_days: '- (Required, Int) The retention period of logs in the log repository, in the unit of days. Valid values: 31; 183; 365. Note: After the log retention period is modified, both existing logs and new logs will be evicted according to the modified retention period, which takes effect in about 24 hours. You cannot modify the retention period again before the previous modification takes effect. Modify it with caution.'
+            zone_id: '- (Required, String) ID of the site to which the log store belongs.'
+        importStatements: []
     tencentcloud_teo_multi_path_gateway:
         subCategory: TencentCloud EdgeOne(TEO)
         description: Provides a resource to create a teo multi path gateway for EdgeOne(TEO).
@@ -71710,6 +71963,249 @@ resources:
             virtual_private_cloud: '- (Optional, List) VPC related information.'
             vpc_id: '- (Required, String) The ID of a VPC network. If you want to create instances in a VPC network, this parameter must be set.'
             zone: '- (Required, String) The available zone for the CVM instance.'
+        importStatements: []
+    tencentcloud_tione_export:
+        subCategory: TencentCloud TI-ONE(tione)
+        description: Provides a resource to manage a TI-ONE log export task.
+        name: tencentcloud_tione_export
+        title: tencentcloud_tione_export
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "end_time": "2024-01-01T01:00:00+08:00",
+                  "format": "csv",
+                  "pod_name": "train-abc123-1-0",
+                  "service": "TRAIN",
+                  "service_id": "train-abc123-1",
+                  "start_time": "2024-01-01T00:00:00+08:00",
+                  "ti_project_id": "0",
+                  "timeouts": [
+                    {
+                      "create": "15m"
+                    }
+                  ],
+                  "type": "USER"
+                }
+        argumentDocs:
+            cos_path: '- Log export path. It is valid for one hour, so download as soon as possible.'
+            create_time: '- Creation time of the download task.'
+            end_time: '- (Optional, String) Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.'
+            file_name: '- Name of the log download file.'
+            format: '- (Optional, String) Log export data format. Valid values: json, csv. Default: csv.'
+            id: '- ID of the log export task.'
+            instance_id: '- (Optional, String) Instance ID to query.'
+            instance_type: '- (Optional, String) Type of the instance.'
+            job_category: '- (Optional, String) Category of the task.'
+            pod_name: '- (Optional, String) Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTaskPods to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelService to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.'
+            service: '- (Required, String) Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.'
+            service_id: '- (Optional, String) Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTask to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelServiceGroup to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.'
+            start_time: '- (Optional, String) Log query start time (an RFC3339 time string). Defaults to one hour before the current time.'
+            ti_project_id: '- (Optional, String) TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create operation.'
+            type: '- (Optional, String) Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.'
+        importStatements: []
+    tencentcloud_tione_model_service:
+        subCategory: TencentCloud TI-ONE(tione)
+        description: Provides a resource to manage a TI-ONE model service.
+        name: tencentcloud_tione_model_service
+        title: tencentcloud_tione_model_service
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "authorization_enable": false,
+                  "charge_type": "POSTPAID_BY_HOUR",
+                  "deploy_type": "STANDARD",
+                  "env": [
+                    {
+                      "is_private": false,
+                      "name": "MODEL_NAME",
+                      "value": "tf-example"
+                    }
+                  ],
+                  "image_info": {
+                    "image_type": "TCR",
+                    "image_url": "ccr.ccs.tencentyun.com/tf-example/inference:latest"
+                  },
+                  "instance_type": "TI.S.MEDIUM.POST",
+                  "log_enable": false,
+                  "model_info": {
+                    "cos_path_info": {
+                      "bucket": "tf-example-bucket",
+                      "paths": [
+                        "model/"
+                      ],
+                      "region": "ap-guangzhou"
+                    },
+                    "model_source": "COS",
+                    "model_version_id": "mv-12345"
+                  },
+                  "replicas": 1,
+                  "resources": {
+                    "cpu": 2000,
+                    "memory": 4096
+                  },
+                  "scale_mode": "MANUAL",
+                  "service_description": "created by terraform",
+                  "service_group_name": "tf-example-service",
+                  "service_port": 8501,
+                  "ti_project_id": "project-12345",
+                  "timeouts": [
+                    {
+                      "create": "30m",
+                      "update": "30m"
+                    }
+                  ]
+                }
+        argumentDocs:
+            action_type: '- (Optional, String) Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.'
+            algorithm_framework: '- (Optional, String) Algorithm framework corresponding to the model (reserved field).Note: This field may return null, indicating that no valid values can be obtained.'
+            allow_save_all_content: '- (Optional, Bool) Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.'
+            authorization_enable: '- (Optional, Bool) Whether to enable authentication.Note: This field may return null, indicating that no valid values can be obtained.'
+            bucket: '- (Required, String) Bucket.Note: This field may return null, indicating that no valid values can be obtained.'
+            callback_url: '- (Optional, String) Callback address, used to call back the service creation status information. For details of the callback format and content, see https://cloud.tencent.com/document/product/851/84292.'
+            cfs_config: '- (Optional, Object) Cloud File Storage (CFS) configuration information.'
+            charge_type: '- (Optional, String) Billing type.Note: This field may return null, indicating that no valid values can be obtained.'
+            cluster_type: '- (Optional, String) Cluster type. Enumeration values: DEFAULT: default cluster; THIRD: third-party cluster. Default value: DEFAULT.'
+            command: '- (Optional, String) Service startup command.Note: This field may return null, indicating that no valid values can be obtained.'
+            command_base64: '- (Optional, String) Startup command of the service, entered in base64 format. When it is configured together with Command, only this parameter takes effect.'
+            cos_path_info: '- (Optional, Object) COS path information.'
+            cpu: '- (Required, Int) Processor resource, in 1/1000 cores.Note: This field may return null, indicating that no valid values can be obtained.'
+            create_source: '- (Optional, String) Creation source of the service.AUTO_ML: comes from one-click release of automatic learning.DEFAULT: other sources.Note: This field may return null, indicating that no valid values can be obtained.'
+            cron_scale_jobs: '- (Optional, List) Scheduled scaling task.Note: This field may return null, indicating that no valid values can be obtained.'
+            data_disk: '- (Optional, Int) Data disk size (GB).'
+            data_source_id: '- (Optional, String) Data source ID.'
+            deploy_type: '- (Optional, String) Deployment type of the service. Valid values: STANDARD (standard deployment) and DIST (multi-machine distributed deployment). The default value is STANDARD.Note: This field may return null, indicating that no valid values can be obtained.'
+            enable_eip: '- (Optional, Bool) Whether to enable access from the TI-ONE private network to external resources.Note: This field may return null, indicating that no valid values can be obtained.'
+            enable_instance_req_limit: '- (Optional, Bool) Whether to enable the maximum concurrency quantity limit for a single instance. Valid values: true and false. If the value is true, InstanceReqLimit is required. If the value is false, InstanceReqLimit does not take effect.'
+            enable_instance_rps_limit: '- (Optional, Bool) Whether to enable throttling and speed limit at the instance level. Valid values: true and false. If the value is true, InstanceRpsLimit is required. If the value is false, InstanceRpsLimit does not take effect.'
+            enable_rdma: '- (Optional, Bool) Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.'
+            env: '- (Optional, List) Environment variables.Note: This field may return null, indicating that no valid values can be obtained.'
+            exclude_dates: '- (Optional, List) Exception periods, defined by Cron expressions, during which tasks are not executed. Up to 3 Cron expressions are supported.Note: This field may return null, indicating that no valid values can be obtained.'
+            exec: '- (Optional, Object) Executes check command action.'
+            failure_threshold: '- (Optional, Int) Number of acknowledged failed detections.'
+            gateway_config: '- (Optional, Object) Gateway-related configuration.'
+            gateway_log_config: '- (Optional, Object) Configuration related to gateway log delivery.'
+            gateway_type: '- (Optional, String) Gateway type.'
+            goose_fsx: '- (Optional, Object) GooseFSx configuration. This parameter takes effect if ModelSource is GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.'
+            gpu: '- (Optional, Int) Number of GPU card resources, in 0.01 units of GpuType.Gpu=100 indicates the use of "1" GPU card. However, this "1" card could refer to a virtualized 1/4 card or a full physical card, depending on the instance type.Example 1: If the instance type includes 1 virtual GPU card, and each virtual GPU card corresponds to 1/4 of a physical T4 card, then GpuType=T4, Gpu=100, and RealGpu=25.Example 2: If the instance type includes 4 full GPU cards, and each card corresponds to 1 physical T4 card, then GpuType=T4, Gpu=400, and RealGpu=400.Note: This field may return null, indicating that no valid values can be obtained.'
+            gpu_type: '- (Optional, String) GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.'
+            grpc_enable: '- (Optional, Bool) Whether to enable the gRPC port.'
+            hash_header_key: '- (Optional, String) Header field name used for consistent hashing.'
+            health_probe: '- (Optional, Object) Health probe.'
+            horizontal_pod_autoscaler: '- (Optional, Object) HPA configurations.Note: This field may return null, indicating that no valid values can be obtained.'
+            hpa_metrics: '- (Required, List) Supported."gpu-util": GPU utilization; value range: 10-100. "cpu-util": CPU utilization; value range: 10-100. "memory-util": memory utilization; value range: 10-100. "service-qps": the QPS value of single instances; value range: 1-5000."concurrency-util": the number of concurrent requests of single instances. Value range: 1-100000.Note: This field may return null, indicating that no valid values can be obtained.'
+            http_get: '- (Optional, Object) HTTP GET action.'
+            hybrid_billing_prepaid_replicas: '- (Optional, Int) This parameter is valid when the billing mode is HYBRID_PAID, and is used to identify the number of prepaid instances in the hybrid billing mode. The default value is 1 if this parameter is left unspecified.Note: This field may return null, indicating that no valid values can be obtained.'
+            id: '- (Optional, String) GooseFSx instance ID.'
+            image_info: '- (Optional, Object) Image information.Note: This field may return null, indicating that no valid values can be obtained.'
+            image_name: '- (Optional, String) Image name.Note: This field may return null, indicating that no valid values can be obtained.'
+            image_secret: '- (Optional, Object) Username and password information of the image repository (required only when ImageType is CUSTOM for a third-party image). Note: This field may return null, indicating that no valid values can be obtained.'
+            image_type: '- (Required, String) Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).'
+            image_url: '- (Required, String) Image address.'
+            infer_template_id: '- (Optional, String) Inference template ID.'
+            initial_delay_seconds: '- (Optional, Int) Delay in waiting for a service startup.'
+            instance_per_replicas: '- (Optional, Int) Number of instances per replica. This parameter is valid only when the deployment type is DIST. Default value: 1.Note: This field may return null, indicating that no valid values can be obtained.'
+            instance_req_limit: '- (Optional, Int) Maximum concurrency for each service instance.'
+            instance_rps_limit: '- (Optional, Int) Speed limit for the requests per second (RPS) of each service instance. 0 indicates no throttling.'
+            instance_type: '- (Optional, String) Type specifications corresponding to the postpaid instance.Note: This field may return null, indicating that no valid values can be obtained.'
+            is_preset_storage: '- (Optional, Bool) Whether it is platform preset storage.'
+            is_private: '- (Optional, Bool) Whether it is invisible to the outside. When true, the Value of this environment variable is a sensitive value.'
+            is_private_model: '- (Optional, Bool) Whether it is a private LLM.Note: This field may return null, indicating that no valid values can be obtained.'
+            key_id: '- (Optional, String) KMS public key ID used to encrypt the password. Note: This field may return null, indicating that no valid values can be obtained.'
+            liveness_probe: '- (Optional, Object) Liveness probe.'
+            log_config: '- (Optional, Object) Log configurations.Note: This field may return null, indicating that no valid values can be obtained.'
+            log_enable: '- (Optional, Bool) Whether to enable logs.Note: This field may return null, indicating that no valid values can be obtained.'
+            logset_id: '- (Required, String) Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.'
+            max_replicas: '- (Optional, Int) Maximum target.Note: This field may return null, indicating that no valid values can be obtained.'
+            max_surge: '- (Optional, Object) Maximum number of new instances during rolling updates.'
+            max_unavailable: '- (Optional, Object) Maximum unavailability for rolling updates.'
+            memory: '- (Required, Int) Memory resource, in MB.Note: This field may return null, indicating that no valid values can be obtained.'
+            min_replicas: '- (Optional, Int) Minimum target.Note: This field may return null, indicating that no valid values can be obtained.'
+            model_category: '- (Optional, String) Model category. Valid values: MultiModal (multi-modal) and LLM (text LLM).'
+            model_format: '- (Optional, String) Model format.Note: This field may return null, indicating that no valid values can be obtained.'
+            model_hot_update_enable: '- (Optional, Bool) Whether to enable hot update for the model. By default, hot update is disabled.Note: This field may return null, indicating that no valid values can be obtained.'
+            model_id: '- (Optional, String) Model ID.'
+            model_info: '- (Optional, Object) Model information.Note: This field may return null, indicating that no valid values can be obtained.'
+            model_name: '- (Optional, String) Model name.'
+            model_source: '- (Optional, String) Model source.'
+            model_turbo_enable: '- (Optional, Bool) Whether to enable model acceleration, which is only valid for models in the StableDiffusion (dynamic acceleration) format.Note: This field may return null, indicating that no valid values can be obtained.'
+            model_type: '- (Optional, String) Default: NORMAL; accelerated model: ACCELERATE; automatic learning model: AUTO_ML.Note: This field may return null, indicating that no valid values can be obtained.'
+            model_version: '- (Optional, String) Model version.'
+            model_version_id: '- (Required, String) The model version ID is returned by the DescribeTrainingModelVersion API when querying the model.Enter the task ID of the Automated Machine Learning (AutoML) model.'
+            mount_params: '- (Optional, String) Custom COSFS mount parameters, used to override the default cosfs2 configuration.'
+            mount_path: '- (Optional, String) Mounting path in the custom container.Note: This field may return null, indicating that no valid values can be obtained.'
+            mount_type: '- (Optional, String) Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.'
+            name: '- (Optional, String) Scheduled task name.Note: This field may return null, indicating that no valid values can be obtained.'
+            new_version: '- (Optional, Bool) Whether to add a new version.'
+            password: '- (Optional, String) Password, base64 encoded; when keyId is not empty, the password is encrypted. Note: This field may return null, indicating that no valid values can be obtained.'
+            path: '- (Optional, String) HTTP path.'
+            paths: '- (Required, List) Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.'
+            period_seconds: '- (Optional, Int) Polling check interval.'
+            port: '- (Optional, Int) Called port.'
+            pre_stop_command: '- (Optional, List) Command executed before the service instance stops. The instance ends after the command execution is completed or after the execution time exceeds the graceful exit time limit.'
+            priority: '- (Optional, Int) Service priority. Value range: [0, 9].'
+            probe_action: '- (Optional, Object) Probe action.'
+            protocol: '- (Optional, String) Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.'
+            public_data_source: '- (Optional, Object) Data source configurations.'
+            rdma: '- (Optional, Int) RDMA. Value range: [0, 99].'
+            rdma_number: '- (Optional, Int) RDMA number.'
+            readiness_probe: '- (Optional, Object) Readiness probe.'
+            real_gpu: '- (Optional, Int) It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.'
+            real_gpu_detail_set: '- (Optional, List) It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.'
+            region: '- (Required, String) Region.Note: This field may return null, indicating that no valid values can be obtained.'
+            registry_id: '- (Optional, String) Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.'
+            registry_region: '- (Optional, String) Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.'
+            replicas: '- (Optional, Int) Expected number of running Pods. The instance is 0 when the stop status is reached.Corresponding relationships under different billing and scaling modes are as follows.PREPAID and POSTPAID_BY_HOUR:Corresponding number of instances in the manual scaling mode.Corresponding number of instances based on the default time-based policy in the auto-scaling mode.HYBRID_PAID: Corresponding number of instances for postpaid instances in the manual scaling mode.Corresponding number of instances under the default time-based policy for postpaid instances in the auto-scaling mode.Note: This field may return null, indicating that no valid values can be obtained.'
+            resource_group_id: '- (Optional, String) Resource group ID for yearly/monthly subscription services. The value is null for pay-as-you-go services.Note: This field may return null, indicating that no valid values can be obtained.'
+            resource_supply_attribute: '- (Optional, Object) Resource supply attributes (supply modes such as tide and spot). An empty value indicates regular pay-as-you-go.'
+            resources: '- (Optional, Object) Resource information.Note: This field may return null, indicating that no valid values can be obtained.'
+            rolling_update: '- (Optional, Object) Rolling update configurations.'
+            root_disk: '- (Optional, Int) Root disk size (GB).'
+            scale_down_stabilization_window_seconds: '- (Optional, Int) Scale-in cooldown period, in seconds.'
+            scale_mode: '- (Optional, String) Instance quantity adjusting mode. Defaults to manual.Supported valid values: AUTO (automatic), MANUAL (manual).Note: This field may return null, indicating that no valid values can be obtained.'
+            scale_strategy: '- (Optional, String) Scheduled scaling policy.Note: This field may return null, indicating that no valid values can be obtained.'
+            scale_up_stabilization_window_seconds: '- (Optional, Int) Scale-out cooldown period, in seconds.'
+            schedule: '- (Required, String) Cron expression, which identifies the task execution time, and is accurate to minutes.'
+            schedule_stop: '- (Optional, Bool) Whether to stop the service on schedule. Valid values: true and false. If the value is true, ScheduleStopTime is required. If the value is false, ScheduleStopTime does not take effect.'
+            schedule_stop_time: '- (Optional, String) Time to execute the scheduled stop. Format: "2022-01-26T19:46:22+08:00".'
+            scheduled_action: '- (Optional, Object) Deprecated. See the corresponding field in ServiceInfo.Note: This field may return null, indicating that no valid values can be obtained.'
+            scheduling_algorithm: '- (Optional, String) Gateway scheduling algorithm, such as round-robin and consistent hashing.'
+            scheduling_strategy: '- (Optional, String) Scheduling strategy. [binpack] preferentially fills up a whole machine to avoid fragmented GPUs (default); [spread] preferentially spreads across nodes to ensure high service availability.'
+            secret_id: '- (Optional, String) User credential ID. Note: This field may return null, indicating that no valid values can be obtained.'
+            service_category: '- (Optional, String) Service category.'
+            service_description: '- (Optional, String) Service description.Note: This field may return null, indicating that no valid values can be obtained.'
+            service_eip: '- (Optional, Object) Settings of enabling the TI-ONE private network to access external resources.Note: This field may return null, indicating that no valid values can be obtained.'
+            service_group_id: '- (Optional, String) Service group ID.'
+            service_group_name: '- (Optional, String) Service group name.'
+            service_limit: '- (Optional, Object) Deprecated. See the corresponding field in ServiceInfo.Note: This field may return null, indicating that no valid values can be obtained.'
+            service_port: '- (Optional, Int) Service port, with the default value of 8501.Note: This field may return null, indicating that no valid values can be obtained.'
+            sidecar: '- (Optional, Object) Sidecar configuration.'
+            startup_probe: '- (Optional, Object) Startup probe.'
+            sub_path: '- (Optional, String) Relative subpath to the data source.'
+            subnet_id: '- (Optional, String) User subnet ID.Note: This field may return null, indicating that no valid values can be obtained.'
+            success_threshold: '- (Optional, Int) Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.'
+            supply_type: '- (Optional, String) Resource supply type. TIDE: tide; SPOT: spot; empty: regular pay-as-you-go.'
+            support_data_pipeline: '- (Optional, Bool) Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.'
+            tag_key: '- (Required, String) Tag key.Note: This field may return null, indicating that no valid values can be obtained.'
+            tag_value: '- (Required, String) Tag value.Note: This field may return null, indicating that no valid values can be obtained.'
+            tags: '- (Optional, Set) Tag of the service.Note: This field may return null, indicating that no valid values can be obtained.'
+            target_replicas: '- (Optional, Int) Number of target instances.Note: This field may return null, indicating that no valid values can be obtained.'
+            tcp_socket: '- (Optional, Object) TCP Socket check action.'
+            termination_grace_period_seconds: '- (Optional, Int) Graceful exit time limit of the service, in seconds. Default value: 30. Minimum value: 1.'
+            ti_project_id: '- (Optional, String) TI workspace ID. The workspace ID must be specified when using a non-default workspace, and can be omitted for the default workspace.'
+            timeout_seconds: '- (Optional, Int) Check timeout duration.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update operations.'
+            topic_id: '- (Required, String) Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.'
+            type: '- (Optional, String) Valid values: Num and Percent, which indicate quantity and percentage respectively. The default value is Num.'
+            username: '- (Optional, String) Username. Note: This field may return null, indicating that no valid values can be obtained.'
+            value: '- (Optional, String) Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.'
+            volume_mount: '- (Optional, Object) Mounting.Note: This field may return null, indicating that no valid values can be obtained.'
+            volume_mounts: '- (Optional, List) Batch data disk mounting configurations.'
+            volume_source_type: '- (Optional, String) Mounting source type. Valid values: CFS and COS. The default value is CFS.'
+            vpc_id: '- (Optional, String) User VPC ID.Note: This field may return null, indicating that no valid values can be obtained.'
+            weight: '- (Optional, Int) Traffic weight value. Under a ServiceGroup, different service versions allocate traffic according to weight proportions.'
         importStatements: []
     tencentcloud_tokenhub_api_key:
         subCategory: TokenHub(tokenhub)
@@ -77996,6 +78492,60 @@ resources:
             id: '- ID of the resource.'
             time_threshold: '- (Required, Int, ForceNew) IP autodeny statistical time, ranging from 1-60 minutes.'
         importStatements: []
+    tencentcloud_waf_block_page:
+        subCategory: Web Application Firewall(WAF)
+        description: Provides a resource to manage a WAF custom block page.
+        name: tencentcloud_waf_block_page
+        title: tencentcloud_waf_block_page
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "content_type": "text/html",
+                  "custom_headers": [
+                    {
+                      "key": "x-frame-options",
+                      "type": "default",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "x-content-type-options",
+                      "type": "default",
+                      "value": "test"
+                    },
+                    {
+                      "key": "content-security-policy",
+                      "type": "default",
+                      "value": "test"
+                    }
+                  ],
+                  "desc": "remark.",
+                  "html": "\u003c!DOCTYPE html\u003e\n\u003chtml\u003e\n\u003chead\u003e\n    \u003ctitle\u003eRequest Blocked\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n    \u003ch1\u003eRequest Blocked\u003c/h1\u003e\n    \u003cp\u003eThe Web Application Firewall (WAF) detected a potential security threat.\u003c/p\u003e\n    \u003cp\u003eRequest ID: WAF-REQUEST-ID\u003c/p\u003e\n    \u003cp\u003eReason for Blocking: SECURITY_REASON\u003c/p\u003e\n    \u003cp\u003eIf you need assistance, please contact your administrator.\u003c/p\u003e\n\u003c/body\u003e\n\u003c/html\u003e",
+                  "name": "tf-example",
+                  "status": 405,
+                  "tags": [
+                    {
+                      "tag_key": "createBy",
+                      "tag_value": "Terraform"
+                    }
+                  ]
+                }
+        argumentDocs:
+            content_type: '- (Required, String) Content-Type returned in the HTTP response. Valid values: application/json, application/html and text/html.'
+            custom_headers: '- (Optional, Set) Custom header information.'
+            desc: '- (Optional, String) Page description.'
+            html: '- (Required, String) The HTML code of the custom page, which can contain at most 10240 characters.'
+            id: '- ID of the block page.'
+            key: '- (Optional, String) Key information of the custom header.'
+            name: '- (Required, String) Displayed name, which can contain at most 30 characters.'
+            page_id: '- Custom page ID.'
+            status: '- (Required, Int) HTTP status code. Valid values: 2XX, 4XX and 624 (domains of type CLB-WAF only allow a custom block page with status code 624).'
+            tag_key: '- (Optional, String) Tag key.'
+            tag_value: '- (Optional, String) Tag value.'
+            tags: '- (Optional, Set) Tag information.'
+            type: '- (Optional, String) Custom header type. Valid values: default (built-in) and custom (custom).'
+            value: '- (Optional, String) Value information of the custom header.'
+        importStatements: []
     tencentcloud_waf_bot_id_rule:
         subCategory: Web Application Firewall(WAF)
         description: Provides a resource to create a WAF bot id rule
@@ -80397,6 +80947,65 @@ resources:
             type: '- (Optional, String) Operator, supports REGEX, IN, NOT_IN, EACH.'
             url: '- (Optional, String) URL path.'
             value: '- (Optional, String) Header value.'
+        importStatements: []
+    tencentcloud_waf_response_page:
+        subCategory: Web Application Firewall(WAF)
+        description: Provides a resource to manage a WAF response page.
+        name: tencentcloud_waf_response_page
+        title: tencentcloud_waf_response_page
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "content_type": "text/html",
+                  "custom_headers": [
+                    {
+                      "key": "x-frame-options",
+                      "type": "default",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "x-content-type-options",
+                      "type": "default",
+                      "value": "test"
+                    },
+                    {
+                      "key": "content-security-policy",
+                      "type": "default",
+                      "value": "test"
+                    },
+                    {
+                      "key": "customKey",
+                      "type": "custom",
+                      "value": "costomValue"
+                    }
+                  ],
+                  "desc": "remark.",
+                  "html": "{\n    \"status\": \"response\",\n    \"code\": 200,\n    \"message\": \"Response\",\n    \"request_id\": \"WAF-REQUEST-ID\"\n}",
+                  "name": "tf-example",
+                  "status": 502,
+                  "tags": [
+                    {
+                      "tag_key": "createBy",
+                      "tag_value": "Terraform"
+                    }
+                  ]
+                }
+        argumentDocs:
+            content_type: '- (Required, String) Content-Type returned by HTTP. Valid values: application/json, application/html, text/html.'
+            custom_headers: '- (Optional, Set) Custom header information.'
+            desc: '- (Optional, String) Page description.'
+            html: '- (Required, String) HTML code of the custom page. The length cannot exceed 10240 characters.'
+            id: '- ID of the resource, which is the string form of page_id.'
+            key: '- (Optional, String) Key information of the custom header.'
+            name: '- (Required, String) Name to display. The length cannot exceed 30 characters.'
+            page_id: '- ID of the response page assigned by the cloud on creation.'
+            status: '- (Required, Int) HTTP status code. Valid values: 5XX.'
+            tag_key: '- (Optional, String) Tag key.'
+            tag_value: '- (Optional, String) Tag value.'
+            tags: '- (Optional, Set) Tag information.'
+            type: '- (Optional, String) Custom header type. Valid values: default (built-in), custom (custom).'
+            value: '- (Optional, String) Value information of the custom header.'
         importStatements: []
     tencentcloud_waf_saas_domain:
         subCategory: Web Application Firewall(WAF)
