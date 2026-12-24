@@ -44,6 +44,30 @@ Notice that in this example Provider resource is referencing ControllerConfig wi
 
 You can see the API reference [here](https://doc.crds.dev/github.com/crossplane-contrib/provider-tencentcloud).
 
+### Authenticate on TKE with a CAM role
+
+Enable Pod Identity on TKE and configure a Kubernetes ServiceAccount for the
+provider with the intended CAM role. The CAM role's OIDC trust must allow the
+provider ServiceAccount. Configure the Crossplane Provider's
+`DeploymentRuntimeConfig` to use that ServiceAccount. Verify that TKE injects
+`TKE_REGION`, `TKE_PROVIDER_ID`, `TKE_ROLE_ARN` and
+`TKE_WEB_IDENTITY_TOKEN_FILE` into the provider container.
+
+Apply [the injected-identity ProviderConfig](examples/providerconfig/tke-pod-identity.yaml)
+and set `spec.providerConfigRef.name: tke-pod-identity` on a managed resource in
+the same Tencent Cloud region as the TKE cluster. The provider exchanges the
+projected token for temporary CAM credentials and uses the pod's role directly
+when `spec.assumeRole` is omitted.
+
+To manage resources in another account, set `spec.assumeRole.roleARN` as in the
+[cross-account ProviderConfig](examples/providerconfig/tke-pod-identity-assume-role.yaml).
+Authorize the pod's base CAM role to call `sts:AssumeRole` for that target ARN,
+and configure the target role's trust policy to authorize the base role.
+Each ProviderConfig can select a different target. The provider uses temporary
+target credentials in the local, permission-restricted Terraform workspace.
+Restrict who may create ProviderConfigs and reference them in managed resources
+to protect access to the target accounts.
+
 ## Developing
 
 Run code-generation pipeline:

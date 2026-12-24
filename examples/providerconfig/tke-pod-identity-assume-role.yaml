@@ -1,0 +1,9 @@
+apiVersion: tencentcloud.crossplane.io/v1alpha1
+kind: ProviderConfig
+metadata:
+  name: tke-pod-identity-assume-role
+spec:
+  credentials:
+    source: InjectedIdentity
+  assumeRole:
+    roleARN: qcs::cam::uin/123456789:roleName/example-target-role
