@@ -1,0 +1,42 @@
+apiVersion: tione.tencentcloud.crossplane.io/v1alpha1
+kind: ModelService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tione/v1alpha1/modelservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authorizationEnable: false
+    chargeType: POSTPAID_BY_HOUR
+    deployType: STANDARD
+    env:
+    - isPrivate: false
+      name: MODEL_NAME
+      value: tf-example
+    imageInfo:
+      imageType: TCR
+      imageUrl: ccr.ccs.tencentyun.com/tf-example/inference:latest
+    instanceType: TI.S.MEDIUM.POST
+    logEnable: false
+    modelInfo:
+      cosPathInfo:
+        bucket: tf-example-bucket
+        paths:
+        - model/
+        region: ap-guangzhou
+      modelSource: COS
+      modelVersionId: mv-12345
+    replicas: 1
+    resources:
+      cpu: 2000
+      memory: 4096
+    scaleMode: MANUAL
+    serviceDescription: created by terraform
+    serviceGroupName: tf-example-service
+    servicePort: 8501
+    tiProjectId: project-12345
+    timeouts:
+    - create: 30m
+      update: 30m

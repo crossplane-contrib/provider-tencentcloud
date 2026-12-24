@@ -115,6 +115,9 @@ func (tr *L7AccSetting) Hub() {}
 func (tr *LoadBalancer) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *LogStore) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *MultiPathGateway) Hub() {}
 
 // Hub marks this type as a conversion hub.

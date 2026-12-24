@@ -15,6 +15,22 @@ import (
 
 type SSLInitParameters struct {
 
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType *float64 `json:"addressType,omitempty" tf:"address_type,omitempty"`
+
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertID *string `json:"certId,omitempty" tf:"cert_id,omitempty"`
+
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource *float64 `json:"certSource,omitempty" tf:"cert_source,omitempty"`
+
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode *string `json:"encryptionMode,omitempty" tf:"encryption_mode,omitempty"`
+
 	// The ID of instance.
 	// The ID of instance.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
@@ -22,9 +38,29 @@ type SSLInitParameters struct {
 	// The SSL configuration status of the instance: enabled,disabled.
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SSLConfig *string `json:"sslConfig,omitempty" tf:"ssl_config,omitempty"`
+
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SSLMinVersion *string `json:"sslMinVersion,omitempty" tf:"ssl_min_version,omitempty"`
 }
 
 type SSLObservation struct {
+
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType *float64 `json:"addressType,omitempty" tf:"address_type,omitempty"`
+
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertID *string `json:"certId,omitempty" tf:"cert_id,omitempty"`
+
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource *float64 `json:"certSource,omitempty" tf:"cert_source,omitempty"`
+
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode *string `json:"encryptionMode,omitempty" tf:"encryption_mode,omitempty"`
 
 	// ID of the resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -36,9 +72,33 @@ type SSLObservation struct {
 	// The SSL configuration status of the instance: enabled,disabled.
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SSLConfig *string `json:"sslConfig,omitempty" tf:"ssl_config,omitempty"`
+
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SSLMinVersion *string `json:"sslMinVersion,omitempty" tf:"ssl_min_version,omitempty"`
 }
 
 type SSLParameters struct {
+
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	// +kubebuilder:validation:Optional
+	AddressType *float64 `json:"addressType,omitempty" tf:"address_type,omitempty"`
+
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	// +kubebuilder:validation:Optional
+	CertID *string `json:"certId,omitempty" tf:"cert_id,omitempty"`
+
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	// +kubebuilder:validation:Optional
+	CertSource *float64 `json:"certSource,omitempty" tf:"cert_source,omitempty"`
+
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	// +kubebuilder:validation:Optional
+	EncryptionMode *string `json:"encryptionMode,omitempty" tf:"encryption_mode,omitempty"`
 
 	// The ID of instance.
 	// The ID of instance.
@@ -49,6 +109,11 @@ type SSLParameters struct {
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	// +kubebuilder:validation:Optional
 	SSLConfig *string `json:"sslConfig,omitempty" tf:"ssl_config,omitempty"`
+
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	// +kubebuilder:validation:Optional
+	SSLMinVersion *string `json:"sslMinVersion,omitempty" tf:"ssl_min_version,omitempty"`
 }
 
 // SSLSpec defines the desired state of SSL

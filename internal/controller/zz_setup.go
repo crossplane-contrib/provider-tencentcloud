@@ -230,6 +230,7 @@ import (
 	datahubtopic "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/ckafka/datahubtopic"
 	renewinstance "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/ckafka/renewinstance"
 	route "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/ckafka/route"
+	systemmaintenancetimeconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/ckafka/systemmaintenancetimeconfig"
 	elasticpublicipv6 "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/classic/elasticpublicipv6"
 	albserverattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/albserverattachment"
 	attachmentclb "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/attachment"
@@ -294,6 +295,7 @@ import (
 	topic "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cls/topic"
 	webcallback "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cls/webcallback"
 	aggregatecompliancepack "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/aggregatecompliancepack"
+	aggregateconfigrule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/aggregateconfigrule"
 	aggregator "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/aggregator"
 	alarmpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/alarmpolicy"
 	compliancepack "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/compliancepack"
@@ -664,6 +666,7 @@ import (
 	encryptionprotection "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/encryptionprotection"
 	globalmaintenancewindowandexclusion "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/globalmaintenancewindowandexclusion"
 	healthcheckpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/healthcheckpolicy"
+	imagecache "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/imagecache"
 	logconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/logconfig"
 	nativenodepool "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/nativenodepool"
 	rolloutsequence "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/kubernetes/rolloutsequence"
@@ -1175,6 +1178,7 @@ import (
 	l7accrulev2 "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/l7accrulev2"
 	l7accsetting "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/l7accsetting"
 	loadbalancerteo "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/loadbalancer"
+	logstore "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/logstore"
 	multipathgateway "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/multipathgateway"
 	multipathgatewayline "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/multipathgatewayline"
 	multipathgatewaysecretkey "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/multipathgatewaysecretkey"
@@ -1198,6 +1202,8 @@ import (
 	zoneteo "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/zone"
 	zonesetting "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/teo/zonesetting"
 	workspaces "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/thpc/workspaces"
+	exporttione "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tione/export"
+	modelservice "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tione/modelservice"
 	authattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tke/authattachment"
 	clustertke "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tke/cluster"
 	clusterattachmenttke "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tke/clusterattachment"
@@ -1344,6 +1350,7 @@ import (
 	apisecsensitivewhiterule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/apisecsensitivewhiterule"
 	attackwhiterule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/attackwhiterule"
 	autodenyrules "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/autodenyrules"
+	blockpage "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/blockpage"
 	botidrule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/botidrule"
 	botscenestatusconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/botscenestatusconfig"
 	botsceneucbrule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/botsceneucbrule"
@@ -1368,6 +1375,7 @@ import (
 	owaspwhiterule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/owaspwhiterule"
 	protectionmode "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/protectionmode"
 	ratelimit "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/ratelimit"
+	responsepage "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/responsepage"
 	saasdomain "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/saasdomain"
 	saasinstance "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/saasinstance"
 	webshell "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/waf/webshell"
@@ -1647,6 +1655,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		datahubtopic.Setup,
 		renewinstance.Setup,
 		route.Setup,
+		systemmaintenancetimeconfig.Setup,
 		elasticpublicipv6.Setup,
 		albserverattachment.Setup,
 		attachmentclb.Setup,
@@ -1711,6 +1720,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		topic.Setup,
 		webcallback.Setup,
 		aggregatecompliancepack.Setup,
+		aggregateconfigrule.Setup,
 		aggregator.Setup,
 		alarmpolicy.Setup,
 		compliancepack.Setup,
@@ -2081,6 +2091,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		encryptionprotection.Setup,
 		globalmaintenancewindowandexclusion.Setup,
 		healthcheckpolicy.Setup,
+		imagecache.Setup,
 		logconfig.Setup,
 		nativenodepool.Setup,
 		rolloutsequence.Setup,
@@ -2592,6 +2603,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		l7accrulev2.Setup,
 		l7accsetting.Setup,
 		loadbalancerteo.Setup,
+		logstore.Setup,
 		multipathgateway.Setup,
 		multipathgatewayline.Setup,
 		multipathgatewaysecretkey.Setup,
@@ -2615,6 +2627,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		zoneteo.Setup,
 		zonesetting.Setup,
 		workspaces.Setup,
+		exporttione.Setup,
+		modelservice.Setup,
 		authattachment.Setup,
 		clustertke.Setup,
 		clusterattachmenttke.Setup,
@@ -2761,6 +2775,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		apisecsensitivewhiterule.Setup,
 		attackwhiterule.Setup,
 		autodenyrules.Setup,
+		blockpage.Setup,
 		botidrule.Setup,
 		botscenestatusconfig.Setup,
 		botsceneucbrule.Setup,
@@ -2785,6 +2800,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		owaspwhiterule.Setup,
 		protectionmode.Setup,
 		ratelimit.Setup,
+		responsepage.Setup,
 		saasdomain.Setup,
 		saasinstance.Setup,
 		webshell.Setup,

@@ -106,6 +106,15 @@ func (l *AutoDenyRulesList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this BlockPageList.
+func (l *BlockPageList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this BotIDRuleList.
 func (l *BotIDRuleList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -315,6 +324,15 @@ func (l *ProtectionModeList) GetItems() []resource.Managed {
 
 // GetItems of this RateLimitList.
 func (l *RateLimitList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ResponsePageList.
+func (l *ResponsePageList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

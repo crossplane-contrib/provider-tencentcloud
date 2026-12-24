@@ -52,6 +52,9 @@ func (tr *GlobalMaintenanceWindowAndExclusion) Hub() {}
 func (tr *HealthCheckPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ImageCache) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *LogConfig) Hub() {}
 
 // Hub marks this type as a conversion hub.

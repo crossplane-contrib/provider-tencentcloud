@@ -1,0 +1,41 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: BlockPage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/blockpage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    contentType: text/html
+    customHeaders:
+    - key: x-frame-options
+      type: default
+      value: DENY
+    - key: x-content-type-options
+      type: default
+      value: test
+    - key: content-security-policy
+      type: default
+      value: test
+    desc: remark.
+    html: |-
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <title>Request Blocked</title>
+      </head>
+      <body>
+          <h1>Request Blocked</h1>
+          <p>The Web Application Firewall (WAF) detected a potential security threat.</p>
+          <p>Request ID: WAF-REQUEST-ID</p>
+          <p>Reason for Blocking: SECURITY_REASON</p>
+          <p>If you need assistance, please contact your administrator.</p>
+      </body>
+      </html>
+    name: tf-example
+    status: 405
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform
