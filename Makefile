@@ -104,6 +104,8 @@ build.init: $(UP)
 TERRAFORM := $(TOOLS_HOST_DIR)/terraform-$(TERRAFORM_VERSION)
 TERRAFORM_WORKDIR := $(WORK_DIR)/terraform
 TERRAFORM_PROVIDER_SCHEMA := config/schema.json
+TERRAFORM_PROVIDER_TAG := v$(TERRAFORM_PROVIDER_VERSION)
+TERRAFORM_PROVIDER_DOCS_DIR := $(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)
 
 $(TERRAFORM):
 	@$(INFO) installing terraform $(HOSTOS)-$(HOSTARCH)
@@ -117,21 +119,37 @@ $(TERRAFORM):
 $(TERRAFORM_PROVIDER_SCHEMA): $(TERRAFORM)
 	@$(INFO) generating provider schema for $(TERRAFORM_PROVIDER_SOURCE) $(TERRAFORM_PROVIDER_VERSION)
 	@mkdir -p $(TERRAFORM_WORKDIR)
+	@current_version=$$(cat $(TERRAFORM_WORKDIR)/.provider-version 2>/dev/null || sed -nr 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' $(TERRAFORM_WORKDIR)/.terraform.lock.hcl 2>/dev/null | head -1); \
+	if [ "$${current_version}" != "$(TERRAFORM_PROVIDER_VERSION)" ]; then \
+		rm -fr $(TERRAFORM_WORKDIR)/.terraform $(TERRAFORM_WORKDIR)/.terraform.lock.hcl; \
+	fi
 	@echo '{"terraform":[{"required_providers":[{"provider":{"source":"'"$(TERRAFORM_PROVIDER_SOURCE)"'","version":"'"$(TERRAFORM_PROVIDER_VERSION)"'"}}],"required_version":"'"$(TERRAFORM_VERSION)"'"}]}' > $(TERRAFORM_WORKDIR)/main.tf.json
-	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) init > $(TERRAFORM_WORKDIR)/terraform-logs.txt 2>&1
-	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) providers schema -json=true > $(TERRAFORM_PROVIDER_SCHEMA) 2>> $(TERRAFORM_WORKDIR)/terraform-logs.txt
+	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) init > $(TERRAFORM_WORKDIR)/terraform-logs.txt 2>&1 || (cat $(TERRAFORM_WORKDIR)/terraform-logs.txt; exit 1)
+	@$(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) providers schema -json=true > $(TERRAFORM_PROVIDER_SCHEMA).tmp 2>> $(TERRAFORM_WORKDIR)/terraform-logs.txt || (rm -f $(TERRAFORM_PROVIDER_SCHEMA).tmp; cat $(TERRAFORM_WORKDIR)/terraform-logs.txt; exit 1)
+	@mv $(TERRAFORM_PROVIDER_SCHEMA).tmp $(TERRAFORM_PROVIDER_SCHEMA)
+	@echo "$(TERRAFORM_PROVIDER_VERSION)" > $(TERRAFORM_WORKDIR)/.provider-version
 	@$(OK) generating provider schema for $(TERRAFORM_PROVIDER_SOURCE) $(TERRAFORM_PROVIDER_VERSION)
 
 pull-docs:
-	@if [ ! -d "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" ]; then \
-  		mkdir -p "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" && \
-		git clone -c advice.detachedHead=false --depth 1 --filter=blob:none --branch "v$(TERRAFORM_PROVIDER_VERSION)" --sparse "$(TERRAFORM_PROVIDER_REPO)" "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)"; \
+	@if [ -d "$(TERRAFORM_PROVIDER_DOCS_DIR)/.git" ] && [ "$$(git -C "$(TERRAFORM_PROVIDER_DOCS_DIR)" describe --tags --exact-match 2>/dev/null)" != "$(TERRAFORM_PROVIDER_TAG)" ]; then \
+		echo "Updating Terraform provider docs from $(TERRAFORM_PROVIDER_TAG)..."; \
+		rm -rf "$(TERRAFORM_PROVIDER_DOCS_DIR)"; \
 	fi
-	@git -C "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" sparse-checkout set "$(TERRAFORM_DOCS_PATH)"
+	@if [ ! -d "$(TERRAFORM_PROVIDER_DOCS_DIR)/.git" ]; then \
+		mkdir -p "$(dir $(TERRAFORM_PROVIDER_DOCS_DIR))" && \
+		git clone -c advice.detachedHead=false --depth 1 --filter=blob:none --branch "$(TERRAFORM_PROVIDER_TAG)" --sparse "$(TERRAFORM_PROVIDER_REPO)" "$(TERRAFORM_PROVIDER_DOCS_DIR)"; \
+	fi
+	@git -C "$(TERRAFORM_PROVIDER_DOCS_DIR)" sparse-checkout set "$(TERRAFORM_DOCS_PATH)"
 
-generate.init: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs
+sync-resources:
+	@$(INFO) syncing resources from Terraform provider schema $(TERRAFORM_PROVIDER_VERSION)
+	@python3 scripts/sync_external_names.py --schema $(TERRAFORM_PROVIDER_SCHEMA) --external-name config/external_name.go
+	@$(OK) syncing resources from Terraform provider schema $(TERRAFORM_PROVIDER_VERSION)
 
-.PHONY: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs
+generate.init: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs sync-resources
+sync-resources: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs
+
+.PHONY: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs sync-resources
 # ====================================================================================
 # Targets
 
@@ -224,7 +242,14 @@ schema-version-diff:
 	./scripts/version_diff.py config/generated.lst "$(WORK_DIR)/schema.json.$${PREV_PROVIDER_VERSION}" config/schema.json
 	@$(OK) Checking for native state schema version changes
 
-.PHONY: cobertura submodules fallthrough run crds.clean
+# Usage: make changelog [VERSION=0.8.9] [CHANGELOG_BASE=v0.8.7]
+CHANGELOG_VERSION ?= $(VERSION)
+changelog:
+	@$(INFO) generating changelog
+	@python3 scripts/generate_changelog.py --version "$(CHANGELOG_VERSION)" $(if $(CHANGELOG_BASE),--base "$(CHANGELOG_BASE)",) --output CHANGELOG.md
+	@$(OK) generating changelog
+
+.PHONY: cobertura submodules fallthrough run crds.clean changelog
 
 # ====================================================================================
 # Special Targets
@@ -232,6 +257,7 @@ schema-version-diff:
 define CROSSPLANE_MAKE_HELP
 Crossplane Targets:
     cobertura             Generate a coverage report for cobertura applying exclusions on generated files.
+    changelog             Generate CHANGELOG.md for changes since the previous release tag.
     submodules            Update the submodules, such as the common build scripts.
     run                   Run crossplane locally, out-of-cluster. Useful for development.
 
