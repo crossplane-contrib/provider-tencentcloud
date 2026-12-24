@@ -22,6 +22,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 EXTERNAL_NAME_RE = re.compile(r'"((?:tencentcloud_)[^"]+)"\s*:')
@@ -29,6 +30,7 @@ TF_VERSION_RE = re.compile(
     r"^\s*export\s+TERRAFORM_PROVIDER_VERSION\s*\?=\s*(\S+)", re.MULTILINE
 )
 SEMVER_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
+EARLIEST_CHANGELOG_TAG = "v0.8.7"
 TERRAFORMED_RE = re.compile(
     r'func \(mg \*(\w+)\) GetTerraformResourceType\(\) string \{\s*return "([^"]+)"',
     re.MULTILINE,
@@ -59,14 +61,37 @@ def git_show(ref: str, path: str) -> str | None:
     return result.stdout
 
 
+def semver_tags() -> list[str]:
+    output = run_git("tag", "--sort=-v:refname", "--list", "v*")
+    return [
+        tag.strip()
+        for tag in output.splitlines()
+        if SEMVER_RE.fullmatch(tag.strip())
+    ]
+
+
 def latest_release_tag() -> str | None:
-    output = run_git("tag", "--merged", "HEAD",
-                     "--sort=-v:refname", "--list", "v*")
-    for tag in output.splitlines():
-        tag = tag.strip()
-        if SEMVER_RE.fullmatch(tag):
-            return tag
-    return None
+    tags = semver_tags()
+    return tags[0] if tags else None
+
+
+def version_key(tag: str) -> tuple[int, int, int]:
+    match = SEMVER_RE.fullmatch(tag)
+    if not match:
+        raise ValueError(f"Not a semantic version tag: {tag}")
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3)))
+
+
+def previous_release_tag(version: str) -> str:
+    target = version_key(f"v{version}")
+    candidates = [
+        tag for tag in semver_tags()
+        if version_key(tag) < target
+    ]
+    if not candidates:
+        raise SystemExit(
+            f"Unable to determine a release tag before {version}.")
+    return max(candidates, key=version_key)
 
 
 def clean_version(value: str | None) -> str | None:
@@ -117,6 +142,52 @@ def load_crossplane_names() -> dict[str, str]:
         match = TERRAFORMED_RE.search(path.read_text())
         if match:
             names[match.group(2)] = f"{group}/{match.group(1)}"
+    return names
+
+
+def load_crossplane_names_from_tag(ref: str) -> dict[str, str]:
+    proc = subprocess.Popen(
+        ["git", "-C", str(ROOT_DIR), "archive", ref, "apis"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    )
+    if proc.stdout is None:
+        raise SystemExit(f"Unable to read apis from tag {ref}.")
+    groups: dict[str, str] = {}
+    pending: list[tuple[str, str, str]] = []
+    try:
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+            for member in archive:
+                if not member.isfile():
+                    continue
+                path = member.name
+                fileobj = archive.extractfile(member)
+                if fileobj is None:
+                    continue
+                if path.endswith("/zz_groupversion_info.go"):
+                    match = CRD_GROUP_RE.search(
+                        fileobj.read().decode("utf-8", errors="ignore")
+                    )
+                    if match:
+                        groups[str(Path(path).parent)] = match.group(1)
+                elif "/zz_" in path and path.endswith("_terraformed.go"):
+                    match = TERRAFORMED_RE.search(
+                        fileobj.read().decode("utf-8", errors="ignore")
+                    )
+                    if match:
+                        pending.append(
+                            (str(Path(path).parent), match.group(1), match.group(2))
+                        )
+    finally:
+        proc.stdout.close()
+        returncode = proc.wait()
+    if returncode != 0:
+        raise SystemExit(f"Unable to read apis from tag {ref}.")
+    names: dict[str, str] = {}
+    for version_dir, kind, tf_name in pending:
+        group = groups.get(version_dir)
+        if group:
+            names[tf_name] = f"{group}/{kind}"
     return names
 
 
@@ -308,34 +379,37 @@ def update_changelog(path: Path, version: str, section: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default=None,
-                        help="Previous release tag (default: latest vX.Y.Z tag)")
-    parser.add_argument("--version", default=None,
-                        help="Release version, e.g. 0.8.8 or v0.8.8")
-    parser.add_argument(
-        "--date",
-        default=os.environ.get("CHANGELOG_DATE"),
-        help="Release date (default: today, formatted as Month DD, YYYY)",
+def tag_date(tag: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(ROOT_DIR), "log", "-1", "--format=%cs", tag],
+        capture_output=True,
+        text=True,
     )
-    parser.add_argument("--output", default=str(ROOT_DIR / "CHANGELOG.md"))
-    args = parser.parse_args()
+    value = result.stdout.strip()
+    if result.returncode == 0 and value:
+        try:
+            return datetime.date.fromisoformat(value).strftime("%B %d, %Y")
+        except ValueError:
+            pass
+    return datetime.date.today().strftime("%B %d, %Y")
 
-    base_tag = args.base or latest_release_tag()
-    if not base_tag:
-        raise SystemExit(
-            "Unable to determine the previous release tag; pass --base explicitly.")
-    version = (
-        clean_version(args.version)
-        or clean_version(os.environ.get("CHANGELOG_VERSION"))
-        or clean_version(os.environ.get("VERSION"))
-        or next_version(base_tag)
-    )
-    date = args.date or datetime.date.today().strftime("%B %d, %Y")
 
-    cur_schema_text = (
-        ROOT_DIR / "config/schema.json").read_text(encoding="utf-8")
+def build_version_section(
+    version: str, date: str, target_tag: str | None, base_tag: str
+) -> tuple[str, int, int, int, bool]:
+    if target_tag:
+        cur_schema_text = git_show(target_tag, "config/schema.json") or ""
+        if not cur_schema_text:
+            raise SystemExit(f"{target_tag}:config/schema.json not found.")
+        cur_external_names = existing_external_names(target_tag)
+        cur_makefile = git_show(target_tag, "Makefile") or ""
+        crossplane_names = load_crossplane_names_from_tag(target_tag)
+    else:
+        cur_schema_text = (
+            ROOT_DIR / "config/schema.json").read_text(encoding="utf-8")
+        cur_external_names = existing_external_names()
+        cur_makefile = (ROOT_DIR / "Makefile").read_text(encoding="utf-8")
+        crossplane_names = load_crossplane_names()
     cur_schema_doc = load_schema(cur_schema_text)
     cur_resources, _ = schema_maps(cur_schema_doc)
 
@@ -349,13 +423,11 @@ def main() -> int:
             file=sys.stderr,
         )
 
-    cur_packaged = existing_external_names() & set(cur_resources)
+    cur_packaged = cur_external_names & set(cur_resources)
     if prev_resources:
         prev_packaged = existing_external_names(base_tag) & set(prev_resources)
     else:
         prev_packaged = existing_external_names(base_tag)
-
-    crossplane_names = load_crossplane_names()
 
     new_resources = sorted(
         crossplane_names.get(name, name)
@@ -371,7 +443,6 @@ def main() -> int:
 
     enhancements: list[str] = []
     prev_makefile = git_show(base_tag, "Makefile")
-    cur_makefile = (ROOT_DIR / "Makefile").read_text(encoding="utf-8")
     prev_tf_version = terraform_version(
         prev_makefile) if prev_makefile else None
     cur_tf_version = terraform_version(cur_makefile)
@@ -398,20 +469,120 @@ def main() -> int:
         removed_resources=removed_resources,
         enhancements=enhancements,
     )
-    output = Path(args.output)
-    update_changelog(output, version, section)
-    if not (provider_update or new_resources or removed_resources or enhancements):
-        print(
-            f"Warning: no generated resource changes found since {base_tag}; "
-            f"{output} only contains the version header.",
-            file=sys.stderr,
-        )
-    print(
-        f"Wrote {output}: version {version}, "
-        f"{len(new_resources)} new resource(s), "
-        f"{len(enhancements)} enhancement(s), "
-        f"{len(removed_resources)} removed resource(s)."
+    has_changes = bool(
+        provider_update or new_resources or removed_resources or enhancements
     )
+    return (
+        section,
+        len(new_resources),
+        len(enhancements),
+        len(removed_resources),
+        has_changes,
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=None,
+                        help="Previous release tag (default: latest vX.Y.Z tag)")
+    parser.add_argument("--version", default=None,
+                        help="Release version, e.g. 0.8.8 or v0.8.8")
+    parser.add_argument(
+        "--since",
+        default=EARLIEST_CHANGELOG_TAG,
+        help=f"Earliest release tag to include (default: {EARLIEST_CHANGELOG_TAG})",
+    )
+    parser.add_argument(
+        "--date",
+        default=os.environ.get("CHANGELOG_DATE"),
+        help="Release date (default: tag date, formatted as Month DD, YYYY)",
+    )
+    parser.add_argument("--output", default=str(ROOT_DIR / "CHANGELOG.md"))
+    args = parser.parse_args()
+
+    version = (
+        clean_version(args.version)
+        or clean_version(os.environ.get("CHANGELOG_VERSION"))
+    )
+    latest_tag = latest_release_tag()
+    if not latest_tag:
+        raise SystemExit(
+            "Unable to determine the latest release tag; pass --version or --base explicitly.")
+    if not version:
+        version = clean_version(latest_tag)
+    if not version:
+        raise SystemExit(f"Latest tag {latest_tag} is not a semantic version tag.")
+    all_tags = semver_tags()
+    target_tag = f"v{version}" if f"v{version}" in all_tags else None
+    output = Path(args.output)
+
+    if args.base or target_tag is None:
+        base_tag = args.base or previous_release_tag(version)
+        date = args.date or (
+            tag_date(target_tag)
+            if target_tag
+            else datetime.date.today().strftime("%B %d, %Y")
+        )
+        section, new_count, enhancement_count, removed_count, has_changes = (
+            build_version_section(version, date, target_tag, base_tag)
+        )
+        update_changelog(output, version, section)
+        if not has_changes:
+            print(
+                f"Warning: no generated resource changes found since {base_tag}; "
+                f"{output} only contains the version header.",
+                file=sys.stderr,
+            )
+        print(
+            f"Wrote {output}: version {version}, "
+            f"{new_count} new resource(s), "
+            f"{enhancement_count} enhancement(s), "
+            f"{removed_count} removed resource(s)."
+        )
+        return 0
+
+    since_tag = args.since if args.since.startswith("v") else f"v{args.since}"
+    if not SEMVER_RE.fullmatch(since_tag):
+        raise SystemExit(f"Invalid --since tag: {args.since}")
+    since_key = version_key(since_tag)
+    target_key = version_key(target_tag)
+    selected_tags = sorted(
+        (
+            tag for tag in all_tags
+            if since_key <= version_key(tag) <= target_key
+        ),
+        key=version_key,
+        reverse=True,
+    )
+    if not selected_tags:
+        raise SystemExit(
+            f"No release tags between {since_tag} and {target_tag}."
+        )
+
+    sections: list[str] = []
+    for tag in selected_tags:
+        tag_version = clean_version(tag)
+        if not tag_version:
+            continue
+        base_tag = previous_release_tag(tag_version)
+        date = args.date or tag_date(tag)
+        section, new_count, enhancement_count, removed_count, has_changes = (
+            build_version_section(tag_version, date, tag, base_tag)
+        )
+        sections.append(section)
+        if not has_changes:
+            print(
+                f"Warning: no generated resource changes found for {tag}; "
+                f"its section only contains the version header.",
+                file=sys.stderr,
+            )
+        print(
+            f"Wrote {output}: version {tag_version}, "
+            f"{new_count} new resource(s), "
+            f"{enhancement_count} enhancement(s), "
+            f"{removed_count} removed resource(s)."
+        )
+    output.write_text("\n\n".join(sections) + "\n", encoding="utf-8")
     return 0
 
 
