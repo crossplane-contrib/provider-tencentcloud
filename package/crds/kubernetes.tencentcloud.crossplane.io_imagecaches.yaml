@@ -1,0 +1,826 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: imagecaches.kubernetes.tencentcloud.crossplane.io
+spec:
+  group: kubernetes.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: ImageCache
+    listKind: ImageCacheList
+    plural: imagecaches
+    singular: imagecache
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: ImageCache is the Schema for the ImageCaches API. Provides a
+          resource to manage a Kubernetes image cache.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ImageCacheSpec defines the desired state of ImageCache
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  autoCreateEip:
+                    description: |-
+                      Whether to automatically create an EIP for the container instance. Default value: false. If it is set to true, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                      Whether to automatically create an EIP for the container instance. Default value: `false`. If it is set to `true`, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: boolean
+                  autoCreateEipAttribute:
+                    description: |-
+                      Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                      Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      properties:
+                        deletePolicy:
+                          description: |-
+                            Whether the EIP is released after the container instance is deleted. Never means it is not released; any other value, including an empty string, means it is released.
+                            Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+                            Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+                          type: number
+                        internetServiceProvider:
+                          description: |-
+                            EIP line type. Default value: BGP. Optional values for users who have been whitelisted for static single-line IPs: CMCC (China Mobile), CTCC (China Telecom), CUCC (China Unicom). Note: static single-line IPs are supported in only some regions.
+                            EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+                          type: string
+                      type: object
+                    type: array
+                  existedEipId:
+                    description: |-
+                      An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.
+                      An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  imageCacheName:
+                    description: |-
+                      Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: string
+                  imageCacheSize:
+                    description: |-
+                      Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in Cloud Disk Types. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in [Cloud Disk Types](https://cloud.tencent.com/document/product/362/2353). UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: number
+                  imageRegistryCredentials:
+                    description: |-
+                      Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                      Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            Name of the image registry credential.
+                            Name of the image registry credential.
+                          type: string
+                        passwordSecretRef:
+                          description: |-
+                            Password.
+                            Password.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        server:
+                          description: |-
+                            Address of the image registry.
+                            Address of the image registry.
+                          type: string
+                        username:
+                          description: |-
+                            User name.
+                            User name.
+                          type: string
+                      type: object
+                    type: array
+                  images:
+                    description: |-
+                      Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  registryHttpEndPointList:
+                    description: |-
+                      Use the HTTP protocol when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.
+                      Use the HTTP protocol when pulling images from the specified image registries, e.g. `["harbor.example.com"]`. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  registrySkipVerifyList:
+                    description: |-
+                      Do not verify the certificate when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.
+                      Do not verify the certificate when pulling images from the specified image registries, e.g. `["harbor.example.com"]`. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  resolveConfig:
+                    description: |-
+                      DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.
+                      DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  retentionDays:
+                    description: |-
+                      Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.
+                      Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  subnetId:
+                    description: |-
+                      ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                      ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  tags:
+                    description: |-
+                      Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                      Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  vpcId:
+                    description: |-
+                      ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                      ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  autoCreateEip:
+                    description: |-
+                      Whether to automatically create an EIP for the container instance. Default value: false. If it is set to true, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                      Whether to automatically create an EIP for the container instance. Default value: `false`. If it is set to `true`, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: boolean
+                  autoCreateEipAttribute:
+                    description: |-
+                      Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                      Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      properties:
+                        deletePolicy:
+                          description: |-
+                            Whether the EIP is released after the container instance is deleted. Never means it is not released; any other value, including an empty string, means it is released.
+                            Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+                            Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+                          type: number
+                        internetServiceProvider:
+                          description: |-
+                            EIP line type. Default value: BGP. Optional values for users who have been whitelisted for static single-line IPs: CMCC (China Mobile), CTCC (China Telecom), CUCC (China Unicom). Note: static single-line IPs are supported in only some regions.
+                            EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+                          type: string
+                      type: object
+                    type: array
+                  existedEipId:
+                    description: |-
+                      An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.
+                      An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  imageCacheName:
+                    description: |-
+                      Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: string
+                  imageCacheSize:
+                    description: |-
+                      Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in Cloud Disk Types. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in [Cloud Disk Types](https://cloud.tencent.com/document/product/362/2353). UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: number
+                  imageRegistryCredentials:
+                    description: |-
+                      Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                      Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            Name of the image registry credential.
+                            Name of the image registry credential.
+                          type: string
+                        server:
+                          description: |-
+                            Address of the image registry.
+                            Address of the image registry.
+                          type: string
+                        username:
+                          description: |-
+                            User name.
+                            User name.
+                          type: string
+                      type: object
+                    type: array
+                  images:
+                    description: |-
+                      Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  registryHttpEndPointList:
+                    description: |-
+                      Use the HTTP protocol when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.
+                      Use the HTTP protocol when pulling images from the specified image registries, e.g. `["harbor.example.com"]`. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  registrySkipVerifyList:
+                    description: |-
+                      Do not verify the certificate when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.
+                      Do not verify the certificate when pulling images from the specified image registries, e.g. `["harbor.example.com"]`. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  resolveConfig:
+                    description: |-
+                      DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.
+                      DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  retentionDays:
+                    description: |-
+                      Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.
+                      Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  subnetId:
+                    description: |-
+                      ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                      ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  tags:
+                    description: |-
+                      Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                      Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  vpcId:
+                    description: |-
+                      ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                      ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.images is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.images)
+                || (has(self.initProvider) && has(self.initProvider.images))'
+            - message: spec.forProvider.subnetId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.subnetId)
+                || (has(self.initProvider) && has(self.initProvider.subnetId))'
+            - message: spec.forProvider.vpcId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.vpcId)
+                || (has(self.initProvider) && has(self.initProvider.vpcId))'
+          status:
+            description: ImageCacheStatus defines the observed state of ImageCache.
+            properties:
+              atProvider:
+                properties:
+                  autoCreateEip:
+                    description: |-
+                      Whether to automatically create an EIP for the container instance. Default value: false. If it is set to true, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                      Whether to automatically create an EIP for the container instance. Default value: `false`. If it is set to `true`, it is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: boolean
+                  autoCreateEipAttribute:
+                    description: |-
+                      Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                      Optional parameters for automatically creating an EIP. If this parameter is passed, an EIP is created automatically. This parameter is mutually exclusive with ExistedEipId. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      properties:
+                        deletePolicy:
+                          description: |-
+                            Whether the EIP is released after the container instance is deleted. Never means it is not released; any other value, including an empty string, means it is released.
+                            Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+                          type: string
+                        internetMaxBandwidthOut:
+                          description: |-
+                            Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+                            Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+                          type: number
+                        internetServiceProvider:
+                          description: |-
+                            EIP line type. Default value: BGP. Optional values for users who have been whitelisted for static single-line IPs: CMCC (China Mobile), CTCC (China Telecom), CUCC (China Unicom). Note: static single-line IPs are supported in only some regions.
+                            EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+                          type: string
+                      type: object
+                    type: array
+                  creationTime:
+                    description: |-
+                      Creation time of the image cache.
+                      Creation time of the image cache.
+                    type: string
+                  events:
+                    description: |-
+                      Events recorded for the image cache, e.g. the failure reason when the status is Failed.
+                      Events recorded for the image cache, e.g. the failure reason when the status is `Failed`.
+                    items:
+                      properties:
+                        firstTimestamp:
+                          description: |-
+                            Time the event first occurred.
+                            Time the event first occurred.
+                          type: string
+                        imageCacheId:
+                          description: |-
+                            ID of the image cache the event belongs to.
+                            ID of the image cache the event belongs to.
+                          type: string
+                        lastTimestamp:
+                          description: |-
+                            Time the event last occurred.
+                            Time the event last occurred.
+                          type: string
+                        message:
+                          description: |-
+                            Detailed message of the event.
+                            Detailed message of the event.
+                          type: string
+                        reason:
+                          description: |-
+                            Short reason of the event.
+                            Short reason of the event.
+                          type: string
+                        type:
+                          description: |-
+                            Event type, Normal or Warning.
+                            Event type, `Normal` or `Warning`.
+                          type: string
+                      type: object
+                    type: array
+                  existedEipId:
+                    description: |-
+                      An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.
+                      An existing EIP to be bound to the container instance. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  expireDateTime:
+                    description: |-
+                      Expiration time of the image cache.
+                      Expiration time of the image cache.
+                    type: string
+                  id:
+                    description: ID of the image cache.
+                    type: string
+                  imageCacheName:
+                    description: |-
+                      Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Name of the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: string
+                  imageCacheSize:
+                    description: |-
+                      Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in Cloud Disk Types. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Size of the image cache in GiB. Default value: 20 GiB. For the value range, see the size limit of the high-performance cloud disk type in [Cloud Disk Types](https://cloud.tencent.com/document/product/362/2353). UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: number
+                  imageCacheType:
+                    description: |-
+                      Type of the image cache.
+                      Type of the image cache.
+                    type: string
+                  imageRegistryCredentials:
+                    description: |-
+                      Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                      Array of image registry credentials. UpdateImageCache accepts it as well, so a change is applied in place. Every update re-sends the configured credentials (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                    items:
+                      properties:
+                        name:
+                          description: |-
+                            Name of the image registry credential.
+                            Name of the image registry credential.
+                          type: string
+                        server:
+                          description: |-
+                            Address of the image registry.
+                            Address of the image registry.
+                          type: string
+                        username:
+                          description: |-
+                            User name.
+                            User name.
+                          type: string
+                      type: object
+                    type: array
+                  images:
+                    description: |-
+                      Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Set of container images used to build the image cache. UpdateImageCache accepts it as well, so a change is applied in place.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  lastMatchedTime:
+                    description: |-
+                      Time the image cache was last matched.
+                      Time the image cache was last matched.
+                    type: string
+                  registryHttpEndPointList:
+                    description: |-
+                      Use the HTTP protocol when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.
+                      Use the HTTP protocol when pulling images from the specified image registries, e.g. `["harbor.example.com"]`. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  registrySkipVerifyList:
+                    description: |-
+                      Do not verify the certificate when pulling images from the specified image registries, e.g. ["harbor.example.com"]. UpdateImageCache does not accept it, so a change forces replacement.
+                      Do not verify the certificate when pulling images from the specified image registries, e.g. `["harbor.example.com"]`. UpdateImageCache does not accept it, so a change forces replacement.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  resolveConfig:
+                    description: |-
+                      DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.
+                      DNS on the host of the container instance during the custom image cache building process, e.g. "nameserver 4.4.4.4\nnameserver 8.8.8.8". UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  retentionDays:
+                    description: |-
+                      Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.
+                      Retention period of the image cache in days. It is automatically cleaned up after it expires. Default value: 0, which means it never expires. UpdateImageCache accepts it as well, so a change is applied in place.
+                    type: number
+                  securityGroupIds:
+                    description: |-
+                      Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.
+                      Set of security group IDs. UpdateImageCache accepts it as well, so a change (including clearing the set with an explicit empty array) is applied in place.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  snapshotId:
+                    description: |-
+                      ID of the snapshot the image cache is built from.
+                      ID of the snapshot the image cache is built from.
+                    type: string
+                  snapshotter:
+                    description: |-
+                      Snapshotter type the image cache uses.
+                      Snapshotter type the image cache uses.
+                    type: string
+                  status:
+                    description: |-
+                      Status of the image cache. Possible values: Pending (creating), Ready (created successfully), Failed (creation failed), Updating (updating), UpdateFailed (update failed). Only a Ready image cache can be used.
+                      Status of the image cache. Possible values: `Pending` (creating), `Ready` (created successfully), `Failed` (creation failed), `Updating` (updating), `UpdateFailed` (update failed). Only a `Ready` image cache can be used.
+                    type: string
+                  subnetId:
+                    description: |-
+                      ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                      ID of the subnet the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                  tags:
+                    description: |-
+                      Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                      Tencent Cloud tags. UpdateImageCache accepts them as well, so a change is applied in place. Every update re-sends the configured tags (the cloud clears any list an update request omits). Clearing the list is not supported by UpdateImageCache, so removing the configuration forces replacement of the resource (which recreates the billed image cache build instance and snapshot).
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        value:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  vpcId:
+                    description: |-
+                      ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                      ID of the VPC the instance belongs to. UpdateImageCache does not accept it, so a change forces replacement.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

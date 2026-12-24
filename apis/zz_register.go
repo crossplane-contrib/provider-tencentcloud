@@ -139,6 +139,7 @@ import (
 	v1alpha1tencentcloud "github.com/crossplane-contrib/provider-tencentcloud/apis/tencentcloud/v1alpha1"
 	v1alpha1teo "github.com/crossplane-contrib/provider-tencentcloud/apis/teo/v1alpha1"
 	v1alpha1thpc "github.com/crossplane-contrib/provider-tencentcloud/apis/thpc/v1alpha1"
+	v1alpha1tione "github.com/crossplane-contrib/provider-tencentcloud/apis/tione/v1alpha1"
 	v1alpha1tke "github.com/crossplane-contrib/provider-tencentcloud/apis/tke/v1alpha1"
 	v1alpha1tokenhub "github.com/crossplane-contrib/provider-tencentcloud/apis/tokenhub/v1alpha1"
 	v1alpha1trocket "github.com/crossplane-contrib/provider-tencentcloud/apis/trocket/v1alpha1"
@@ -287,6 +288,7 @@ func init() {
 		v1alpha1tencentcloud.SchemeBuilder.AddToScheme,
 		v1alpha1teo.SchemeBuilder.AddToScheme,
 		v1alpha1thpc.SchemeBuilder.AddToScheme,
+		v1alpha1tione.SchemeBuilder.AddToScheme,
 		v1alpha1tke.SchemeBuilder.AddToScheme,
 		v1alpha1tokenhub.SchemeBuilder.AddToScheme,
 		v1alpha1trocket.SchemeBuilder.AddToScheme,

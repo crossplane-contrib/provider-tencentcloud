@@ -1,0 +1,498 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: exports.tione.tencentcloud.crossplane.io
+spec:
+  group: tione.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Export
+    listKind: ExportList
+    plural: exports
+    singular: export
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Export is the Schema for the Exports API. Provides a resource
+          to manage a TI-ONE log export task.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ExportSpec defines the desired state of Export
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  endTime:
+                    description: |-
+                      Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.
+                      Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.
+                    type: string
+                  format:
+                    description: |-
+                      Log export data format. Valid values: json, csv. Default: csv.
+                      Log export data format. Valid values: json, csv. Default: csv.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Instance ID to query.
+                      Instance ID to query.
+                    type: string
+                  instanceType:
+                    description: |-
+                      Type of the instance.
+                      Type of the instance.
+                    type: string
+                  jobCategory:
+                    description: |-
+                      Category of the task.
+                      Category of the task.
+                    type: string
+                  podName:
+                    description: |-
+                      Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTaskPods to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelService to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.
+                      Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call [DescribeTrainingTaskPods](https://cloud.tencent.com/document/product/851/75088) to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call [DescribeModelService](https://cloud.tencent.com/document/product/851/82287) to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.
+                    type: string
+                  service:
+                    description: |-
+                      Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.
+                      Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.
+                    type: string
+                  serviceId:
+                    description: |-
+                      Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTask to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelServiceGroup to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.
+                      Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call [DescribeTrainingTask](https://cloud.tencent.com/document/product/851/75089) to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call [DescribeModelServiceGroup](https://cloud.tencent.com/document/product/851/82285) to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.
+                    type: string
+                  startTime:
+                    description: |-
+                      Log query start time (an RFC3339 time string). Defaults to one hour before the current time.
+                      Log query start time (an RFC3339 time string). Defaults to one hour before the current time.
+                    type: string
+                  tiProjectId:
+                    description: |-
+                      TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.
+                      TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.
+                    type: string
+                  type:
+                    description: |-
+                      Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.
+                      Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  endTime:
+                    description: |-
+                      Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.
+                      Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.
+                    type: string
+                  format:
+                    description: |-
+                      Log export data format. Valid values: json, csv. Default: csv.
+                      Log export data format. Valid values: json, csv. Default: csv.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Instance ID to query.
+                      Instance ID to query.
+                    type: string
+                  instanceType:
+                    description: |-
+                      Type of the instance.
+                      Type of the instance.
+                    type: string
+                  jobCategory:
+                    description: |-
+                      Category of the task.
+                      Category of the task.
+                    type: string
+                  podName:
+                    description: |-
+                      Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTaskPods to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelService to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.
+                      Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call [DescribeTrainingTaskPods](https://cloud.tencent.com/document/product/851/75088) to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call [DescribeModelService](https://cloud.tencent.com/document/product/851/82287) to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.
+                    type: string
+                  service:
+                    description: |-
+                      Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.
+                      Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.
+                    type: string
+                  serviceId:
+                    description: |-
+                      Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTask to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelServiceGroup to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.
+                      Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call [DescribeTrainingTask](https://cloud.tencent.com/document/product/851/75089) to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call [DescribeModelServiceGroup](https://cloud.tencent.com/document/product/851/82285) to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.
+                    type: string
+                  startTime:
+                    description: |-
+                      Log query start time (an RFC3339 time string). Defaults to one hour before the current time.
+                      Log query start time (an RFC3339 time string). Defaults to one hour before the current time.
+                    type: string
+                  tiProjectId:
+                    description: |-
+                      TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.
+                      TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.
+                    type: string
+                  type:
+                    description: |-
+                      Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.
+                      Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.service is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.service)
+                || (has(self.initProvider) && has(self.initProvider.service))'
+          status:
+            description: ExportStatus defines the observed state of Export.
+            properties:
+              atProvider:
+                properties:
+                  cosPath:
+                    description: |-
+                      Log export path. It is valid for one hour, so download as soon as possible.
+                      Log export path. It is valid for one hour, so download as soon as possible.
+                    type: string
+                  createTime:
+                    description: |-
+                      Creation time of the download task.
+                      Creation time of the download task.
+                    type: string
+                  endTime:
+                    description: |-
+                      Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.
+                      Log query end time (an RFC3339 time string). The start time and end time must be specified together or omitted together. Defaults to the current time.
+                    type: string
+                  fileName:
+                    description: |-
+                      Name of the log download file.
+                      Name of the log download file.
+                    type: string
+                  format:
+                    description: |-
+                      Log export data format. Valid values: json, csv. Default: csv.
+                      Log export data format. Valid values: json, csv. Default: csv.
+                    type: string
+                  id:
+                    description: ID of the log export task.
+                    type: string
+                  instanceId:
+                    description: |-
+                      Instance ID to query.
+                      Instance ID to query.
+                    type: string
+                  instanceType:
+                    description: |-
+                      Type of the instance.
+                      Type of the instance.
+                    type: string
+                  jobCategory:
+                    description: |-
+                      Category of the task.
+                      Category of the task.
+                    type: string
+                  podName:
+                    description: |-
+                      Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTaskPods to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelService to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.
+                      Name of the Pod, that is, the Pod of the service to query. It corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: - When Service is TRAIN: call [DescribeTrainingTaskPods](https://cloud.tencent.com/document/product/851/75088) to query the training task Pod list; PodName is Response.PodNames in the API response. - When Service is NOTEBOOK: call [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) to query Notebook details; PodName is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call [DescribeModelService](https://cloud.tencent.com/document/product/851/82287) to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API response. - When Service is BATCH: call [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API response. Note: a trailing wildcard * is supported.
+                    type: string
+                  service:
+                    description: |-
+                      Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.
+                      Service type. Valid values: TRAIN (task-based modeling), NOTEBOOK (Notebook), INFER (online service), BATCH (batch prediction): - TRAIN - NOTEBOOK - INFER - BATCH.
+                    type: string
+                  serviceId:
+                    description: |-
+                      Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call DescribeTrainingTask to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call DescribeNotebook to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call DescribeModelServiceGroup to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call DescribeBatchTask to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.
+                      Service ID, which corresponds to the Service parameter. The way to obtain the service ID differs by Service type, as follows: - When Service is TRAIN: call [DescribeTrainingTask](https://cloud.tencent.com/document/product/851/75089) to query training task details; ServiceId is Response.TrainingTaskDetail.LatestInstanceId in the API response. - When Service is NOTEBOOK: call [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) to query Notebook details; ServiceId is Response.NotebookDetail.PodName in the API response. - When Service is INFER: call [DescribeModelServiceGroup](https://cloud.tencent.com/document/product/851/82285) to query service group details; ServiceId is Response.ServiceGroup.Services.ServiceId in the API response. - When Service is BATCH: call [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) to query batch task details; ServiceId is Response.BatchTaskDetail.LatestInstanceId in the API response.
+                    type: string
+                  startTime:
+                    description: |-
+                      Log query start time (an RFC3339 time string). Defaults to one hour before the current time.
+                      Log query start time (an RFC3339 time string). Defaults to one hour before the current time.
+                    type: string
+                  tiProjectId:
+                    description: |-
+                      TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.
+                      TI workspace ID. The workspace ID must be specified when using a non-default workspace, and is not required for the default workspace.
+                    type: string
+                  type:
+                    description: |-
+                      Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.
+                      Log type. Valid values: PLATFORM_INIT, PLATFORM_SANITY_CHECK, USER.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

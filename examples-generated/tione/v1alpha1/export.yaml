@@ -1,0 +1,20 @@
+apiVersion: tione.tencentcloud.crossplane.io/v1alpha1
+kind: Export
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tione/v1alpha1/export
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    endTime: "2024-01-01T01:00:00+08:00"
+    format: csv
+    podName: train-abc123-1-0
+    service: TRAIN
+    serviceId: train-abc123-1
+    startTime: "2024-01-01T00:00:00+08:00"
+    tiProjectId: "0"
+    timeouts:
+    - create: 15m
+    type: USER

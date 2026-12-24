@@ -16,6 +16,15 @@ func (l *AggregateCompliancePackList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this AggregateConfigRuleList.
+func (l *AggregateConfigRuleList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this AggregatorList.
 func (l *AggregatorList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

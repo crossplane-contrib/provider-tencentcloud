@@ -1600,6 +1600,22 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"tencentcloud_wedata_workflow":                              config.IdentifierFromProvider,
 	"tencentcloud_wedata_workflow_folder":                       config.IdentifierFromProvider,
 	"tencentcloud_wedata_workflow_permissions":                  config.IdentifierFromProvider,
+	// BEGIN auto-synced resources from Terraform provider schema
+	// ckafka
+	"tencentcloud_ckafka_system_maintenance_time_config": config.IdentifierFromProvider,
+	// config
+	"tencentcloud_config_aggregate_config_rule": config.IdentifierFromProvider,
+	// kubernetes
+	"tencentcloud_kubernetes_image_cache": config.IdentifierFromProvider,
+	// teo
+	"tencentcloud_teo_log_store": config.IdentifierFromProvider,
+	// tione
+	"tencentcloud_tione_export":        config.IdentifierFromProvider,
+	"tencentcloud_tione_model_service": config.IdentifierFromProvider,
+	// waf
+	"tencentcloud_waf_block_page":    config.IdentifierFromProvider,
+	"tencentcloud_waf_response_page": config.IdentifierFromProvider,
+	// END auto-synced resources from Terraform provider schema
 }
 
 // ExternalNameConfigurations applies all external name configs listed in the

@@ -1,0 +1,14 @@
+apiVersion: teo.tencentcloud.crossplane.io/v1alpha1
+kind: LogStore
+metadata:
+  annotations:
+    meta.upbound.io/example-id: teo/v1alpha1/logstore
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    area: mainland
+    logType: l7-access-logs
+    retentionDays: 31
+    zoneId: zone-3qcox8or8ccl

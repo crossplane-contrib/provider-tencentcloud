@@ -1,0 +1,37 @@
+apiVersion: waf.tencentcloud.crossplane.io/v1alpha1
+kind: ResponsePage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: waf/v1alpha1/responsepage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    contentType: text/html
+    customHeaders:
+    - key: x-frame-options
+      type: default
+      value: DENY
+    - key: x-content-type-options
+      type: default
+      value: test
+    - key: content-security-policy
+      type: default
+      value: test
+    - key: customKey
+      type: custom
+      value: costomValue
+    desc: remark.
+    html: |-
+      {
+          "status": "response",
+          "code": 200,
+          "message": "Response",
+          "request_id": "WAF-REQUEST-ID"
+      }
+    name: tf-example
+    status: 502
+    tags:
+    - tagKey: createBy
+      tagValue: Terraform

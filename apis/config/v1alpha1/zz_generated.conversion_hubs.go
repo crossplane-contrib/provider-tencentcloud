@@ -10,6 +10,9 @@ package v1alpha1
 func (tr *AggregateCompliancePack) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AggregateConfigRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Aggregator) Hub() {}
 
 // Hub marks this type as a conversion hub.
