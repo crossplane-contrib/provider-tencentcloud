@@ -1,0 +1,16 @@
+apiVersion: cetcd.tencentcloud.crossplane.io/v1alpha1
+kind: EtcdSnapshotPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cetcd/v1alpha1/etcdsnapshotpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupSettings:
+      backupInterval: 86400
+      cosBucketName: tf-example-bucket-1250000000
+      maxBackupCount: 7
+    instanceId: etcd-abcd1234
+    snapshotPolicyName: tf-example-snapshot-policy

@@ -27,6 +27,10 @@ type ClusterInitParameters struct {
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag *float64 `json:"autoRenewFlag,omitempty" tf:"auto_renew_flag,omitempty"`
 
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher *float64 `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
+
 	// The available zone of the CynosDB Cluster.
 	// The available zone of the CynosDB Cluster.
 	AvailableZone *string `json:"availableZone,omitempty" tf:"available_zone,omitempty"`
@@ -205,6 +209,10 @@ type ClusterObservation struct {
 	// Auto renew flag. Valid values are 0(MANUAL_RENEW), 1(AUTO_RENEW). Default value is 0. Only works for PREPAID cluster.
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag *float64 `json:"autoRenewFlag,omitempty" tf:"auto_renew_flag,omitempty"`
+
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher *float64 `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
 
 	// The available zone of the CynosDB Cluster.
 	// The available zone of the CynosDB Cluster.
@@ -428,6 +436,11 @@ type ClusterParameters struct {
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	// +kubebuilder:validation:Optional
 	AutoRenewFlag *float64 `json:"autoRenewFlag,omitempty" tf:"auto_renew_flag,omitempty"`
+
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	// +kubebuilder:validation:Optional
+	AutoVoucher *float64 `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
 
 	// The available zone of the CynosDB Cluster.
 	// The available zone of the CynosDB Cluster.

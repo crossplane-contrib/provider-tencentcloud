@@ -1601,17 +1601,39 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"tencentcloud_wedata_workflow_folder":                       config.IdentifierFromProvider,
 	"tencentcloud_wedata_workflow_permissions":                  config.IdentifierFromProvider,
 	// BEGIN auto-synced resources from Terraform provider schema
+	// alb
+	"tencentcloud_alb_health_check_template":                      config.IdentifierFromProvider,
+	"tencentcloud_alb_listener":                                   config.IdentifierFromProvider,
+	"tencentcloud_alb_listener_additional_certificate_attachment": config.IdentifierFromProvider,
+	"tencentcloud_alb_load_balancer_bandwidth_package_attachment": config.IdentifierFromProvider,
+	"tencentcloud_alb_rule":                                       config.IdentifierFromProvider,
+	"tencentcloud_alb_target_group":                               config.IdentifierFromProvider,
+	"tencentcloud_alb_target_group_target":                        config.IdentifierFromProvider,
+	// cbs
+	"tencentcloud_cbs_disk_security_configuration": config.IdentifierFromProvider,
+	// cetcd
+	"tencentcloud_cetcd_etcd_instance":        config.IdentifierFromProvider,
+	"tencentcloud_cetcd_etcd_snapshot":        config.IdentifierFromProvider,
+	"tencentcloud_cetcd_etcd_snapshot_policy": config.IdentifierFromProvider,
 	// ckafka
 	"tencentcloud_ckafka_system_maintenance_time_config": config.IdentifierFromProvider,
+	// cngw
+	"tencentcloud_cngw_llm_model_service": config.IdentifierFromProvider,
 	// config
 	"tencentcloud_config_aggregate_config_rule": config.IdentifierFromProvider,
 	// kubernetes
 	"tencentcloud_kubernetes_image_cache": config.IdentifierFromProvider,
+	// organization
+	"tencentcloud_organization_attach_policy":      config.IdentifierFromProvider,
+	"tencentcloud_organization_enable_policy_type": config.IdentifierFromProvider,
+	"tencentcloud_organization_policy":             config.IdentifierFromProvider,
 	// teo
 	"tencentcloud_teo_log_store": config.IdentifierFromProvider,
 	// tione
 	"tencentcloud_tione_export":        config.IdentifierFromProvider,
 	"tencentcloud_tione_model_service": config.IdentifierFromProvider,
+	"tencentcloud_tione_notebook":      config.IdentifierFromProvider,
+	"tencentcloud_tione_training_task": config.IdentifierFromProvider,
 	// waf
 	"tencentcloud_waf_block_page":    config.IdentifierFromProvider,
 	"tencentcloud_waf_response_page": config.IdentifierFromProvider,

@@ -1,0 +1,26 @@
+apiVersion: organization.tencentcloud.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/policy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    content: |-
+      ${jsonencode({
+          tags = {
+            created_by = {
+              tag_key = {
+                "@@assign" = "created_by"
+              }
+              tag_value = {
+                "@@assign" = ["terraform"]
+              }
+            }
+          }
+        })}
+    description: remark.
+    name: tftest
+    type: TAG_POLICY

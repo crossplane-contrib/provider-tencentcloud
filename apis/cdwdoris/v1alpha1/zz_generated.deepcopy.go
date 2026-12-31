@@ -20,6 +20,17 @@ func (in *BeSpecInitParameters) DeepCopyInto(out *BeSpecInitParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.DelHosts != nil {
+		in, out := &in.DelHosts, &out.DelHosts
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.DiskSize != nil {
 		in, out := &in.DiskSize, &out.DiskSize
 		*out = new(float64)
@@ -50,6 +61,17 @@ func (in *BeSpecObservation) DeepCopyInto(out *BeSpecObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.DelHosts != nil {
+		in, out := &in.DelHosts, &out.DelHosts
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.DiskSize != nil {
 		in, out := &in.DiskSize, &out.DiskSize
 		*out = new(float64)
@@ -79,6 +101,17 @@ func (in *BeSpecParameters) DeepCopyInto(out *BeSpecParameters) {
 		in, out := &in.Count, &out.Count
 		*out = new(float64)
 		**out = **in
+	}
+	if in.DelHosts != nil {
+		in, out := &in.DelHosts, &out.DelHosts
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.DiskSize != nil {
 		in, out := &in.DiskSize, &out.DiskSize
@@ -215,6 +248,17 @@ func (in *FeSpecInitParameters) DeepCopyInto(out *FeSpecInitParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.DelHosts != nil {
+		in, out := &in.DelHosts, &out.DelHosts
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.DiskSize != nil {
 		in, out := &in.DiskSize, &out.DiskSize
 		*out = new(float64)
@@ -245,6 +289,17 @@ func (in *FeSpecObservation) DeepCopyInto(out *FeSpecObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.DelHosts != nil {
+		in, out := &in.DelHosts, &out.DelHosts
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.DiskSize != nil {
 		in, out := &in.DiskSize, &out.DiskSize
 		*out = new(float64)
@@ -274,6 +329,17 @@ func (in *FeSpecParameters) DeepCopyInto(out *FeSpecParameters) {
 		in, out := &in.Count, &out.Count
 		*out = new(float64)
 		**out = **in
+	}
+	if in.DelHosts != nil {
+		in, out := &in.DelHosts, &out.DelHosts
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.DiskSize != nil {
 		in, out := &in.DiskSize, &out.DiskSize
@@ -349,6 +415,11 @@ func (in *InstanceInitParameters) DeepCopyInto(out *InstanceInitParameters) {
 	if in.DiskEncrypt != nil {
 		in, out := &in.DiskEncrypt, &out.DiskEncrypt
 		*out = new(float64)
+		**out = **in
+	}
+	if in.EIP != nil {
+		in, out := &in.EIP, &out.EIP
+		*out = new(string)
 		**out = **in
 	}
 	if in.EnableMultiZones != nil {
@@ -504,6 +575,11 @@ func (in *InstanceObservation) DeepCopyInto(out *InstanceObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.EIP != nil {
+		in, out := &in.EIP, &out.EIP
+		*out = new(string)
+		**out = **in
+	}
 	if in.EnableMultiZones != nil {
 		in, out := &in.EnableMultiZones, &out.EnableMultiZones
 		*out = new(bool)
@@ -631,6 +707,11 @@ func (in *InstanceParameters) DeepCopyInto(out *InstanceParameters) {
 		**out = **in
 	}
 	out.DorisUserPwdSecretRef = in.DorisUserPwdSecretRef
+	if in.EIP != nil {
+		in, out := &in.EIP, &out.EIP
+		*out = new(string)
+		**out = **in
+	}
 	if in.EnableMultiZones != nil {
 		in, out := &in.EnableMultiZones, &out.EnableMultiZones
 		*out = new(bool)

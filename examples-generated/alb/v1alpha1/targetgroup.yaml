@@ -1,0 +1,31 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: TargetGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/targetgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    healthCheckConfig:
+      healthCheckEnabled: true
+      healthCheckHost: example.com
+    targetGroupName: tf-example-target-group
+    targetType: Instance
+    vpcId: ${tencentcloud_vpc.example.id}
+
+---
+
+apiVersion: vpc.tencentcloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/targetgroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cidrBlock: 10.0.0.0/16
+    name: tf-example-vpc

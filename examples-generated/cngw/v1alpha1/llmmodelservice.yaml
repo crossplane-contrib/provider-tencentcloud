@@ -1,0 +1,36 @@
+apiVersion: cngw.tencentcloud.crossplane.io/v1alpha1
+kind: LlmModelService
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cngw/v1alpha1/llmmodelservice
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    connectTimeout: 10000
+    defaultModel: deepseek-v4-flash
+    description: remark.
+    enableModelFallback: true
+    gatewayId: gateway-lgx7bdt1
+    keyRotationPeriodDays: 90
+    lengthLimitConfig:
+      enableInputLimit: true
+      maxInputChars: 40000
+    modelFallbackRule:
+      fallbackModels:
+      - deepseek-flash
+      - deepseek-v4-pro
+    modelProtocol: OpenAI-Deepseek
+    modelProvider: deepseek
+    modelSelector: Specify
+    name: tf-example
+    quotaLimit:
+      concurrentCountLimit: 10
+      rpmLimit: 1000
+      tpmLimit: 2000
+    readTimeout: 60000
+    retries: 0
+    serviceType: LLMService
+    upstreamUrl: https://api.deepseek.com
+    writeTimeout: 60000

@@ -1,0 +1,14 @@
+apiVersion: cbs.tencentcloud.crossplane.io/v1alpha1
+kind: DiskSecurityConfiguration
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cbs/v1alpha1/disksecurityconfiguration
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    backupDeleteDisk:
+    - ap-shanghai-2
+    bindAutoSnapshotPolicy:
+    - ap-guangzhou-3

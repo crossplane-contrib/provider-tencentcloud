@@ -1,0 +1,18 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: TargetGroupTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/targetgrouptarget
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    port: 80
+    targetGroupId: lbtg-0zrnc9qa
+    targetIp: 10.0.1.10
+    timeouts:
+    - create: 15m
+      delete: 15m
+      update: 15m
+    weight: 10

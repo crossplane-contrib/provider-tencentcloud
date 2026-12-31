@@ -1,0 +1,17 @@
+apiVersion: cetcd.tencentcloud.crossplane.io/v1alpha1
+kind: EtcdSnapshot
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cetcd/v1alpha1/etcdsnapshot
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    instanceId: etcd-abcd1234
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    snapshotName: tf-example-snapshot
+    user: backup-user

@@ -1,0 +1,15 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: LoadBalancerBandwidthPackageAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/loadbalancerbandwidthpackageattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    bandwidthPackageId: bwp-12345678
+    loadBalancerId: alb-12345678
+    timeouts:
+    - create: 15m
+      delete: 15m

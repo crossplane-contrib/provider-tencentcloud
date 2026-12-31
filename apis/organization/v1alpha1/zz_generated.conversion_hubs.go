@@ -7,6 +7,12 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *AttachPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *EnablePolicyType) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ExternalSAMLIdentityProvider) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -59,6 +65,9 @@ func (tr *OrgShareUnitNode) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *OrgShareUnitResource) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Policy) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *PolicySubAccountAttachment) Hub() {}

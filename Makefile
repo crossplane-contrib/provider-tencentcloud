@@ -8,7 +8,7 @@ export TERRAFORM_VERSION ?= 1.2.1
 
 export TERRAFORM_PROVIDER_SOURCE ?= tencentcloudstack/tencentcloud
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/tencentcloudstack/terraform-provider-tencentcloud
-export TERRAFORM_PROVIDER_VERSION ?= 1.83.51
+export TERRAFORM_PROVIDER_VERSION ?= 1.83.53
 export TERRAFORM_PROVIDER_DOWNLOAD_NAME ?= terraform-provider-tencentcloud
 export TERRAFORM_PROVIDER_DOWNLOAD_URL_PREFIX ?= $(TERRAFORM_PROVIDER_REPO)/releases/download/v$(TERRAFORM_PROVIDER_VERSION)
 export TERRAFORM_NATIVE_PROVIDER_BINARY ?= $(TERRAFORM_PROVIDER_DOWNLOAD_NAME)_v$(TERRAFORM_PROVIDER_VERSION)
@@ -145,6 +145,10 @@ sync-resources:
 	@$(INFO) syncing resources from Terraform provider schema $(TERRAFORM_PROVIDER_VERSION)
 	@python3 scripts/sync_external_names.py --schema $(TERRAFORM_PROVIDER_SCHEMA) --external-name config/external_name.go
 	@$(OK) syncing resources from Terraform provider schema $(TERRAFORM_PROVIDER_VERSION)
+
+# Limit Go parallelism in check-diff's recursive generation steps only.
+check-diff: export GOMAXPROCS ?= 2
+check-diff: export GOFLAGS += -p=$(GOMAXPROCS)
 
 generate.init: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs sync-resources
 sync-resources: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs

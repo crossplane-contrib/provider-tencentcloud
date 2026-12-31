@@ -15,48 +15,61 @@ import (
 
 type BeSpecInitParameters struct {
 
-	// Quantities.
-	// Quantities.
+	// is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count *float64 `json:"count,omitempty" tf:"count,omitempty"`
+
+	// Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts []*string `json:"delHosts,omitempty" tf:"del_hosts,omitempty"`
 
 	// Cloud disk size.
 	// Cloud disk size.
 	DiskSize *float64 `json:"diskSize,omitempty" tf:"disk_size,omitempty"`
 
-	// Specification name.
-	// Specification name.
+	// Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName *string `json:"specName,omitempty" tf:"spec_name,omitempty"`
 }
 
 type BeSpecObservation struct {
 
-	// Quantities.
-	// Quantities.
+	// is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count *float64 `json:"count,omitempty" tf:"count,omitempty"`
+
+	// Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts []*string `json:"delHosts,omitempty" tf:"del_hosts,omitempty"`
 
 	// Cloud disk size.
 	// Cloud disk size.
 	DiskSize *float64 `json:"diskSize,omitempty" tf:"disk_size,omitempty"`
 
-	// Specification name.
-	// Specification name.
+	// Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName *string `json:"specName,omitempty" tf:"spec_name,omitempty"`
 }
 
 type BeSpecParameters struct {
 
-	// Quantities.
-	// Quantities.
+	// is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	// +kubebuilder:validation:Optional
 	Count *float64 `json:"count" tf:"count,omitempty"`
+
+	// Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// +kubebuilder:validation:Optional
+	DelHosts []*string `json:"delHosts,omitempty" tf:"del_hosts,omitempty"`
 
 	// Cloud disk size.
 	// Cloud disk size.
 	// +kubebuilder:validation:Optional
 	DiskSize *float64 `json:"diskSize" tf:"disk_size,omitempty"`
 
-	// Specification name.
-	// Specification name.
+	// Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	// +kubebuilder:validation:Optional
 	SpecName *string `json:"specName" tf:"spec_name,omitempty"`
 }
@@ -124,56 +137,69 @@ type ChargePropertiesParameters struct {
 
 type FeSpecInitParameters struct {
 
-	// Quantities.
-	// Quantities.
+	// is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count *float64 `json:"count,omitempty" tf:"count,omitempty"`
+
+	// Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts []*string `json:"delHosts,omitempty" tf:"del_hosts,omitempty"`
 
 	// Cloud disk size.
 	// Cloud disk size.
 	DiskSize *float64 `json:"diskSize,omitempty" tf:"disk_size,omitempty"`
 
-	// Specification name.
-	// Specification name.
+	// Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName *string `json:"specName,omitempty" tf:"spec_name,omitempty"`
 }
 
 type FeSpecObservation struct {
 
-	// Quantities.
-	// Quantities.
+	// is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count *float64 `json:"count,omitempty" tf:"count,omitempty"`
+
+	// Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts []*string `json:"delHosts,omitempty" tf:"del_hosts,omitempty"`
 
 	// Cloud disk size.
 	// Cloud disk size.
 	DiskSize *float64 `json:"diskSize,omitempty" tf:"disk_size,omitempty"`
 
-	// Specification name.
-	// Specification name.
+	// Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName *string `json:"specName,omitempty" tf:"spec_name,omitempty"`
 }
 
 type FeSpecParameters struct {
 
-	// Quantities.
-	// Quantities.
+	// is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	// +kubebuilder:validation:Optional
 	Count *float64 `json:"count" tf:"count,omitempty"`
+
+	// Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	// +kubebuilder:validation:Optional
+	DelHosts []*string `json:"delHosts,omitempty" tf:"del_hosts,omitempty"`
 
 	// Cloud disk size.
 	// Cloud disk size.
 	// +kubebuilder:validation:Optional
 	DiskSize *float64 `json:"diskSize" tf:"disk_size,omitempty"`
 
-	// Specification name.
-	// Specification name.
+	// Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	// +kubebuilder:validation:Optional
 	SpecName *string `json:"specName" tf:"spec_name,omitempty"`
 }
 
 type InstanceInitParameters struct {
 
-	// BE specifications.
-	// BE specifications.
+	// BE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=BE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.
+	// BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec []BeSpecInitParameters `json:"beSpec,omitempty" tf:"be_spec,omitempty"`
 
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
@@ -188,19 +214,23 @@ type InstanceInitParameters struct {
 	// Disk encryption. Immutable after creation. `0` - disable, `1` - enable. Default is `0`.
 	DiskEncrypt *float64 `json:"diskEncrypt,omitempty" tf:"disk_encrypt,omitempty"`
 
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	EIP *string `json:"eip,omitempty" tf:"eip,omitempty"`
+
 	// Whether to enable multi-availability zone.
 	// Whether to enable multi-availability zone.
 	EnableMultiZones *bool `json:"enableMultiZones,omitempty" tf:"enable_multi_zones,omitempty"`
 
-	// FE specifications.
-	// FE specifications.
+	// FE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=FE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.
+	// FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec []FeSpecInitParameters `json:"feSpec,omitempty" tf:"fe_spec,omitempty"`
 
-	// Whether it is highly available.
+	// tells whether high availability is enabled: use false together with ha_type = 0, and true together with ha_type = 1 or 2.
 	// Whether it is highly available.
 	HaFlag *bool `json:"haFlag,omitempty" tf:"ha_flag,omitempty"`
 
-	// High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
+	// decides how many FEs have to be deployed, while fe_spec.count is the FE count of the instance, so it must satisfy the requirement of the ha_type in use.
 	// High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
 	HaType *float64 `json:"haType,omitempty" tf:"ha_type,omitempty"`
 
@@ -247,8 +277,8 @@ type InstanceInitParameters struct {
 
 type InstanceObservation struct {
 
-	// BE specifications.
-	// BE specifications.
+	// BE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=BE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.
+	// BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec []BeSpecObservation `json:"beSpec,omitempty" tf:"be_spec,omitempty"`
 
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
@@ -263,19 +293,23 @@ type InstanceObservation struct {
 	// Disk encryption. Immutable after creation. `0` - disable, `1` - enable. Default is `0`.
 	DiskEncrypt *float64 `json:"diskEncrypt,omitempty" tf:"disk_encrypt,omitempty"`
 
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	EIP *string `json:"eip,omitempty" tf:"eip,omitempty"`
+
 	// Whether to enable multi-availability zone.
 	// Whether to enable multi-availability zone.
 	EnableMultiZones *bool `json:"enableMultiZones,omitempty" tf:"enable_multi_zones,omitempty"`
 
-	// FE specifications.
-	// FE specifications.
+	// FE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=FE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.
+	// FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec []FeSpecObservation `json:"feSpec,omitempty" tf:"fe_spec,omitempty"`
 
-	// Whether it is highly available.
+	// tells whether high availability is enabled: use false together with ha_type = 0, and true together with ha_type = 1 or 2.
 	// Whether it is highly available.
 	HaFlag *bool `json:"haFlag,omitempty" tf:"ha_flag,omitempty"`
 
-	// High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
+	// decides how many FEs have to be deployed, while fe_spec.count is the FE count of the instance, so it must satisfy the requirement of the ha_type in use.
 	// High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
 	HaType *float64 `json:"haType,omitempty" tf:"ha_type,omitempty"`
 
@@ -325,8 +359,8 @@ type InstanceObservation struct {
 
 type InstanceParameters struct {
 
-	// BE specifications.
-	// BE specifications.
+	// BE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=BE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.
+	// BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	// +kubebuilder:validation:Optional
 	BeSpec []BeSpecParameters `json:"beSpec,omitempty" tf:"be_spec,omitempty"`
 
@@ -350,22 +384,27 @@ type InstanceParameters struct {
 	// +kubebuilder:validation:Optional
 	DorisUserPwdSecretRef v1.SecretKeySelector `json:"dorisUserPwdSecretRef" tf:"-"`
 
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	// +kubebuilder:validation:Optional
+	EIP *string `json:"eip,omitempty" tf:"eip,omitempty"`
+
 	// Whether to enable multi-availability zone.
 	// Whether to enable multi-availability zone.
 	// +kubebuilder:validation:Optional
 	EnableMultiZones *bool `json:"enableMultiZones,omitempty" tf:"enable_multi_zones,omitempty"`
 
-	// FE specifications.
-	// FE specifications.
+	// FE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=FE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.
+	// FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	// +kubebuilder:validation:Optional
 	FeSpec []FeSpecParameters `json:"feSpec,omitempty" tf:"fe_spec,omitempty"`
 
-	// Whether it is highly available.
+	// tells whether high availability is enabled: use false together with ha_type = 0, and true together with ha_type = 1 or 2.
 	// Whether it is highly available.
 	// +kubebuilder:validation:Optional
 	HaFlag *bool `json:"haFlag,omitempty" tf:"ha_flag,omitempty"`
 
-	// High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
+	// decides how many FEs have to be deployed, while fe_spec.count is the FE count of the instance, so it must satisfy the requirement of the ha_type in use.
 	// High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
 	// +kubebuilder:validation:Optional
 	HaType *float64 `json:"haType,omitempty" tf:"ha_type,omitempty"`

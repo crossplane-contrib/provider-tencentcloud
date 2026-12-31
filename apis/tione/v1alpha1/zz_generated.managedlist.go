@@ -24,3 +24,21 @@ func (l *ModelServiceList) GetItems() []resource.Managed {
 	}
 	return items
 }
+
+// GetItems of this NotebookList.
+func (l *NotebookList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TrainingTaskList.
+func (l *TrainingTaskList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}

@@ -1,0 +1,1315 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: rules.alb.tencentcloud.crossplane.io
+spec:
+  group: alb.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Rule
+    listKind: RuleList
+    plural: rules
+    singular: rule
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Rule is the Schema for the Rules API. Provides a resource to
+          manage an ALB forwarding rule.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: RuleSpec defines the desired state of Rule
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  actions:
+                    description: |-
+                      Action list of the forwarding rule.
+                      Action list of the forwarding rule.
+                    items:
+                      properties:
+                        fixedResponseConfig:
+                          description: |-
+                            Fixed response content configuration.
+                            Fixed response content configuration.
+                          items:
+                            properties:
+                              content:
+                                description: |-
+                                  Fixed content returned. Supports only ASCII characters, up to 1 KB.
+                                  Fixed content returned. Supports only ASCII characters, up to 1 KB.
+                                type: string
+                              contentType:
+                                description: |-
+                                  Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+                                  Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+                                type: string
+                              httpCode:
+                                description: |-
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                type: number
+                            type: object
+                          type: array
+                        insertHeaderConfig:
+                          description: |-
+                            Insert HTTP Header configuration.
+                            Insert HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+                                type: string
+                              valueType:
+                                description: |-
+                                  Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+                                  Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+                                type: string
+                            type: object
+                          type: array
+                        order:
+                          description: |-
+                            Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+                            Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+                          type: number
+                        redirectConfig:
+                          description: |-
+                            Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+                            Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                type: string
+                              httpCode:
+                                description: |-
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                  HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+                                type: number
+                              path:
+                                description: |-
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                type: string
+                              port:
+                                description: |-
+                                  The port for redirection. Default value: ${port}. Value range: 1-65535.
+                                  The port for redirection. Default value: ${port}. Value range: 1-65535.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+                                  Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+                                type: string
+                              query:
+                                description: |-
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                type: string
+                            type: object
+                          type: array
+                        removeHeaderConfig:
+                          description: |-
+                            Delete HTTP Header configuration.
+                            Delete HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+                                type: string
+                            type: object
+                          type: array
+                        rewriteConfig:
+                          description: |-
+                            Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+                            Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                  Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                type: string
+                              path:
+                                description: |-
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                  Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                type: string
+                              query:
+                                description: |-
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                  Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+                                type: string
+                            type: object
+                          type: array
+                        targetGroupConfig:
+                          description: |-
+                            Forwarding target group configuration.
+                            Forwarding target group configuration.
+                          items:
+                            properties:
+                              targetGroupStickySession:
+                                description: |-
+                                  Session persistence between target groups.
+                                  Session persistence between target groups.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable session persistence. Off by default.
+                                        Whether to enable session persistence. Off by default.
+                                      type: boolean
+                                    timeout:
+                                      description: |-
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                      type: number
+                                  type: object
+                                type: array
+                              targetGroups:
+                                description: |-
+                                  Target group list.
+                                  Target group list.
+                                items:
+                                  properties:
+                                    targetGroupId:
+                                      description: |-
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                      type: string
+                                    weight:
+                                      description: |-
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                          type: string
+                      type: object
+                    type: array
+                  conditions:
+                    description: |-
+                      List of forward rule conditions.
+                      List of forward rule conditions.
+                    items:
+                      properties:
+                        cookieConfig:
+                          description: |-
+                            Cookie configuration.
+                            Cookie configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Cookie value, 1-128 characters in length, supporting printable characters.
+                                type: string
+                            type: object
+                          type: array
+                        headerConfig:
+                          description: |-
+                            HTTP Header configuration.
+                            HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+                                type: string
+                              values:
+                                description: |-
+                                  Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+                                  Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostConfig:
+                          description: |-
+                            Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ ! $ & | ( ) [ ]. Wildcard matching. An asterisk () matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+                            Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        methodConfig:
+                          description: |-
+                            Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+                            Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        pathConfig:
+                          description: |-
+                            Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with ~. A ~ at the beginning means case-sensitive, and ~* at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+                            Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        queryStringConfig:
+                          description: |-
+                            Query string configuration.
+                            Query string configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+                                type: string
+                            type: object
+                          type: array
+                        sourceIpConfig:
+                          description: |-
+                            Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+                            Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: |-
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                            Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+                          type: string
+                      type: object
+                    type: array
+                  direction:
+                    description: |-
+                      Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.
+                      Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.
+                    type: string
+                  listenerId:
+                    description: |-
+                      Listener ID, in the format of lst- followed by 8 alphanumeric characters.
+                      Listener ID, in the format of lst- followed by 8 alphanumeric characters.
+                    type: string
+                  loadBalancerId:
+                    description: |-
+                      ALB instance ID. The format is alb- followed by 8 alphanumeric characters.
+                      ALB instance ID. The format is alb- followed by 8 alphanumeric characters.
+                    type: string
+                  priority:
+                    description: |-
+                      Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.
+                      Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.
+                    type: number
+                  ruleName:
+                    description: |-
+                      Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).
+                      Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).
+                    type: string
+                  tags:
+                    description: |-
+                      Tag.
+                      Tag.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  actions:
+                    description: |-
+                      Action list of the forwarding rule.
+                      Action list of the forwarding rule.
+                    items:
+                      properties:
+                        fixedResponseConfig:
+                          description: |-
+                            Fixed response content configuration.
+                            Fixed response content configuration.
+                          items:
+                            properties:
+                              content:
+                                description: |-
+                                  Fixed content returned. Supports only ASCII characters, up to 1 KB.
+                                  Fixed content returned. Supports only ASCII characters, up to 1 KB.
+                                type: string
+                              contentType:
+                                description: |-
+                                  Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+                                  Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+                                type: string
+                              httpCode:
+                                description: |-
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                type: number
+                            type: object
+                          type: array
+                        insertHeaderConfig:
+                          description: |-
+                            Insert HTTP Header configuration.
+                            Insert HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+                                type: string
+                              valueType:
+                                description: |-
+                                  Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+                                  Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+                                type: string
+                            type: object
+                          type: array
+                        order:
+                          description: |-
+                            Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+                            Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+                          type: number
+                        redirectConfig:
+                          description: |-
+                            Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+                            Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                type: string
+                              httpCode:
+                                description: |-
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                  HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+                                type: number
+                              path:
+                                description: |-
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                type: string
+                              port:
+                                description: |-
+                                  The port for redirection. Default value: ${port}. Value range: 1-65535.
+                                  The port for redirection. Default value: ${port}. Value range: 1-65535.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+                                  Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+                                type: string
+                              query:
+                                description: |-
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                type: string
+                            type: object
+                          type: array
+                        removeHeaderConfig:
+                          description: |-
+                            Delete HTTP Header configuration.
+                            Delete HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+                                type: string
+                            type: object
+                          type: array
+                        rewriteConfig:
+                          description: |-
+                            Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+                            Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                  Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                type: string
+                              path:
+                                description: |-
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                  Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                type: string
+                              query:
+                                description: |-
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                  Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+                                type: string
+                            type: object
+                          type: array
+                        targetGroupConfig:
+                          description: |-
+                            Forwarding target group configuration.
+                            Forwarding target group configuration.
+                          items:
+                            properties:
+                              targetGroupStickySession:
+                                description: |-
+                                  Session persistence between target groups.
+                                  Session persistence between target groups.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable session persistence. Off by default.
+                                        Whether to enable session persistence. Off by default.
+                                      type: boolean
+                                    timeout:
+                                      description: |-
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                      type: number
+                                  type: object
+                                type: array
+                              targetGroups:
+                                description: |-
+                                  Target group list.
+                                  Target group list.
+                                items:
+                                  properties:
+                                    targetGroupId:
+                                      description: |-
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                      type: string
+                                    weight:
+                                      description: |-
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                          type: string
+                      type: object
+                    type: array
+                  conditions:
+                    description: |-
+                      List of forward rule conditions.
+                      List of forward rule conditions.
+                    items:
+                      properties:
+                        cookieConfig:
+                          description: |-
+                            Cookie configuration.
+                            Cookie configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Cookie value, 1-128 characters in length, supporting printable characters.
+                                type: string
+                            type: object
+                          type: array
+                        headerConfig:
+                          description: |-
+                            HTTP Header configuration.
+                            HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+                                type: string
+                              values:
+                                description: |-
+                                  Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+                                  Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostConfig:
+                          description: |-
+                            Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ ! $ & | ( ) [ ]. Wildcard matching. An asterisk () matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+                            Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        methodConfig:
+                          description: |-
+                            Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+                            Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        pathConfig:
+                          description: |-
+                            Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with ~. A ~ at the beginning means case-sensitive, and ~* at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+                            Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        queryStringConfig:
+                          description: |-
+                            Query string configuration.
+                            Query string configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+                                type: string
+                            type: object
+                          type: array
+                        sourceIpConfig:
+                          description: |-
+                            Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+                            Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: |-
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                            Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+                          type: string
+                      type: object
+                    type: array
+                  direction:
+                    description: |-
+                      Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.
+                      Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.
+                    type: string
+                  listenerId:
+                    description: |-
+                      Listener ID, in the format of lst- followed by 8 alphanumeric characters.
+                      Listener ID, in the format of lst- followed by 8 alphanumeric characters.
+                    type: string
+                  loadBalancerId:
+                    description: |-
+                      ALB instance ID. The format is alb- followed by 8 alphanumeric characters.
+                      ALB instance ID. The format is alb- followed by 8 alphanumeric characters.
+                    type: string
+                  priority:
+                    description: |-
+                      Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.
+                      Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.
+                    type: number
+                  ruleName:
+                    description: |-
+                      Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).
+                      Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).
+                    type: string
+                  tags:
+                    description: |-
+                      Tag.
+                      Tag.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.actions is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.actions)
+                || (has(self.initProvider) && has(self.initProvider.actions))'
+            - message: spec.forProvider.conditions is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.conditions)
+                || (has(self.initProvider) && has(self.initProvider.conditions))'
+            - message: spec.forProvider.listenerId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.listenerId)
+                || (has(self.initProvider) && has(self.initProvider.listenerId))'
+            - message: spec.forProvider.loadBalancerId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.loadBalancerId)
+                || (has(self.initProvider) && has(self.initProvider.loadBalancerId))'
+            - message: spec.forProvider.priority is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.priority)
+                || (has(self.initProvider) && has(self.initProvider.priority))'
+          status:
+            description: RuleStatus defines the observed state of Rule.
+            properties:
+              atProvider:
+                properties:
+                  actions:
+                    description: |-
+                      Action list of the forwarding rule.
+                      Action list of the forwarding rule.
+                    items:
+                      properties:
+                        fixedResponseConfig:
+                          description: |-
+                            Fixed response content configuration.
+                            Fixed response content configuration.
+                          items:
+                            properties:
+                              content:
+                                description: |-
+                                  Fixed content returned. Supports only ASCII characters, up to 1 KB.
+                                  Fixed content returned. Supports only ASCII characters, up to 1 KB.
+                                type: string
+                              contentType:
+                                description: |-
+                                  Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+                                  Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+                                type: string
+                              httpCode:
+                                description: |-
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                type: number
+                            type: object
+                          type: array
+                        insertHeaderConfig:
+                          description: |-
+                            Insert HTTP Header configuration.
+                            Insert HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+                                type: string
+                              valueType:
+                                description: |-
+                                  Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+                                  Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+                                type: string
+                            type: object
+                          type: array
+                        order:
+                          description: |-
+                            Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+                            Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+                          type: number
+                        redirectConfig:
+                          description: |-
+                            Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+                            Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                type: string
+                              httpCode:
+                                description: |-
+                                  HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+                                  HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+                                type: number
+                              path:
+                                description: |-
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                type: string
+                              port:
+                                description: |-
+                                  The port for redirection. Default value: ${port}. Value range: 1-65535.
+                                  The port for redirection. Default value: ${port}. Value range: 1-65535.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+                                  Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+                                type: string
+                              query:
+                                description: |-
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                type: string
+                            type: object
+                          type: array
+                        removeHeaderConfig:
+                          description: |-
+                            Delete HTTP Header configuration.
+                            Delete HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+                                type: string
+                            type: object
+                          type: array
+                        rewriteConfig:
+                          description: |-
+                            Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+                            Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                  Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+                                type: string
+                              path:
+                                description: |-
+                                  Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                  Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+                                type: string
+                              query:
+                                description: |-
+                                  Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+                                  Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+                                type: string
+                            type: object
+                          type: array
+                        targetGroupConfig:
+                          description: |-
+                            Forwarding target group configuration.
+                            Forwarding target group configuration.
+                          items:
+                            properties:
+                              targetGroupStickySession:
+                                description: |-
+                                  Session persistence between target groups.
+                                  Session persistence between target groups.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable session persistence. Off by default.
+                                        Whether to enable session persistence. Off by default.
+                                      type: boolean
+                                    timeout:
+                                      description: |-
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                      type: number
+                                  type: object
+                                type: array
+                              targetGroups:
+                                description: |-
+                                  Target group list.
+                                  Target group list.
+                                items:
+                                  properties:
+                                    targetGroupId:
+                                      description: |-
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                      type: string
+                                    weight:
+                                      description: |-
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                          type: string
+                      type: object
+                    type: array
+                  conditions:
+                    description: |-
+                      List of forward rule conditions.
+                      List of forward rule conditions.
+                    items:
+                      properties:
+                        cookieConfig:
+                          description: |-
+                            Cookie configuration.
+                            Cookie configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Cookie value, 1-128 characters in length, supporting printable characters.
+                                type: string
+                            type: object
+                          type: array
+                        headerConfig:
+                          description: |-
+                            HTTP Header configuration.
+                            HTTP Header configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+                                type: string
+                              values:
+                                description: |-
+                                  Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+                                  Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+                                items:
+                                  type: string
+                                type: array
+                                x-kubernetes-list-type: set
+                            type: object
+                          type: array
+                        hostConfig:
+                          description: |-
+                            Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ ! $ & | ( ) [ ]. Wildcard matching. An asterisk () matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+                            Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        methodConfig:
+                          description: |-
+                            Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+                            Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        pathConfig:
+                          description: |-
+                            Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with ~. A ~ at the beginning means case-sensitive, and ~* at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+                            Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        queryStringConfig:
+                          description: |-
+                            Query string configuration.
+                            Query string configuration.
+                          items:
+                            properties:
+                              key:
+                                description: |-
+                                  Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+                                  Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+                                type: string
+                              value:
+                                description: |-
+                                  Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .
+                                  Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+                                type: string
+                            type: object
+                          type: array
+                        sourceIpConfig:
+                          description: |-
+                            Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+                            Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        type:
+                          description: |-
+                            Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+                            Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+                          type: string
+                      type: object
+                    type: array
+                  direction:
+                    description: |-
+                      Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.
+                      Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.
+                    type: string
+                  id:
+                    description: ID of the resource, in the format of load_balancer_id#listener_id#rule_id.
+                    type: string
+                  listenerId:
+                    description: |-
+                      Listener ID, in the format of lst- followed by 8 alphanumeric characters.
+                      Listener ID, in the format of lst- followed by 8 alphanumeric characters.
+                    type: string
+                  loadBalancerId:
+                    description: |-
+                      ALB instance ID. The format is alb- followed by 8 alphanumeric characters.
+                      ALB instance ID. The format is alb- followed by 8 alphanumeric characters.
+                    type: string
+                  priority:
+                    description: |-
+                      Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.
+                      Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.
+                    type: number
+                  ruleName:
+                    description: |-
+                      Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).
+                      Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).
+                    type: string
+                  tags:
+                    description: |-
+                      Tag.
+                      Tag.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

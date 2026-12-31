@@ -22,6 +22,10 @@ type SecretVersionV2InitParameters struct {
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters -, _, or ., starting with a letter or a number.
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionID *string `json:"versionId,omitempty" tf:"version_id,omitempty"`
+
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage *string `json:"versionStage,omitempty" tf:"version_stage,omitempty"`
 }
 
 type SecretVersionV2Observation struct {
@@ -36,6 +40,10 @@ type SecretVersionV2Observation struct {
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters -, _, or ., starting with a letter or a number.
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionID *string `json:"versionId,omitempty" tf:"version_id,omitempty"`
+
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage *string `json:"versionStage,omitempty" tf:"version_stage,omitempty"`
 }
 
 type SecretVersionV2Parameters struct {
@@ -64,6 +72,11 @@ type SecretVersionV2Parameters struct {
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	// +kubebuilder:validation:Optional
 	VersionID *string `json:"versionId,omitempty" tf:"version_id,omitempty"`
+
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	// +kubebuilder:validation:Optional
+	VersionStage *string `json:"versionStage,omitempty" tf:"version_stage,omitempty"`
 }
 
 // SecretVersionV2Spec defines the desired state of SecretVersionV2
