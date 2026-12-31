@@ -1,3 +1,37 @@
+## 0.8.9(December 31, 2026)
+
+* update terraform provider from v1.83.51 to v1.83.53
+
+FEATURES:
+
+* **New Resource:** `alb.tencentcloud.crossplane.io/HealthCheckTemplate`
+* **New Resource:** `alb.tencentcloud.crossplane.io/Listener`
+* **New Resource:** `alb.tencentcloud.crossplane.io/ListenerAdditionalCertificateAttachment`
+* **New Resource:** `alb.tencentcloud.crossplane.io/LoadBalancerBandwidthPackageAttachment`
+* **New Resource:** `alb.tencentcloud.crossplane.io/Rule`
+* **New Resource:** `alb.tencentcloud.crossplane.io/TargetGroup`
+* **New Resource:** `alb.tencentcloud.crossplane.io/TargetGroupTarget`
+* **New Resource:** `cbs.tencentcloud.crossplane.io/DiskSecurityConfiguration`
+* **New Resource:** `cetcd.tencentcloud.crossplane.io/EtcdInstance`
+* **New Resource:** `cetcd.tencentcloud.crossplane.io/EtcdSnapshot`
+* **New Resource:** `cetcd.tencentcloud.crossplane.io/EtcdSnapshotPolicy`
+* **New Resource:** `cngw.tencentcloud.crossplane.io/LlmModelService`
+* **New Resource:** `organization.tencentcloud.crossplane.io/AttachPolicy`
+* **New Resource:** `organization.tencentcloud.crossplane.io/EnablePolicyType`
+* **New Resource:** `organization.tencentcloud.crossplane.io/Policy`
+* **New Resource:** `tione.tencentcloud.crossplane.io/Notebook`
+* **New Resource:** `tione.tencentcloud.crossplane.io/TrainingTask`
+
+ENHANCEMENTS:
+
+* resource/alb.tencentcloud.crossplane.io/LoadBalancer: update params
+* resource/cdwdoris.tencentcloud.crossplane.io/Instance: add new params
+* resource/cynosdb.tencentcloud.crossplane.io/Cluster: add new params
+* resource/cynosdb.tencentcloud.crossplane.io/ReadonlyInstance: add new params
+* resource/ssm.tencentcloud.crossplane.io/ProductSecret: add new params
+* resource/ssm.tencentcloud.crossplane.io/SecretVersion: add new params
+* resource/ssm.tencentcloud.crossplane.io/SecretVersionV2: add new params
+
 ## 0.8.8(December 24, 2026)
 
 * update terraform provider from v1.83.50 to v1.83.51
