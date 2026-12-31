@@ -146,6 +146,10 @@ sync-resources:
 	@python3 scripts/sync_external_names.py --schema $(TERRAFORM_PROVIDER_SCHEMA) --external-name config/external_name.go
 	@$(OK) syncing resources from Terraform provider schema $(TERRAFORM_PROVIDER_VERSION)
 
+# Limit Go parallelism in check-diff's recursive generation steps only.
+check-diff: export GOMAXPROCS ?= 2
+check-diff: export GOFLAGS += -p=$(GOMAXPROCS)
+
 generate.init: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs sync-resources
 sync-resources: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs
 
