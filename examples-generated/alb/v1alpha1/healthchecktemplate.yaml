@@ -1,0 +1,26 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: HealthCheckTemplate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/healthchecktemplate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    healthCheckCodes:
+    - http_2xx
+    healthCheckHealthyThreshold: 3
+    healthCheckHost: example.com
+    healthCheckHttpVersion: HTTP1.1
+    healthCheckInterval: 5
+    healthCheckMethod: GET
+    healthCheckPath: /health
+    healthCheckPort: 80
+    healthCheckProtocol: HTTP
+    healthCheckTemplateName: tf-example-hct
+    healthCheckTimeout: 2
+    healthCheckUnhealthyThreshold: 3
+    tags:
+    - tagKey: createdBy
+      tagValue: terraform

@@ -1,0 +1,921 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: listeners.alb.tencentcloud.crossplane.io
+spec:
+  group: alb.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Listener
+    listKind: ListenerList
+    plural: listeners
+    singular: listener
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Listener is the Schema for the Listeners API. Provides a resource
+          to manage an application load balancer listener.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ListenerSpec defines the desired state of Listener
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  caCertificateIds:
+                    description: |-
+                      List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.
+                      List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.
+                    items:
+                      type: string
+                    type: array
+                  caEnabled:
+                    description: |-
+                      Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.
+                      Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.
+                    type: boolean
+                  certificateIds:
+                    description: |-
+                      List of server certificate IDs.
+                      List of server certificate IDs.
+                    items:
+                      type: string
+                    type: array
+                  defaultActions:
+                    description: |-
+                      Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.
+                      Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.
+                    items:
+                      properties:
+                        targetGroupConfig:
+                          description: |-
+                            Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+                            Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+                          items:
+                            properties:
+                              targetGroupStickySession:
+                                description: |-
+                                  Session persistence between target groups.
+                                  Session persistence between target groups.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable session persistence. Off by default.
+                                        Whether to enable session persistence. Off by default.
+                                      type: boolean
+                                    timeout:
+                                      description: |-
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                      type: number
+                                  type: object
+                                type: array
+                              targetGroups:
+                                description: |-
+                                  Target group list.
+                                  Target group list.
+                                items:
+                                  properties:
+                                    targetGroupId:
+                                      description: |-
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                      type: string
+                                    weight:
+                                      description: |-
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+                            Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+                          type: string
+                      type: object
+                    type: array
+                  gzipEnabled:
+                    description: |-
+                      Whether Gzip compression is enabled. Value: true (default): yes. false: no.
+                      Whether Gzip compression is enabled. Value: true (default): yes. false: no.
+                    type: boolean
+                  http2Enabled:
+                    description: |-
+                      Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.
+                      Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.
+                    type: boolean
+                  idleTimeout:
+                    description: |-
+                      Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.
+                      Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.
+                    type: number
+                  listenerName:
+                    description: |-
+                      Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).
+                      Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).
+                    type: string
+                  listenerPort:
+                    description: |-
+                      Port used by the load balancing instance frontend. Value: 1-65535.
+                      Port used by the load balancing instance frontend. Value: 1-65535.
+                    type: number
+                  listenerProtocol:
+                    description: |-
+                      Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.
+                      Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.
+                    type: string
+                  loadBalancerId:
+                    description: |-
+                      Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.
+                      Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.
+                    type: string
+                  requestTimeout:
+                    description: |-
+                      Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.
+                      Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.
+                    type: number
+                  securityPolicyId:
+                    description: |-
+                      Security policy ID, format: tls- followed by 8 alphanumeric characters.
+                      Security policy ID, format: tls- followed by 8 alphanumeric characters.
+                    type: string
+                  tags:
+                    description: |-
+                      Tag list. Supports up to 20.
+                      Tag list. Supports up to 20.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  xForwardedForConfig:
+                    description: |-
+                      X-Forwarded-For configuration.
+                      X-Forwarded-For configuration.
+                    items:
+                      properties:
+                        xForwardedForAlbIdEnabled:
+                          description: |-
+                            Whether to get the CLB instance ID through the ALB-ID header field. - true: Yes. - false: No.
+                            Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+                          type: boolean
+                        xForwardedForClientSrcPortEnabled:
+                          description: |-
+                            Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - true: Yes. - false: No.
+                            Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+                          type: boolean
+                        xForwardedForHostEnabled:
+                          description: |-
+                            Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - true: yes. - false: No.
+                            Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xForwardedForMode:
+                          description: |-
+                            Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - append: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -remove: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - passthrough: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+                            Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+                          type: string
+                        xForwardedForPortEnabled:
+                          description: |-
+                            Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - true: yes. - false: No.
+                            Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xForwardedForProtoEnabled:
+                          description: |-
+                            Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - true: yes. - false: No.
+                            Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientIdnEnabled:
+                          description: |-
+                            Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - true: yes. - false: No.
+                            Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientSdnEnabled:
+                          description: |-
+                            Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - true: yes. - false: No.
+                            Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientSerialEnabled:
+                          description: |-
+                            Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - true: yes. - false: No.
+                            Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientVerifyEnabled:
+                          description: |-
+                            Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - true: yes. - false: No.
+                            Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  caCertificateIds:
+                    description: |-
+                      List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.
+                      List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.
+                    items:
+                      type: string
+                    type: array
+                  caEnabled:
+                    description: |-
+                      Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.
+                      Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.
+                    type: boolean
+                  certificateIds:
+                    description: |-
+                      List of server certificate IDs.
+                      List of server certificate IDs.
+                    items:
+                      type: string
+                    type: array
+                  defaultActions:
+                    description: |-
+                      Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.
+                      Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.
+                    items:
+                      properties:
+                        targetGroupConfig:
+                          description: |-
+                            Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+                            Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+                          items:
+                            properties:
+                              targetGroupStickySession:
+                                description: |-
+                                  Session persistence between target groups.
+                                  Session persistence between target groups.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable session persistence. Off by default.
+                                        Whether to enable session persistence. Off by default.
+                                      type: boolean
+                                    timeout:
+                                      description: |-
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                      type: number
+                                  type: object
+                                type: array
+                              targetGroups:
+                                description: |-
+                                  Target group list.
+                                  Target group list.
+                                items:
+                                  properties:
+                                    targetGroupId:
+                                      description: |-
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                      type: string
+                                    weight:
+                                      description: |-
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+                            Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+                          type: string
+                      type: object
+                    type: array
+                  gzipEnabled:
+                    description: |-
+                      Whether Gzip compression is enabled. Value: true (default): yes. false: no.
+                      Whether Gzip compression is enabled. Value: true (default): yes. false: no.
+                    type: boolean
+                  http2Enabled:
+                    description: |-
+                      Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.
+                      Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.
+                    type: boolean
+                  idleTimeout:
+                    description: |-
+                      Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.
+                      Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.
+                    type: number
+                  listenerName:
+                    description: |-
+                      Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).
+                      Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).
+                    type: string
+                  listenerPort:
+                    description: |-
+                      Port used by the load balancing instance frontend. Value: 1-65535.
+                      Port used by the load balancing instance frontend. Value: 1-65535.
+                    type: number
+                  listenerProtocol:
+                    description: |-
+                      Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.
+                      Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.
+                    type: string
+                  loadBalancerId:
+                    description: |-
+                      Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.
+                      Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.
+                    type: string
+                  requestTimeout:
+                    description: |-
+                      Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.
+                      Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.
+                    type: number
+                  securityPolicyId:
+                    description: |-
+                      Security policy ID, format: tls- followed by 8 alphanumeric characters.
+                      Security policy ID, format: tls- followed by 8 alphanumeric characters.
+                    type: string
+                  tags:
+                    description: |-
+                      Tag list. Supports up to 20.
+                      Tag list. Supports up to 20.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  xForwardedForConfig:
+                    description: |-
+                      X-Forwarded-For configuration.
+                      X-Forwarded-For configuration.
+                    items:
+                      properties:
+                        xForwardedForAlbIdEnabled:
+                          description: |-
+                            Whether to get the CLB instance ID through the ALB-ID header field. - true: Yes. - false: No.
+                            Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+                          type: boolean
+                        xForwardedForClientSrcPortEnabled:
+                          description: |-
+                            Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - true: Yes. - false: No.
+                            Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+                          type: boolean
+                        xForwardedForHostEnabled:
+                          description: |-
+                            Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - true: yes. - false: No.
+                            Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xForwardedForMode:
+                          description: |-
+                            Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - append: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -remove: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - passthrough: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+                            Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+                          type: string
+                        xForwardedForPortEnabled:
+                          description: |-
+                            Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - true: yes. - false: No.
+                            Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xForwardedForProtoEnabled:
+                          description: |-
+                            Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - true: yes. - false: No.
+                            Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientIdnEnabled:
+                          description: |-
+                            Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - true: yes. - false: No.
+                            Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientSdnEnabled:
+                          description: |-
+                            Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - true: yes. - false: No.
+                            Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientSerialEnabled:
+                          description: |-
+                            Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - true: yes. - false: No.
+                            Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientVerifyEnabled:
+                          description: |-
+                            Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - true: yes. - false: No.
+                            Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.defaultActions is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.defaultActions)
+                || (has(self.initProvider) && has(self.initProvider.defaultActions))'
+            - message: spec.forProvider.listenerPort is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.listenerPort)
+                || (has(self.initProvider) && has(self.initProvider.listenerPort))'
+            - message: spec.forProvider.listenerProtocol is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.listenerProtocol)
+                || (has(self.initProvider) && has(self.initProvider.listenerProtocol))'
+            - message: spec.forProvider.loadBalancerId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.loadBalancerId)
+                || (has(self.initProvider) && has(self.initProvider.loadBalancerId))'
+          status:
+            description: ListenerStatus defines the observed state of Listener.
+            properties:
+              atProvider:
+                properties:
+                  caCertificateIds:
+                    description: |-
+                      List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.
+                      List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.
+                    items:
+                      type: string
+                    type: array
+                  caEnabled:
+                    description: |-
+                      Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.
+                      Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.
+                    type: boolean
+                  certificateIds:
+                    description: |-
+                      List of server certificate IDs.
+                      List of server certificate IDs.
+                    items:
+                      type: string
+                    type: array
+                  defaultActions:
+                    description: |-
+                      Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.
+                      Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.
+                    items:
+                      properties:
+                        targetGroupConfig:
+                          description: |-
+                            Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+                            Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+                          items:
+                            properties:
+                              targetGroupStickySession:
+                                description: |-
+                                  Session persistence between target groups.
+                                  Session persistence between target groups.
+                                items:
+                                  properties:
+                                    enabled:
+                                      description: |-
+                                        Whether to enable session persistence. Off by default.
+                                        Whether to enable session persistence. Off by default.
+                                      type: boolean
+                                    timeout:
+                                      description: |-
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+                                      type: number
+                                  type: object
+                                type: array
+                              targetGroups:
+                                description: |-
+                                  Target group list.
+                                  Target group list.
+                                items:
+                                  properties:
+                                    targetGroupId:
+                                      description: |-
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+                                      type: string
+                                    weight:
+                                      description: |-
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                        Weight. Value range: [0, 100]. Default value: 10.
+                                      type: number
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+                            Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+                          type: string
+                      type: object
+                    type: array
+                  gzipEnabled:
+                    description: |-
+                      Whether Gzip compression is enabled. Value: true (default): yes. false: no.
+                      Whether Gzip compression is enabled. Value: true (default): yes. false: no.
+                    type: boolean
+                  http2Enabled:
+                    description: |-
+                      Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.
+                      Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.
+                    type: boolean
+                  id:
+                    description: ID of the resource, in the format of load_balancer_id#listener_id.
+                    type: string
+                  idleTimeout:
+                    description: |-
+                      Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.
+                      Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.
+                    type: number
+                  listenerName:
+                    description: |-
+                      Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).
+                      Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).
+                    type: string
+                  listenerPort:
+                    description: |-
+                      Port used by the load balancing instance frontend. Value: 1-65535.
+                      Port used by the load balancing instance frontend. Value: 1-65535.
+                    type: number
+                  listenerProtocol:
+                    description: |-
+                      Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.
+                      Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.
+                    type: string
+                  loadBalancerId:
+                    description: |-
+                      Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.
+                      Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.
+                    type: string
+                  requestTimeout:
+                    description: |-
+                      Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.
+                      Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.
+                    type: number
+                  securityPolicyId:
+                    description: |-
+                      Security policy ID, format: tls- followed by 8 alphanumeric characters.
+                      Security policy ID, format: tls- followed by 8 alphanumeric characters.
+                    type: string
+                  tags:
+                    description: |-
+                      Tag list. Supports up to 20.
+                      Tag list. Supports up to 20.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.
+                            Tag value.
+                          type: string
+                      type: object
+                    type: array
+                  xForwardedForConfig:
+                    description: |-
+                      X-Forwarded-For configuration.
+                      X-Forwarded-For configuration.
+                    items:
+                      properties:
+                        xForwardedForAlbIdEnabled:
+                          description: |-
+                            Whether to get the CLB instance ID through the ALB-ID header field. - true: Yes. - false: No.
+                            Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+                          type: boolean
+                        xForwardedForClientSrcPortEnabled:
+                          description: |-
+                            Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - true: Yes. - false: No.
+                            Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+                          type: boolean
+                        xForwardedForHostEnabled:
+                          description: |-
+                            Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - true: yes. - false: No.
+                            Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xForwardedForMode:
+                          description: |-
+                            Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - append: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -remove: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - passthrough: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+                            Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+                          type: string
+                        xForwardedForPortEnabled:
+                          description: |-
+                            Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - true: yes. - false: No.
+                            Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xForwardedForProtoEnabled:
+                          description: |-
+                            Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - true: yes. - false: No.
+                            Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientIdnEnabled:
+                          description: |-
+                            Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - true: yes. - false: No.
+                            Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientSdnEnabled:
+                          description: |-
+                            Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - true: yes. - false: No.
+                            Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientSerialEnabled:
+                          description: |-
+                            Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - true: yes. - false: No.
+                            Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+                          type: boolean
+                        xTencentClientVerifyEnabled:
+                          description: |-
+                            Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - true: yes. - false: No.
+                            Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

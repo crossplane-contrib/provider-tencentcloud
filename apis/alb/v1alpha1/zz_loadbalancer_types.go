@@ -50,8 +50,8 @@ type DeletionProtectionParameters struct {
 
 type LoadBalancerBillingConfigInitParameters struct {
 
-	// ID of the bandwidth package.
-	// ID of the bandwidth package.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 	BandwidthPackageID *string `json:"bandwidthPackageId,omitempty" tf:"bandwidth_package_id,omitempty"`
 
 	// Billing type of the instance. Valid value: POSTPAID_BY_HOUR (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
@@ -61,8 +61,8 @@ type LoadBalancerBillingConfigInitParameters struct {
 
 type LoadBalancerBillingConfigObservation struct {
 
-	// ID of the bandwidth package.
-	// ID of the bandwidth package.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 	BandwidthPackageID *string `json:"bandwidthPackageId,omitempty" tf:"bandwidth_package_id,omitempty"`
 
 	// Billing type of the instance. Valid value: POSTPAID_BY_HOUR (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
@@ -72,8 +72,8 @@ type LoadBalancerBillingConfigObservation struct {
 
 type LoadBalancerBillingConfigParameters struct {
 
-	// ID of the bandwidth package.
-	// ID of the bandwidth package.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 	// +kubebuilder:validation:Optional
 	BandwidthPackageID *string `json:"bandwidthPackageId,omitempty" tf:"bandwidth_package_id,omitempty"`
 
@@ -119,7 +119,7 @@ type LoadBalancerInitParameters struct {
 
 	// Tags. Changing them forces recreation.
 	// Tags. Changing them forces recreation.
-	Tags []TagsInitParameters `json:"tags,omitempty" tf:"tags,omitempty"`
+	Tags []LoadBalancerTagsInitParameters `json:"tags,omitempty" tf:"tags,omitempty"`
 
 	// ID of the private network. Changing it forces recreation.
 	// ID of the private network. Changing it forces recreation.
@@ -169,7 +169,7 @@ type LoadBalancerObservation struct {
 
 	// Tags. Changing them forces recreation.
 	// Tags. Changing them forces recreation.
-	Tags []TagsObservation `json:"tags,omitempty" tf:"tags,omitempty"`
+	Tags []LoadBalancerTagsObservation `json:"tags,omitempty" tf:"tags,omitempty"`
 
 	// ID of the private network. Changing it forces recreation.
 	// ID of the private network. Changing it forces recreation.
@@ -225,7 +225,7 @@ type LoadBalancerParameters struct {
 	// Tags. Changing them forces recreation.
 	// Tags. Changing them forces recreation.
 	// +kubebuilder:validation:Optional
-	Tags []TagsParameters `json:"tags,omitempty" tf:"tags,omitempty"`
+	Tags []LoadBalancerTagsParameters `json:"tags,omitempty" tf:"tags,omitempty"`
 
 	// ID of the private network. Changing it forces recreation.
 	// ID of the private network. Changing it forces recreation.
@@ -236,6 +236,41 @@ type LoadBalancerParameters struct {
 	// List of availability zone and private network subnet mappings. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. No API can change the availability zones of an existing instance, so changing this attribute forces recreation.
 	// +kubebuilder:validation:Optional
 	ZoneMappings []ZoneMappingsParameters `json:"zoneMappings,omitempty" tf:"zone_mappings,omitempty"`
+}
+
+type LoadBalancerTagsInitParameters struct {
+
+	// Key of the tag.
+	// Key of the tag.
+	TagKey *string `json:"tagKey,omitempty" tf:"tag_key,omitempty"`
+
+	// Value of the tag.
+	// Value of the tag.
+	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
+}
+
+type LoadBalancerTagsObservation struct {
+
+	// Key of the tag.
+	// Key of the tag.
+	TagKey *string `json:"tagKey,omitempty" tf:"tag_key,omitempty"`
+
+	// Value of the tag.
+	// Value of the tag.
+	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
+}
+
+type LoadBalancerTagsParameters struct {
+
+	// Key of the tag.
+	// Key of the tag.
+	// +kubebuilder:validation:Optional
+	TagKey *string `json:"tagKey" tf:"tag_key,omitempty"`
+
+	// Value of the tag.
+	// Value of the tag.
+	// +kubebuilder:validation:Optional
+	TagValue *string `json:"tagValue" tf:"tag_value,omitempty"`
 }
 
 type ModificationProtectionInitParameters struct {
@@ -275,41 +310,6 @@ type ModificationProtectionParameters struct {
 	// Reason description for enabling modification protection. Length: 1~255 characters. It must be composed of Chinese and harmless strings, and may contain Chinese characters, letters, digits, hyphens (-), slashes (/), periods (.) and underscores (_).
 	// +kubebuilder:validation:Optional
 	Reason *string `json:"reason,omitempty" tf:"reason,omitempty"`
-}
-
-type TagsInitParameters struct {
-
-	// Key of the tag.
-	// Key of the tag.
-	TagKey *string `json:"tagKey,omitempty" tf:"tag_key,omitempty"`
-
-	// Value of the tag.
-	// Value of the tag.
-	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
-}
-
-type TagsObservation struct {
-
-	// Key of the tag.
-	// Key of the tag.
-	TagKey *string `json:"tagKey,omitempty" tf:"tag_key,omitempty"`
-
-	// Value of the tag.
-	// Value of the tag.
-	TagValue *string `json:"tagValue,omitempty" tf:"tag_value,omitempty"`
-}
-
-type TagsParameters struct {
-
-	// Key of the tag.
-	// Key of the tag.
-	// +kubebuilder:validation:Optional
-	TagKey *string `json:"tagKey" tf:"tag_key,omitempty"`
-
-	// Value of the tag.
-	// Value of the tag.
-	// +kubebuilder:validation:Optional
-	TagValue *string `json:"tagValue" tf:"tag_value,omitempty"`
 }
 
 type ZoneMappingsInitParameters struct {

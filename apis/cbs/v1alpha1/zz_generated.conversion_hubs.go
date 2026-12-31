@@ -16,6 +16,9 @@ func (tr *DiskBackup) Hub() {}
 func (tr *DiskBackupRollbackOperation) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *DiskSecurityConfiguration) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Snapshot) Hub() {}
 
 // Hub marks this type as a conversion hub.

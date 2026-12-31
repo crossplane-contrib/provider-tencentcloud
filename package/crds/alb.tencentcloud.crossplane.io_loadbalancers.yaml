@@ -114,8 +114,8 @@ spec:
                       properties:
                         bandwidthPackageId:
                           description: |-
-                            ID of the bandwidth package.
-                            ID of the bandwidth package.
+                            ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
+                            ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
                           type: string
                         chargeType:
                           description: |-
@@ -250,8 +250,8 @@ spec:
                       properties:
                         bandwidthPackageId:
                           description: |-
-                            ID of the bandwidth package.
-                            ID of the bandwidth package.
+                            ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
+                            ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
                           type: string
                         chargeType:
                           description: |-
@@ -566,8 +566,8 @@ spec:
                       properties:
                         bandwidthPackageId:
                           description: |-
-                            ID of the bandwidth package.
-                            ID of the bandwidth package.
+                            ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
+                            ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
                           type: string
                         chargeType:
                           description: |-

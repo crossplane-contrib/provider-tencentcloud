@@ -7,4 +7,25 @@ Copyright 2022 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *HealthCheckTemplate) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Listener) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ListenerAdditionalCertificateAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *LoadBalancer) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *LoadBalancerBandwidthPackageAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Rule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TargetGroup) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TargetGroupTarget) Hub() {}

@@ -1,0 +1,31 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: Listener
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/listener
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    certificateIds:
+    - cert-12345678
+    defaultActions:
+    - targetGroupConfig:
+        targetGroupStickySession:
+          enabled: true
+          timeout: 1000
+        targetGroups:
+        - targetGroupId: lbtg-12345678
+          weight: 10
+      type: TargetGroup
+    listenerName: tf-example-listener
+    listenerPort: 80
+    listenerProtocol: HTTP
+    loadBalancerId: alb-12345678
+    timeouts:
+    - create: 15m
+      delete: 15m
+      update: 15m
+    xForwardedForConfig:
+      xForwardedForMode: append

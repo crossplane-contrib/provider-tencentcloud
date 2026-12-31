@@ -15,6 +15,10 @@ import (
 
 type ReadonlyInstanceInitParameters struct {
 
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher *float64 `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
+
 	// Cluster ID which the readonly instance belongs to.
 	// Cluster ID which the readonly instance belongs to.
 	// +crossplane:generate:reference:type=Cluster
@@ -67,6 +71,10 @@ type ReadonlyInstanceInitParameters struct {
 }
 
 type ReadonlyInstanceObservation struct {
+
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher *float64 `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
 
 	// Cluster ID which the readonly instance belongs to.
 	// Cluster ID which the readonly instance belongs to.
@@ -122,6 +130,11 @@ type ReadonlyInstanceObservation struct {
 }
 
 type ReadonlyInstanceParameters struct {
+
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	// +kubebuilder:validation:Optional
+	AutoVoucher *float64 `json:"autoVoucher,omitempty" tf:"auto_voucher,omitempty"`
 
 	// Cluster ID which the readonly instance belongs to.
 	// Cluster ID which the readonly instance belongs to.

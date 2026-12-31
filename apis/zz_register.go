@@ -37,6 +37,7 @@ import (
 	v1alpha1cdn "github.com/crossplane-contrib/provider-tencentcloud/apis/cdn/v1alpha1"
 	v1alpha1cdwdoris "github.com/crossplane-contrib/provider-tencentcloud/apis/cdwdoris/v1alpha1"
 	v1alpha1cdwpg "github.com/crossplane-contrib/provider-tencentcloud/apis/cdwpg/v1alpha1"
+	v1alpha1cetcd "github.com/crossplane-contrib/provider-tencentcloud/apis/cetcd/v1alpha1"
 	v1alpha1cfs "github.com/crossplane-contrib/provider-tencentcloud/apis/cfs/v1alpha1"
 	v1alpha1cfw "github.com/crossplane-contrib/provider-tencentcloud/apis/cfw/v1alpha1"
 	v1alpha1chdfs "github.com/crossplane-contrib/provider-tencentcloud/apis/chdfs/v1alpha1"
@@ -47,6 +48,7 @@ import (
 	v1alpha1clb "github.com/crossplane-contrib/provider-tencentcloud/apis/clb/v1alpha1"
 	v1alpha1clickhouse "github.com/crossplane-contrib/provider-tencentcloud/apis/clickhouse/v1alpha1"
 	v1alpha1cls "github.com/crossplane-contrib/provider-tencentcloud/apis/cls/v1alpha1"
+	v1alpha1cngw "github.com/crossplane-contrib/provider-tencentcloud/apis/cngw/v1alpha1"
 	v1alpha1config "github.com/crossplane-contrib/provider-tencentcloud/apis/config/v1alpha1"
 	v1alpha1container "github.com/crossplane-contrib/provider-tencentcloud/apis/container/v1alpha1"
 	v1alpha1controlcenter "github.com/crossplane-contrib/provider-tencentcloud/apis/controlcenter/v1alpha1"
@@ -186,6 +188,7 @@ func init() {
 		v1alpha1cdn.SchemeBuilder.AddToScheme,
 		v1alpha1cdwdoris.SchemeBuilder.AddToScheme,
 		v1alpha1cdwpg.SchemeBuilder.AddToScheme,
+		v1alpha1cetcd.SchemeBuilder.AddToScheme,
 		v1alpha1cfs.SchemeBuilder.AddToScheme,
 		v1alpha1cfw.SchemeBuilder.AddToScheme,
 		v1alpha1chdfs.SchemeBuilder.AddToScheme,
@@ -196,6 +199,7 @@ func init() {
 		v1alpha1clb.SchemeBuilder.AddToScheme,
 		v1alpha1clickhouse.SchemeBuilder.AddToScheme,
 		v1alpha1cls.SchemeBuilder.AddToScheme,
+		v1alpha1cngw.SchemeBuilder.AddToScheme,
 		v1alpha1config.SchemeBuilder.AddToScheme,
 		v1alpha1container.SchemeBuilder.AddToScheme,
 		v1alpha1controlcenter.SchemeBuilder.AddToScheme,

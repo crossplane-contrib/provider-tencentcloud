@@ -1,0 +1,1189 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: llmmodelservices.cngw.tencentcloud.crossplane.io
+spec:
+  group: cngw.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: LlmModelService
+    listKind: LlmModelServiceList
+    plural: llmmodelservices
+    singular: llmmodelservice
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: LlmModelService is the Schema for the LlmModelServices API. Provides
+          a resource to manage a CNGW LLM model service.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: LlmModelServiceSpec defines the desired state of LlmModelService
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  connectTimeout:
+                    description: |-
+                      Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.
+                      Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.
+                    type: number
+                  customProviderId:
+                    description: |-
+                      Model custom provider ID.
+                      Model custom provider ID.
+                    type: string
+                  customProviderName:
+                    description: |-
+                      Model custom provider name.
+                      Model custom provider name.
+                    type: string
+                  defaultModel:
+                    description: |-
+                      Default model. Required when the model selection mode is Specify.
+                      Default model. Required when the model selection mode is Specify.
+                    type: string
+                  description:
+                    description: |-
+                      Description.
+                      Description.
+                    type: string
+                  enableModelFallback:
+                    description: |-
+                      Enable model fallback. Required when the model selection mode is Specify.
+                      Enable model fallback. Required when the model selection mode is Specify.
+                    type: boolean
+                  enableModelParamCheck:
+                    description: |-
+                      Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.
+                      Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.
+                    type: boolean
+                  extParams:
+                    description: |-
+                      Other parameters.
+                      Other parameters.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Key of the parameter.
+                            Key of the parameter.
+                          type: string
+                        value:
+                          description: |-
+                            Value of the parameter.
+                            Value of the parameter.
+                          type: string
+                      type: object
+                    type: array
+                  externalInstanceId:
+                    description: |-
+                      External service source ID.
+                      External service source ID.
+                    type: string
+                  gatewayId:
+                    description: |-
+                      Gateway id.
+                      Gateway id.
+                    type: string
+                  keyRotationEnabled:
+                    description: |-
+                      Key rotation switch.
+                      Key rotation switch.
+                    type: boolean
+                  keyRotationPeriodDays:
+                    description: |-
+                      Key rotation period. Unit: day.
+                      Key rotation period. Unit: day.
+                    type: number
+                  lengthLimitConfig:
+                    description: |-
+                      Content length limit configuration.
+                      Content length limit configuration.
+                    items:
+                      properties:
+                        enableInputLimit:
+                          description: |-
+                            Whether to enable the input length limit.
+                            Whether to enable the input length limit.
+                          type: boolean
+                        maxInputChars:
+                          description: |-
+                            Maximum number of input characters.
+                            Maximum number of input characters.
+                          type: number
+                      type: object
+                    type: array
+                  loadBalanceConfig:
+                    description: |-
+                      Load balance configuration.
+                      Load balance configuration.
+                    items:
+                      properties:
+                        algorithm:
+                          description: |-
+                            Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.
+                            Load balance type. Valid values: `RoundRobin`: round robin, `WeightedRoundRobin`: weighted round robin, `LeastConnections`: least connections, `Random`: random. Default: RoundRobin.
+                          type: string
+                      type: object
+                    type: array
+                  modelFallbackRule:
+                    description: |-
+                      Fallback model rule. Required when EnableSpecifyModelFallback is true.
+                      Fallback model rule. Required when EnableSpecifyModelFallback is true.
+                    items:
+                      properties:
+                        fallbackModels:
+                          description: |-
+                            Fallback models, tried in order when the primary model is unavailable.
+                            Fallback models, tried in order when the primary model is unavailable.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  modelParamCheckRule:
+                    description: |-
+                      Model validation information. Required when EnableModelParamCheck is true.
+                      Model validation information. Required when EnableModelParamCheck is true.
+                    items:
+                      properties:
+                        allowModelList:
+                          description: |-
+                            List of allowed models.
+                            List of allowed models.
+                          items:
+                            type: string
+                          type: array
+                        modelValidationFailureStrategy:
+                          description: |-
+                            Handling strategy when model parameter validation fails, options: Return404 (return 404), FallBackToDefaultModel (fall back to the default model).
+                            Handling strategy when model parameter validation fails, options: `Return404` (return 404), `FallBackToDefaultModel` (fall back to the default model).
+                          type: string
+                      type: object
+                    type: array
+                  modelProtocol:
+                    description: |-
+                      API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.
+                      API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.
+                    type: string
+                  modelProvider:
+                    description: |-
+                      Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.
+                      Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.
+                    type: string
+                  modelRewriteRules:
+                    description: |-
+                      Parameter rewrite rules.
+                      Parameter rewrite rules.
+                    items:
+                      properties:
+                        sourceModel:
+                          description: |-
+                            Source model.
+                            Source model.
+                          type: string
+                        targetModel:
+                          description: |-
+                            Target model.
+                            Target model.
+                          type: string
+                      type: object
+                    type: array
+                  modelSelector:
+                    description: |-
+                      Model selection mode, options: Specify (specified model), PassThrough (pass through the requested model).
+                      Model selection mode, options: `Specify` (specified model), `PassThrough` (pass through the requested model).
+                    type: string
+                  name:
+                    description: |-
+                      Service name, up to 60 characters. Chinese and English letters, digits and separators (-, _) are supported. It cannot start with a digit or a separator, and cannot end with a separator.
+                      Service name, up to 60 characters. Chinese and English letters, digits and separators (`-`, `_`) are supported. It cannot start with a digit or a separator, and cannot end with a separator.
+                    type: string
+                  namespace:
+                    description: |-
+                      Namespace.
+                      Namespace.
+                    type: string
+                  protocol:
+                    description: |-
+                      Protocol type, such as OpenAI and Custom.
+                      Protocol type, such as OpenAI and Custom.
+                    type: string
+                  quotaLimit:
+                    description: |-
+                      Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.
+                      Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.
+                    items:
+                      properties:
+                        concurrentCountLimit:
+                          description: |-
+                            Concurrent request limit.
+                            Concurrent request limit.
+                          type: number
+                        rpmLimit:
+                          description: |-
+                            Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+                            Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+                          type: number
+                        tpmLimit:
+                          description: |-
+                            Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+                            Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+                          type: number
+                      type: object
+                    type: array
+                  readTimeout:
+                    description: |-
+                      Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                      Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                    type: number
+                  retries:
+                    description: |-
+                      Retry count. Value range: [0, 5]. Unit: time. Default: 0.
+                      Retry count. Value range: [0, 5]. Unit: time. Default: 0.
+                    type: number
+                  secretKeyIds:
+                    description: |-
+                      Authentication token issued by the LLM provider.
+                      Authentication token issued by the LLM provider.
+                    items:
+                      type: string
+                    type: array
+                  serviceName:
+                    description: |-
+                      Service name.
+                      Service name.
+                    type: string
+                  serviceType:
+                    description: |-
+                      Service type. Currently only LLMService is supported. Valid values: LLMService: large language model service.
+                      Service type. Currently only LLMService is supported. Valid values: `LLMService`: large language model service.
+                    type: string
+                  smartBalance:
+                    description: |-
+                      Smart load balance configuration.
+                      Smart load balance configuration.
+                    items:
+                      properties:
+                        algorithm:
+                          description: |-
+                            Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.
+                            Load balance type. Valid values: `LeastRequests`: least running requests, `LeastQueued`: least queued requests, `LeastTTFT`: least TTFT, `LeastTPOT`: least TPOT.
+                          type: string
+                      type: object
+                    type: array
+                  sni:
+                    description: |-
+                      SNI.
+                      SNI.
+                    type: string
+                  sourceId:
+                    description: |-
+                      Source service ID.
+                      Source service ID.
+                    type: string
+                  tags:
+                    description: |-
+                      Tags.
+                      Tags.
+                    items:
+                      type: string
+                    type: array
+                  upstreamUrl:
+                    description: |-
+                      Custom URL of the service provider.
+                      Custom URL of the service provider.
+                    type: string
+                  upstreamUrlMode:
+                    description: |-
+                      Path concatenation mode. Valid values: FixedPath: fixed path, AutoConcat: automatic concatenation.
+                      Path concatenation mode. Valid values: `FixedPath`: fixed path, `AutoConcat`: automatic concatenation.
+                    type: string
+                  writeTimeout:
+                    description: |-
+                      Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                      Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  connectTimeout:
+                    description: |-
+                      Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.
+                      Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.
+                    type: number
+                  customProviderId:
+                    description: |-
+                      Model custom provider ID.
+                      Model custom provider ID.
+                    type: string
+                  customProviderName:
+                    description: |-
+                      Model custom provider name.
+                      Model custom provider name.
+                    type: string
+                  defaultModel:
+                    description: |-
+                      Default model. Required when the model selection mode is Specify.
+                      Default model. Required when the model selection mode is Specify.
+                    type: string
+                  description:
+                    description: |-
+                      Description.
+                      Description.
+                    type: string
+                  enableModelFallback:
+                    description: |-
+                      Enable model fallback. Required when the model selection mode is Specify.
+                      Enable model fallback. Required when the model selection mode is Specify.
+                    type: boolean
+                  enableModelParamCheck:
+                    description: |-
+                      Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.
+                      Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.
+                    type: boolean
+                  extParams:
+                    description: |-
+                      Other parameters.
+                      Other parameters.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Key of the parameter.
+                            Key of the parameter.
+                          type: string
+                        value:
+                          description: |-
+                            Value of the parameter.
+                            Value of the parameter.
+                          type: string
+                      type: object
+                    type: array
+                  externalInstanceId:
+                    description: |-
+                      External service source ID.
+                      External service source ID.
+                    type: string
+                  gatewayId:
+                    description: |-
+                      Gateway id.
+                      Gateway id.
+                    type: string
+                  keyRotationEnabled:
+                    description: |-
+                      Key rotation switch.
+                      Key rotation switch.
+                    type: boolean
+                  keyRotationPeriodDays:
+                    description: |-
+                      Key rotation period. Unit: day.
+                      Key rotation period. Unit: day.
+                    type: number
+                  lengthLimitConfig:
+                    description: |-
+                      Content length limit configuration.
+                      Content length limit configuration.
+                    items:
+                      properties:
+                        enableInputLimit:
+                          description: |-
+                            Whether to enable the input length limit.
+                            Whether to enable the input length limit.
+                          type: boolean
+                        maxInputChars:
+                          description: |-
+                            Maximum number of input characters.
+                            Maximum number of input characters.
+                          type: number
+                      type: object
+                    type: array
+                  loadBalanceConfig:
+                    description: |-
+                      Load balance configuration.
+                      Load balance configuration.
+                    items:
+                      properties:
+                        algorithm:
+                          description: |-
+                            Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.
+                            Load balance type. Valid values: `RoundRobin`: round robin, `WeightedRoundRobin`: weighted round robin, `LeastConnections`: least connections, `Random`: random. Default: RoundRobin.
+                          type: string
+                      type: object
+                    type: array
+                  modelFallbackRule:
+                    description: |-
+                      Fallback model rule. Required when EnableSpecifyModelFallback is true.
+                      Fallback model rule. Required when EnableSpecifyModelFallback is true.
+                    items:
+                      properties:
+                        fallbackModels:
+                          description: |-
+                            Fallback models, tried in order when the primary model is unavailable.
+                            Fallback models, tried in order when the primary model is unavailable.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  modelParamCheckRule:
+                    description: |-
+                      Model validation information. Required when EnableModelParamCheck is true.
+                      Model validation information. Required when EnableModelParamCheck is true.
+                    items:
+                      properties:
+                        allowModelList:
+                          description: |-
+                            List of allowed models.
+                            List of allowed models.
+                          items:
+                            type: string
+                          type: array
+                        modelValidationFailureStrategy:
+                          description: |-
+                            Handling strategy when model parameter validation fails, options: Return404 (return 404), FallBackToDefaultModel (fall back to the default model).
+                            Handling strategy when model parameter validation fails, options: `Return404` (return 404), `FallBackToDefaultModel` (fall back to the default model).
+                          type: string
+                      type: object
+                    type: array
+                  modelProtocol:
+                    description: |-
+                      API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.
+                      API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.
+                    type: string
+                  modelProvider:
+                    description: |-
+                      Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.
+                      Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.
+                    type: string
+                  modelRewriteRules:
+                    description: |-
+                      Parameter rewrite rules.
+                      Parameter rewrite rules.
+                    items:
+                      properties:
+                        sourceModel:
+                          description: |-
+                            Source model.
+                            Source model.
+                          type: string
+                        targetModel:
+                          description: |-
+                            Target model.
+                            Target model.
+                          type: string
+                      type: object
+                    type: array
+                  modelSelector:
+                    description: |-
+                      Model selection mode, options: Specify (specified model), PassThrough (pass through the requested model).
+                      Model selection mode, options: `Specify` (specified model), `PassThrough` (pass through the requested model).
+                    type: string
+                  name:
+                    description: |-
+                      Service name, up to 60 characters. Chinese and English letters, digits and separators (-, _) are supported. It cannot start with a digit or a separator, and cannot end with a separator.
+                      Service name, up to 60 characters. Chinese and English letters, digits and separators (`-`, `_`) are supported. It cannot start with a digit or a separator, and cannot end with a separator.
+                    type: string
+                  namespace:
+                    description: |-
+                      Namespace.
+                      Namespace.
+                    type: string
+                  protocol:
+                    description: |-
+                      Protocol type, such as OpenAI and Custom.
+                      Protocol type, such as OpenAI and Custom.
+                    type: string
+                  quotaLimit:
+                    description: |-
+                      Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.
+                      Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.
+                    items:
+                      properties:
+                        concurrentCountLimit:
+                          description: |-
+                            Concurrent request limit.
+                            Concurrent request limit.
+                          type: number
+                        rpmLimit:
+                          description: |-
+                            Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+                            Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+                          type: number
+                        tpmLimit:
+                          description: |-
+                            Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+                            Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+                          type: number
+                      type: object
+                    type: array
+                  readTimeout:
+                    description: |-
+                      Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                      Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                    type: number
+                  retries:
+                    description: |-
+                      Retry count. Value range: [0, 5]. Unit: time. Default: 0.
+                      Retry count. Value range: [0, 5]. Unit: time. Default: 0.
+                    type: number
+                  secretKeyIds:
+                    description: |-
+                      Authentication token issued by the LLM provider.
+                      Authentication token issued by the LLM provider.
+                    items:
+                      type: string
+                    type: array
+                  serviceName:
+                    description: |-
+                      Service name.
+                      Service name.
+                    type: string
+                  serviceType:
+                    description: |-
+                      Service type. Currently only LLMService is supported. Valid values: LLMService: large language model service.
+                      Service type. Currently only LLMService is supported. Valid values: `LLMService`: large language model service.
+                    type: string
+                  smartBalance:
+                    description: |-
+                      Smart load balance configuration.
+                      Smart load balance configuration.
+                    items:
+                      properties:
+                        algorithm:
+                          description: |-
+                            Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.
+                            Load balance type. Valid values: `LeastRequests`: least running requests, `LeastQueued`: least queued requests, `LeastTTFT`: least TTFT, `LeastTPOT`: least TPOT.
+                          type: string
+                      type: object
+                    type: array
+                  sni:
+                    description: |-
+                      SNI.
+                      SNI.
+                    type: string
+                  sourceId:
+                    description: |-
+                      Source service ID.
+                      Source service ID.
+                    type: string
+                  tags:
+                    description: |-
+                      Tags.
+                      Tags.
+                    items:
+                      type: string
+                    type: array
+                  upstreamUrl:
+                    description: |-
+                      Custom URL of the service provider.
+                      Custom URL of the service provider.
+                    type: string
+                  upstreamUrlMode:
+                    description: |-
+                      Path concatenation mode. Valid values: FixedPath: fixed path, AutoConcat: automatic concatenation.
+                      Path concatenation mode. Valid values: `FixedPath`: fixed path, `AutoConcat`: automatic concatenation.
+                    type: string
+                  writeTimeout:
+                    description: |-
+                      Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                      Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.gatewayId is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.gatewayId)
+                || (has(self.initProvider) && has(self.initProvider.gatewayId))'
+            - message: spec.forProvider.modelProtocol is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.modelProtocol)
+                || (has(self.initProvider) && has(self.initProvider.modelProtocol))'
+            - message: spec.forProvider.modelProvider is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.modelProvider)
+                || (has(self.initProvider) && has(self.initProvider.modelProvider))'
+            - message: spec.forProvider.modelSelector is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.modelSelector)
+                || (has(self.initProvider) && has(self.initProvider.modelSelector))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.serviceType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.serviceType)
+                || (has(self.initProvider) && has(self.initProvider.serviceType))'
+          status:
+            description: LlmModelServiceStatus defines the observed state of LlmModelService.
+            properties:
+              atProvider:
+                properties:
+                  connectTimeout:
+                    description: |-
+                      Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.
+                      Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.
+                    type: number
+                  customProviderId:
+                    description: |-
+                      Model custom provider ID.
+                      Model custom provider ID.
+                    type: string
+                  customProviderName:
+                    description: |-
+                      Model custom provider name.
+                      Model custom provider name.
+                    type: string
+                  defaultModel:
+                    description: |-
+                      Default model. Required when the model selection mode is Specify.
+                      Default model. Required when the model selection mode is Specify.
+                    type: string
+                  description:
+                    description: |-
+                      Description.
+                      Description.
+                    type: string
+                  enableModelFallback:
+                    description: |-
+                      Enable model fallback. Required when the model selection mode is Specify.
+                      Enable model fallback. Required when the model selection mode is Specify.
+                    type: boolean
+                  enableModelParamCheck:
+                    description: |-
+                      Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.
+                      Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.
+                    type: boolean
+                  extParams:
+                    description: |-
+                      Other parameters.
+                      Other parameters.
+                    items:
+                      properties:
+                        key:
+                          description: |-
+                            Key of the parameter.
+                            Key of the parameter.
+                          type: string
+                        value:
+                          description: |-
+                            Value of the parameter.
+                            Value of the parameter.
+                          type: string
+                      type: object
+                    type: array
+                  externalInstanceId:
+                    description: |-
+                      External service source ID.
+                      External service source ID.
+                    type: string
+                  gatewayId:
+                    description: |-
+                      Gateway id.
+                      Gateway id.
+                    type: string
+                  id:
+                    description: ID of the resource, in the format of <GatewayId>#<ModelServiceId>.
+                    type: string
+                  keyRotationEnabled:
+                    description: |-
+                      Key rotation switch.
+                      Key rotation switch.
+                    type: boolean
+                  keyRotationPeriodDays:
+                    description: |-
+                      Key rotation period. Unit: day.
+                      Key rotation period. Unit: day.
+                    type: number
+                  lengthLimitConfig:
+                    description: |-
+                      Content length limit configuration.
+                      Content length limit configuration.
+                    items:
+                      properties:
+                        enableInputLimit:
+                          description: |-
+                            Whether to enable the input length limit.
+                            Whether to enable the input length limit.
+                          type: boolean
+                        maxInputChars:
+                          description: |-
+                            Maximum number of input characters.
+                            Maximum number of input characters.
+                          type: number
+                      type: object
+                    type: array
+                  loadBalanceConfig:
+                    description: |-
+                      Load balance configuration.
+                      Load balance configuration.
+                    items:
+                      properties:
+                        algorithm:
+                          description: |-
+                            Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.
+                            Load balance type. Valid values: `RoundRobin`: round robin, `WeightedRoundRobin`: weighted round robin, `LeastConnections`: least connections, `Random`: random. Default: RoundRobin.
+                          type: string
+                      type: object
+                    type: array
+                  modelFallbackRule:
+                    description: |-
+                      Fallback model rule. Required when EnableSpecifyModelFallback is true.
+                      Fallback model rule. Required when EnableSpecifyModelFallback is true.
+                    items:
+                      properties:
+                        fallbackModels:
+                          description: |-
+                            Fallback models, tried in order when the primary model is unavailable.
+                            Fallback models, tried in order when the primary model is unavailable.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  modelParamCheckRule:
+                    description: |-
+                      Model validation information. Required when EnableModelParamCheck is true.
+                      Model validation information. Required when EnableModelParamCheck is true.
+                    items:
+                      properties:
+                        allowModelList:
+                          description: |-
+                            List of allowed models.
+                            List of allowed models.
+                          items:
+                            type: string
+                          type: array
+                        modelValidationFailureStrategy:
+                          description: |-
+                            Handling strategy when model parameter validation fails, options: Return404 (return 404), FallBackToDefaultModel (fall back to the default model).
+                            Handling strategy when model parameter validation fails, options: `Return404` (return 404), `FallBackToDefaultModel` (fall back to the default model).
+                          type: string
+                      type: object
+                    type: array
+                  modelProtocol:
+                    description: |-
+                      API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.
+                      API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.
+                    type: string
+                  modelProvider:
+                    description: |-
+                      Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.
+                      Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.
+                    type: string
+                  modelRewriteRules:
+                    description: |-
+                      Parameter rewrite rules.
+                      Parameter rewrite rules.
+                    items:
+                      properties:
+                        sourceModel:
+                          description: |-
+                            Source model.
+                            Source model.
+                          type: string
+                        targetModel:
+                          description: |-
+                            Target model.
+                            Target model.
+                          type: string
+                      type: object
+                    type: array
+                  modelSelector:
+                    description: |-
+                      Model selection mode, options: Specify (specified model), PassThrough (pass through the requested model).
+                      Model selection mode, options: `Specify` (specified model), `PassThrough` (pass through the requested model).
+                    type: string
+                  modelServiceId:
+                    description: |-
+                      ID of the model service.
+                      ID of the model service.
+                    type: string
+                  name:
+                    description: |-
+                      Service name, up to 60 characters. Chinese and English letters, digits and separators (-, _) are supported. It cannot start with a digit or a separator, and cannot end with a separator.
+                      Service name, up to 60 characters. Chinese and English letters, digits and separators (`-`, `_`) are supported. It cannot start with a digit or a separator, and cannot end with a separator.
+                    type: string
+                  namespace:
+                    description: |-
+                      Namespace.
+                      Namespace.
+                    type: string
+                  protocol:
+                    description: |-
+                      Protocol type, such as OpenAI and Custom.
+                      Protocol type, such as OpenAI and Custom.
+                    type: string
+                  quotaLimit:
+                    description: |-
+                      Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.
+                      Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.
+                    items:
+                      properties:
+                        concurrentCountLimit:
+                          description: |-
+                            Concurrent request limit.
+                            Concurrent request limit.
+                          type: number
+                        rpmLimit:
+                          description: |-
+                            Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+                            Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+                          type: number
+                        tpmLimit:
+                          description: |-
+                            Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+                            Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+                          type: number
+                      type: object
+                    type: array
+                  readTimeout:
+                    description: |-
+                      Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                      Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                    type: number
+                  retries:
+                    description: |-
+                      Retry count. Value range: [0, 5]. Unit: time. Default: 0.
+                      Retry count. Value range: [0, 5]. Unit: time. Default: 0.
+                    type: number
+                  secretKeyIds:
+                    description: |-
+                      Authentication token issued by the LLM provider.
+                      Authentication token issued by the LLM provider.
+                    items:
+                      type: string
+                    type: array
+                  serviceName:
+                    description: |-
+                      Service name.
+                      Service name.
+                    type: string
+                  serviceType:
+                    description: |-
+                      Service type. Currently only LLMService is supported. Valid values: LLMService: large language model service.
+                      Service type. Currently only LLMService is supported. Valid values: `LLMService`: large language model service.
+                    type: string
+                  smartBalance:
+                    description: |-
+                      Smart load balance configuration.
+                      Smart load balance configuration.
+                    items:
+                      properties:
+                        algorithm:
+                          description: |-
+                            Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.
+                            Load balance type. Valid values: `LeastRequests`: least running requests, `LeastQueued`: least queued requests, `LeastTTFT`: least TTFT, `LeastTPOT`: least TPOT.
+                          type: string
+                      type: object
+                    type: array
+                  sni:
+                    description: |-
+                      SNI.
+                      SNI.
+                    type: string
+                  sourceId:
+                    description: |-
+                      Source service ID.
+                      Source service ID.
+                    type: string
+                  tags:
+                    description: |-
+                      Tags.
+                      Tags.
+                    items:
+                      type: string
+                    type: array
+                  upstreamUrl:
+                    description: |-
+                      Custom URL of the service provider.
+                      Custom URL of the service provider.
+                    type: string
+                  upstreamUrlMode:
+                    description: |-
+                      Path concatenation mode. Valid values: FixedPath: fixed path, AutoConcat: automatic concatenation.
+                      Path concatenation mode. Valid values: `FixedPath`: fixed path, `AutoConcat`: automatic concatenation.
+                    type: string
+                  writeTimeout:
+                    description: |-
+                      Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                      Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

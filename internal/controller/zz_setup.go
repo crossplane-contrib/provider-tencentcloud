@@ -10,7 +10,14 @@ import (
 	authorizationoperation "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/advisor/authorizationoperation"
 	sandboxinstance "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/ags/sandboxinstance"
 	sandboxtool "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/ags/sandboxtool"
+	healthchecktemplate "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/healthchecktemplate"
+	listener "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/listener"
+	listeneradditionalcertificateattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/listeneradditionalcertificateattachment"
 	loadbalancer "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/loadbalancer"
+	loadbalancerbandwidthpackageattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/loadbalancerbandwidthpackageattachment"
+	rule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/rule"
+	targetgroup "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/targetgroup"
+	targetgrouptarget "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/alb/targetgrouptarget"
 	bgpinstance "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/antiddos/bgpinstance"
 	ccblackwhiteip "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/antiddos/ccblackwhiteip"
 	ccprecisionpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/antiddos/ccprecisionpolicy"
@@ -132,6 +139,7 @@ import (
 	copysnapshotcrossregion "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/copysnapshotcrossregion"
 	diskbackup "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/diskbackup"
 	diskbackuprollbackoperation "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/diskbackuprollbackoperation"
+	disksecurityconfiguration "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/disksecurityconfiguration"
 	snapshot "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/snapshot"
 	snapshotpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/snapshotpolicy"
 	snapshotpolicyattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cbs/snapshotpolicyattachment"
@@ -168,6 +176,9 @@ import (
 	resetaccountpassword "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cdwpg/resetaccountpassword"
 	restartinstance "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cdwpg/restartinstance"
 	userhba "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cdwpg/userhba"
+	etcdinstance "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cetcd/etcdinstance"
+	etcdsnapshot "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cetcd/etcdsnapshot"
+	etcdsnapshotpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cetcd/etcdsnapshotpolicy"
 	accessgroup "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cfs/accessgroup"
 	accessrule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cfs/accessrule"
 	autosnapshotpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cfs/autosnapshotpolicy"
@@ -243,7 +254,7 @@ import (
 	instancemixiptargetconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/instancemixiptargetconfig"
 	instanceslaconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/instanceslaconfig"
 	lb "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/lb"
-	listener "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/listener"
+	listenerclb "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/listener"
 	listenerdefaultdomain "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/listenerdefaultdomain"
 	listenerrule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/listenerrule"
 	logset "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/logset"
@@ -252,7 +263,7 @@ import (
 	replacecertforlbs "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/replacecertforlbs"
 	securitygroupattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/securitygroupattachment"
 	snatip "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/snatip"
-	targetgroup "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroup"
+	targetgroupclb "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroup"
 	targetgroupattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupattachment"
 	targetgroupattachmentset "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupattachmentset"
 	targetgroupinstanceattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/clb/targetgroupinstanceattachment"
@@ -294,6 +305,7 @@ import (
 	splunkdeliver "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cls/splunkdeliver"
 	topic "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cls/topic"
 	webcallback "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cls/webcallback"
+	llmmodelservice "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/cngw/llmmodelservice"
 	aggregatecompliancepack "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/aggregatecompliancepack"
 	aggregateconfigrule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/aggregateconfigrule"
 	aggregator "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/aggregator"
@@ -302,7 +314,7 @@ import (
 	deliverconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/deliverconfig"
 	recorderconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/recorderconfig"
 	remediation "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/remediation"
-	rule "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/rule"
+	ruleconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/rule"
 	startconfigruleevaluationoperation "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/startconfigruleevaluationoperation"
 	updateaggregateconfigdeliver "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/updateaggregateconfigdeliver"
 	updateconfigdeliver "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/config/updateconfigdeliver"
@@ -864,6 +876,8 @@ import (
 	triggerjobsavepoint "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/oceanus/triggerjobsavepoint"
 	workspace "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/oceanus/workspace"
 	identitycenteroperation "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/open/identitycenteroperation"
+	attachpolicy "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/attachpolicy"
+	enablepolicytype "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/enablepolicytype"
 	externalsamlidentityprovider "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/externalsamlidentityprovider"
 	instanceorganization "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/instance"
 	ipwhitelistconfig "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/ipwhitelistconfig"
@@ -882,6 +896,7 @@ import (
 	orgshareunitmemberv2 "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/orgshareunitmemberv2"
 	orgshareunitnode "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/orgshareunitnode"
 	orgshareunitresource "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/orgshareunitresource"
+	policyorganization "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/policy"
 	policysubaccountattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/policysubaccountattachment"
 	quitorganizationoperation "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/quitorganizationoperation"
 	serviceassign "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/organization/serviceassign"
@@ -1204,6 +1219,8 @@ import (
 	workspaces "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/thpc/workspaces"
 	exporttione "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tione/export"
 	modelservice "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tione/modelservice"
+	notebook "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tione/notebook"
+	trainingtask "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tione/trainingtask"
 	authattachment "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tke/authattachment"
 	clustertke "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tke/cluster"
 	clusterattachmenttke "github.com/crossplane-contrib/provider-tencentcloud/internal/controller/tke/clusterattachment"
@@ -1435,7 +1452,14 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		authorizationoperation.Setup,
 		sandboxinstance.Setup,
 		sandboxtool.Setup,
+		healthchecktemplate.Setup,
+		listener.Setup,
+		listeneradditionalcertificateattachment.Setup,
 		loadbalancer.Setup,
+		loadbalancerbandwidthpackageattachment.Setup,
+		rule.Setup,
+		targetgroup.Setup,
+		targetgrouptarget.Setup,
 		bgpinstance.Setup,
 		ccblackwhiteip.Setup,
 		ccprecisionpolicy.Setup,
@@ -1557,6 +1581,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		copysnapshotcrossregion.Setup,
 		diskbackup.Setup,
 		diskbackuprollbackoperation.Setup,
+		disksecurityconfiguration.Setup,
 		snapshot.Setup,
 		snapshotpolicy.Setup,
 		snapshotpolicyattachment.Setup,
@@ -1593,6 +1618,9 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		resetaccountpassword.Setup,
 		restartinstance.Setup,
 		userhba.Setup,
+		etcdinstance.Setup,
+		etcdsnapshot.Setup,
+		etcdsnapshotpolicy.Setup,
 		accessgroup.Setup,
 		accessrule.Setup,
 		autosnapshotpolicy.Setup,
@@ -1668,7 +1696,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		instancemixiptargetconfig.Setup,
 		instanceslaconfig.Setup,
 		lb.Setup,
-		listener.Setup,
+		listenerclb.Setup,
 		listenerdefaultdomain.Setup,
 		listenerrule.Setup,
 		logset.Setup,
@@ -1677,7 +1705,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		replacecertforlbs.Setup,
 		securitygroupattachment.Setup,
 		snatip.Setup,
-		targetgroup.Setup,
+		targetgroupclb.Setup,
 		targetgroupattachment.Setup,
 		targetgroupattachmentset.Setup,
 		targetgroupinstanceattachment.Setup,
@@ -1719,6 +1747,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		splunkdeliver.Setup,
 		topic.Setup,
 		webcallback.Setup,
+		llmmodelservice.Setup,
 		aggregatecompliancepack.Setup,
 		aggregateconfigrule.Setup,
 		aggregator.Setup,
@@ -1727,7 +1756,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		deliverconfig.Setup,
 		recorderconfig.Setup,
 		remediation.Setup,
-		rule.Setup,
+		ruleconfig.Setup,
 		startconfigruleevaluationoperation.Setup,
 		updateaggregateconfigdeliver.Setup,
 		updateconfigdeliver.Setup,
@@ -2289,6 +2318,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		triggerjobsavepoint.Setup,
 		workspace.Setup,
 		identitycenteroperation.Setup,
+		attachpolicy.Setup,
+		enablepolicytype.Setup,
 		externalsamlidentityprovider.Setup,
 		instanceorganization.Setup,
 		ipwhitelistconfig.Setup,
@@ -2307,6 +2338,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		orgshareunitmemberv2.Setup,
 		orgshareunitnode.Setup,
 		orgshareunitresource.Setup,
+		policyorganization.Setup,
 		policysubaccountattachment.Setup,
 		quitorganizationoperation.Setup,
 		serviceassign.Setup,
@@ -2629,6 +2661,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		workspaces.Setup,
 		exporttione.Setup,
 		modelservice.Setup,
+		notebook.Setup,
+		trainingtask.Setup,
 		authattachment.Setup,
 		clustertke.Setup,
 		clusterattachmenttke.Setup,

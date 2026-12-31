@@ -455,6 +455,163 @@ resources:
             vpc_config: '- (Optional, Object) VPC related configuration. It is used when network_mode is VPC.'
             waa_configuration: '- (Optional, Object) WAA sandbox configuration.'
         importStatements: []
+    tencentcloud_alb_health_check_template:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to manage an ALB health check template.
+        name: tencentcloud_alb_health_check_template
+        title: tencentcloud_alb_health_check_template
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "health_check_codes": [
+                    "http_2xx"
+                  ],
+                  "health_check_healthy_threshold": 3,
+                  "health_check_host": "example.com",
+                  "health_check_http_version": "HTTP1.1",
+                  "health_check_interval": 5,
+                  "health_check_method": "GET",
+                  "health_check_path": "/health",
+                  "health_check_port": 80,
+                  "health_check_protocol": "HTTP",
+                  "health_check_template_name": "tf-example-hct",
+                  "health_check_timeout": 2,
+                  "health_check_unhealthy_threshold": 3,
+                  "tags": [
+                    {
+                      "tag_key": "createdBy",
+                      "tag_value": "terraform"
+                    }
+                  ]
+                }
+        argumentDocs:
+            health_check_codes: '- (Optional, Set) Health check status code. Value: - When the health check protocol is HTTP/HTTPS: - http_1xx - http_2xx (default value) - http_3xx - http_4xx - http_5xx - When the health check protocol is GRPC/GRPCS: the default value is 12, the value range is 0-99, and the input value can be a numerical value, multiple values, a range, or a composite, for example: - "20" - "0-99".'
+            health_check_healthy_threshold: '- (Optional, Int) Threshold for determining backend service health. After the health check succeeds consecutively for this number of times, the backend service status changes from unhealthy to healthy. Value range: 2-10. Default value: 2.'
+            health_check_host: '- (Optional, String) Health check domain name. Length limit: 1-255 characters. It can contain lowercase letters, digits, dashes (-), and half-width periods (.). > This parameter takes effect only when HealthCheckProtocol is set to HTTP/HTTPS/GRPC/GRPCS.'
+            health_check_http_version: '- (Optional, String) HTTP version for health check. Value: - HTTP1.1 (default) - HTTP1.0 > This parameter takes effect only when HealthCheckProtocol is set to HTTP or HTTPS.'
+            health_check_interval: '- (Optional, Int) The interval of health check. Unit: second. Value range: 2-300. Default value: 5.'
+            health_check_method: '- (Optional, String) Health check method. Valid values: - GET - HEAD (default value) > This parameter takes effect only when HealthCheckProtocol is set to HTTP or HTTPS.'
+            health_check_path: '- (Optional, String) Forwarding rule path for health check. Length: 1-80 characters. Only can use letters, numbers, characters -/.%?#&= as well as extended characters _;~!()*[]@$^:'',+. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when HealthCheckProtocol is HTTP/HTTPS/GRPC/GRPCS.'
+            health_check_port: '- (Optional, Int) Health check access to the backend server port. Value range: 0-65535. Default value: 0, which means the backend server port.'
+            health_check_protocol: '- (Optional, String) Health check protocol. Valid values: - HTTP (default): Check whether the server application is healthy by sending HEAD or GET requests to simulate browser access requests. - HTTPS: Check whether the server application is healthy by sending HEAD or GET requests to simulate browser access requests. (Data encryption, more secure compared with HTTP.) - TCP: Detect whether the server port is alive by sending SYN handshake messages. - GRPC: Check whether the server application is healthy by sending a POST or GET request. - GRPCS: Check whether the server application is healthy by sending a POST or GET request.'
+            health_check_template_name: '- (Optional, String) Health check template name. It must be 1-255 characters long and can contain digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).'
+            health_check_timeout: '- (Optional, Int) timeout period for the health check. Unit: seconds. Valid values: 2-60. Default value: 2.'
+            health_check_unhealthy_threshold: '- (Optional, Int) Threshold for determining an unhealthy backend service. The backend service status changes from healthy to unhealthy after the health check fails consecutively for this number of times. Value range: 2-10. Default value: 2.'
+            id: '- ID of the resource.'
+            tag_key: '- (Required, String) Tag key.'
+            tag_value: '- (Required, String) Tag value.'
+            tags: '- (Optional, Set) Tag.'
+        importStatements: []
+    tencentcloud_alb_listener:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to manage an application load balancer listener.
+        name: tencentcloud_alb_listener
+        title: tencentcloud_alb_listener
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "certificate_ids": [
+                    "cert-12345678"
+                  ],
+                  "default_actions": [
+                    {
+                      "target_group_config": {
+                        "target_group_sticky_session": {
+                          "enabled": true,
+                          "timeout": 1000
+                        },
+                        "target_groups": [
+                          {
+                            "target_group_id": "lbtg-12345678",
+                            "weight": 10
+                          }
+                        ]
+                      },
+                      "type": "TargetGroup"
+                    }
+                  ],
+                  "listener_name": "tf-example-listener",
+                  "listener_port": 80,
+                  "listener_protocol": "HTTP",
+                  "load_balancer_id": "alb-12345678",
+                  "timeouts": [
+                    {
+                      "create": "15m",
+                      "delete": "15m",
+                      "update": "15m"
+                    }
+                  ],
+                  "x_forwarded_for_config": {
+                    "x_forwarded_for_mode": "append"
+                  }
+                }
+        argumentDocs:
+            ca_certificate_ids: '- (Optional, List) List of CA certificate IDs configured for the listener. Currently, a listener supports adding only 1 CA certificate. This parameter is required when the CaEnabled parameter value is true.'
+            ca_enabled: '- (Optional, Bool) Whether mutual authentication is enabled. Value: true: enabled. false (default value): not enabled.'
+            certificate_ids: '- (Optional, List) List of server certificate IDs.'
+            default_actions: '- (Required, List) Default forwarding rule action list. Currently, a listener supports adding only 1 default forwarding rule action.'
+            enabled: '- (Required, Bool) Whether to enable session persistence. Off by default.'
+            gzip_enabled: '- (Optional, Bool) Whether Gzip compression is enabled. Value: true (default): yes. false: no.'
+            http2_enabled: '- (Optional, Bool) Whether HTTP/2 is enabled. Default value: false for HTTP and true for HTTPS. Only the HTTPS protocol supports this parameter.'
+            id: '- ID of the resource, in the format of load_balancer_id#listener_id.'
+            idle_timeout: '- (Optional, Int) Connection idle timeout, in seconds. Value range: 1-600. Default value: 15. If no access request is received within the timeout period, load balancing will disconnect the current connection and create a new connection when the next request arrives.'
+            listener_name: '- (Optional, String) Custom listener name, containing 1-255 characters. It must contain Chinese and harmless string characters, and can contain Chinese, letters, digits, dashes (-), forward slashes (/), half-width periods (.), and underscores (_).'
+            listener_port: '- (Required, Int) Port used by the load balancing instance frontend. Value: 1-65535.'
+            listener_protocol: '- (Required, String) Listening protocol. Parameter Value: HTTP, HTTPS, or QUIC.'
+            load_balancer_id: '- (Required, String) Cloud Load Balancer instance ID. The format is alb- followed by 8 alphanumeric characters.'
+            request_timeout: '- (Optional, Int) Connection request timeout period. Unit: second. Value: 1-600. Default value: 60. If the real server does not return a response within the timeout period, load balancing will abandon waiting and return an HTTP 504 error code to the client.'
+            security_policy_id: '- (Optional, String) Security policy ID, format: tls- followed by 8 alphanumeric characters.'
+            tag_key: '- (Required, String) Tag key.'
+            tag_value: '- (Required, String) Tag value.'
+            tags: '- (Optional, Set) Tag list. Supports up to 20.'
+            target_group_config: '- (Required, Object) Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.'
+            target_group_id: '- (Required, String) Target group ID in the format of lbtg- followed by 8 alphanumeric characters.'
+            target_group_sticky_session: '- (Optional, Object) Session persistence between target groups.'
+            target_groups: '- (Required, List) Target group list.'
+            timeout: '- (Optional, Int) Timeout period in seconds. Value range: 1-86400. Default value: 1000.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update/delete operations.'
+            type: '- (Required, String) Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.'
+            weight: '- (Optional, Int) Weight. Value range: [0, 100]. Default value: 10.'
+            x_forwarded_for_alb_id_enabled: '- (Optional, Bool) Whether to get the CLB instance ID through the ALB-ID header field. - true: Yes. - false: No.'
+            x_forwarded_for_client_src_port_enabled: '- (Optional, Bool) Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - true: Yes. - false: No.'
+            x_forwarded_for_config: '- (Optional, Object) X-Forwarded-For configuration.'
+            x_forwarded_for_host_enabled: '- (Optional, Bool) Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - true: yes. - false: No.'
+            x_forwarded_for_mode: '- (Optional, String) Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - append: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -remove: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - passthrough: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.'
+            x_forwarded_for_port_enabled: '- (Optional, Bool) Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - true: yes. - false: No.'
+            x_forwarded_for_proto_enabled: '- (Optional, Bool) Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - true: yes. - false: No.'
+            x_tencent_client_idn_enabled: '- (Optional, Bool) Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - true: yes. - false: No.'
+            x_tencent_client_sdn_enabled: '- (Optional, Bool) Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - true: yes. - false: No.'
+            x_tencent_client_serial_enabled: '- (Optional, Bool) Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - true: yes. - false: No.'
+            x_tencent_client_verify_enabled: '- (Optional, Bool) Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - true: yes. - false: No.'
+        importStatements: []
+    tencentcloud_alb_listener_additional_certificate_attachment:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to manage an additional certificate attached to an Application Load Balancer listener.
+        name: tencentcloud_alb_listener_additional_certificate_attachment
+        title: tencentcloud_alb_listener_additional_certificate_attachment
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "certificate_id": "cert-12345678",
+                  "listener_id": "lst-12345678",
+                  "load_balancer_id": "alb-12345678",
+                  "timeouts": [
+                    {
+                      "create": "15m",
+                      "delete": "15m"
+                    }
+                  ]
+                }
+        argumentDocs:
+            certificate_id: '- (Required, String) Certificate ID.'
+            id: '- ID of the attachment, formatted as load_balancer_id#listener_id#certificate_id.'
+            listener_id: '- (Required, String) Listener ID, in the format of lst- followed by 8 alphanumeric characters.'
+            load_balancer_id: '- (Required, String) CLB instance ID. The format is alb- followed by 8 alphanumeric characters.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/delete operations.'
+        importStatements: []
     tencentcloud_alb_load_balancer:
         subCategory: Application Load Balancer(ALB)
         description: Provides a resource to manage an application load balancer instance.
@@ -519,7 +676,7 @@ resources:
         argumentDocs:
             address_ip_version: '- (Optional, String) IP address version. Valid values: IPv4 and IPv6. Changing it forces recreation.'
             address_type: '- (Required, String) Address type of the application load balancer. Valid values: Internet (the load balancer has a public IP address and the DNS domain name resolves to the public IP, so it can be accessed from the public network) and Intranet (the load balancer only has a private IP address and the DNS domain name resolves to the private IP, so it can only be accessed from the internal network of the VPC where the load balancer resides). Changed in place through ModifyLoadBalancerAddressType.'
-            bandwidth_package_id: '- (Optional, String) ID of the bandwidth package.'
+            bandwidth_package_id: '- (Optional, String) ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.'
             charge_type: '- (Required, String) Billing type of the instance. Valid value: POSTPAID_BY_HOUR (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.'
             deletion_protection: '- (Optional, Object) Deletion protection configuration.'
             deletion_protection_enabled: '- (Optional, Bool) Whether to enable deletion protection. Once enabled, the instance is protected from accidental deletion. true: enable deletion protection; false: disable deletion protection.'
@@ -540,6 +697,119 @@ resources:
             vpc_id: '- (Required, String) ID of the private network. Changing it forces recreation.'
             zone_id: '- (Required, String) ID of the availability zone. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. The information of an availability zone ID can be obtained through the DescribeZones API. Note: this field may return null, indicating that no valid value can be obtained.'
             zone_mappings: '- (Required, Set) List of availability zone and private network subnet mappings. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. No API can change the availability zones of an existing instance, so changing this attribute forces recreation.'
+        importStatements: []
+    tencentcloud_alb_load_balancer_bandwidth_package_attachment:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to attach a bandwidth package to an application load balancer instance.
+        name: tencentcloud_alb_load_balancer_bandwidth_package_attachment
+        title: tencentcloud_alb_load_balancer_bandwidth_package_attachment
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "bandwidth_package_id": "bwp-12345678",
+                  "load_balancer_id": "alb-12345678",
+                  "timeouts": [
+                    {
+                      "create": "15m",
+                      "delete": "15m"
+                    }
+                  ]
+                }
+        argumentDocs:
+            bandwidth_package_id: '- (Required, String) Bandwidth package ID.'
+            id: '- ID of the attachment, formatted as load_balancer_id#bandwidth_package_id.'
+            load_balancer_id: '- (Required, String) ALB instance ID. The format is alb- followed by 8 alphanumeric characters.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/delete operations.'
+        importStatements: []
+    tencentcloud_alb_rule:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to manage an ALB forwarding rule.
+        name: tencentcloud_alb_rule
+        title: tencentcloud_alb_rule
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "actions": [
+                    {
+                      "order": 1,
+                      "target_group_config": {
+                        "target_groups": [
+                          {
+                            "target_group_id": "lbtg-12345678",
+                            "weight": 10
+                          }
+                        ]
+                      },
+                      "type": "TargetGroup"
+                    }
+                  ],
+                  "conditions": [
+                    {
+                      "path_config": [
+                        "/example"
+                      ],
+                      "type": "Path"
+                    }
+                  ],
+                  "listener_id": "lst-12345678",
+                  "load_balancer_id": "alb-12345678",
+                  "priority": 100,
+                  "timeouts": [
+                    {
+                      "create": "15m",
+                      "delete": "15m",
+                      "update": "15m"
+                    }
+                  ]
+                }
+        argumentDocs:
+            actions: '- (Required, Set) Action list of the forwarding rule.'
+            conditions: '- (Required, Set) List of forward rule conditions.'
+            content: '- (Optional, String) Fixed content returned. Supports only ASCII characters, up to 1 KB.'
+            content_type: '- (Optional, String) Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.'
+            cookie_config: '- (Optional, Set) Cookie configuration.'
+            direction: '- (Optional, String) Direction of the forwarding rule. Request: request direction from the client to load balancing. Response: response direction from the real server to load balancing. Default: Request. Changing this attribute forces rule replacement.'
+            enabled: '- (Required, Bool) Whether to enable session persistence. Off by default.'
+            fixed_response_config: '- (Optional, Object) Fixed response content configuration.'
+            header_config: '- (Optional, Object) HTTP Header configuration.'
+            host: '- (Optional, String) Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.'
+            host_config: '- (Optional, Set) Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ ! $ & | ( ) [ ]. Wildcard matching. An asterisk () matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.'
+            http_code: '- (Required, Int) HTTP response code returned. 2xx, 4xx, and 5xx are supported.'
+            id: '- ID of the resource, in the format of load_balancer_id#listener_id#rule_id.'
+            insert_header_config: '- (Optional, Object) Insert HTTP Header configuration.'
+            key: '- (Required, String) Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.'
+            listener_id: '- (Required, String) Listener ID, in the format of lst- followed by 8 alphanumeric characters.'
+            load_balancer_id: '- (Required, String) ALB instance ID. The format is alb- followed by 8 alphanumeric characters.'
+            method_config: '- (Optional, Set) Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.'
+            order: '- (Required, Int) Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.'
+            path: '- (Optional, String) Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :'
+            path_config: '- (Optional, Set) Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with ~. A ~ at the beginning means case-sensitive, and ~* at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:'
+            port: '- (Optional, String) The port for redirection. Default value: ${port}. Value range: 1-65535.'
+            priority: '- (Required, Int) Priority. A smaller value indicates higher priority. Must be unique. Value range: 1-10000.'
+            protocol: '- (Optional, String) Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.'
+            query: '- (Optional, String) Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.'
+            query_string_config: '- (Optional, Set) Query string configuration.'
+            redirect_config: '- (Optional, Object) Redirection configuration. Except for HttpCode, other configuration cannot all use default values.'
+            remove_header_config: '- (Optional, Object) Delete HTTP Header configuration.'
+            rewrite_config: '- (Optional, Object) Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.'
+            rule_name: '- (Optional, String) Forwarding rule name. It can contain 1-255 characters consisting of digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).'
+            source_ip_config: '- (Optional, Set) Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.'
+            tag_key: '- (Required, String) Tag key.'
+            tag_value: '- (Required, String) Tag value.'
+            tags: '- (Optional, Set) Tag.'
+            target_group_config: '- (Optional, Object) Forwarding target group configuration.'
+            target_group_id: '- (Required, String) Target group ID in the format of lbtg- followed by 8 alphanumeric characters.'
+            target_group_sticky_session: '- (Optional, Object) Session persistence between target groups.'
+            target_groups: '- (Required, Set) Target group list.'
+            timeout: '- (Optional, Int) Timeout period in seconds. Value range: 1-86400. Default value: 1000.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update/delete operations.'
+            type: '- (Required, String) Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.'
+            value: '- (Required, String) Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with .'
+            value_type: '- (Required, String) Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.'
+            values: '- (Required, Set) Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.'
+            weight: '- (Optional, Int) Weight. Value range: [0, 100]. Default value: 10.'
         importStatements: []
     tencentcloud_alb_server_attachment:
         subCategory: Cloud Load Balancer(CLB)
@@ -576,6 +846,91 @@ resources:
             port: '- (Required, Int) The port used by the backend server. Valid value range: [1-65535].'
             protocol_type: '- The protocol type, http or tcp.'
             weight: '- (Optional, Int) Weight of the backend server. Valid value range: [0-100]. Default to 10.'
+        importStatements: []
+    tencentcloud_alb_target_group:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to manage an ALB target group.
+        name: tencentcloud_alb_target_group
+        title: tencentcloud_alb_target_group
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "health_check_config": {
+                    "health_check_enabled": true,
+                    "health_check_host": "example.com"
+                  },
+                  "target_group_name": "tf-example-target-group",
+                  "target_type": "Instance",
+                  "vpc_id": "${tencentcloud_vpc.example.id}"
+                }
+              references:
+                vpc_id: tencentcloud_vpc.example.id
+              dependencies:
+                tencentcloud_vpc.example: |-
+                    {
+                      "cidr_block": "10.0.0.0/16",
+                      "name": "tf-example-vpc"
+                    }
+        argumentDocs:
+            cookie: '- (Optional, String) Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be tgw_l7_tg_route. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when StickySessionEnabled is true. Note: DescribeTargetGroups never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after terraform import the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.'
+            cookie_timeout: '- (Optional, Int) Session hold time. Value range: 1-86400. Unit: seconds. Default value: 1000. >This parameter takes effect only when StickySessionEnabled is true.'
+            health_check_codes: '- (Optional, Set) Health check status code. Value: - When the health check protocol is HTTP/HTTPS: - http_1xx - http_2xx (default value) - http_3xx - http_4xx - http_5xx - When the health check protocol is gRPC: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - "20" - "0-99" > This parameter takes effect only when HealthCheckProtocol is set to HTTP, HTTPS, GRPC, or GRPCS.'
+            health_check_config: '- (Optional, Object) Health check configuration. health_check_enabled is required when the block is set; the remaining parameters are optional and default to the values documented by the ALB API. Parameter validation is performed by the API and its error is returned verbatim.'
+            health_check_enabled: '- (Required, Bool) Whether to enable the health check. - true: enable. - false: not enabled.'
+            health_check_healthy_threshold: '- (Optional, Int) Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from unhealthy to healthy. Value range: 2-10. Default value: 2.'
+            health_check_host: '- (Optional, String) Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: 1-255 characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when HealthCheckProtocol is set to HTTP, HTTPS, GRPC, or GRPCS.'
+            health_check_http_version: '- (Optional, String) HTTP version for health check. - HTTP1.1 (default) - HTTP1.0 > This parameter takes effect only when HealthCheckProtocol is set to HTTP or HTTPS.'
+            health_check_interval: '- (Optional, Int) Health check interval. Unit: second. Valid values: 2-300. Default value: 5.'
+            health_check_method: '- (Optional, String) Health check method. Valid values: - GET - HEAD (default value) > This parameter takes effect only when HealthCheckProtocol is set to HTTP or HTTPS.'
+            health_check_path: '- (Optional, String) Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters -/.%?#&= and extended characters _;~!()*[]@$^:'',+ can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when HealthCheckProtocol is set to HTTP, HTTPS, GRPC, or GRPCS.'
+            health_check_port: '- (Optional, Int) Health check accesses the backend server port. Valid values: 0-65535. Default value: 0, which indicates the backend server port.'
+            health_check_protocol: '- (Optional, String) Health check protocol. Valid values: - HTTP (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - HTTPS: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - TCP: Detect whether the server port is alive by sending SYN handshake messages. - GRPC: Check whether the server application is healthy by sending a POST request. - GRPCS: Send a POST request to check whether the server application is healthy.'
+            health_check_timeout: '- (Optional, Int) timeout period for health check. Unit: seconds. Valid values: 2-60. Default value: 2.'
+            health_check_unhealthy_threshold: '- (Optional, Int) Threshold for determining an unhealthy backend service. The backend service status changes from healthy to unhealthy after the health check fails this number of consecutive times. Value range: 2-10. Default value: 2.'
+            id: '- Target group ID. The format is lbtg- followed by 8 alphanumeric characters.'
+            keepalive_enabled: '- (Optional, Bool) Whether to enable long connections.'
+            protocol: '- (Optional, String) Backend service protocol type. Values: HTTP (default): supports binding HTTP and HTTPS listeners; HTTPS: supports binding HTTPS listeners; GRPC: supports binding HTTPS listeners; GRPCS: supports binding HTTPS listeners.'
+            scheduler_algorithm: '- (Optional, String) Scheduling algorithm. Value: wrr (default): weighted polling. Backend servers are selected by weight. The higher the weight, the more likely the server is to be polled.; wlc: weighted least connections. When different backend servers have the same weight, the server with fewer current connections is more likely to be polled.'
+            sticky_session_config: '- (Optional, Object) Session persistence configuration. Note: when sticky_session_enabled is set to false, the cloud only echoes sticky_session_enabled back from the API; the API still applies its documented defaults, which the provider records in state (cookie_timeout 1000, sticky_session_type Insert), so an import does not show a permanent null diff on these leaves. cookie is never echoed back: an imported resource keeps it null in state and in the plan until the next write sends the configured value.'
+            sticky_session_enabled: '- (Required, Bool) Whether to enable session persistence. - true: enabled. - false: not enabled.'
+            sticky_session_type: '- (Optional, String) Session persistence type (the way cookies are handled). - Insert (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - Rewrite: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when StickySessionEnabled is true.'
+            tag_key: '- (Required, String) Tag key.'
+            tag_value: '- (Required, String) Tag value.'
+            tags: '- (Optional, Set) Tag.'
+            target_group_name: '- (Optional, String) Target group name, defaulting to the target group ID. It is 1-255 characters long and can contain digits, upper- and lower-case letters, Chinese characters, half-width periods (.), underscores (_), and dashes (-).'
+            target_type: '- (Required, String) Target Group Type. Value: Instance (default): Cvm server type or Eni type.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update/delete operations.'
+            vpc_id: '- (Required, String) VPC ID.'
+        importStatements: []
+    tencentcloud_alb_target_group_target:
+        subCategory: Application Load Balancer(ALB)
+        description: Provides a resource to manage a backend service bound to an ALB target group.
+        name: tencentcloud_alb_target_group_target
+        title: tencentcloud_alb_target_group_target
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "port": 80,
+                  "target_group_id": "lbtg-0zrnc9qa",
+                  "target_ip": "10.0.1.10",
+                  "timeouts": [
+                    {
+                      "create": "15m",
+                      "delete": "15m",
+                      "update": "15m"
+                    }
+                  ],
+                  "weight": 10
+                }
+        argumentDocs:
+            id: '- ID of the resource. The value is formatted as <target_group_id>#<target_ip>#<port>.'
+            port: '- (Required, Int) Port used by the real server. Value range: 1-65535. >When the targetType value of the target group is Instance, this parameter is required.'
+            target_group_id: '- (Required, String) Target group ID. The format is lbtg- followed by 8 alphanumeric characters.'
+            target_ip: '- (Required, String) Backend service IP. At least one of TargetIp and TargetId is required. - When the server group is of the Instance type, this parameter is the primary or secondary private IP of Eni.'
+            timeouts: '- (Optional, Object) The timeouts block.'
+            weight: '- (Optional, Int) Weight of the backend service. Value range: 0-100. Default value: 10. If the weight is set to 0, no request will be forwarded to this backend service.'
         importStatements: []
     tencentcloud_antiddos_bgp_instance:
         subCategory: Anti-DDoS(antiddos)
@@ -6883,6 +7238,27 @@ resources:
             id: '- ID of the resource.'
             is_rollback_completed: '- Whether the rollback is completed. true meaing rollback completed, false meaning still rollbacking.'
         importStatements: []
+    tencentcloud_cbs_disk_security_configuration:
+        subCategory: Cloud Block Storage(CBS)
+        description: Provides a resource to manage the CBS disk security configurations. Create and update both call the ModifyDiskSecurityConfigurations API, read calls DescribeDiskSecurityConfigurations, and delete calls DeleteDiskSecurityConfigurations.
+        name: tencentcloud_cbs_disk_security_configuration
+        title: tencentcloud_cbs_disk_security_configuration
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "backup_delete_disk": [
+                    "ap-shanghai-2"
+                  ],
+                  "bind_auto_snapshot_policy": [
+                    "ap-guangzhou-3"
+                  ]
+                }
+        argumentDocs:
+            backup_delete_disk: '- (Optional, Set) Set of availability zones where snapshots are backed up by default when a disk is passively destroyed.'
+            bind_auto_snapshot_policy: '- (Optional, Set) Set of availability zones that bind the periodic snapshot policy by default.'
+            id: '- Region of the disk security configurations, used as the unique id.'
+        importStatements: []
     tencentcloud_cbs_snapshot:
         subCategory: Cloud Block Storage(CBS)
         description: Provides a resource to create a CBS snapshot.
@@ -9040,25 +9416,28 @@ resources:
                       "name": "vpc"
                     }
         argumentDocs:
-            be_spec: '- (Required, List) BE specifications.'
+            be_spec: '- (Required, List) BE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=BE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.'
             case_sensitive: '- (Optional, Int) Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.'
             charge_properties: '- (Required, List) Payment type.'
             charge_type: '- (Optional, String) Billing type: PREPAID for prepayment, and POSTPAID_BY_HOUR for postpayment. Note: This field may return null, indicating that no valid values can be obtained.'
-            count: '- (Required, Int) Quantities.'
+            count: '- (Required, Int) Quantities. Mutable after creation: increase triggers ScaleOutInstance, decrease triggers ReduceInstance scale-in.'
+            del_hosts: '- (Optional, List) Node IP list to delete on scale-in, only valid when count decreases. If set, the specified nodes are removed directly by ReduceInstance; if not set, DescribeInstanceNodes is called to fetch node IPs and the nodes exceeding the new count are removed. Note: This field may return null, indicating that no valid values can be obtained.'
             disk_encrypt: '- (Optional, Int, ForceNew) Disk encryption. Immutable after creation. 0 - disable, 1 - enable. Default is 0.'
             disk_size: '- (Required, Int) Cloud disk size.'
             doris_user_pwd: '- (Required, String) Database password.'
+            eip: '- (Optional, String) Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.'
             enable_multi_zones: '- (Optional, Bool) Whether to enable multi-availability zone.'
-            fe_spec: '- (Required, List) FE specifications.'
-            ha_flag: '- (Required, Bool) Whether it is highly available.'
-            ha_type: '- (Optional, Int) High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).'
+            fe_spec: '- (Required, List) FE specifications. Note: spec_name and count are mutable after creation. Changing spec_name calls ScaleUpInstance (product docs 102606) to modify the node specification; when count increases, ScaleOutInstance (product docs 102607) is called with InstanceId, Type=FE, NodeCount and HaType; when count decreases, ReduceInstance (product docs 109429) is called for scale-in. The del_hosts field is only valid on scale-in: if del_hosts is set, the specified node IPs are removed directly; otherwise DescribeInstanceNodes (product docs 102616) is called to fetch node IPs and the nodes exceeding the new count are removed.'
+            fe_spec.count: is changed later (scale out/in), the resulting FE count must still satisfy the ha_type in use and stay odd for ha_type = 1/2.
+            ha_flag: 'tells whether high availability is enabled: use false together with ha_type = 0, and true together with ha_type = 1 or 2.'
+            ha_type: decides how many FEs have to be deployed, while fe_spec.count is the FE count of the instance, so it must satisfy the requirement of the ha_type in use.
             id: '- ID of the resource.'
             instance_name: '- (Required, String) Instance name.'
             is_ssc: '- (Optional, Bool, ForceNew) Whether it is storage-compute separation. Default is false.'
             product_version: '- (Required, String) Product version number.'
             renew_flag: '- (Optional, Int) Whether to automatically renew. 1 means automatic renewal is enabled. Note: This field may return null, indicating that no valid values can be obtained.'
             security_group_ids: '- (Optional, List: [String]) Security Group Id list.'
-            spec_name: '- (Required, String) Specification name.'
+            spec_name: '- (Required, String) Specification name. Mutable after creation, modified by ScaleUpInstance (product docs 102606).'
             subnet_id: '- (Optional, String) Subnet ID Note: This field may return null, indicating that no valid values can be obtained.'
             subnet_ip_num: '- (Optional, Int) The number of available IP addresses in the current subnet Note: This field may return null, indicating that no valid values can be obtained.'
             tag_key: '- (Required, String) Tag key.'
@@ -9329,6 +9708,169 @@ resources:
             method: '- (Required, String) Method.'
             type: '- (Required, String) Type.'
             user: '- (Required, String) User.'
+        importStatements: []
+    tencentcloud_cetcd_etcd_instance:
+        subCategory: Cloud Native Etcd(CETCD)
+        description: Provides a resource to manage a Cloud Native Etcd (CETCD) instance.
+        name: tencentcloud_cetcd_etcd_instance
+        title: tencentcloud_cetcd_etcd_instance
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "advanced_settings": {
+                    "auto_compaction_settings": {
+                      "auto_compaction_mode": "periodic",
+                      "auto_compaction_retention": "1h"
+                    },
+                    "backup_settings": {
+                      "backup_interval": 86400,
+                      "cos_bucket_name": "tf-example-bucket",
+                      "max_backup_count": 7
+                    },
+                    "custom_domains": "etcd.example.com",
+                    "custom_ips": "10.0.0.10",
+                    "security_settings": {
+                      "client_cert_auth": false,
+                      "https": true
+                    }
+                  },
+                  "charge_type": "POSTPAID_BY_HOUR",
+                  "cpu": 2,
+                  "deletion_protection": true,
+                  "description": "created by terraform",
+                  "disk_size": 20,
+                  "enable_auth": true,
+                  "enable_delete_cos": false,
+                  "etcd_version": "3.5.9",
+                  "mem": 4,
+                  "name": "tf-example-etcd",
+                  "security_group_ids": [
+                    "sg-12345"
+                  ],
+                  "service_subnet_id": "subnet-service-12345",
+                  "size": 3,
+                  "storage_type": "CLOUD_SSD",
+                  "subnet_ids": [
+                    "subnet-a-12345"
+                  ],
+                  "tags": [
+                    {
+                      "key": "createdBy",
+                      "value": "terraform"
+                    }
+                  ],
+                  "timeouts": [
+                    {
+                      "create": "30m",
+                      "delete": "30m",
+                      "update": "30m"
+                    }
+                  ],
+                  "vpc_id": "vpc-12345"
+                }
+        argumentDocs:
+            advanced_settings: '- (Optional, Object) Advanced settings.'
+            auto_compaction_mode: '- (Required, String) Automatic compaction mode.'
+            auto_compaction_retention: '- (Required, String) Automatic compaction retention time / revision count.'
+            auto_compaction_settings: '- (Optional, Object) Automatic compaction settings.'
+            backup_interval: '- (Required, Int) Backup interval, in seconds.'
+            backup_settings: '- (Optional, Object) Backup related settings.'
+            charge_prepaid: '- (Optional, Object) Prepaid related configuration.'
+            charge_type: '- (Optional, String) Charge type. Valid values: PREPAID (prepaid), POSTPAID_BY_HOUR (postpaid by hour).'
+            client_cert_auth: '- (Optional, Bool) Whether to enable client certificate authentication.'
+            cos_bucket_name: '- (Optional, String) COS bucket name.'
+            cpu: '- (Optional, Int) Node CPU.'
+            custom_domains: '- (Optional, String) Custom domains.'
+            custom_ips: '- (Optional, String) Custom ip addresses.'
+            data_retention: '- (Required, Int) Retention duration, in days only (12d = 12 days).'
+            deletion_protection: '- (Optional, Bool) Deletion protection: true means deletion protection is enabled; false means it is disabled.'
+            description: '- (Optional, String) Description of the etcd cluster.'
+            disk_size: '- (Optional, Int) Storage size in GB.'
+            enable_auth: '- (Optional, Bool) Synchronize the auth state.'
+            enable_delete_cos: '- (Optional, Bool) Delete the COS data associated with the cluster.'
+            endpoint: '- External access address.'
+            etcd_version: '- (Required, String) Etcd version.'
+            existed_prometheus_instance_id: '- (Optional, String) Prometheus ID.'
+            grafana_password: '- (Required, String) Grafana password.'
+            grafana_user_name: '- (Required, String) Grafana user name.'
+            https: '- (Optional, Bool) Whether to enable https.'
+            id: '- ID of the resource.'
+            key: '- (Required, String) Tag key.'
+            max_backup_count: '- (Required, Int) Maximum number of backups.'
+            mem: '- (Optional, Int) Node memory.'
+            members: '- Etcd member information.'
+            monitor_settings: '- (Optional, Object) Monitoring settings.'
+            name: '- (Required, String) Etcd instance name.'
+            password: '- (Optional, String) Password of the root account.'
+            period: '- (Required, Int) Prepaid purchase period, in months.'
+            prometheus_creation_param: '- (Optional, Object) Prometheus creation parameters.'
+            renew_flag: '- (Required, String) Prepaid auto-renewal setting. Valid values: NOTIFY_AND_MANUAL_RENEW (default state, the user has not set it, i.e. the initial state), NOTIFY_AND_AUTO_RENEW (auto-renewal), DISABLE_NOTIFY_AND_MANUAL_RENEW (explicitly no auto-renewal, set by the user).'
+            security_group_ids: '- (Optional, List) List of security groups bound to the instance.'
+            security_settings: '- (Optional, Object) Security related settings.'
+            service_subnet_id: '- (Optional, String) Subnet where the ip addresses used by etcd to provide external access is located.'
+            size: '- (Optional, Int) Number of etcd nodes. Valid values: 1, 3, 5.'
+            status: '- Node status.'
+            storage_type: '- (Optional, String) Node storage type.'
+            subnet_id: '- (Required, String) Subnet ID.'
+            subnet_ids: '- (Optional, List) Subnets where the etcd is deployed.'
+            tags: '- (Optional, List) Tencent Cloud tags.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update/delete operations.'
+            user: '- (Optional, String) User name.'
+            value: '- (Required, String) Tag value.'
+            version: '- Current version of the node.'
+            vpc_id: '- (Required, String) VPC to which the etcd belongs.'
+            zone: '- Availability zone.'
+        importStatements: []
+    tencentcloud_cetcd_etcd_snapshot:
+        subCategory: Cloud Native Etcd(CETCD)
+        description: Provides a resource to create a snapshot of an etcd instance.
+        name: tencentcloud_cetcd_etcd_snapshot
+        title: tencentcloud_cetcd_etcd_snapshot
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "instance_id": "etcd-abcd1234",
+                  "password": "backup-password",
+                  "snapshot_name": "tf-example-snapshot",
+                  "user": "backup-user"
+                }
+        argumentDocs:
+            id: '- ID of the resource, composed of instance id and snapshot name in the format instance_id#snapshot_name.'
+            instance_id: '- (Required, String) Etcd instance id.'
+            password: '- (Optional, String) Backup password.'
+            size: '- Snapshot size.'
+            snapshot_name: '- (Required, String) Etcd snapshot name.'
+            user: '- (Optional, String) Backup user name.'
+        importStatements: []
+    tencentcloud_cetcd_etcd_snapshot_policy:
+        subCategory: Cloud Native Etcd(CETCD)
+        description: Provides a resource to manage an etcd snapshot policy.
+        name: tencentcloud_cetcd_etcd_snapshot_policy
+        title: tencentcloud_cetcd_etcd_snapshot_policy
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "backup_settings": {
+                    "backup_interval": 86400,
+                    "cos_bucket_name": "tf-example-bucket-1250000000",
+                    "max_backup_count": 7
+                  },
+                  "instance_id": "etcd-abcd1234",
+                  "snapshot_policy_name": "tf-example-snapshot-policy"
+                }
+        argumentDocs:
+            backup_interval: '- (Required, Int) Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.'
+            backup_settings: '- (Required, Object) Backup settings.'
+            cos_bucket_name: '- (Optional, String) COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.'
+            id: '- ID of the resource, in the format of instance_id#snapshot_policy_name.'
+            instance_id: '- (Required, String) etcd instance ID.'
+            max_backup_count: '- (Required, Int) Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.'
+            password: '- (Optional, String) Password. Note: This field may return null, indicating that no valid values can be obtained.'
+            snapshot_policy_name: '- (Required, String) Snapshot policy name.'
+            user: '- (Optional, String) Username. Note: This field may return null, indicating that no valid values can be obtained.'
         importStatements: []
     tencentcloud_cfs_access_group:
         subCategory: Cloud File Storage(CFS)
@@ -17101,6 +17643,99 @@ resources:
             type: '- (Required, String) Channel type. WeCom: WeChat for Enterprise; DingTalk: DingTalk; Lark: Feishu; Http: custom callback.'
             webhook: '- (Required, String) Webhook address.'
         importStatements: []
+    tencentcloud_cngw_llm_model_service:
+        subCategory: Cloud Native API Gateway(cngw)
+        description: Provides a resource to manage a CNGW LLM model service.
+        name: tencentcloud_cngw_llm_model_service
+        title: tencentcloud_cngw_llm_model_service
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "connect_timeout": 10000,
+                  "default_model": "deepseek-v4-flash",
+                  "description": "remark.",
+                  "enable_model_fallback": true,
+                  "gateway_id": "gateway-lgx7bdt1",
+                  "key_rotation_period_days": 90,
+                  "length_limit_config": {
+                    "enable_input_limit": true,
+                    "max_input_chars": 40000
+                  },
+                  "model_fallback_rule": {
+                    "fallback_models": [
+                      "deepseek-flash",
+                      "deepseek-v4-pro"
+                    ]
+                  },
+                  "model_protocol": "OpenAI-Deepseek",
+                  "model_provider": "deepseek",
+                  "model_selector": "Specify",
+                  "name": "tf-example",
+                  "quota_limit": {
+                    "concurrent_count_limit": 10,
+                    "rpm_limit": 1000,
+                    "tpm_limit": 2000
+                  },
+                  "read_timeout": 60000,
+                  "retries": 0,
+                  "service_type": "LLMService",
+                  "upstream_url": "https://api.deepseek.com",
+                  "write_timeout": 60000
+                }
+        argumentDocs:
+            algorithm: '- (Optional, String) Load balance type. Valid values: RoundRobin: round robin, WeightedRoundRobin: weighted round robin, LeastConnections: least connections, Random: random. Default: RoundRobin.'
+            allow_model_list: '- (Optional, List) List of allowed models.'
+            concurrent_count_limit: '- (Optional, Int) Concurrent request limit.'
+            connect_timeout: '- (Optional, Int) Connection timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 10000.'
+            custom_provider_id: '- (Optional, String) Model custom provider ID.'
+            custom_provider_name: '- (Optional, String) Model custom provider name.'
+            default_model: '- (Optional, String) Default model. Required when the model selection mode is Specify.'
+            description: '- (Optional, String) Description.'
+            enable_input_limit: '- (Optional, Bool) Whether to enable the input length limit.'
+            enable_model_fallback: '- (Optional, Bool) Enable model fallback. Required when the model selection mode is Specify.'
+            enable_model_param_check: '- (Optional, Bool) Enable model parameter validation, that is, whether to validate the model parameter passed by the client. Required when the model selection mode is PassThrough.'
+            ext_params: '- (Optional, List) Other parameters.'
+            external_instance_id: '- (Optional, String) External service source ID.'
+            fallback_models: '- (Optional, List) Fallback models, tried in order when the primary model is unavailable.'
+            gateway_id: '- (Required, String) Gateway id.'
+            id: '- ID of the resource, in the format of <GatewayId>#<ModelServiceId>.'
+            key: '- (Optional, String) Key of the parameter.'
+            key_rotation_enabled: '- (Optional, Bool) Key rotation switch.'
+            key_rotation_period_days: '- (Optional, Int) Key rotation period. Unit: day.'
+            length_limit_config: '- (Optional, Object) Content length limit configuration.'
+            load_balance_config: '- (Optional, Object) Load balance configuration.'
+            max_input_chars: '- (Optional, Int) Maximum number of input characters.'
+            model_fallback_rule: '- (Optional, Object) Fallback model rule. Required when EnableSpecifyModelFallback is true.'
+            model_param_check_rule: '- (Optional, Object) Model validation information. Required when EnableModelParamCheck is true.'
+            model_protocol: '- (Required, String) API protocol standard, which varies with the provider: OpenAI to OpenAI/v1, Anthropic to Anthropic/v1, and so on.'
+            model_provider: '- (Required, String) Model provider, options: OpenAI, Anthropic, Azure OpenAI, and so on.'
+            model_rewrite_rules: '- (Optional, List) Parameter rewrite rules.'
+            model_selector: '- (Required, String) Model selection mode, options: Specify (specified model), PassThrough (pass through the requested model).'
+            model_service_id: '- ID of the model service.'
+            model_validation_failure_strategy: '- (Optional, String) Handling strategy when model parameter validation fails, options: Return404 (return 404), FallBackToDefaultModel (fall back to the default model).'
+            name: '- (Required, String) Service name, up to 60 characters. Chinese and English letters, digits and separators (-, _) are supported. It cannot start with a digit or a separator, and cannot end with a separator.'
+            namespace: '- (Optional, String) Namespace.'
+            protocol: '- (Optional, String) Protocol type, such as OpenAI and Custom.'
+            quota_limit: '- (Optional, Object) Quota limit at the model service level (RPM/TPM). Requires gateway version >= 3.9.4.'
+            read_timeout: '- (Optional, Int) Read timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.'
+            retries: '- (Optional, Int) Retry count. Value range: [0, 5]. Unit: time. Default: 0.'
+            rpm_limit: '- (Optional, Int) Maximum number of requests per minute for this model service. 0 means no limit on this dimension.'
+            secret_key_ids: '- (Optional, List) Authentication token issued by the LLM provider.'
+            service_name: '- (Optional, String) Service name.'
+            service_type: '- (Required, String) Service type. Currently only LLMService is supported. Valid values: LLMService: large language model service.'
+            smart_balance: '- (Optional, Object) Smart load balance configuration.'
+            sni: '- (Optional, String) SNI.'
+            source_id: '- (Optional, String) Source service ID.'
+            source_model: '- (Optional, String) Source model.'
+            tags: '- (Optional, List) Tags.'
+            target_model: '- (Optional, String) Target model.'
+            tpm_limit: '- (Optional, Int) Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.'
+            upstream_url: '- (Optional, String) Custom URL of the service provider.'
+            upstream_url_mode: '- (Optional, String) Path concatenation mode. Valid values: FixedPath: fixed path, AutoConcat: automatic concatenation.'
+            value: '- (Optional, String) Value of the parameter.'
+            write_timeout: '- (Optional, Int) Write timeout. Value range: [1, 3600000]. Unit: millisecond. Default: 60000.'
+        importStatements: []
     tencentcloud_config_aggregate_compliance_pack:
         subCategory: Config
         description: Provides a resource to create a Config aggregate (account group) compliance pack.
@@ -21446,6 +22081,7 @@ resources:
             auto_pause: '- (Optional, String) Specify whether the cluster can auto-pause while db_mode is SERVERLESS. Values: yes (default), no.'
             auto_pause_delay: '- (Optional, Int) Specify auto-pause delay in second while db_mode is SERVERLESS. Value range: [600, 691200]. Default: 600.'
             auto_renew_flag: '- (Optional, Int) Auto renew flag. Valid values are 0(MANUAL_RENEW), 1(AUTO_RENEW). Default value is 0. Only works for PREPAID cluster.'
+            auto_voucher: '- (Optional, Int) Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.'
             available_zone: '- (Required, String, ForceNew) The available zone of the CynosDB Cluster.'
             charge_type: '- (Optional, String, ForceNew) The charge type of instance. Valid values are PREPAID and POSTPAID_BY_HOUR. Default value is POSTPAID_BY_HOUR.'
             charset: '- Charset used by CynosDB cluster.'
@@ -22398,6 +23034,7 @@ resources:
               references:
                 cluster_id: cynosdbmysql-dzj5l8gz
         argumentDocs:
+            auto_voucher: '- (Optional, Int) Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.'
             cluster_id: '- (Required, String, ForceNew) Cluster ID which the readonly instance belongs to.'
             force_delete: '- (Optional, Bool) Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both PREPAID and POSTPAID_BY_HOUR cluster.'
             id: '- ID of the resource.'
@@ -51523,6 +52160,46 @@ resources:
             zone_id: '- Space ID. z-Prefix starts with 12 random numbers/lowercase letters followed by.'
             zone_name: '- (Required, String, ForceNew) Space name, which must be globally unique and contain 2-64 characters including lowercase letters, digits, and hyphens (-). It can neither start or end with a hyphen (-) nor contain two consecutive hyphens (-).'
         importStatements: []
+    tencentcloud_organization_attach_policy:
+        subCategory: Tencent Cloud Organization (TCO)
+        description: Provides a resource to attach a policy to a target of the Tencent Cloud Organization.
+        name: tencentcloud_organization_attach_policy
+        title: tencentcloud_organization_attach_policy
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "policy_id": 100001,
+                  "target_id": 100022242314,
+                  "target_type": "MEMBER",
+                  "type": "SERVICE_CONTROL_POLICY"
+                }
+        argumentDocs:
+            id: '- ID of the attachment, formatted as policy_id#policy_type#target_id#target_type.'
+            policy_id: '- (Required, Int) Policy Id. you can call the ListPolicies api to obtain it.'
+            target_id: '- (Required, Int) Bind policy target ID. member Uin or department ID.'
+            target_type: '- (Required, String) Target type. valid values: NODE-department, MEMBER-MEMBER.'
+            type: '- (Required, String) POLICY type. default value: SERVICE_CONTROL_POLICY. valid values: SERVICE_CONTROL_POLICY (SERVICE CONTROL POLICY) and TAG_POLICY (TAG POLICY).'
+        importStatements: []
+    tencentcloud_organization_enable_policy_type:
+        subCategory: Tencent Cloud Organization (TCO)
+        description: Provides a resource to manage the enabled policy type of a Tencent Cloud Organization. Create and update both call the EnablePolicyType API, read calls DescribePolicyConfig. Destroying this resource only removes it from state; the cloud-side policy type enablement remains and must be disabled manually (for example with the DisablePolicyType API) if it should no longer stay enabled.
+        name: tencentcloud_organization_enable_policy_type
+        title: tencentcloud_organization_enable_policy_type
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "organization_id": 210955,
+                  "policy_type": "TAG_POLICY"
+                }
+        argumentDocs:
+            id: '- ID of the organization policy type enablement, in the format organization_id#policy_type.'
+            organization_id: '- (Required, Int) Organization Id. call the api DescribeOrganization to obtain it.'
+            policy_type: '- (Required, String) Policy type. Valid values: SERVICE_CONTROL_POLICY: service control policy; TAG_POLICY: tag policy. The default value is SERVICE_CONTROL_POLICY.'
+            status: '- Status. Valid values: 0 (not enabled) and 1 (enabled).'
+            type: '- Policy type. Valid values: SERVICE_CONTROL_POLICY (service control policy) and TAG_POLICY (Tag policy).'
+        importStatements: []
     tencentcloud_organization_external_saml_identity_provider:
         subCategory: Tencent Cloud Organization (TCO)
         description: Provides a resource to create a Organization external saml identity provider
@@ -52001,6 +52678,27 @@ resources:
             shared_member_use_num: '- Number of shared unit members in use.'
             type: '- (Required, String, ForceNew) Shared resource type.'
             unit_id: '- (Required, String, ForceNew) Shared unit ID.'
+        importStatements: []
+    tencentcloud_organization_policy:
+        subCategory: Tencent Cloud Organization (TCO)
+        description: Provides a resource to manage an Organization policy.
+        name: tencentcloud_organization_policy
+        title: tencentcloud_organization_policy
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "content": "${jsonencode({\n    tags = {\n      created_by = {\n        tag_key = {\n          \"@@assign\" = \"created_by\"\n        }\n        tag_value = {\n          \"@@assign\" = [\"terraform\"]\n        }\n      }\n    }\n  })}",
+                  "description": "remark.",
+                  "name": "tftest",
+                  "type": "TAG_POLICY"
+                }
+        argumentDocs:
+            content: '- (Required, String) Policy content. See the CAM policy syntax.'
+            description: '- (Optional, String) Policy description.'
+            id: '- ID of the policy, in the form policy_id#type.'
+            name: '- (Required, String) Policy name. The length ranges from 1 to 128 characters, and can contain chinese characters, english letters, digits, and underscores (_).'
+            type: '- (Required, String) Policy type. Valid values: SERVICE_CONTROL_POLICY: service control policy; TAG_POLICY: tag policy. The default value is SERVICE_CONTROL_POLICY.'
         importStatements: []
     tencentcloud_organization_policy_sub_account_attachment:
         subCategory: Tencent Cloud Organization (TCO)
@@ -61959,6 +62657,7 @@ resources:
             column_name: '- (Optional, String) This value takes effect only when PrivilegeName is ColumnPrivileges, and the following parameters are required in this case:Database: explicitly indicate the database instance.TableName: explicitly indicate the table.'
             create_time: '- Credential creation time in UNIX timestamp format.'
             database: '- (Optional, String) This value takes effect only when PrivilegeName is DatabasePrivileges.'
+            delete_mode: '- (Optional, Int) Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.'
             description: '- (Optional, String) Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.'
             domains: '- (Required, Set: [String]) Domain name of the account in the form of IP. You can enter %.'
             enable_rotation: '- (Optional, Bool) Specifies whether to enable rotation, when secret status is Disabled, rotation will be disabled. True - enable, False - do not enable. If this parameter is not specified, False will be used by default.'
@@ -62115,6 +62814,7 @@ resources:
             secret_name: '- (Required, String, ForceNew) Specifies the name of the credential to which the new version is to be added.'
             secret_string: '- (Optional, String) Text-based credential information in plaintext (Base64 encoding is not required). You must set exactly one of SecretBinary or SecretString.'
             version_id: '- (Required, String, ForceNew) Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters -, _, or ., starting with a letter or a number.'
+            version_stage: '- (Optional, String) Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.'
         importStatements: []
     tencentcloud_ssm_secret_version_v2:
         subCategory: Secrets Manager(SSM)
@@ -62127,7 +62827,8 @@ resources:
                 {
                   "secret_name": "${tencentcloud_ssm_secret.example.secret_name}",
                   "secret_string": "this is secret string",
-                  "version_id": "v1"
+                  "version_id": "v1",
+                  "version_stage": "Stage_Current"
                 }
               references:
                 secret_name: tencentcloud_ssm_secret.example.secret_name
@@ -62164,6 +62865,7 @@ resources:
             secret_string: '- (Optional, String) Text-based credential information in plaintext (Base64 encoding is not required). Conflicts with secret_binary and secret_string_wo.'
             secret_string_wo: '- (Optional, String) Write-only text-based credential information. Its value is sent to the API but never persisted in Terraform plan or state. Conflicts with secret_binary and secret_string.'
             version_id: '- (Required, String) Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters -, _, or ., starting with a letter or a number.'
+            version_stage: '- (Optional, String) Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.'
         importStatements: []
     tencentcloud_ssm_ssh_key_pair_secret:
         subCategory: Secrets Manager(SSM)
@@ -68982,30 +69684,36 @@ resources:
         importStatements: []
     tencentcloud_teo_origin_group:
         subCategory: TencentCloud EdgeOne(TEO)
-        description: Provides a resource to create a TEO origin_group
+        description: Provides a resource to create a TEO origin group
         name: tencentcloud_teo_origin_group
         title: tencentcloud_teo_origin_group
         examples:
-            - name: basic
+            - name: example
               manifest: |-
                 {
-                  "name": "keep-group-1",
+                  "name": "tf-example",
                   "records": [
                     {
-                      "private": true,
-                      "private_parameters": [
-                        {
-                          "name": "SecretAccessKey",
-                          "value": "test"
-                        }
-                      ],
-                      "record": "tf-teo.xyz",
+                      "record": "1.1.1.1",
                       "type": "IP_DOMAIN",
-                      "weight": 100
+                      "weight": 10
+                    }
+                  ],
+                  "type": "HTTP",
+                  "zone_id": "zone-3fkff38fyw8s"
+                }
+            - name: example
+              manifest: |-
+                {
+                  "name": "tf-example",
+                  "records": [
+                    {
+                      "record": "domain.com",
+                      "type": "IP_DOMAIN"
                     }
                   ],
                   "type": "GENERAL",
-                  "zone_id": "zone-197z8rf93cfw"
+                  "zone_id": "zone-3fkff38fyw8s"
                 }
         argumentDocs:
             AWS_S3: ': AWS S3 object storage origin site.'
@@ -72206,6 +72914,349 @@ resources:
             volume_source_type: '- (Optional, String) Mounting source type. Valid values: CFS and COS. The default value is CFS.'
             vpc_id: '- (Optional, String) User VPC ID.Note: This field may return null, indicating that no valid values can be obtained.'
             weight: '- (Optional, Int) Traffic weight value. Under a ServiceGroup, different service versions allocate traffic according to weight proportions.'
+        importStatements: []
+    tencentcloud_tione_notebook:
+        subCategory: TencentCloud TI-ONE(tione)
+        description: Provides a resource to manage a TI-ONE notebook.
+        name: tencentcloud_tione_notebook
+        title: tencentcloud_tione_notebook
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "auto_stopping": true,
+                  "charge_type": "POSTPAID_BY_HOUR",
+                  "desired_state": "START",
+                  "direct_internet_access": false,
+                  "image_info": {
+                    "image_type": "PreSet",
+                    "image_url": "ti-registry.example.com/tione/tione-notebook:latest"
+                  },
+                  "log_enable": false,
+                  "name": "tf-example-notebook",
+                  "resource_conf": {
+                    "instance_type": "TI.S.LARGE.POST"
+                  },
+                  "root_access": true,
+                  "tags": [
+                    {
+                      "tag_key": "createdBy",
+                      "tag_value": "terraform"
+                    }
+                  ],
+                  "volume_size_in_gb": 20,
+                  "volume_source_type": "FREE"
+                }
+        argumentDocs:
+            access_type: '- (Optional, String) Access method: BROWSER (browser access) / STREAMING (streaming access).'
+            additional_code_repo_ids: '- (Optional, List) IDs of other GIT repositories, up to 3.'
+            allow_save_all_content: '- (Optional, Bool) Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.'
+            auto_stopping: '- (Required, Bool) Whether to stop automatically.'
+            automatic_stop_time: '- (Optional, Int) Automatic stop time, in hours.'
+            bind_status: '- (Optional, String) Port binding status.'
+            bucket: '- (Required, String) Bucket.Note: This field may return null, indicating that no valid values can be obtained.'
+            cbs_disk: '- (Optional, Object) Cloud disk information.'
+            cbs_source: '- (Optional, Object) CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.'
+            cfs_source: '- (Optional, Object) Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.'
+            cfs_turbo_source: '- (Optional, Object) TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.'
+            charge_type: '- (Required, String) Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).'
+            clb_host: '- (Optional, String) clb domain.'
+            clb_id: '- (Optional, String) clb id.'
+            cluster_type: '- (Optional, String) Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.'
+            cos_source: '- (Optional, Object) Data from COS. Note: This field may return null, indicating that no valid values can be obtained.'
+            cpu: '- (Optional, Int) Cpu resource, in 1/1000 core (for prepaid).'
+            data_configs: '- (Optional, List) Data storage mount configuration.'
+            data_set_source: '- (Optional, Object) Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.'
+            data_source_id: '- (Optional, String) Data source ID.'
+            data_source_type: '- (Required, String) DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.'
+            data_source_usage: '- (Optional, String) Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.'
+            default_code_repo_id: '- (Optional, String) ID of the default GIT repository.'
+            description: '- (Optional, String) Description.'
+            desired_state: '- (Optional, String) Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).'
+            direct_internet_access: '- (Required, Bool) Whether to access the public network.'
+            disable_shared_public_access: '- (Optional, Bool) Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.'
+            disk_type: '- (Optional, String) CBS type.'
+            enable: '- (Optional, Bool) Whether to enable exposing the container service ports.'
+            envs: '- (Optional, List) Custom environment variables.'
+            expose_port_config: '- (Optional, Object) Information of the exposed development machine service ports.'
+            file_id: '- (Optional, String) File cache id.'
+            fuse_options: '- (Optional, String) GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".'
+            goose_fs_source: '- (Optional, Object) GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.'
+            goose_fsx_client_cluster_id: '- (Optional, String) goosefsx client id.'
+            gpu: '- (Optional, Int) Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).'
+            gpu_type: '- (Optional, String) GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).'
+            hdfs_source: '- (Optional, Object) Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.'
+            host: '- (Optional, String) IP address of the Pod.'
+            host_path_source: '- (Optional, Object) Host path information.'
+            id: '- (Required, String) CFS instance ID.'
+            image_id: '- (Optional, String) Image ID.'
+            image_info: '- (Optional, Object) Image information.'
+            image_name: '- (Optional, String) Image name.Note: This field may return null, indicating that no valid values can be obtained.'
+            image_secret: '- (Optional, Object) Image repository username and password information (only required when ImageType is CUSTOM third-party image).'
+            image_type: '- (Optional, String) Image type, including SYSTEM, TCR and CCR.'
+            image_url: '- (Required, String) Image address.'
+            instance_id: '- (Required, String) Node ID. Note: This field may return null, indicating that no valid values can be obtained.'
+            instance_type: '- (Optional, String) Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V1001, TI.GN10.5XLARGE80.POST: 18C80G V1002, TI.GN10.10XLARGE160.POST: 32C160G V1004, TI.GN10.20XLARGE320.POST: 72C320G V1008, TI.GN7.8XLARGE128.POST: 32C128G T41, TI.GN7.10XLARGE160.POST: 40C160G T42, TI.GN7.20XLARGE320.POST: 80C320G T4*4.'
+            is_address_changed: '- (Optional, Bool) Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.'
+            is_preset_storage: '- (Optional, Bool) Whether it is a platform preset storage.'
+            is_private: '- (Optional, Bool) Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.'
+            isaac_sim_config: '- (Optional, Object) Isaac Sim GUI configuration.'
+            key_id: '- (Optional, String) KMS public key ID used to encrypt the password.'
+            lifecycle_script_id: '- (Optional, String) ID of the lifecycle script.'
+            local_disk_source: '- (Optional, Object) Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.'
+            local_path: '- (Optional, String) Local path. Note: This field may return null, indicating that no valid values can be obtained.'
+            log_config: '- (Optional, Object) Log configuration.'
+            log_enable: '- (Required, Bool) Whether to report logs.'
+            login_command: '- (Optional, String) Login command.'
+            logset_id: '- (Required, String) Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.'
+            mapping_path: '- (Required, String) Mapping path.'
+            memory: '- (Optional, Int) Memory resource, in 1 MB (for prepaid).'
+            mount_options: '- (Optional, String) Mount parameters of the client, comma separated parameter names.'
+            mount_params: '- (Optional, String) COSFS custom mount parameters, used to override the cosfs2 default configuration.'
+            mount_type: '- (Optional, String) Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.'
+            name: '- (Required, String) Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.'
+            name_space: '- (Optional, String) GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.'
+            password: '- (Optional, String) Password, base64 encoded. When keyId is not empty, the password is encrypted.'
+            path: '- (Required, String) Storage path.'
+            paths: '- (Required, List) Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.'
+            pod_ssh_info: '- (Optional, Object) Pod access information. Note: This field may return null, indicating that no valid values can be obtained.'
+            port: '- (Optional, Int) Port number.'
+            port_elements: '- (Optional, List) Single exposed port information.'
+            preload_file_source: '- (Optional, Object) Preloaded file.'
+            preload_file_type: '- (Optional, String) Preloaded file type.'
+            protocol: '- (Optional, String) Protocol. Valid values: NFS and TURBO.'
+            public_data_source: '- (Optional, Object) Public cloud data source.'
+            public_key: '- (Optional, String) Public key information. Note: This field may return null, indicating that no valid values can be obtained.'
+            public_visit_port: '- (Optional, Int) CLB listening exposed port number.'
+            queues: '- (Optional, List) Queue IDs.'
+            read_only: '- (Optional, Bool) Whether it is a read-only storage.'
+            region: '- (Required, String) Region.Note: This field may return null, indicating that no valid values can be obtained.'
+            registry_id: '- (Optional, String) Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.'
+            registry_region: '- (Optional, String) Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.'
+            resource_conf: '- (Required, Object) Compute resource configuration.'
+            resource_group_id: '- (Optional, String) Resource group ID (for prepaid).'
+            resource_supply_attribute: '- (Optional, Object) Resource supply attribute.'
+            root_access: '- (Required, Bool) Whether to grant ROOT permission.'
+            secret_id: '- (Optional, String) User credential ID.'
+            service_listen_port: '- (Optional, Int) Container service listening port number.'
+            spec_template_id: '- (Optional, String) Spec template id.'
+            ssh_config: '- (Optional, Object) SSH configuration information.'
+            status: '- Status of the notebook.'
+            sub_path: '- (Optional, String) Relative subpath to the data source.'
+            subnet_id: '- (Optional, String) Subnet ID.'
+            supply_type: '- (Optional, String) Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.'
+            support_data_pipeline: '- (Optional, Bool) Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.'
+            system_disk_config: '- (Optional, Object) System disk information.'
+            system_disk_type: '- (Optional, Int) System disk type: 1-cloud disk, 0-temporary storage.'
+            tag_key: '- (Required, String) Tag key.'
+            tag_value: '- (Required, String) Tag value.Note: This field may return null, indicating that no valid values can be obtained.'
+            tags: '- (Optional, List) Tag configuration.'
+            ti_project_id: '- (Optional, String) TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create/update/delete operations.'
+            topic_id: '- (Required, String) Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.'
+            type: '- (Optional, String) GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.'
+            unbind_clb: '- (Optional, Bool) Whether to unbind Clb.'
+            user_credential_id_list: '- (Optional, List) SSH credential list.'
+            username: '- (Optional, String) Username.'
+            value: '- (Optional, String) Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.'
+            volume_size_in_gb: '- (Optional, Int) Cloud disk storage volume size, in GB.'
+            volume_source_cfs: '- (Optional, Object) CFS storage configuration.'
+            volume_source_goose_fs: '- (Optional, Object) GooseFS storage configuration.'
+            volume_source_type: '- (Optional, String) Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).'
+            vpc_id: '- (Optional, String) Vpc-Id.'
+            worker_config: '- (Optional, Object) Development machine worker configuration.'
+        importStatements: []
+    tencentcloud_tione_training_task:
+        subCategory: TencentCloud TI-ONE(tione)
+        description: Provides a resource to manage a TI-ONE training task. Creation polls DescribeTrainingTask until the task reaches a running or terminal state; the cloud has no update API, so every configuration change replaces the task; destroy calls DeleteTrainingTask.
+        name: tencentcloud_tione_training_task
+        title: tencentcloud_tione_training_task
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "charge_type": "POSTPAID_BY_HOUR",
+                  "data_configs": [
+                    {
+                      "cos_source": {
+                        "bucket": "tf-example-bucket",
+                        "paths": [
+                          "/data/training/"
+                        ],
+                        "region": "ap-guangzhou"
+                      },
+                      "data_source_type": "COS",
+                      "mapping_path": "/data/training"
+                    }
+                  ],
+                  "framework_environment": "torch1.9-py3.8-cuda11.1-gpu",
+                  "framework_name": "PYTORCH",
+                  "framework_version": "1.9",
+                  "log_enable": true,
+                  "name": "tf-example-training-task",
+                  "output": {
+                    "bucket": "tf-example-bucket",
+                    "paths": [
+                      "/output/"
+                    ],
+                    "region": "ap-guangzhou"
+                  },
+                  "remark": "created by terraform",
+                  "resource_config_infos": [
+                    {
+                      "instance_num": 1,
+                      "instance_type": "TI.S.MEDIUM.POST",
+                      "role": "WORKER"
+                    }
+                  ],
+                  "start_cmd_info": {
+                    "start_cmd": "python train.py"
+                  },
+                  "tags": [
+                    {
+                      "tag_key": "CreatedBy",
+                      "tag_value": "Terraform"
+                    }
+                  ],
+                  "timeouts": [
+                    {
+                      "create": "30m"
+                    }
+                  ],
+                  "training_mode": "DDP"
+                }
+        argumentDocs:
+            allow_save_all_content: '- (Optional, Bool) Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.'
+            back_off_limit: '- (Optional, Int) Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.'
+            bind_status: '- (Optional, String) Port binding status.'
+            bucket: '- (Required, String) Bucket.Note: This field may return null, indicating that no valid values can be obtained.'
+            callback_url: '- (Optional, String) Callback URL. This parameter is used for the asynchronous callback to create, start, or stop training tasks. For the callback format and content, see [TI-ONE API Callback Description].'
+            cbs_source: '- (Optional, Object) CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.'
+            cfs_source: '- (Optional, Object) Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.'
+            cfs_turbo_source: '- (Optional, Object) TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.'
+            charge_type: '- (Required, String) Billing mode. For example, PREPAID indicates yearly/monthly subscription (resource group). POSTPAID_BY_HOUR indicates pay-as-you-go mode.'
+            check_node_failure_as_restart_trigger: '- (Optional, Bool) Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.'
+            clb_host: '- (Optional, String) CLB domain.'
+            clb_id: '- (Optional, String) CLB id.'
+            cluster_type: '- (Optional, String) Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.'
+            code_package_path: '- (Optional, Object) COS code package path.'
+            code_repos: '- (Optional, Set) Code repository configuration.'
+            cos_source: '- (Optional, Object) Data from COS. Note: This field may return null, indicating that no valid values can be obtained.'
+            cpu: '- (Optional, Int) Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.'
+            cross_resource_group_scheduling: '- (Optional, Bool) Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.'
+            data_configs: '- (Optional, Set) Data configurations. This parameter depends on the DataSource field. The maximum number of configurations is 10.'
+            data_set_source: '- (Optional, Object) Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.'
+            data_source: '- (Optional, String) Data source. For example, DATASET, COS, CFS, CFSTurbo, HDFS, and GooseFSx.'
+            data_source_id: '- (Optional, String) Data source ID.'
+            data_source_type: '- (Optional, String) DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.'
+            data_source_usage: '- (Optional, String) Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.'
+            disable_shared_public_access: '- (Optional, Bool) Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.'
+            disable_task_failure_as_restart_trigger: '- (Optional, Bool) Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).'
+            enable: '- (Optional, Bool) Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.'
+            enable_hang_monitor: '- (Optional, Bool) Whether to enable Hang detection. Default value: false.'
+            enable_profiling: '- (Optional, Bool) Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.'
+            encoded_start_cmd_info: '- (Optional, Object) Encoded task startup command. If StartCmdInfo is also configured, only this parameter takes effect.'
+            envs: '- (Optional, Set) Environment Variables.'
+            expose_network_config: '- (Optional, Object) Network exposure configuration.'
+            expose_port_config: '- (Optional, Object) Configuration for exposing container ports to the public network.'
+            file_id: '- (Optional, String) File cache ID.'
+            framework_environment: '- (Optional, String) Training framework environment, which can be queried via the DescribeTrainingFrameworks API. For example, tf1.15-py3.7-cpu and torch1.9-py3.8-cuda11.1-gpu.'
+            framework_name: '- (Optional, String) Training framework name, which can be queried via the DescribeTrainingFrameworks API. For example, SPARK, PYSPARK, TENSORFLOW, and PYTORCH.'
+            framework_version: '- (Optional, String) Training framework version, which can be queried via the DescribeTrainingFrameworks API. For example, 1.15 and 1.9.'
+            fuse_options: '- (Optional, String) GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.'
+            goose_fs_source: '- (Optional, Object) GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.'
+            goosefsx_client_cluster_id: '- (Optional, String) goosefsx client ID.'
+            gpu: '- (Optional, Int) Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.'
+            gpu_type: '- (Optional, String) GPU card type, which is required to be configured when resource groups are used.'
+            hang_monitor_nodes: '- (Optional, List) Node list for Hang detection.'
+            hdfs_source: '- (Optional, Object) Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.'
+            host: '- (Optional, String) IP address of the Pod.'
+            host_path_source: '- (Optional, Object) Host path information.'
+            id: '- (Required, String) Code repository ID.'
+            image_id: '- (Optional, String) Image ID.Note: This field may return null, indicating that no valid values can be obtained.'
+            image_info: '- (Optional, Object) Custom image information.'
+            image_name: '- (Optional, String) Image name.Note: This field may return null, indicating that no valid values can be obtained.'
+            image_secret: '- (Optional, Object) Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).'
+            image_type: '- (Required, String) Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).'
+            image_url: '- (Required, String) Image address.'
+            instance_id: '- (Required, String) Node ID. Note: This field may return null, indicating that no valid values can be obtained.'
+            instance_num: '- (Optional, Int) Number of compute nodes.'
+            instance_type: '- (Optional, String) CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V1001 TI.GN10.5XLARGE80.POST: 18C80G V1002 TI.GN10.10XLARGE160.POST: 32C160G V1004 TI.GN10.20XLARGE320.POST: 72C320G V1008 TI.GN7.8XLARGE128.POST: 32C128G T41 TI.GN7.10XLARGE160.POST: 40C160G T42 TI.GN7.20XLARGE320.POST: 80C32.'
+            instance_type_alias: '- (Optional, String) CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V1001 8C80G V1002 32C160G V1004 72C320G V1008 32C128G T41 40C160G T42 80C32.'
+            is_address_changed: '- (Optional, Bool) Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.'
+            is_preset_storage: '- (Optional, Bool) Whether it is platform preset storage.'
+            is_private: '- (Optional, Bool) Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.'
+            key_id: '- (Optional, String) KMS public key ID used to encrypt the password.'
+            local_disk_source: '- (Optional, Object) Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.'
+            local_path: '- (Optional, String) Local path. Note: This field may return null, indicating that no valid values can be obtained.'
+            log_config: '- (Optional, Object) CLS logging configuration.'
+            log_enable: '- (Optional, Bool) Indicates whether to report logs.'
+            log_hang_timeout_in_minute: '- (Optional, Int) Hang timeout. Value range: [1, 14400]. Unit: minutes.'
+            login_command: '- (Optional, String) Login command. Note: This field may return null, indicating that no valid values can be obtained.'
+            logset_id: '- (Required, String) Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.'
+            mapping_path: '- (Optional, String) Mapping path.'
+            memory: '- (Optional, Int) Memory size, in MB. This parameter needs to be configured when resource groups are used.'
+            mount_options: '- (Optional, String) Client mount parameters, comma-separated parameter names.'
+            mount_params: '- (Optional, String) Custom COSFS mount parameters, used to override the default cosfs2 configuration.'
+            mount_type: '- (Optional, String) Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.'
+            name: '- (Required, String) Training task name. The name cannot exceed 60 characters in length, and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-). It must start with a Chinese character, letter, or digit.'
+            name_space: '- (Optional, String) GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.'
+            output: '- (Optional, Object) COS training output path.'
+            password: '- (Optional, String) Password, base64-encoded. When keyId is not empty, the password is encrypted.'
+            path: '- (Required, String) Storage path.'
+            paths: '- (Optional, List) Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.'
+            pod_ssh_info: '- (Optional, Object) Pod access information. Note: This field may return null, indicating that no valid values can be obtained.'
+            port: '- (Optional, Int) Port number. Note: This field may return null, indicating that no valid values can be obtained.'
+            port_elements: '- (Optional, Set) Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.'
+            preload_file_source: '- (Optional, Object) Preload file.'
+            preload_file_type: '- (Optional, String) Preload file type.'
+            priority_class: '- (Optional, String) Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.'
+            protocol: '- (Optional, String) Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.'
+            ps_start_cmd: '- (Optional, String) Startup command for ps nodes.'
+            public_data_source: '- (Optional, Object) Public cloud data source.'
+            public_key: '- (Optional, String) Public key information. Note: This field may return null, indicating that no valid values can be obtained.'
+            public_visit_port: '- (Optional, Int) CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.'
+            queues: '- (Optional, Set) Queue ID.'
+            rdma_config: '- (Optional, Object) RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.'
+            read_only: '- (Optional, Bool) Whether the storage is read-only.'
+            region: '- (Required, String) Region.Note: This field may return null, indicating that no valid values can be obtained.'
+            registry_id: '- (Optional, String) Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.'
+            registry_region: '- (Optional, String) Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.'
+            remark: '- (Optional, String) Remarks. The value of this parameter cannot exceed 1024 characters.'
+            reserve_duration_in_hours: '- (Optional, Int) Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.'
+            resource_config_infos: '- (Required, Set) Resource configuration. Specify the CVM instance specification ID and number of nodes. The API for querying the CVM instance specification ID is DescribeBillingSpecsPrice. For example, [{"Role":"WORKER", "InstanceType": "TI.S.MEDIUM.POST", "InstanceNum": 1}].'
+            resource_group_id: '- (Optional, String) ID of the prepaid dedicated resource group, which can be queried via the DescribeBillingResourceGroups API.'
+            resource_reservation_config: '- (Optional, Object) Resource reservation configuration for restarts.'
+            resource_supply_attribute: '- (Optional, Object) Training Diagnostic Tool Configuration.'
+            role: '- (Required, String) Role. For example, PS, WORKER, DRIVER, and EXECUTOR.'
+            schedule_policy: '- (Optional, Object) Scheduling policy configuration.'
+            secret_id: '- (Optional, String) User credential ID.'
+            service_listen_port: '- (Optional, Int) Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.'
+            ssh_config: '- (Optional, Object) SSH configuration.'
+            start_cmd: '- (Optional, String) Startup command.'
+            start_cmd_info: '- (Optional, Object) Task startup command. Specify this parameter based on the task training mode. If the configuration fails due to special characters, use the EncodedStartCmdInfo parameter instead.'
+            sub_path: '- (Optional, String) Relative subpath to the data source.'
+            subnet_id: '- (Optional, String) Subnet ID.'
+            supply_type: '- (Optional, String) Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.'
+            support_data_pipeline: '- (Optional, Bool) Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.'
+            tag_key: '- (Required, String) Tag key.Note: This field may return null, indicating that no valid values can be obtained.'
+            tag_value: '- (Required, String) Tag value.Note: This field may return null, indicating that no valid values can be obtained.'
+            tags: '- (Optional, Set) Tag configuration.'
+            target_path: '- (Required, String) Target address for the code repository download.'
+            ti_project_id: '- (Optional, String) TI Workspace ID. Used solely for the "Workspace" allowlist feature. To use this feature, please contact a TI administrator to enable allowlisting.'
+            timeouts: '- (Optional, Object) The timeouts block allows you to specify the timeout for the create operation.'
+            topic_id: '- (Required, String) Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.'
+            train_tool_config: '- (Optional, Object) Train tool configuration.'
+            training_mode: '- (Optional, String) Training mode, which can be queried via the DescribeTrainingFrameworks API. For example, PS_WORKER, DDP, MPI, and HOROVOD.'
+            tuning_parameters: '- (Optional, String) Tuning parameters. The value of this parameter cannot exceed 2048 characters in length.'
+            type: '- (Optional, String) GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.'
+            unbind_clb: '- (Optional, Bool) Whether to unbind the CLB.'
+            user_credential_id_list: '- (Optional, List) List of SSH credentials.'
+            username: '- (Optional, String) Username.'
+            value: '- (Optional, String) Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.'
+            volume_size_in_gb: '- (Required, Int) Storage size. Note: This field may return null, indicating that no valid values can be obtained.'
+            vpc_id: '- (Optional, String) VPC Id.'
+            worker_start_cmd: '- (Optional, String) Startup command for Worker nodes.'
         importStatements: []
     tencentcloud_tokenhub_api_key:
         subCategory: TokenHub(tokenhub)

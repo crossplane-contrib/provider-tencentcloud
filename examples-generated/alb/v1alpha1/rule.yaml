@@ -1,0 +1,28 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: Rule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/rule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    actions:
+    - order: 1
+      targetGroupConfig:
+        targetGroups:
+        - targetGroupId: lbtg-12345678
+          weight: 10
+      type: TargetGroup
+    conditions:
+    - pathConfig:
+      - /example
+      type: Path
+    listenerId: lst-12345678
+    loadBalancerId: alb-12345678
+    priority: 100
+    timeouts:
+    - create: 15m
+      delete: 15m
+      update: 15m

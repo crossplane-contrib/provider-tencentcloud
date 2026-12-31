@@ -1,0 +1,2826 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.14.0
+  name: notebooks.tione.tencentcloud.crossplane.io
+spec:
+  group: tione.tencentcloud.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - tencentcloud
+    kind: Notebook
+    listKind: NotebookList
+    plural: notebooks
+    singular: notebook
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Notebook is the Schema for the Notebooks API. Provides a resource
+          to manage a TI-ONE notebook.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NotebookSpec defines the desired state of Notebook
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  additionalCodeRepoIds:
+                    description: |-
+                      IDs of other GIT repositories, up to 3.
+                      IDs of other GIT repositories, up to 3.
+                    items:
+                      type: string
+                    type: array
+                  autoStopping:
+                    description: |-
+                      Whether to stop automatically.
+                      Whether to stop automatically.
+                    type: boolean
+                  automaticStopTime:
+                    description: |-
+                      Automatic stop time, in hours.
+                      Automatic stop time, in hours.
+                    type: number
+                  chargeType:
+                    description: |-
+                      Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).
+                      Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).
+                    type: string
+                  dataConfigs:
+                    description: |-
+                      Data storage mount configuration.
+                      Data storage mount configuration.
+                    items:
+                      properties:
+                        cbsSource:
+                          description: |-
+                            CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+                            CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              volumeSizeInGb:
+                                description: |-
+                                  Cloud disk storage volume size, in GB.
+                                  Storage size.
+                                type: number
+                            type: object
+                          type: array
+                        cfsSource:
+                          description: |-
+                            Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  CFS instance ID.
+                                type: string
+                              isPresetStorage:
+                                description: |-
+                                  Whether it is a platform preset storage.
+                                  Whether it is a platform preset storage.
+                                type: boolean
+                              mountType:
+                                description: |-
+                                  Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Storage path.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol. Valid values: NFS and TURBO.
+                                  Protocol. Valid values: NFS and TURBO.
+                                type: string
+                            type: object
+                          type: array
+                        cfsTurboSource:
+                          description: |-
+                            TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                            TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  CFSTurbo instance ID.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  CFSTurbo path.
+                                type: string
+                            type: object
+                          type: array
+                        cosSource:
+                          description: |-
+                            Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              bucket:
+                                description: |-
+                                  Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              mountParams:
+                                description: |-
+                                  COSFS custom mount parameters, used to override the cosfs2 default configuration.
+                                  COSFS custom mount parameters, used to override the cosfs2 default configuration.
+                                type: string
+                              paths:
+                                description: |-
+                                  Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                              region:
+                                description: |-
+                                  Region.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Region.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        dataSetSource:
+                          description: |-
+                            Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  Data set ID.
+                                type: string
+                            type: object
+                          type: array
+                        dataSourceType:
+                          description: |-
+                            DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+                            DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        dataSourceUsage:
+                          description: |-
+                            Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+                            Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        gooseFsSource:
+                          description: |-
+                            GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              fuseOptions:
+                                description: |-
+                                  GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                                  GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                                type: string
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              mountOptions:
+                                description: |-
+                                  Mount parameters of the client, comma separated parameter names.
+                                  Mount parameters of the client, comma separated parameter names.
+                                type: string
+                              nameSpace:
+                                description: |-
+                                  GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                                  GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              type:
+                                description: |-
+                                  GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                                  GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        gooseFsxClientClusterId:
+                          description: |-
+                            goosefsx client id.
+                            goosefsx client id.
+                          type: string
+                        hdfsSource:
+                          description: |-
+                            Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  Cluster instance ID, such as emr-xxxxxxxx.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Path.
+                                type: string
+                            type: object
+                          type: array
+                        hostPathSource:
+                          description: |-
+                            Host path information.
+                            Host path information.
+                          items:
+                            properties:
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Host path to be mounted.
+                                type: string
+                            type: object
+                          type: array
+                        localDiskSource:
+                          description: |-
+                            Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+                            Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              instanceId:
+                                description: |-
+                                  Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              localPath:
+                                description: |-
+                                  Local path. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Local path. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        mappingPath:
+                          description: |-
+                            Mapping path.
+                            Mapping path.
+                          type: string
+                        preloadFileSource:
+                          description: |-
+                            Preloaded file.
+                            Preloaded file.
+                          items:
+                            properties:
+                              fileId:
+                                description: |-
+                                  File cache id.
+                                  File cache id.
+                                type: string
+                              preloadFileType:
+                                description: |-
+                                  Preloaded file type.
+                                  Preloaded file type.
+                                type: string
+                            type: object
+                          type: array
+                        publicDataSource:
+                          description: |-
+                            Public cloud data source.
+                            Public cloud data source.
+                          items:
+                            properties:
+                              dataSourceId:
+                                description: |-
+                                  Data source ID.
+                                  Data source ID.
+                                type: string
+                              subPath:
+                                description: |-
+                                  Relative subpath to the data source.
+                                  Relative subpath to the data source.
+                                type: string
+                            type: object
+                          type: array
+                        readOnly:
+                          description: |-
+                            Whether it is a read-only storage.
+                            Whether it is a read-only storage.
+                          type: boolean
+                      type: object
+                    type: array
+                  defaultCodeRepoId:
+                    description: |-
+                      ID of the default GIT repository.
+                      ID of the default GIT repository.
+                    type: string
+                  description:
+                    description: |-
+                      Description.
+                      Description.
+                    type: string
+                  desiredState:
+                    description: |-
+                      Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).
+                      Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).
+                    type: string
+                  directInternetAccess:
+                    description: |-
+                      Whether to access the public network.
+                      Whether to access the public network.
+                    type: boolean
+                  envs:
+                    description: |-
+                      Custom environment variables.
+                      Custom environment variables.
+                    items:
+                      properties:
+                        isPrivate:
+                          description: |-
+                            Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+                            Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+                          type: boolean
+                        name:
+                          description: |-
+                            Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                            Environment variable key.
+                          type: string
+                        value:
+                          description: |-
+                            Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+                            Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  exposePortConfig:
+                    description: |-
+                      Information of the exposed development machine service ports.
+                      Information of the exposed development machine service ports.
+                    items:
+                      properties:
+                        clbHost:
+                          description: |-
+                            clb domain.
+                            clb domain.
+                          type: string
+                        clbId:
+                          description: |-
+                            clb id.
+                            clb id.
+                          type: string
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable exposing the container service ports.
+                          type: boolean
+                        portElements:
+                          description: |-
+                            Single exposed port information.
+                            Single exposed port information.
+                          items:
+                            properties:
+                              bindStatus:
+                                description: |-
+                                  Port binding status.
+                                  Port binding status.
+                                type: string
+                              name:
+                                description: |-
+                                  Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                                  Any string that meets the conditions.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol. Valid values: NFS and TURBO.
+                                  Protocol.
+                                type: string
+                              publicVisitPort:
+                                description: |-
+                                  CLB listening exposed port number.
+                                  CLB listening exposed port number.
+                                type: number
+                              serviceListenPort:
+                                description: |-
+                                  Container service listening port number.
+                                  Container service listening port number.
+                                type: number
+                              unbindClb:
+                                description: |-
+                                  Whether to unbind Clb.
+                                  Whether to unbind Clb.
+                                type: boolean
+                            type: object
+                          type: array
+                        vpcId:
+                          description: |-
+                            Vpc-Id.
+                            vpc id.
+                          type: string
+                      type: object
+                    type: array
+                  imageInfo:
+                    description: |-
+                      Image information.
+                      Image information.
+                    items:
+                      properties:
+                        allowSaveAllContent:
+                          description: |-
+                            Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        imageId:
+                          description: |-
+                            Image ID.
+                            Image ID.
+                          type: string
+                        imageName:
+                          description: |-
+                            Image name.Note: This field may return null, indicating that no valid values can be obtained.
+                            Image name.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        imageSecret:
+                          description: |-
+                            Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+                            Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+                          items:
+                            properties:
+                              keyId:
+                                description: |-
+                                  KMS public key ID used to encrypt the password.
+                                  KMS public key ID used to encrypt the password.
+                                type: string
+                              passwordSecretRef:
+                                description: |-
+                                  Password, base64 encoded. When keyId is not empty, the password is encrypted.
+                                  Password, base64 encoded. When keyId is not empty, the password is encrypted.
+                                properties:
+                                  key:
+                                    description: The key to select.
+                                    type: string
+                                  name:
+                                    description: Name of the secret.
+                                    type: string
+                                  namespace:
+                                    description: Namespace of the secret.
+                                    type: string
+                                required:
+                                - key
+                                - name
+                                - namespace
+                                type: object
+                              secretId:
+                                description: |-
+                                  User credential ID.
+                                  User credential ID.
+                                type: string
+                              username:
+                                description: |-
+                                  Username.
+                                  Username.
+                                type: string
+                            type: object
+                          type: array
+                        imageType:
+                          description: |-
+                            Image type, including SYSTEM, TCR and CCR.
+                            Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+                          type: string
+                        imageUrl:
+                          description: |-
+                            Image address.
+                            Image address.
+                          type: string
+                        registryId:
+                          description: |-
+                            Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                            Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        registryRegion:
+                          description: |-
+                            Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                            Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        supportDataPipeline:
+                          description: |-
+                            Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                      type: object
+                    type: array
+                  imageType:
+                    description: |-
+                      Image type, including SYSTEM, TCR and CCR.
+                      Image type, including SYSTEM, TCR and CCR.
+                    type: string
+                  isaacSimConfig:
+                    description: |-
+                      Isaac Sim GUI configuration.
+                      Isaac Sim GUI configuration.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Access method: BROWSER (browser access) / STREAMING (streaming access).
+                            Access method: BROWSER (browser access) / STREAMING (streaming access).
+                          type: string
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable.
+                          type: boolean
+                      type: object
+                    type: array
+                  lifecycleScriptId:
+                    description: |-
+                      ID of the lifecycle script.
+                      ID of the lifecycle script.
+                    type: string
+                  logConfig:
+                    description: |-
+                      Log configuration.
+                      Log configuration.
+                    items:
+                      properties:
+                        logsetId:
+                          description: |-
+                            Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+                            Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        topicId:
+                          description: |-
+                            Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+                            Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  logEnable:
+                    description: |-
+                      Whether to report logs.
+                      Whether to report logs.
+                    type: boolean
+                  name:
+                    description: |-
+                      Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                      Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                    type: string
+                  queues:
+                    description: |-
+                      Queue IDs.
+                      Queue IDs.
+                    items:
+                      type: string
+                    type: array
+                  resourceConf:
+                    description: |-
+                      Compute resource configuration.
+                      Compute resource configuration.
+                    items:
+                      properties:
+                        cpu:
+                          description: |-
+                            Cpu resource, in 1/1000 core (for prepaid).
+                            Cpu resource, in 1/1000 core (for prepaid).
+                          type: number
+                        gpu:
+                          description: |-
+                            Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+                            Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+                          type: number
+                        gpuType:
+                          description: |-
+                            GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+                            GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+                          type: string
+                        instanceType:
+                          description: |-
+                            Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V1001, TI.GN10.5XLARGE80.POST: 18C80G V1002, TI.GN10.10XLARGE160.POST: 32C160G V1004, TI.GN10.20XLARGE320.POST: 72C320G V1008, TI.GN7.8XLARGE128.POST: 32C128G T41, TI.GN7.10XLARGE160.POST: 40C160G T42, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+                            Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+                          type: string
+                        memory:
+                          description: |-
+                            Memory resource, in 1 MB (for prepaid).
+                            Memory resource, in 1 MB (for prepaid).
+                          type: number
+                        specTemplateId:
+                          description: |-
+                            Spec template id.
+                            Spec template id.
+                          type: string
+                      type: object
+                    type: array
+                  resourceGroupId:
+                    description: |-
+                      Resource group ID (for prepaid).
+                      Resource group ID (for prepaid).
+                    type: string
+                  resourceSupplyAttribute:
+                    description: |-
+                      Resource supply attribute.
+                      Resource supply attribute.
+                    items:
+                      properties:
+                        clusterType:
+                          description: |-
+                            Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+                            Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+                          type: string
+                        supplyType:
+                          description: |-
+                            Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+                            Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+                          type: string
+                      type: object
+                    type: array
+                  rootAccess:
+                    description: |-
+                      Whether to grant ROOT permission.
+                      Whether to grant ROOT permission.
+                    type: boolean
+                  sshConfig:
+                    description: |-
+                      SSH configuration information.
+                      SSH configuration information.
+                    items:
+                      properties:
+                        disableSharedPublicAccess:
+                          description: |-
+                            Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+                            Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+                          type: boolean
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable SSH.
+                          type: boolean
+                        isAddressChanged:
+                          description: |-
+                            Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        loginCommand:
+                          description: |-
+                            Login command.
+                            Login command.
+                          type: string
+                        podSshInfo:
+                          description: |-
+                            Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+                            Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  IP address of the Pod.
+                                  IP address of the Pod.
+                                type: string
+                              loginCommand:
+                                description: |-
+                                  Login command.
+                                  SSH access command.
+                                type: string
+                              port:
+                                description: |-
+                                  Port number.
+                                  SSH port of the Pod.
+                                type: number
+                            type: object
+                          type: array
+                        port:
+                          description: |-
+                            Port number.
+                            Port number.
+                          type: number
+                        publicKey:
+                          description: |-
+                            Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+                            Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        userCredentialIdList:
+                          description: |-
+                            SSH credential list.
+                            SSH credential list.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  subnetId:
+                    description: |-
+                      Subnet ID.
+                      Subnet ID.
+                    type: string
+                  systemDiskConfig:
+                    description: |-
+                      System disk information.
+                      System disk information.
+                    items:
+                      properties:
+                        cbsDisk:
+                          description: |-
+                            Cloud disk information.
+                            Cloud disk information.
+                          items:
+                            properties:
+                              diskType:
+                                description: |-
+                                  CBS type.
+                                  CBS type.
+                                type: string
+                              volumeSizeInGb:
+                                description: |-
+                                  Cloud disk storage volume size, in GB.
+                                  CBS size.
+                                type: number
+                            type: object
+                          type: array
+                        systemDiskType:
+                          description: |-
+                            System disk type: 1-cloud disk, 0-temporary storage.
+                            System disk type: 1-cloud disk, 0-temporary storage.
+                          type: number
+                      type: object
+                    type: array
+                  tags:
+                    description: |-
+                      Tag configuration.
+                      Tag configuration.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+                            Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  tiProjectId:
+                    description: |-
+                      TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.
+                      TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.
+                    type: string
+                  volumeSizeInGb:
+                    description: |-
+                      Cloud disk storage volume size, in GB.
+                      Cloud disk storage volume size, in GB.
+                    type: number
+                  volumeSourceCfs:
+                    description: |-
+                      CFS storage configuration.
+                      CFS storage configuration.
+                    items:
+                      properties:
+                        id:
+                          description: |-
+                            CFS instance ID.
+                            CFS instance ID.
+                          type: string
+                        isPresetStorage:
+                          description: |-
+                            Whether it is a platform preset storage.
+                            Whether it is a platform preset storage.
+                          type: boolean
+                        mountType:
+                          description: |-
+                            Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                            Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        path:
+                          description: |-
+                            Storage path.
+                            Storage path.
+                          type: string
+                        protocol:
+                          description: |-
+                            Protocol. Valid values: NFS and TURBO.
+                            Protocol. Valid values: NFS and TURBO.
+                          type: string
+                      type: object
+                    type: array
+                  volumeSourceGooseFs:
+                    description: |-
+                      GooseFS storage configuration.
+                      GooseFS storage configuration.
+                    items:
+                      properties:
+                        fuseOptions:
+                          description: |-
+                            GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                            GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                          type: string
+                        id:
+                          description: |-
+                            CFS instance ID.
+                            GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        mountOptions:
+                          description: |-
+                            Mount parameters of the client, comma separated parameter names.
+                            Mount parameters of the client, comma separated parameter names.
+                          type: string
+                        nameSpace:
+                          description: |-
+                            GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        path:
+                          description: |-
+                            Storage path.
+                            Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        type:
+                          description: |-
+                            GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  volumeSourceType:
+                    description: |-
+                      Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).
+                      Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).
+                    type: string
+                  vpcId:
+                    description: |-
+                      Vpc-Id.
+                      Vpc-Id.
+                    type: string
+                  workerConfig:
+                    description: |-
+                      Development machine worker configuration.
+                      Development machine worker configuration.
+                    items:
+                      properties:
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Enable.
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  additionalCodeRepoIds:
+                    description: |-
+                      IDs of other GIT repositories, up to 3.
+                      IDs of other GIT repositories, up to 3.
+                    items:
+                      type: string
+                    type: array
+                  autoStopping:
+                    description: |-
+                      Whether to stop automatically.
+                      Whether to stop automatically.
+                    type: boolean
+                  automaticStopTime:
+                    description: |-
+                      Automatic stop time, in hours.
+                      Automatic stop time, in hours.
+                    type: number
+                  chargeType:
+                    description: |-
+                      Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).
+                      Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).
+                    type: string
+                  dataConfigs:
+                    description: |-
+                      Data storage mount configuration.
+                      Data storage mount configuration.
+                    items:
+                      properties:
+                        cbsSource:
+                          description: |-
+                            CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+                            CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              volumeSizeInGb:
+                                description: |-
+                                  Cloud disk storage volume size, in GB.
+                                  Storage size.
+                                type: number
+                            type: object
+                          type: array
+                        cfsSource:
+                          description: |-
+                            Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  CFS instance ID.
+                                type: string
+                              isPresetStorage:
+                                description: |-
+                                  Whether it is a platform preset storage.
+                                  Whether it is a platform preset storage.
+                                type: boolean
+                              mountType:
+                                description: |-
+                                  Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Storage path.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol. Valid values: NFS and TURBO.
+                                  Protocol. Valid values: NFS and TURBO.
+                                type: string
+                            type: object
+                          type: array
+                        cfsTurboSource:
+                          description: |-
+                            TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                            TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  CFSTurbo instance ID.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  CFSTurbo path.
+                                type: string
+                            type: object
+                          type: array
+                        cosSource:
+                          description: |-
+                            Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              bucket:
+                                description: |-
+                                  Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              mountParams:
+                                description: |-
+                                  COSFS custom mount parameters, used to override the cosfs2 default configuration.
+                                  COSFS custom mount parameters, used to override the cosfs2 default configuration.
+                                type: string
+                              paths:
+                                description: |-
+                                  Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                              region:
+                                description: |-
+                                  Region.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Region.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        dataSetSource:
+                          description: |-
+                            Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  Data set ID.
+                                type: string
+                            type: object
+                          type: array
+                        dataSourceType:
+                          description: |-
+                            DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+                            DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        dataSourceUsage:
+                          description: |-
+                            Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+                            Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        gooseFsSource:
+                          description: |-
+                            GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              fuseOptions:
+                                description: |-
+                                  GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                                  GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                                type: string
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              mountOptions:
+                                description: |-
+                                  Mount parameters of the client, comma separated parameter names.
+                                  Mount parameters of the client, comma separated parameter names.
+                                type: string
+                              nameSpace:
+                                description: |-
+                                  GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                                  GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              type:
+                                description: |-
+                                  GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                                  GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        gooseFsxClientClusterId:
+                          description: |-
+                            goosefsx client id.
+                            goosefsx client id.
+                          type: string
+                        hdfsSource:
+                          description: |-
+                            Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  Cluster instance ID, such as emr-xxxxxxxx.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Path.
+                                type: string
+                            type: object
+                          type: array
+                        hostPathSource:
+                          description: |-
+                            Host path information.
+                            Host path information.
+                          items:
+                            properties:
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Host path to be mounted.
+                                type: string
+                            type: object
+                          type: array
+                        localDiskSource:
+                          description: |-
+                            Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+                            Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              instanceId:
+                                description: |-
+                                  Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              localPath:
+                                description: |-
+                                  Local path. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Local path. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        mappingPath:
+                          description: |-
+                            Mapping path.
+                            Mapping path.
+                          type: string
+                        preloadFileSource:
+                          description: |-
+                            Preloaded file.
+                            Preloaded file.
+                          items:
+                            properties:
+                              fileId:
+                                description: |-
+                                  File cache id.
+                                  File cache id.
+                                type: string
+                              preloadFileType:
+                                description: |-
+                                  Preloaded file type.
+                                  Preloaded file type.
+                                type: string
+                            type: object
+                          type: array
+                        publicDataSource:
+                          description: |-
+                            Public cloud data source.
+                            Public cloud data source.
+                          items:
+                            properties:
+                              dataSourceId:
+                                description: |-
+                                  Data source ID.
+                                  Data source ID.
+                                type: string
+                              subPath:
+                                description: |-
+                                  Relative subpath to the data source.
+                                  Relative subpath to the data source.
+                                type: string
+                            type: object
+                          type: array
+                        readOnly:
+                          description: |-
+                            Whether it is a read-only storage.
+                            Whether it is a read-only storage.
+                          type: boolean
+                      type: object
+                    type: array
+                  defaultCodeRepoId:
+                    description: |-
+                      ID of the default GIT repository.
+                      ID of the default GIT repository.
+                    type: string
+                  description:
+                    description: |-
+                      Description.
+                      Description.
+                    type: string
+                  desiredState:
+                    description: |-
+                      Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).
+                      Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).
+                    type: string
+                  directInternetAccess:
+                    description: |-
+                      Whether to access the public network.
+                      Whether to access the public network.
+                    type: boolean
+                  envs:
+                    description: |-
+                      Custom environment variables.
+                      Custom environment variables.
+                    items:
+                      properties:
+                        isPrivate:
+                          description: |-
+                            Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+                            Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+                          type: boolean
+                        name:
+                          description: |-
+                            Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                            Environment variable key.
+                          type: string
+                        value:
+                          description: |-
+                            Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+                            Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  exposePortConfig:
+                    description: |-
+                      Information of the exposed development machine service ports.
+                      Information of the exposed development machine service ports.
+                    items:
+                      properties:
+                        clbHost:
+                          description: |-
+                            clb domain.
+                            clb domain.
+                          type: string
+                        clbId:
+                          description: |-
+                            clb id.
+                            clb id.
+                          type: string
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable exposing the container service ports.
+                          type: boolean
+                        portElements:
+                          description: |-
+                            Single exposed port information.
+                            Single exposed port information.
+                          items:
+                            properties:
+                              bindStatus:
+                                description: |-
+                                  Port binding status.
+                                  Port binding status.
+                                type: string
+                              name:
+                                description: |-
+                                  Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                                  Any string that meets the conditions.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol. Valid values: NFS and TURBO.
+                                  Protocol.
+                                type: string
+                              publicVisitPort:
+                                description: |-
+                                  CLB listening exposed port number.
+                                  CLB listening exposed port number.
+                                type: number
+                              serviceListenPort:
+                                description: |-
+                                  Container service listening port number.
+                                  Container service listening port number.
+                                type: number
+                              unbindClb:
+                                description: |-
+                                  Whether to unbind Clb.
+                                  Whether to unbind Clb.
+                                type: boolean
+                            type: object
+                          type: array
+                        vpcId:
+                          description: |-
+                            Vpc-Id.
+                            vpc id.
+                          type: string
+                      type: object
+                    type: array
+                  imageInfo:
+                    description: |-
+                      Image information.
+                      Image information.
+                    items:
+                      properties:
+                        allowSaveAllContent:
+                          description: |-
+                            Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        imageId:
+                          description: |-
+                            Image ID.
+                            Image ID.
+                          type: string
+                        imageName:
+                          description: |-
+                            Image name.Note: This field may return null, indicating that no valid values can be obtained.
+                            Image name.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        imageSecret:
+                          description: |-
+                            Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+                            Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+                          items:
+                            properties:
+                              keyId:
+                                description: |-
+                                  KMS public key ID used to encrypt the password.
+                                  KMS public key ID used to encrypt the password.
+                                type: string
+                              secretId:
+                                description: |-
+                                  User credential ID.
+                                  User credential ID.
+                                type: string
+                              username:
+                                description: |-
+                                  Username.
+                                  Username.
+                                type: string
+                            type: object
+                          type: array
+                        imageType:
+                          description: |-
+                            Image type, including SYSTEM, TCR and CCR.
+                            Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+                          type: string
+                        imageUrl:
+                          description: |-
+                            Image address.
+                            Image address.
+                          type: string
+                        registryId:
+                          description: |-
+                            Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                            Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        registryRegion:
+                          description: |-
+                            Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                            Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        supportDataPipeline:
+                          description: |-
+                            Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                      type: object
+                    type: array
+                  imageType:
+                    description: |-
+                      Image type, including SYSTEM, TCR and CCR.
+                      Image type, including SYSTEM, TCR and CCR.
+                    type: string
+                  isaacSimConfig:
+                    description: |-
+                      Isaac Sim GUI configuration.
+                      Isaac Sim GUI configuration.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Access method: BROWSER (browser access) / STREAMING (streaming access).
+                            Access method: BROWSER (browser access) / STREAMING (streaming access).
+                          type: string
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable.
+                          type: boolean
+                      type: object
+                    type: array
+                  lifecycleScriptId:
+                    description: |-
+                      ID of the lifecycle script.
+                      ID of the lifecycle script.
+                    type: string
+                  logConfig:
+                    description: |-
+                      Log configuration.
+                      Log configuration.
+                    items:
+                      properties:
+                        logsetId:
+                          description: |-
+                            Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+                            Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        topicId:
+                          description: |-
+                            Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+                            Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  logEnable:
+                    description: |-
+                      Whether to report logs.
+                      Whether to report logs.
+                    type: boolean
+                  name:
+                    description: |-
+                      Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                      Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                    type: string
+                  queues:
+                    description: |-
+                      Queue IDs.
+                      Queue IDs.
+                    items:
+                      type: string
+                    type: array
+                  resourceConf:
+                    description: |-
+                      Compute resource configuration.
+                      Compute resource configuration.
+                    items:
+                      properties:
+                        cpu:
+                          description: |-
+                            Cpu resource, in 1/1000 core (for prepaid).
+                            Cpu resource, in 1/1000 core (for prepaid).
+                          type: number
+                        gpu:
+                          description: |-
+                            Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+                            Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+                          type: number
+                        gpuType:
+                          description: |-
+                            GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+                            GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+                          type: string
+                        instanceType:
+                          description: |-
+                            Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V1001, TI.GN10.5XLARGE80.POST: 18C80G V1002, TI.GN10.10XLARGE160.POST: 32C160G V1004, TI.GN10.20XLARGE320.POST: 72C320G V1008, TI.GN7.8XLARGE128.POST: 32C128G T41, TI.GN7.10XLARGE160.POST: 40C160G T42, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+                            Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+                          type: string
+                        memory:
+                          description: |-
+                            Memory resource, in 1 MB (for prepaid).
+                            Memory resource, in 1 MB (for prepaid).
+                          type: number
+                        specTemplateId:
+                          description: |-
+                            Spec template id.
+                            Spec template id.
+                          type: string
+                      type: object
+                    type: array
+                  resourceGroupId:
+                    description: |-
+                      Resource group ID (for prepaid).
+                      Resource group ID (for prepaid).
+                    type: string
+                  resourceSupplyAttribute:
+                    description: |-
+                      Resource supply attribute.
+                      Resource supply attribute.
+                    items:
+                      properties:
+                        clusterType:
+                          description: |-
+                            Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+                            Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+                          type: string
+                        supplyType:
+                          description: |-
+                            Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+                            Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+                          type: string
+                      type: object
+                    type: array
+                  rootAccess:
+                    description: |-
+                      Whether to grant ROOT permission.
+                      Whether to grant ROOT permission.
+                    type: boolean
+                  sshConfig:
+                    description: |-
+                      SSH configuration information.
+                      SSH configuration information.
+                    items:
+                      properties:
+                        disableSharedPublicAccess:
+                          description: |-
+                            Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+                            Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+                          type: boolean
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable SSH.
+                          type: boolean
+                        isAddressChanged:
+                          description: |-
+                            Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        loginCommand:
+                          description: |-
+                            Login command.
+                            Login command.
+                          type: string
+                        podSshInfo:
+                          description: |-
+                            Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+                            Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  IP address of the Pod.
+                                  IP address of the Pod.
+                                type: string
+                              loginCommand:
+                                description: |-
+                                  Login command.
+                                  SSH access command.
+                                type: string
+                              port:
+                                description: |-
+                                  Port number.
+                                  SSH port of the Pod.
+                                type: number
+                            type: object
+                          type: array
+                        port:
+                          description: |-
+                            Port number.
+                            Port number.
+                          type: number
+                        publicKey:
+                          description: |-
+                            Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+                            Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        userCredentialIdList:
+                          description: |-
+                            SSH credential list.
+                            SSH credential list.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  subnetId:
+                    description: |-
+                      Subnet ID.
+                      Subnet ID.
+                    type: string
+                  systemDiskConfig:
+                    description: |-
+                      System disk information.
+                      System disk information.
+                    items:
+                      properties:
+                        cbsDisk:
+                          description: |-
+                            Cloud disk information.
+                            Cloud disk information.
+                          items:
+                            properties:
+                              diskType:
+                                description: |-
+                                  CBS type.
+                                  CBS type.
+                                type: string
+                              volumeSizeInGb:
+                                description: |-
+                                  Cloud disk storage volume size, in GB.
+                                  CBS size.
+                                type: number
+                            type: object
+                          type: array
+                        systemDiskType:
+                          description: |-
+                            System disk type: 1-cloud disk, 0-temporary storage.
+                            System disk type: 1-cloud disk, 0-temporary storage.
+                          type: number
+                      type: object
+                    type: array
+                  tags:
+                    description: |-
+                      Tag configuration.
+                      Tag configuration.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+                            Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  tiProjectId:
+                    description: |-
+                      TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.
+                      TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.
+                    type: string
+                  volumeSizeInGb:
+                    description: |-
+                      Cloud disk storage volume size, in GB.
+                      Cloud disk storage volume size, in GB.
+                    type: number
+                  volumeSourceCfs:
+                    description: |-
+                      CFS storage configuration.
+                      CFS storage configuration.
+                    items:
+                      properties:
+                        id:
+                          description: |-
+                            CFS instance ID.
+                            CFS instance ID.
+                          type: string
+                        isPresetStorage:
+                          description: |-
+                            Whether it is a platform preset storage.
+                            Whether it is a platform preset storage.
+                          type: boolean
+                        mountType:
+                          description: |-
+                            Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                            Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        path:
+                          description: |-
+                            Storage path.
+                            Storage path.
+                          type: string
+                        protocol:
+                          description: |-
+                            Protocol. Valid values: NFS and TURBO.
+                            Protocol. Valid values: NFS and TURBO.
+                          type: string
+                      type: object
+                    type: array
+                  volumeSourceGooseFs:
+                    description: |-
+                      GooseFS storage configuration.
+                      GooseFS storage configuration.
+                    items:
+                      properties:
+                        fuseOptions:
+                          description: |-
+                            GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                            GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                          type: string
+                        id:
+                          description: |-
+                            CFS instance ID.
+                            GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        mountOptions:
+                          description: |-
+                            Mount parameters of the client, comma separated parameter names.
+                            Mount parameters of the client, comma separated parameter names.
+                          type: string
+                        nameSpace:
+                          description: |-
+                            GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        path:
+                          description: |-
+                            Storage path.
+                            Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        type:
+                          description: |-
+                            GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  volumeSourceType:
+                    description: |-
+                      Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).
+                      Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).
+                    type: string
+                  vpcId:
+                    description: |-
+                      Vpc-Id.
+                      Vpc-Id.
+                    type: string
+                  workerConfig:
+                    description: |-
+                      Development machine worker configuration.
+                      Development machine worker configuration.
+                    items:
+                      properties:
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Enable.
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              publishConnectionDetailsTo:
+                description: |-
+                  PublishConnectionDetailsTo specifies the connection secret config which
+                  contains a name, metadata and a reference to secret store config to
+                  which any connection details for this managed resource should be written.
+                  Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  configRef:
+                    default:
+                      name: default
+                    description: |-
+                      SecretStoreConfigRef specifies which secret store config should be used
+                      for this ConnectionSecret.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  metadata:
+                    description: Metadata is the metadata for connection secret.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Annotations are the annotations to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.annotations".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      labels:
+                        additionalProperties:
+                          type: string
+                        description: |-
+                          Labels are the labels/tags to be added to connection secret.
+                          - For Kubernetes secrets, this will be used as "metadata.labels".
+                          - It is up to Secret Store implementation for others store types.
+                        type: object
+                      type:
+                        description: |-
+                          Type is the SecretType for the connection secret.
+                          - Only valid for Kubernetes Secret Stores.
+                        type: string
+                    type: object
+                  name:
+                    description: Name is the name of the connection secret.
+                    type: string
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                  This field is planned to be replaced in a future release in favor of
+                  PublishConnectionDetailsTo. Currently, both could be set independently
+                  and connection details would be published to both without affecting
+                  each other.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.autoStopping is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.autoStopping)
+                || (has(self.initProvider) && has(self.initProvider.autoStopping))'
+            - message: spec.forProvider.chargeType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.chargeType)
+                || (has(self.initProvider) && has(self.initProvider.chargeType))'
+            - message: spec.forProvider.directInternetAccess is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.directInternetAccess)
+                || (has(self.initProvider) && has(self.initProvider.directInternetAccess))'
+            - message: spec.forProvider.logEnable is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.logEnable)
+                || (has(self.initProvider) && has(self.initProvider.logEnable))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.resourceConf is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.resourceConf)
+                || (has(self.initProvider) && has(self.initProvider.resourceConf))'
+            - message: spec.forProvider.rootAccess is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.rootAccess)
+                || (has(self.initProvider) && has(self.initProvider.rootAccess))'
+          status:
+            description: NotebookStatus defines the observed state of Notebook.
+            properties:
+              atProvider:
+                properties:
+                  additionalCodeRepoIds:
+                    description: |-
+                      IDs of other GIT repositories, up to 3.
+                      IDs of other GIT repositories, up to 3.
+                    items:
+                      type: string
+                    type: array
+                  autoStopping:
+                    description: |-
+                      Whether to stop automatically.
+                      Whether to stop automatically.
+                    type: boolean
+                  automaticStopTime:
+                    description: |-
+                      Automatic stop time, in hours.
+                      Automatic stop time, in hours.
+                    type: number
+                  chargeType:
+                    description: |-
+                      Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).
+                      Billing mode of the compute resource. Valid values: PREPAID (prepaid, i.e. monthly subscription) and POSTPAID_BY_HOUR (postpaid by hour).
+                    type: string
+                  dataConfigs:
+                    description: |-
+                      Data storage mount configuration.
+                      Data storage mount configuration.
+                    items:
+                      properties:
+                        cbsSource:
+                          description: |-
+                            CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+                            CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              volumeSizeInGb:
+                                description: |-
+                                  Cloud disk storage volume size, in GB.
+                                  Storage size.
+                                type: number
+                            type: object
+                          type: array
+                        cfsSource:
+                          description: |-
+                            Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  CFS instance ID.
+                                type: string
+                              isPresetStorage:
+                                description: |-
+                                  Whether it is a platform preset storage.
+                                  Whether it is a platform preset storage.
+                                type: boolean
+                              mountType:
+                                description: |-
+                                  Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Storage path.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol. Valid values: NFS and TURBO.
+                                  Protocol. Valid values: NFS and TURBO.
+                                type: string
+                            type: object
+                          type: array
+                        cfsTurboSource:
+                          description: |-
+                            TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                            TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  CFSTurbo instance ID.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  CFSTurbo path.
+                                type: string
+                            type: object
+                          type: array
+                        cosSource:
+                          description: |-
+                            Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              bucket:
+                                description: |-
+                                  Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              mountParams:
+                                description: |-
+                                  COSFS custom mount parameters, used to override the cosfs2 default configuration.
+                                  COSFS custom mount parameters, used to override the cosfs2 default configuration.
+                                type: string
+                              paths:
+                                description: |-
+                                  Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+                                items:
+                                  type: string
+                                type: array
+                              region:
+                                description: |-
+                                  Region.Note: This field may return null, indicating that no valid values can be obtained.
+                                  Region.Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        dataSetSource:
+                          description: |-
+                            Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  Data set ID.
+                                type: string
+                            type: object
+                          type: array
+                        dataSourceType:
+                          description: |-
+                            DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+                            DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        dataSourceUsage:
+                          description: |-
+                            Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+                            Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        gooseFsSource:
+                          description: |-
+                            GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              fuseOptions:
+                                description: |-
+                                  GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                                  GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                                type: string
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              mountOptions:
+                                description: |-
+                                  Mount parameters of the client, comma separated parameter names.
+                                  Mount parameters of the client, comma separated parameter names.
+                                type: string
+                              nameSpace:
+                                description: |-
+                                  GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                                  GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              type:
+                                description: |-
+                                  GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                                  GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        gooseFsxClientClusterId:
+                          description: |-
+                            goosefsx client id.
+                            goosefsx client id.
+                          type: string
+                        hdfsSource:
+                          description: |-
+                            Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+                            Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  CFS instance ID.
+                                  Cluster instance ID, such as emr-xxxxxxxx.
+                                type: string
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Path.
+                                type: string
+                            type: object
+                          type: array
+                        hostPathSource:
+                          description: |-
+                            Host path information.
+                            Host path information.
+                          items:
+                            properties:
+                              path:
+                                description: |-
+                                  Storage path.
+                                  Host path to be mounted.
+                                type: string
+                            type: object
+                          type: array
+                        localDiskSource:
+                          description: |-
+                            Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+                            Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              instanceId:
+                                description: |-
+                                  Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                              localPath:
+                                description: |-
+                                  Local path. Note: This field may return null, indicating that no valid values can be obtained.
+                                  Local path. Note: This field may return null, indicating that no valid values can be obtained.
+                                type: string
+                            type: object
+                          type: array
+                        mappingPath:
+                          description: |-
+                            Mapping path.
+                            Mapping path.
+                          type: string
+                        preloadFileSource:
+                          description: |-
+                            Preloaded file.
+                            Preloaded file.
+                          items:
+                            properties:
+                              fileId:
+                                description: |-
+                                  File cache id.
+                                  File cache id.
+                                type: string
+                              preloadFileType:
+                                description: |-
+                                  Preloaded file type.
+                                  Preloaded file type.
+                                type: string
+                            type: object
+                          type: array
+                        publicDataSource:
+                          description: |-
+                            Public cloud data source.
+                            Public cloud data source.
+                          items:
+                            properties:
+                              dataSourceId:
+                                description: |-
+                                  Data source ID.
+                                  Data source ID.
+                                type: string
+                              subPath:
+                                description: |-
+                                  Relative subpath to the data source.
+                                  Relative subpath to the data source.
+                                type: string
+                            type: object
+                          type: array
+                        readOnly:
+                          description: |-
+                            Whether it is a read-only storage.
+                            Whether it is a read-only storage.
+                          type: boolean
+                      type: object
+                    type: array
+                  defaultCodeRepoId:
+                    description: |-
+                      ID of the default GIT repository.
+                      ID of the default GIT repository.
+                    type: string
+                  description:
+                    description: |-
+                      Description.
+                      Description.
+                    type: string
+                  desiredState:
+                    description: |-
+                      Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).
+                      Desired running state of the notebook managed by the provider. Valid values: START and STOP. START keeps the notebook running (StartNotebook), STOP keeps it stopped (StopNotebook).
+                    type: string
+                  directInternetAccess:
+                    description: |-
+                      Whether to access the public network.
+                      Whether to access the public network.
+                    type: boolean
+                  envs:
+                    description: |-
+                      Custom environment variables.
+                      Custom environment variables.
+                    items:
+                      properties:
+                        isPrivate:
+                          description: |-
+                            Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+                            Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+                          type: boolean
+                        name:
+                          description: |-
+                            Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                            Environment variable key.
+                          type: string
+                        value:
+                          description: |-
+                            Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+                            Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  exposePortConfig:
+                    description: |-
+                      Information of the exposed development machine service ports.
+                      Information of the exposed development machine service ports.
+                    items:
+                      properties:
+                        clbHost:
+                          description: |-
+                            clb domain.
+                            clb domain.
+                          type: string
+                        clbId:
+                          description: |-
+                            clb id.
+                            clb id.
+                          type: string
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable exposing the container service ports.
+                          type: boolean
+                        portElements:
+                          description: |-
+                            Single exposed port information.
+                            Single exposed port information.
+                          items:
+                            properties:
+                              bindStatus:
+                                description: |-
+                                  Port binding status.
+                                  Port binding status.
+                                type: string
+                              name:
+                                description: |-
+                                  Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                                  Any string that meets the conditions.
+                                type: string
+                              protocol:
+                                description: |-
+                                  Protocol. Valid values: NFS and TURBO.
+                                  Protocol.
+                                type: string
+                              publicVisitPort:
+                                description: |-
+                                  CLB listening exposed port number.
+                                  CLB listening exposed port number.
+                                type: number
+                              serviceListenPort:
+                                description: |-
+                                  Container service listening port number.
+                                  Container service listening port number.
+                                type: number
+                              unbindClb:
+                                description: |-
+                                  Whether to unbind Clb.
+                                  Whether to unbind Clb.
+                                type: boolean
+                            type: object
+                          type: array
+                        vpcId:
+                          description: |-
+                            Vpc-Id.
+                            vpc id.
+                          type: string
+                      type: object
+                    type: array
+                  id:
+                    description: CFS instance ID.
+                    type: string
+                  imageInfo:
+                    description: |-
+                      Image information.
+                      Image information.
+                    items:
+                      properties:
+                        allowSaveAllContent:
+                          description: |-
+                            Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        imageId:
+                          description: |-
+                            Image ID.
+                            Image ID.
+                          type: string
+                        imageName:
+                          description: |-
+                            Image name.Note: This field may return null, indicating that no valid values can be obtained.
+                            Image name.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        imageSecret:
+                          description: |-
+                            Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+                            Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+                          items:
+                            properties:
+                              keyId:
+                                description: |-
+                                  KMS public key ID used to encrypt the password.
+                                  KMS public key ID used to encrypt the password.
+                                type: string
+                              secretId:
+                                description: |-
+                                  User credential ID.
+                                  User credential ID.
+                                type: string
+                              username:
+                                description: |-
+                                  Username.
+                                  Username.
+                                type: string
+                            type: object
+                          type: array
+                        imageType:
+                          description: |-
+                            Image type, including SYSTEM, TCR and CCR.
+                            Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+                          type: string
+                        imageUrl:
+                          description: |-
+                            Image address.
+                            Image address.
+                          type: string
+                        registryId:
+                          description: |-
+                            Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                            Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        registryRegion:
+                          description: |-
+                            Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                            Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        supportDataPipeline:
+                          description: |-
+                            Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                      type: object
+                    type: array
+                  imageType:
+                    description: |-
+                      Image type, including SYSTEM, TCR and CCR.
+                      Image type, including SYSTEM, TCR and CCR.
+                    type: string
+                  isaacSimConfig:
+                    description: |-
+                      Isaac Sim GUI configuration.
+                      Isaac Sim GUI configuration.
+                    items:
+                      properties:
+                        accessType:
+                          description: |-
+                            Access method: BROWSER (browser access) / STREAMING (streaming access).
+                            Access method: BROWSER (browser access) / STREAMING (streaming access).
+                          type: string
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable.
+                          type: boolean
+                      type: object
+                    type: array
+                  lifecycleScriptId:
+                    description: |-
+                      ID of the lifecycle script.
+                      ID of the lifecycle script.
+                    type: string
+                  logConfig:
+                    description: |-
+                      Log configuration.
+                      Log configuration.
+                    items:
+                      properties:
+                        logsetId:
+                          description: |-
+                            Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+                            Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        topicId:
+                          description: |-
+                            Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+                            Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  logEnable:
+                    description: |-
+                      Whether to report logs.
+                      Whether to report logs.
+                    type: boolean
+                  name:
+                    description: |-
+                      Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                      Name. Up to 60 characters, only Chinese, English, digits, underscore "_" and hyphen "-" are supported, and it must start with Chinese, English or digits.
+                    type: string
+                  queues:
+                    description: |-
+                      Queue IDs.
+                      Queue IDs.
+                    items:
+                      type: string
+                    type: array
+                  resourceConf:
+                    description: |-
+                      Compute resource configuration.
+                      Compute resource configuration.
+                    items:
+                      properties:
+                        cpu:
+                          description: |-
+                            Cpu resource, in 1/1000 core (for prepaid).
+                            Cpu resource, in 1/1000 core (for prepaid).
+                          type: number
+                        gpu:
+                          description: |-
+                            Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+                            Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+                          type: number
+                        gpuType:
+                          description: |-
+                            GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+                            GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+                          type: string
+                        instanceType:
+                          description: |-
+                            Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V1001, TI.GN10.5XLARGE80.POST: 18C80G V1002, TI.GN10.10XLARGE160.POST: 32C160G V1004, TI.GN10.20XLARGE320.POST: 72C320G V1008, TI.GN7.8XLARGE128.POST: 32C128G T41, TI.GN7.10XLARGE160.POST: 40C160G T42, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+                            Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+                          type: string
+                        memory:
+                          description: |-
+                            Memory resource, in 1 MB (for prepaid).
+                            Memory resource, in 1 MB (for prepaid).
+                          type: number
+                        specTemplateId:
+                          description: |-
+                            Spec template id.
+                            Spec template id.
+                          type: string
+                      type: object
+                    type: array
+                  resourceGroupId:
+                    description: |-
+                      Resource group ID (for prepaid).
+                      Resource group ID (for prepaid).
+                    type: string
+                  resourceSupplyAttribute:
+                    description: |-
+                      Resource supply attribute.
+                      Resource supply attribute.
+                    items:
+                      properties:
+                        clusterType:
+                          description: |-
+                            Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+                            Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+                          type: string
+                        supplyType:
+                          description: |-
+                            Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+                            Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+                          type: string
+                      type: object
+                    type: array
+                  rootAccess:
+                    description: |-
+                      Whether to grant ROOT permission.
+                      Whether to grant ROOT permission.
+                    type: boolean
+                  sshConfig:
+                    description: |-
+                      SSH configuration information.
+                      SSH configuration information.
+                    items:
+                      properties:
+                        disableSharedPublicAccess:
+                          description: |-
+                            Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+                            Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+                          type: boolean
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Whether to enable SSH.
+                          type: boolean
+                        isAddressChanged:
+                          description: |-
+                            Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+                            Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: boolean
+                        loginCommand:
+                          description: |-
+                            Login command.
+                            Login command.
+                          type: string
+                        podSshInfo:
+                          description: |-
+                            Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+                            Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+                          items:
+                            properties:
+                              host:
+                                description: |-
+                                  IP address of the Pod.
+                                  IP address of the Pod.
+                                type: string
+                              loginCommand:
+                                description: |-
+                                  Login command.
+                                  SSH access command.
+                                type: string
+                              port:
+                                description: |-
+                                  Port number.
+                                  SSH port of the Pod.
+                                type: number
+                            type: object
+                          type: array
+                        port:
+                          description: |-
+                            Port number.
+                            Port number.
+                          type: number
+                        publicKey:
+                          description: |-
+                            Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+                            Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        userCredentialIdList:
+                          description: |-
+                            SSH credential list.
+                            SSH credential list.
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  status:
+                    description: |-
+                      Status of the notebook.
+                      Status of the notebook.
+                    type: string
+                  subnetId:
+                    description: |-
+                      Subnet ID.
+                      Subnet ID.
+                    type: string
+                  systemDiskConfig:
+                    description: |-
+                      System disk information.
+                      System disk information.
+                    items:
+                      properties:
+                        cbsDisk:
+                          description: |-
+                            Cloud disk information.
+                            Cloud disk information.
+                          items:
+                            properties:
+                              diskType:
+                                description: |-
+                                  CBS type.
+                                  CBS type.
+                                type: string
+                              volumeSizeInGb:
+                                description: |-
+                                  Cloud disk storage volume size, in GB.
+                                  CBS size.
+                                type: number
+                            type: object
+                          type: array
+                        systemDiskType:
+                          description: |-
+                            System disk type: 1-cloud disk, 0-temporary storage.
+                            System disk type: 1-cloud disk, 0-temporary storage.
+                          type: number
+                      type: object
+                    type: array
+                  tags:
+                    description: |-
+                      Tag configuration.
+                      Tag configuration.
+                    items:
+                      properties:
+                        tagKey:
+                          description: |-
+                            Tag key.
+                            Tag key.
+                          type: string
+                        tagValue:
+                          description: |-
+                            Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+                            Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  tiProjectId:
+                    description: |-
+                      TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.
+                      TI workspace ID. A non-default workspace must fill in the workspace ID, the default workspace does not need it.
+                    type: string
+                  volumeSizeInGb:
+                    description: |-
+                      Cloud disk storage volume size, in GB.
+                      Cloud disk storage volume size, in GB.
+                    type: number
+                  volumeSourceCfs:
+                    description: |-
+                      CFS storage configuration.
+                      CFS storage configuration.
+                    items:
+                      properties:
+                        id:
+                          description: |-
+                            CFS instance ID.
+                            CFS instance ID.
+                          type: string
+                        isPresetStorage:
+                          description: |-
+                            Whether it is a platform preset storage.
+                            Whether it is a platform preset storage.
+                          type: boolean
+                        mountType:
+                          description: |-
+                            Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                            Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        path:
+                          description: |-
+                            Storage path.
+                            Storage path.
+                          type: string
+                        protocol:
+                          description: |-
+                            Protocol. Valid values: NFS and TURBO.
+                            Protocol. Valid values: NFS and TURBO.
+                          type: string
+                      type: object
+                    type: array
+                  volumeSourceGooseFs:
+                    description: |-
+                      GooseFS storage configuration.
+                      GooseFS storage configuration.
+                    items:
+                      properties:
+                        fuseOptions:
+                          description: |-
+                            GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                            GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+                          type: string
+                        id:
+                          description: |-
+                            CFS instance ID.
+                            GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        mountOptions:
+                          description: |-
+                            Mount parameters of the client, comma separated parameter names.
+                            Mount parameters of the client, comma separated parameter names.
+                          type: string
+                        nameSpace:
+                          description: |-
+                            GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        path:
+                          description: |-
+                            Storage path.
+                            Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                        type:
+                          description: |-
+                            GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                            GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+                          type: string
+                      type: object
+                    type: array
+                  volumeSourceType:
+                    description: |-
+                      Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).
+                      Storage type. Valid values: FREE (free storage for prepaid), CLOUD_PREMIUM (premium cloud disk), CLOUD_SSD (SSD cloud disk), CFS (CFS storage), CFS_TURBO (CFS Turbo storage) and GooseFSx (GooseFSx storage).
+                    type: string
+                  vpcId:
+                    description: |-
+                      Vpc-Id.
+                      Vpc-Id.
+                    type: string
+                  workerConfig:
+                    description: |-
+                      Development machine worker configuration.
+                      Development machine worker configuration.
+                    items:
+                      properties:
+                        enable:
+                          description: |-
+                            Whether to enable exposing the container service ports.
+                            Enable.
+                          type: boolean
+                      type: object
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

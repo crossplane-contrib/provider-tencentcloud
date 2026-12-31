@@ -1,0 +1,27 @@
+apiVersion: tione.tencentcloud.crossplane.io/v1alpha1
+kind: Notebook
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tione/v1alpha1/notebook
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoStopping: true
+    chargeType: POSTPAID_BY_HOUR
+    desiredState: START
+    directInternetAccess: false
+    imageInfo:
+      imageType: PreSet
+      imageUrl: ti-registry.example.com/tione/tione-notebook:latest
+    logEnable: false
+    name: tf-example-notebook
+    resourceConf:
+      instanceType: TI.S.LARGE.POST
+    rootAccess: true
+    tags:
+    - tagKey: createdBy
+      tagValue: terraform
+    volumeSizeInGb: 20
+    volumeSourceType: FREE

@@ -1,0 +1,16 @@
+apiVersion: alb.tencentcloud.crossplane.io/v1alpha1
+kind: ListenerAdditionalCertificateAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alb/v1alpha1/listeneradditionalcertificateattachment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    certificateId: cert-12345678
+    listenerId: lst-12345678
+    loadBalancerId: alb-12345678
+    timeouts:
+    - create: 15m
+      delete: 15m

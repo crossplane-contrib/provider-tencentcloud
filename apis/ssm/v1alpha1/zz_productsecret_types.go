@@ -92,6 +92,10 @@ type PrivilegesListParameters struct {
 
 type ProductSecretInitParameters struct {
 
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode *float64 `json:"deleteMode,omitempty" tf:"delete_mode,omitempty"`
+
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -152,6 +156,10 @@ type ProductSecretObservation struct {
 	// Credential creation time in UNIX timestamp format.
 	// Credential creation time in UNIX timestamp format.
 	CreateTime *float64 `json:"createTime,omitempty" tf:"create_time,omitempty"`
+
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode *float64 `json:"deleteMode,omitempty" tf:"delete_mode,omitempty"`
 
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
@@ -216,6 +224,11 @@ type ProductSecretObservation struct {
 }
 
 type ProductSecretParameters struct {
+
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	// +kubebuilder:validation:Optional
+	DeleteMode *float64 `json:"deleteMode,omitempty" tf:"delete_mode,omitempty"`
 
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.

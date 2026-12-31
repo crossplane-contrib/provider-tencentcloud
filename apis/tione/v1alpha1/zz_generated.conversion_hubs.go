@@ -11,3 +11,9 @@ func (tr *Export) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ModelService) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Notebook) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TrainingTask) Hub() {}

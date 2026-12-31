@@ -1,0 +1,42 @@
+apiVersion: tione.tencentcloud.crossplane.io/v1alpha1
+kind: TrainingTask
+metadata:
+  annotations:
+    meta.upbound.io/example-id: tione/v1alpha1/trainingtask
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    chargeType: POSTPAID_BY_HOUR
+    dataConfigs:
+    - cosSource:
+        bucket: tf-example-bucket
+        paths:
+        - /data/training/
+        region: ap-guangzhou
+      dataSourceType: COS
+      mappingPath: /data/training
+    frameworkEnvironment: torch1.9-py3.8-cuda11.1-gpu
+    frameworkName: PYTORCH
+    frameworkVersion: "1.9"
+    logEnable: true
+    name: tf-example-training-task
+    output:
+      bucket: tf-example-bucket
+      paths:
+      - /output/
+      region: ap-guangzhou
+    remark: created by terraform
+    resourceConfigInfos:
+    - instanceNum: 1
+      instanceType: TI.S.MEDIUM.POST
+      role: WORKER
+    startCmdInfo:
+      startCmd: python train.py
+    tags:
+    - tagKey: CreatedBy
+      tagValue: Terraform
+    timeouts:
+    - create: 30m
+    trainingMode: DDP

@@ -1,0 +1,48 @@
+apiVersion: cetcd.tencentcloud.crossplane.io/v1alpha1
+kind: EtcdInstance
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cetcd/v1alpha1/etcdinstance
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    advancedSettings:
+      autoCompactionSettings:
+        autoCompactionMode: periodic
+        autoCompactionRetention: 1h
+      backupSettings:
+        backupInterval: 86400
+        cosBucketName: tf-example-bucket
+        maxBackupCount: 7
+      customDomains: etcd.example.com
+      customIps: 10.0.0.10
+      securitySettings:
+        clientCertAuth: false
+        https: true
+    chargeType: POSTPAID_BY_HOUR
+    cpu: 2
+    deletionProtection: true
+    description: created by terraform
+    diskSize: 20
+    enableAuth: true
+    enableDeleteCos: false
+    etcdVersion: 3.5.9
+    mem: 4
+    name: tf-example-etcd
+    securityGroupIds:
+    - sg-12345
+    serviceSubnetId: subnet-service-12345
+    size: 3
+    storageType: CLOUD_SSD
+    subnetIds:
+    - subnet-a-12345
+    tags:
+    - key: createdBy
+      value: terraform
+    timeouts:
+    - create: 30m
+      delete: 30m
+      update: 30m
+    vpcId: vpc-12345

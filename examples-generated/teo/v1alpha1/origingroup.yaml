@@ -4,20 +4,16 @@ metadata:
   annotations:
     meta.upbound.io/example-id: teo/v1alpha1/origingroup
   labels:
-    testing.upbound.io/example-name: basic
-  name: basic
+    testing.upbound.io/example-name: example
+  name: example
 spec:
   forProvider:
-    name: keep-group-1
+    name: tf-example
     records:
-    - private: true
-      privateParameters:
-      - name: SecretAccessKey
-        value: test
-      record: tf-teo.xyz
+    - record: 1.1.1.1
       type: IP_DOMAIN
-      weight: 100
-    type: GENERAL
+      weight: 10
+    type: HTTP
     zoneIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example
